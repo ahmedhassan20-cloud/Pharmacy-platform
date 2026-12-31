@@ -3,7 +3,7 @@ try {
   importScripts("./courses.js");
 } catch (e) {}
 
-const APP_VERSION = self.PHARMACY_APP_VERSION || "v1.0";
+const APP_VERSION = self.PHARMACY_APP_VERSION || "v1.1";
 const CACHE_NAME = "pharmacy-platform-cache-" + APP_VERSION;
 
 const CORE_ASSETS = [
@@ -13,7 +13,9 @@ const CORE_ASSETS = [
   "./manifest.json",
   "./banner.jpg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./pharma_p1.js",
+  "./pharma_p2.js"
 ];
 
 function getCourseFiles() {

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacology II — Final Exams (3 × 50 Marks)</title>
+<style>
+:root{
+  --bg:#f0fdf4; --surface:#ffffff; --surface-2:#f8fafc; --border:#d1fae5; --border-2:#e2e8f0;
+  --text:#0f172a; --muted:#475569; --primary:#0f766e; --primary-dark:#064e3b; --primary-light:#10b981;
+  --danger:#dc2626; --warn:#d97706; --success:#15803d; --info:#1d4ed8; --info-bg:#eff6ff;
+  --shadow:0 4px 16px rgba(6,78,59,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.18s}
+input,textarea,select{font-family:inherit}
+
+.topbar{background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#10b981 100%);color:#fff;padding:15px 20px;box-shadow:0 6px 24px rgba(6,78,59,.22);position:sticky;top:0;z-index:100}
+.topbar-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.28)}
+.brand h1{font-size:1.15rem;font-weight:800}
+.brand p{font-size:.78rem;opacity:.9}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{background:rgba(255,255,255,.16);color:#fff;padding:8px 13px;border-radius:10px;font-size:.83rem;font-weight:700;border:1px solid rgba(255,255,255,.24)}
+.tbtn:hover{background:rgba(255,255,255,.28)}
+.tbtn.solid{background:#fff;color:var(--primary-dark)}
+
+.container{max-width:1180px;margin:18px auto 48px;padding:0 16px}
+.dash{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--surface-2);border:1px solid var(--border-2);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+.pill span{color:var(--primary)}
+.prog-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0f766e,#10b981);transition:width .35s}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tab{background:var(--surface);color:var(--text);border:1.5px solid var(--border-2);border-radius:13px;padding:12px 14px;font-size:.9rem;font-weight:800;display:flex;flex-direction:column;align-items:flex-start;gap:3px;box-shadow:var(--shadow)}
+.tab.active{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;border-color:#064e3b}
+.tab-sub{font-size:.74rem;opacity:.85;font-weight:600}
+
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mode-switch{display:inline-flex;background:#e2e8f0;padding:4px;border-radius:11px;gap:4px}
+.mode-btn{padding:7px 14px;border-radius:8px;font-size:.83rem;font-weight:700;background:transparent;color:var(--muted)}
+.mode-btn.active{background:var(--primary);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fbtn{padding:7px 12px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.82rem;font-weight:700;color:var(--text)}
+.fbtn.active-star{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.fbtn.active-err{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+
+.nav-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;box-shadow:var(--shadow);display:none}
+.nav-box.show{display:block}
+.nav-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nav-dot{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.8rem;font-weight:800;position:relative}
+.nav-dot.answered{background:#d1fae5;border-color:#10b981;color:#065f46}
+.nav-dot.correct{background:#15803d;border-color:#15803d;color:#fff}
+.nav-dot.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
+.nav-dot.starred::after{content:"★";position:absolute;top:-5px;right:-4px;font-size:11px;color:#f59e0b}
+
+.q-list{display:flex;flex-direction:column;gap:14px}
+.q-card{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.q-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.73rem;font-weight:800;padding:3px 9px;border-radius:999px;direction:ltr}
+.tag-sec{background:#e0f2fe;color:#0369a1}
+.tag-mark{background:#fef3c7;color:#92400e}
+.tag-diff{background:#f1f5f9;color:#334155}
+.star-btn{background:transparent;font-size:1.3rem;color:#cbd5e1;padding:2px 6px}
+.star-btn.starred{color:#f59e0b}
+.q-stem{direction:ltr;text-align:left;font-size:1.01rem;font-weight:700;margin-bottom:13px}
+.opts{display:flex;flex-direction:column;gap:8px;direction:ltr;text-align:left}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--border-2);border-radius:11px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--primary-light);background:#f0fdf4}
+.opt.selected{border-color:var(--primary);background:#ecfdf5}
+.opt.correct{border-color:var(--success);background:#dcfce7}
+.opt.wrong{border-color:var(--danger);background:#fee2e2}
+.bubble{width:28px;height:28px;border-radius:50%;border:2px solid #94a3b8;display:grid;place-items:center;font-weight:800;font-size:.82rem;flex-shrink:0}
+.opt.selected .bubble{border-color:var(--primary);background:var(--primary);color:#fff}
+.opt.correct .bubble{border-color:var(--success);background:var(--success);color:#fff}
+.opt.wrong .bubble{border-color:var(--danger);background:var(--danger);color:#fff}
+
+.written-area{width:100%;min-height:82px;padding:10px 12px;border:1.5px solid var(--border-2);border-radius:10px;font-size:.92rem;direction:ltr;text-align:left;margin-bottom:9px}
+.w-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn-sm{padding:7px 13px;border-radius:9px;font-size:.82rem;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-ok{background:#dcfce7;color:#166534;border:1.5px solid #86efac}
+.btn-ok.active{background:#15803d;color:#fff;border-color:#15803d}
+.btn-no{background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5}
+.btn-no.active{background:#dc2626;color:#fff;border-color:#dc2626}
+.exp-box{margin-top:11px;padding:12px 14px;border-radius:10px;background:var(--info-bg);border-left:4px solid var(--info);direction:ltr;text-align:left;font-size:.89rem;display:none}
+.exp-box.show{display:block}
+
+.submit-bar{margin-top:20px;display:flex;justify-content:center}
+.submit-btn{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:13px 32px;border-radius:12px;font-size:1rem;font-weight:800;box-shadow:0 8px 20px rgba(6,78,59,.25)}
+.result-panel{background:var(--surface);border:2px solid var(--primary-light);border-radius:var(--radius);padding:20px;margin-top:20px;box-shadow:var(--shadow);display:none}
+.result-panel.show{display:block}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.res-card{background:var(--surface-2);border:1px solid var(--border-2);border-radius:11px;padding:12px;font-size:.85rem;font-weight:700}
+
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:540px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal-head{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.close-x{background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:8px;font-weight:800}
+.modal-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:700;z-index:300;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.empty{text-align:center;padding:36px;background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;color:var(--muted);font-weight:700}
+@media(max-width:720px){.tabs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">🏆</div>
+      <div>
+        <h1>Pharmacology II — Final Exams (3 × 50 Marks)</h1>
+        <p>30 MCQ (15 درجة) + 15 True/False (15 درجة) + 8 مقالي (20 درجة) = 50 درجة لكل امتحان</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
+      <button class="tbtn" onclick="openTransfer()">🔄 نقل التقدم</button>
+      <button class="tbtn solid" onclick="openPdf()">📄 حفظ PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="dash">
+    <div class="dash-top">
+      <div class="pills">
+        <div class="pill">الامتحانات المكتملة: <span id="statComp">0 / 3</span></div>
+        <div class="pill">أعلى درجة للامتحان: <span id="statBest">—</span> / 50</div>
+        <div class="pill" id="resumeBadge" style="display:none;background:#ecfdf5;color:#065f46;border-color:#a7f3d0">✓ تم استرجاع تقدمك تلقائياً</div>
+      </div>
+      <div style="font-size:.82rem;font-weight:800;color:var(--primary-dark)" id="statPct">0%</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </section>
+
+  <nav class="tabs" id="examTabs"></nav>
+
+  <section class="controls">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnPrac" onclick="setMode('practice')">⚡ وضع التدريب الفوري</button>
+      <button class="mode-btn" id="btnExam" onclick="setMode('exam')">📝 وضع الامتحان (Bubble Sheet)</button>
+    </div>
+    <div class="filters">
+      <button class="fbtn" id="btnStar" onclick="toggleFilter('star')">الأسئلة المميزة ⭐ (<span id="starCnt">0</span>)</button>
+      <button class="fbtn" id="btnErr" onclick="toggleFilter('err')">بنك أخطائي ❌ (<span id="errCnt">0</span>)</button>
+      <button class="fbtn" style="color:var(--danger)" onclick="resetExam()">↺ إعادة المحاولة</button>
+    </div>
+  </section>
+
+  <section class="nav-box" id="navBox">
+    <strong style="font-size:.88rem;color:var(--primary-dark)">خريطة الأسئلة (53 سؤال = 50 درجة)</strong>
+    <div class="nav-grid" id="navGrid"></div>
+  </section>
+
+  <section class="q-list" id="qList"></section>
+
+  <div class="submit-bar" id="submitBar">
+    <button class="submit-btn" onclick="submitExam()">✅ تصحيح الامتحان وحساب الدرجة من 50</button>
+  </div>
+
+  <section class="result-panel" id="resultPanel"></section>
+</main>
+
+<!-- PDF Modal -->
+<div class="modal-bg" id="pdfModal">
+  <div class="modal">
+    <div class="modal-head"><h3>📄 تصدير الامتحان A4 PDF</h3><button class="close-x" onclick="closeM('pdfModal')">×</button></div>
+    <div class="modal-body">
+      <button class="btn-sm btn-primary" style="padding:12px" onclick="exportPDF(false)">📝 نسخة الأسئلة فقط للحل (50 درجة)</button>
+      <button class="btn-sm btn-primary" style="padding:12px;background:#15803d" onclick="exportPDF(true)">✅ نسخة الإجابات والشرح (50 درجة)</button>
+      <div id="pdfStatus" style="font-size:.82rem;text-align:center;font-weight:700;color:var(--primary-dark)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Modal -->
+<div class="modal-bg" id="trModal">
+  <div class="modal">
+    <div class="modal-head"><h3>🔄 نقل التقدم</h3><button class="close-x" onclick="closeM('trModal')">×</button></div>
+    <div class="modal-body">
+      <textarea id="trCode" style="width:100%;height:95px;padding:9px;border:1.5px solid #cbd5e1;border-radius:9px;direction:ltr;font-size:.78rem"></textarea>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm btn-primary" onclick="copyTr()">📋 نسخ الكود</button>
+        <button class="btn-sm btn-ok" onclick="importTr()">📥 استعادة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'pharma2_final_3exams_ultimate_v1';
+const EXAMS = {"exam1": {"id": "exam1", "short": "الامتحان 1 (د. محمد)", "title": "Final Model 1 — Dr. Mohamed Abdelbaset (Lectures 1–5)", "sub": "30 MCQ (15M) + 15 T/F (15M) + 8 Written (20M) = 50 Marks", "questions": [{"id": "E1_1", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "According to JNC, Stage 3 (Severe) hypertension is defined as BP exceeding:", "options": ["180 / 110 mmHg", "160 / 100 mmHg", "140 / 90 mmHg", "120 / 80 mmHg"], "ans": 0, "exp": "Stage 3 (Severe) HTN is >180 systolic and >110 diastolic."}, {"id": "E1_2", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which nephron segment reabsorbs 20-25% of the filtered Na+ load via the Na+/K+/2Cl- symporter and creates medullary hypertonicity?", "options": ["Proximal convoluted tubule", "Thick ascending limb of Loop of Henle", "Proximal distal convoluted tubule", "Collecting duct"], "ans": 1, "exp": "Thick ascending limb actively reabsorbs 20-25% Na+ via Na+/K+/2Cl- symporter."}, {"id": "E1_3", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "A patient with acute pulmonary edema receives IV furosemide. How quickly does it act, and what vascular mechanism relieves pulmonary congestion?", "options": ["30 min; blocks AT1 receptors", "1-2 hours; blocks alpha-1 receptors", "Within 5 minutes; increases PGE2/PGI2 causing pulmonary venodilation", "2-3 days; inhibits aldosterone"], "ans": 2, "exp": "IV loop diuretics act within 5 min and increase PGE2/PGI2 to dilate pulmonary and renal vascular beds."}, {"id": "E1_4", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Why are thiazide diuretics preferred in a postmenopausal hypertensive woman with osteoporosis and recurrent calcium kidney stones?", "options": ["They inhibit Ca2+ reabsorption", "They block carbonic anhydrase", "They increase uric acid excretion", "They stimulate PTH-mediated Ca2+ reabsorption, reducing hypercalciuria"], "ans": 3, "exp": "Thiazides reduce urinary Ca2+ loss and preserve bone calcium."}, {"id": "E1_5", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which thiazide-like diuretic is uniquely effective even when GFR falls below 30-40 mL/min (CKD)?", "options": ["Metolazone", "Hydrochlorothiazide", "Indapamide", "Chlorthalidone"], "ans": 0, "exp": "Metolazone is the only thiazide-like diuretic effective in CKD."}, {"id": "E1_6", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why does spironolactone have a slow onset of action (2-3 days) compared to amiloride?", "options": ["It is poorly absorbed orally", "It competitively blocks intracellular aldosterone receptors, decreasing synthesis of new Na+ channels", "It is a prodrug requiring hepatic activation", "It acts on the proximal tubule"], "ans": 1, "exp": "Aldosterone antagonists inhibit new ENaC protein synthesis (2-3 days onset); amiloride blocks ENaC directly (rapid)."}, {"id": "E1_7", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is mannitol strictly contraindicated in a patient with anuric renal failure?", "options": ["It causes severe hypokalemia", "It causes metabolic alkalosis", "It is not filtered, remains in blood, draws fluid in, raises preload, and precipitates Heart Failure", "It causes hypoglycemia"], "ans": 2, "exp": "Unfiltered mannitol expands vascular volume, increasing preload and causing HF."}, {"id": "E1_8", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which ACE inhibitor is NOT a prodrug and is NOT metabolized by the liver?", "options": ["Enalapril", "Benazepril", "Fosinopril", "Lisinopril"], "ans": 3, "exp": "Lisinopril is active as given and is not metabolized by the liver."}, {"id": "E1_9", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is co-administration of an ACE inhibitor with NSAIDs contraindicated?", "options": ["NSAIDs constrict afferent arterioles while ACEIs dilate efferent arterioles, sharply dropping GFR", "NSAIDs block bradykinin breakdown", "NSAIDs cause severe hypokalemia", "NSAIDs inhibit renal P-gp"], "ans": 0, "exp": "Afferent constriction + efferent dilation collapses glomerular filtration pressure."}, {"id": "E1_10", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Why are ARBs considered more complete inhibitors of Angiotensin II than ACE inhibitors?", "options": ["ARBs also inhibit renin", "Non-ACE enzymes (chymase, cathepsin) still form Ang II during ACEI therapy, whereas ARBs block AT1 directly", "ARBs accumulate bradykinin", "ARBs have no effect on aldosterone"], "ans": 1, "exp": "Alternative enzymes bypass ACE; ARBs block AT1 receptors directly without dry cough."}, {"id": "E1_11", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Aliskiren should NOT be co-administered with clarithromycin, ketoconazole, or verapamil because they:", "options": ["Induce hepatic CYP450", "Compete for organic acid secretion in PCT", "Inhibit renal apical P-gp, impairing aliskiren excretion", "Antagonize AT1 receptors"], "ans": 2, "exp": "Aliskiren is excreted via apical renal P-gp."}, {"id": "E1_12", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which drug causes an SLE-like syndrome (arthritis, rash, renal impairment) especially in slow acetylators?", "options": ["Minoxidil", "Diazoxide", "Sodium nitroprusside", "Hydralazine"], "ans": 3, "exp": "Hydralazine (and procainamide) induce reversible SLE-like syndrome."}, {"id": "E1_13", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "How does diazoxide counter hypoglycemia?", "options": ["Opens K+ channels in pancreatic beta cells -> hyperpolarization -> decreased Ca2+ influx -> inhibits insulin release", "Blocks glucagon breakdown", "Stimulates GLUT-4 directly", "Inhibits renal glucose reabsorption"], "ans": 0, "exp": "Opening beta-cell K+ channels inhibits insulin secretion."}, {"id": "E1_14", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is IV Sodium Nitroprusside covered with opaque foil, and how is its cyanide toxicity minimized?", "options": ["To prevent freezing; antidote is Atropine", "It is photosensitive; cyanide toxicity is minimized by Sodium Thiosulfate + Hydroxocobalamin (B12)", "To prevent oxidation to MetHb; antidote is Naloxone", "It is volatile; antidote is Vitamin B6"], "ans": 1, "exp": "Nitroprusside is light-sensitive and releases cyanide/thiocyanate."}, {"id": "E1_15", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which alpha-blocker is selective for alpha-1A receptors and used exclusively for benign prostatic hyperplasia (BPH)?", "options": ["Phenoxybenzamine", "Prazosin", "Tamsulosin", "Labetalol"], "ans": 2, "exp": "Tamsulosin is alpha-1A selective for BPH only."}, {"id": "E1_16", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "What is the correct order of drugs of choice for hypertension in pregnancy?", "options": ["Hydralazine > Nifedipine > Methyldopa > Labetalol", "ACEI > ARBs > Methyldopa > Nifedipine", "Labetalol > Hydralazine > Methyldopa > Nifedipine", "Alpha-Methyldopa > Nifedipine > Beta-blocker (Labetalol) > Hydralazine"], "ans": 3, "exp": "Alpha-methyldopa is 1st choice, followed by nifedipine, labetalol, and hydralazine."}, {"id": "E1_17", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "A 60-year-old hypertensive patient with CKD has SCr = 3.5 mg/dL. What is the drug of choice?", "options": ["Calcium Channel Blockers (CCBs)", "ACE inhibitors", "ARBs", "Hydrochlorothiazide"], "ans": 0, "exp": "When SCr > 3 mg/dL, RAAS blockade is contraindicated; CCBs are DOC."}, {"id": "E1_18", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Entresto combines valsartan with sacubitril. Sacubitril works by:", "options": ["Blocking aldosterone receptors", "Inhibiting neprilysin to prevent degradation of ANP", "Inhibiting PDE-3", "Blocking Na+/K+ ATPase"], "ans": 1, "exp": "Neprilysin degrades ANP; sacubitril preserves ANP's vasodilatory/diuretic effects."}, {"id": "E1_19", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Which combination is first-line in chronic HF patients who CANNOT tolerate ACEIs or ARBs?", "options": ["Verapamil + Digoxin", "Propranolol + Mannitol", "Hydralazine + Organic Nitrates", "Minoxidil + Amiloride"], "ans": 2, "exp": "Hydralazine (↓afterload) + Nitrates (↓preload) reduces mortality and hospitalization."}, {"id": "E1_20", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "A CHF patient taking digoxin and furosemide develops ventricular arrhythmia WITH heart block. Which drug is specifically indicated?", "options": ["Verapamil", "Atropine alone", "Lidocaine alone", "Phenytoin"], "ans": 3, "exp": "Phenytoin treats digitalis-induced ventricular arrhythmia WITH heart block."}, {"id": "E1_21", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "In which condition is Digoxin uniquely used as STARTING therapy?", "options": ["Chronic Heart Failure associated with Atrial Fibrillation (HF + AF)", "Acute Myocardial Infarction", "Uncomplicated Stage 1 HTN", "Sick Sinus Syndrome"], "ans": 0, "exp": "Digoxin is the only drug that increases contractility while slowing AV conduction."}, {"id": "E1_22", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why does oral isosorbide mononitrate have a long duration (10 h) unlike oral nitroglycerin?", "options": ["It is given sublingually only", "It undergoes no hepatic first-pass metabolism", "It inhibits mtALDH2", "It blocks PDE-5"], "ans": 1, "exp": "Organic nitrates have ~10% oral bioavailability except isosorbide mononitrate."}, {"id": "E1_23", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why are beta-blockers contraindicated in Prinzmetal (variant) angina?", "options": ["They cause reflex tachycardia", "They shorten diastole", "Blocking coronary beta-2 (VD) receptors leaves unopposed alpha-1 coronary vasoconstriction", "They cause MetHb"], "ans": 2, "exp": "Unopposed alpha-1 constriction worsens coronary vasospasm."}, {"id": "E1_24", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which newer antianginal blocks SA node funny (If) channels to induce bradycardia?", "options": ["Trimetazidine", "Nicorandil", "Ranolazine", "Ivabradine"], "ans": 3, "exp": "Ivabradine blocks SA node funny channels."}, {"id": "E1_25", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which Class IA antiarrhythmic causes cinchonism and paradoxical tachycardia in small doses?", "options": ["Quinidine", "Procainamide", "Lidocaine", "Flecainide"], "ans": 0, "exp": "Quinidine is a Cinchona alkaloid with vagolytic action at small doses."}, {"id": "E1_26", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "What is the drug of choice (IV bolus, 15 sec duration) for acute SVT, and its antidote?", "options": ["Verapamil; Atropine", "Adenosine; Theophylline", "Digoxin; Digibind", "Amiodarone; Lidocaine"], "ans": 1, "exp": "IV Adenosine is DOC for acute SVT; theophylline is its antidote."}, {"id": "E1_27", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Amiodarone contains iodine, has a half-life of 25-60 days, and causes:", "options": ["Cinchonism only", "Gingival hyperplasia only", "Fatal interstitial pulmonary fibrosis, thyroid dysfunction, corneal opacities, and blue skin discoloration", "SLE-like syndrome only"], "ans": 2, "exp": "Classic amiodarone toxicities."}, {"id": "E1_28", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Fibrates markedly lower triglycerides (~30%) and prevent pancreatitis in very high TG patients by:", "options": ["Inhibiting HMG-CoA reductase", "Binding bile acids", "Blocking intestinal cholesterol absorption", "Increasing lipoprotein lipase (LPL) activity"], "ans": 3, "exp": "Fibrates activate LPL to hydrolyze TGs in chylomicrons and VLDL."}, {"id": "E1_29", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why must PPIs be used cautiously in a CAD patient taking clopidogrel?", "options": ["PPIs can decrease clopidogrel metabolic activation", "PPIs cause severe hyperkalemia", "PPIs neutralize aspirin", "PPIs cause immediate GI bleeding"], "ans": 0, "exp": "PPIs reduce clopidogrel activation and alter digoxin/ketoconazole bioavailability."}, {"id": "E1_30", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is carbenoxolone contraindicated in patients with heart disease or taking loop/thiazide diuretics?", "options": ["It causes severe hyperkalemia", "It causes Na+/water retention and increases K+ excretion (hypokalemia)", "It blocks beta-1 receptors", "It inhibits ACE"], "ans": 1, "exp": "Carbenoxolone causes aldosterone-like Na+ retention and K+ loss."}, {"id": "E1_31", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Primary (essential) hypertension accounts for more than 95% of all hypertension cases.", "ans": 0, "exp": "Secondary HTN is only 2-5%."}, {"id": "E1_32", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Carbonic anhydrase inhibitors are first-line diuretics for hypertensive emergencies.", "ans": 1, "exp": "They are weak, cause severe acidosis, and develop tolerance in 2-4 days; used for glaucoma."}, {"id": "E1_33", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Captopril contains a sulfhydryl (-SH) group and causes immune-mediated side effects.", "ans": 0, "exp": "Captopril is the -SH containing ACEI."}, {"id": "E1_34", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Beta-blockers should be used cautiously in diabetic patients because they mask hypoglycemic warning signs.", "ans": 0, "exp": "They mask tachycardia, palpitations, and tremors."}, {"id": "E1_35", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "High doses of beta-blockers are recommended as first-line therapy in Acute Heart Failure (AHF).", "ans": 1, "exp": "Beta-blockers are NOT used in AHF and only small doses (bisoprolol/metoprolol/carvedilol) in chronic HF."}, {"id": "E1_36", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Digoxin's optimum therapeutic plasma level is 1-2 ng/mL, and arrhythmias occur above 2 ng/mL.", "ans": 0, "exp": "Narrow therapeutic index; given 5 days/week."}, {"id": "E1_37", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Organic nitrates are safe in patients with favism (G6PD deficiency) at high doses.", "ans": 1, "exp": "High doses oxidize Hb to MetHb; nitrates are contraindicated in favism."}, {"id": "E1_38", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Trimetazidine (pFox inhibitor) protects ischemic myocardium without affecting HR, BP, or coronary blood flow.", "ans": 0, "exp": "It is a pure metabolic modifier."}, {"id": "E1_39", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Amlodipine is the best CCB choice for angina and/or hypertension in patients with chronic heart failure.", "ans": 0, "exp": "Verapamil/diltiazem worsen CHF due to -ve inotropy."}, {"id": "E1_40", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Lidocaine is given orally for chronic prophylaxis of ventricular arrhythmias.", "ans": 1, "exp": "Lidocaine has extensive first-pass metabolism and is given IV only."}, {"id": "E1_41", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Statins must be taken at night because cholesterol biosynthesis peaks at night, and they are contraindicated in pregnancy.", "ans": 0, "exp": "HMG-CoA reductase activity peaks at night."}, {"id": "E1_42", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Ezetimibe causes severe deficiency of fat-soluble vitamins A, D, and E.", "ans": 1, "exp": "Ezetimibe has no clinically meaningful effect on vitamins A, D, and E (unlike bile acid resins)."}, {"id": "E1_43", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Sucralfate must NOT be administered with PPIs, H2-blockers, or antacids because it requires an acidic medium for activation.", "ans": 0, "exp": "Acid activates sucralfate into negatively charged sucrose sulfate."}, {"id": "E1_44", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Misoprostol is more effective than PPIs for acute treatment of peptic ulcers and is safe in pregnancy.", "ans": 1, "exp": "Less effective than PPIs/H2RAs for acute ulcers, and strictly CI in pregnancy (uterine contractions)."}, {"id": "E1_45", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Combining Mg(OH)2 and Al(OH)3 in Maalox balances osmotic diarrhea and constipation without generating CO2 gas.", "ans": 0, "exp": "Classic balanced antacid formulation."}, {"id": "E1_46", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: Most diuretics cause hyperuricemia (gout).", "modelAnswer": "Diuretics must enter the nephron via the saturable organic acid secretory transporter in the PCT; by competing with uric acid at this transporter, they decrease uric acid excretion."}, {"id": "E1_47", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Give Reason: Beta-blockers are contraindicated with Verapamil yet preferred with Nifedipine.", "modelAnswer": "Verapamil + beta-blockers cause additive SA/AV nodal depression (severe bradycardia and heart block), whereas beta-blockers counteract Nifedipine-induced reflex tachycardia."}, {"id": "E1_48", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: Combining Organic Nitrates with Beta-blockers is highly beneficial in chronic stable angina.", "modelAnswer": "1) Beta-blockers blunt nitrate reflex tachycardia. 2) Prolong diastolic filling time (↑O2 supply). 3) Provide coverage during the 10-12 h nitrate-free interval to prevent tolerance."}, {"id": "E1_49", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: PPIs are included in the 14-day Triple Therapy for H. pylori eradication.", "modelAnswer": "PPIs raise intragastric pH, which lowers the minimal inhibitory concentration (MIC) of antibiotics against H. pylori and promotes ulcer healing (continued 4-6 weeks after)."}, {"id": "E1_50", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on the Management of Digitalis Toxicity.", "modelAnswer": "1) Stop digitalis. 2) Correct hypokalemia (oral/IV K+). 3) Treat arrhythmias: Atropine (bradycardia/heart block), Lidocaine (ventricular arrhythmia), Phenytoin (ventricular arrhythmia + heart block), Mg2+ (if hypomagnesemic). 4) Specific Fab antibodies (Digibind)."}, {"id": "E1_51", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on the Adverse Effects of ACE Inhibitors (C-A-P-T-O-P-R-I-L) and 4 Contraindications.", "modelAnswer": "AE: Cough, Angioedema, Pregnancy (teratogenic), Taste change, Orthostatic hypotension, Rash, Increased K+, Leukopenia. CI: SCr > 3 mg/dL or bilateral renal artery stenosis, bronchial asthma, hyperkalemia, pregnancy/lactation, bone marrow depletion."}, {"id": "E1_52", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Enumerate the 4-drug emergency regimen in Acute Heart Failure (AHF) and the 3 main aims in Acute MI with an example each.", "modelAnswer": "AHF: 1) IV Morphine, 2) IV Furosemide, 3) IV Nitroglycerin, 4) IV Dobutamine+Dopamine or Milrinone. Acute MI: 1) Relieve pain/anxiety (Morphine/Diazepam/O2), 2) Limit infarct size (Nitroglycerin, BB, Heparin, t-PA/Streptokinase), 3) Prevent complications (Dobutamine for shock, Lidocaine for arrhythmias)."}, {"id": "E1_53", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Enumerate the 4 Vaughan-Williams classes of Antiarrhythmic drugs and 4 classes of Antihyperlipidemic drugs with an example each.", "modelAnswer": "Antiarrhythmics: Class I Na+ blockers (IA Quinidine, IB Lidocaine, IC Flecainide), Class II Beta-blockers (Propranolol/Esmolol), Class III K+ blockers (Amiodarone/Sotalol), Class IV Ca2+ blockers (Verapamil/Diltiazem). Antihyperlipidemics: Statins (Atorvastatin), Fibrates (Fenofibrate), Bile acid resins (Cholestyramine), Niacin / Ezetimibe."}]}, "exam2": {"id": "exam2", "short": "الامتحان 2 (د. نسرين)", "title": "Final Model 2 — Dr. Nesreen Elkomy (Lectures 6–9)", "sub": "30 MCQ (15M) + 15 T/F (15M) + 8 Written (20M) = 50 Marks", "questions": [{"id": "E2_1", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Which mechanism most likely explains the stimulant actions of usual coffee (caffeine) consumption?", "options": ["Blockade of adenosine receptors", "Inhibition of MAO", "Direct stimulation of GABA receptors", "Activation of CB1 receptors"], "ans": 0, "exp": "Adenosine receptor blockade accounts for usual caffeine beverage effects."}, {"id": "E2_2", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "What is the lethal dose of caffeine (causing fatal cardiac arrhythmias), and what daily intake triggers withdrawal symptoms?", "options": ["1.5 g lethal; 100 mg/day withdrawal", "10 g (~100 cups) lethal; >600 mg/day withdrawal", "2 g lethal; 200 mg/day withdrawal", "50 g lethal; 1000 mg/day withdrawal"], "ans": 1, "exp": "10 g is lethal; >600 mg/day causes withdrawal lethargy, irritability, and headache."}, {"id": "E2_3", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "How does nicotine act at autonomic ganglia at low vs. high doses?", "options": ["Low: blockade; High: stimulation", "Low: no effect; High: stimulation", "Low: ganglionic stimulation (depolarization); High: ganglionic blockade (respiratory/medullary paralysis)", "Both doses block sympathetic ganglia only"], "ans": 2, "exp": "Nicotine is biphasic at autonomic ganglia."}, {"id": "E2_4", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is cocaine uniquely associated with nasal septum perforation AND higher overdose mortality in hot weather?", "options": ["It inhibits carbonic anhydrase", "It activates CB1 receptors", "It blocks parasympathetic ganglia", "It is the only vasoconstricting local anesthetic (ischemic necrosis) and impairs sweating/cutaneous VD (fatal hyperthermia)"], "ans": 3, "exp": "Potentiating NE causes nasal ischemia and impairs heat dissipation."}, {"id": "E2_5", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Amphetamine overdoses (psychosis + hypertension) are best treated with:", "options": ["Chlorpromazine or haloperidol (block D2 and alpha-receptors)", "Naloxone", "Atropine", "Diazepam alone"], "ans": 0, "exp": "Neuroleptics relieve both amphetamine psychosis (D2) and hypertension (alpha)."}, {"id": "E2_6", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why does methylphenidate have less abuse potential than cocaine?", "options": ["It does not affect dopamine", "It enters the brain much more slowly than cocaine, avoiding rapid dopamine spikes", "It is a CB1 antagonist", "It is not absorbed orally"], "ans": 1, "exp": "Slower CNS entry lowers abuse potential; contraindicated in glaucoma and epilepsy."}, {"id": "E2_7", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "LSD produces vivid hallucinations via 5-HT1/5-HT2 agonist activity. Which drugs quickly abort LSD hallucinations?", "options": ["Benzodiazepines alone", "Naloxone", "Haloperidol and other neuroleptics", "Atropine"], "ans": 2, "exp": "Haloperidol/neuroleptics quickly abort LSD hallucinations."}, {"id": "E2_8", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Dronabinol (Delta-9-THC) is prescribed for AIDS appetite stimulation and chemo emesis, whereas Rimonabant (CB1 antagonist) for obesity is limited by:", "options": ["Severe hypertension", "Fatal arrhythmias", "Hypersalivation", "Psychiatric disturbances (anxiety and depression)"], "ans": 3, "exp": "Rimonabant induces anxiety and depression."}, {"id": "E2_9", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Phencyclidine (PCP), an analog of ketamine, has anticholinergic activity yet surprisingly produces:", "options": ["Hypersalivation (and coma with eyes open at high doses)", "Xerostomia (dry mouth)", "Pin-point pupils", "Severe bradycardia"], "ans": 0, "exp": "PCP causes dissociative anesthesia, hypersalivation, and open-eyed coma."}, {"id": "E2_10", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "During which stage of general anesthesia can laryngospasm and sudden death from vagal cardiac inhibition occur?", "options": ["Stage 1 (Analgesia)", "Stage 2 (Excitement / Delirium)", "Stage 3 (Surgical anesthesia)", "Stage 4 (Medullary paralysis)"], "ans": 1, "exp": "Stage 2 is delirium/excitement."}, {"id": "E2_11", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why can thiopental NOT be used alone for prolonged surgery?", "options": ["It causes hallucinations", "It causes hepatic necrosis", "It lacks analgesia and repeated doses accumulate in fat causing delayed recovery and respiratory/circulatory depression", "It sensitizes the heart to catecholamines"], "ans": 2, "exp": "Ultra-short-acting (30 sec onset, 4-7 min) but fat accumulation limits repeated dosing."}, {"id": "E2_12", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which concentration of Nitrous Oxide (N2O) with O2 is used for analgesia vs. maintenance of anesthesia?", "options": ["70% for analgesia; 50% for maintenance", "100% N2O for both", "20% for maintenance", "50% N2O + 50% O2 for analgesia; 70% N2O + 30% O2 for maintenance"], "ans": 3, "exp": "50/50 for analgesia; 70/30 for maintenance with other agents."}, {"id": "E2_13", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Which volatile anesthetic has a low therapeutic index, causes hepatic damage, and sensitizes the heart to catecholamines?", "options": ["Halothane", "Nitrous oxide", "Propofol", "Ketamine"], "ans": 0, "exp": "Halothane causes hepatotoxicity and catecholamine-induced arrhythmias."}, {"id": "E2_14", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why do dentists combine epinephrine with local anesthetics (e.g., lignocaine)?", "options": ["To induce general anesthesia", "To decrease systemic absorption, prolonging duration (1-2 h) and reducing systemic adverse effects", "To open voltage-gated Na+ channels", "To prevent convulsions directly"], "ans": 1, "exp": "Vasoconstriction slows LA absorption."}, {"id": "E2_15", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "With chronic morphine use, tolerance develops to analgesia and euphoria, but NO tolerance develops to:", "options": ["Respiratory depression", "Sedation", "Miosis and constipation", "Vomiting"], "ans": 2, "exp": "No tolerance ever develops to miosis and constipation."}, {"id": "E2_16", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "What happens when pentazocine (mixed agonist-antagonist: stimulates κ/σ, blocks μ/δ) is given to a morphine addict?", "options": ["It doubles analgesia", "It cures addiction", "It reverses constipation", "It precipitates acute withdrawal symptoms"], "ans": 3, "exp": "Blocking μ receptors precipitates withdrawal in opioid-dependent patients."}, {"id": "E2_17", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why can naloxone only PARTIALLY reverse tramadol analgesia, and why is tramadol dangerous with SSRIs/TCAs/MAOIs?", "options": ["Tramadol weakly inhibits NE and serotonin reuptake in addition to μ-opioid binding, risking CNS excitation and seizures", "Tramadol is not a prodrug", "Tramadol blocks GABA receptors", "Tramadol binds irreversibly to μ receptors"], "ans": 0, "exp": "Non-opioid NE/5-HT reuptake inhibition is unaffected by naloxone and interacts with antidepressants."}, {"id": "E2_18", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "In Parkinson's disease, degeneration of substantia nigra dopaminergic neurons causes a relative excess of:", "options": ["GABA", "Acetylcholine (ACh)", "Serotonin", "Glutamate"], "ans": 1, "exp": "Loss of inhibitory DA leaves excess stimulatory ACh in neostriatum."}, {"id": "E2_19", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Why is Levodopa always combined with carbidopa or benserazide?", "options": ["To help dopamine cross the BBB", "To inhibit MAO-B", "They inhibit peripheral dopa decarboxylase (cannot cross BBB), cutting L-dopa dose ~10-fold and reducing peripheral side effects", "To block NMDA receptors"], "ans": 2, "exp": "Carbidopa prevents peripheral conversion of L-dopa to dopamine."}, {"id": "E2_20", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Which vitamin diminishes Levodopa's effect by increasing its peripheral breakdown, and which drug treats L-dopa nausea?", "options": ["Vitamin B12; Haloperidol", "Vitamin C; Metoclopramide", "Vitamin D; Chlorpromazine", "Vitamin B6 (pyridoxine); Domperidone"], "ans": 3, "exp": "B6 breaks down L-dopa peripherally; domperidone blocks peripheral CTZ DA receptors."}, {"id": "E2_21", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which COMT inhibitor requires hepatic function monitoring due to risk of serious hepatic necrosis?", "options": ["Tolcapone", "Entacapone", "Selegiline", "Rasagiline"], "ans": 0, "exp": "Tolcapone can cause serious hepatic necrosis; both reduce wearing-off."}, {"id": "E2_22", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Among Alzheimer's drugs, which AChE inhibitor is COMPETITIVE, and which one causes hepatotoxicity?", "options": ["Donepezil; Rivastigmine", "Galantamine (competitive); Tacrine (hepatotoxicity)", "Memantine; Galantamine", "Rivastigmine; Donepezil"], "ans": 1, "exp": "Galantamine is competitive; tacrine is hepatotoxic; memantine is NMDA antagonist."}, {"id": "E2_23", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Which second-generation antipsychotic is the EXCEPTION that INCREASES salivation instead of causing dry mouth?", "options": ["Chlorpromazine", "Thioridazine", "Clozapine", "Olanzapine"], "ans": 2, "exp": "Clozapine causes sialorrhea (increased salivation) despite antimuscarinic affinity."}, {"id": "E2_24", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "A patient on haloperidol develops severe muscle rigidity, high fever, stupor, unstable BP, and myoglobinemia (NMS). What is the specific pharmacological treatment after stopping the drug?", "options": ["Atropine", "Naloxone", "Phenytoin", "Dantrolene or bromocriptine"], "ans": 3, "exp": "NMS is treated by stopping the antipsychotic, supportive care, and dantrolene or bromocriptine."}, {"id": "E2_25", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which SSRI is the ONLY one approved for bulimia nervosa, and requires a 6-week washout before starting an MAOI?", "options": ["Fluoxetine", "Sertraline", "Paroxetine", "Citalopram"], "ans": 0, "exp": "Fluoxetine is approved for bulimia and needs >=6 weeks washout (vs. 2 weeks for other SSRIs)."}, {"id": "E2_26", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which atypical antidepressant is markedly sedating (antihistaminic) without antimuscarinic or sexual side effects, making it useful in depressed patients with insomnia?", "options": ["Bupropion", "Mirtazapine", "Venlafaxine", "Amitriptyline"], "ans": 1, "exp": "Mirtazapine blocks presynaptic α2 and 5-HT2 receptors; causes sedation and weight gain."}, {"id": "E2_27", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Which signs distinguish Lithium TOXICITY (higher plasma levels) from routine therapeutic side effects?", "options": ["Dry mouth and polyuria only", "Fine hand tremor only", "Coarse tremors, ataxia, slurred speech, confusion, and convulsions", "Mild GI distress only"], "ans": 2, "exp": "Therapeutic: fine tremor, polyuria/polydipsia. Toxic: coarse tremor, ataxia, slurred speech, confusion, convulsions."}, {"id": "E2_28", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Phenytoin is effective in partial, tonic-clonic, and status epilepticus, but is CONTRAINDICATED in:", "options": ["Grand mal epilepsy", "Status epilepticus", "Simple partial seizures", "Petit mal (absence) epilepsy and pregnancy"], "ans": 3, "exp": "Phenytoin is CI in petit mal epilepsy and pregnancy (teratogenic)."}, {"id": "E2_29", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "[GI Part 2] What are the 4 components of Quadruple Therapy for H. pylori eradication (2-week course)?", "options": ["Bismuth subsalicylate + Metronidazole + Tetracycline + H2RA or PPI", "Amoxicillin + Clarithromycin + PPI + Sucralfate", "Omeprazole + Ranitidine + CaCO3 + Misoprostol", "Dicyclomine + Bismuth + Amoxicillin + PPI"], "ans": 0, "exp": "Quadruple therapy achieves 80-90% eradication."}, {"id": "E2_30", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[GI Part 2] Omeprazole interferes with the hepatic oxidation of which three drugs, and Sucralfate binds which three drugs?", "options": ["Atenolol/Digoxin/Aspirin; Statins", "Omeprazole: Warfarin, Phenytoin, Diazepam | Sucralfate: Quinolones, Phenytoin, Warfarin", "L-dopa/Lithium/Haloperidol; Beta-blockers", "Morphine/Ketamine/Propofol; Antacids"], "ans": 1, "exp": "Key GI Part 2 drug interactions."}, {"id": "E2_31", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Cigarette smoking increases the rate of metabolism of several drugs, decreasing their levels and effects.", "ans": 0, "exp": "Smoking induces hepatic drug-metabolizing enzymes."}, {"id": "E2_32", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Phencyclidine (PCP) is widely used clinically as a first-line oral analgesic.", "ans": 1, "exp": "PCP has NO therapeutic applications."}, {"id": "E2_33", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Ketamine produces dissociative anesthesia with profound analgesia, but does NOT produce muscle relaxation and raises HR, ICP, and IOP.", "ans": 0, "exp": "Classic ketamine profile."}, {"id": "E2_34", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Morphine is more lipophilic than fentanyl and heroin.", "ans": 1, "exp": "Morphine is LESS lipophilic than fentanyl and heroin."}, {"id": "E2_35", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Naltrexone has greater potency and longer duration than naloxone and can be used orally.", "ans": 0, "exp": "Both are competitive opioid antagonists."}, {"id": "E2_36", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Dysphagia and cognitive decline in Parkinson's disease are markedly improved by Levodopa.", "ans": 1, "exp": "Dysphagia and cognitive decline are NOT improved by L-dopa."}, {"id": "E2_37", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Non-ergot dopamine agonists (pramipexole, ropinirole) cause less dyskinesia than Levodopa.", "ans": 0, "exp": "Also useful in both early and advanced PD."}, {"id": "E2_38", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Amantadine is more effective than Levodopa for Parkinson's tremors.", "ans": 1, "exp": "Amantadine is less effective than L-dopa, has NO effect on tremors, and tolerance develops quickly."}, {"id": "E2_39", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Unlike barbiturates, antipsychotic drugs do NOT depress the intellectual functioning of the patient.", "ans": 0, "exp": "They calm agitation without depressing intellect."}, {"id": "E2_40", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Second-generation antipsychotics are the drugs of choice for preventing motion sickness nausea.", "ans": 1, "exp": "2nd-gen antipsychotics are NOT used as antiemetics; motion sickness uses scopolamine/promethazine."}, {"id": "E2_41", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Both SSRIs and TCAs require at least 2 weeks for mood improvement and do not elevate mood in normal individuals.", "ans": 0, "exp": "Slow onset of antidepressant action."}, {"id": "E2_42", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Combining MAOIs with bupropion is safe for resistant depression.", "ans": 1, "exp": "Combining MAOIs with bupropion can produce seizures."}, {"id": "E2_43", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Vigabatrin increases brain GABA levels by inhibiting GABA transaminase.", "ans": 0, "exp": "Classic GABAergic antiepileptic mechanism."}, {"id": "E2_44", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Gabapentin works by directly activating GABA-A receptors and converting to GABA in the brain.", "ans": 1, "exp": "Gabapentin does NOT act at GABA receptors and is NOT converted to GABA (mechanism unknown)."}, {"id": "E2_45", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Aluminum hydroxide antacids can bind phosphate causing hypophosphatemia, while CaCO3 can act as a calcium supplement in osteoporosis.", "ans": 0, "exp": "Key antacid adverse effects and uses."}, {"id": "E2_46", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: MAOIs cause a life-threatening hypertensive crisis when patients eat aged cheese, smoked fish, or red wine.", "modelAnswer": "MAOIs inhibit gut/hepatic MAO that normally degrades dietary tyramine; absorbed tyramine releases large amounts of stored catecholamines, triggering hypertensive crisis (managed with phentolamine/prazosin)."}, {"id": "E2_47", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: Morphine is contraindicated in bronchial asthma, head injury, and during labor.", "modelAnswer": "Asthma: releases mast-cell histamine causing bronchoconstriction. Head injury: elevates ICP and enhances cerebral ischemia. Labor: decreases uterine contractions, prolonging the 2nd stage of labor."}, {"id": "E2_48", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: COMT inhibitors (entacapone/tolcapone) improve Levodopa/Carbidopa clinical response.", "modelAnswer": "When carbidopa blocks peripheral decarboxylase, COMT forms 3-O-methyldopa which competes with L-dopa for CNS transport; COMT inhibition lowers 3-O-methyldopa and increases brain L-dopa uptake."}, {"id": "E2_49", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: PPIs are formulated with an acid-resistant enteric coating.", "modelAnswer": "To protect the prodrug from premature activation in gastric acid; the coating dissolves in the alkaline duodenum, allowing absorption and activation inside the parietal cell canaliculus."}, {"id": "E2_50", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on the 4 types of Extrapyramidal Side Effects (EPS) of Antipsychotics in chronological order of onset.", "modelAnswer": "1) Dystonias (hours-days): sustained twisting muscle contractions. 2) Akathisia (days-weeks): motor restlessness/inability to stay seated. 3) Parkinson-like symptoms (weeks-months): bradykinesia, rigidity, tremor. 4) Tardive dyskinesia (months-years): involuntary jaw/tongue ('fly-catching') movements, often irreversible."}, {"id": "E2_51", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on Serotonin Syndrome (cause, symptoms, and prevention).", "modelAnswer": "Cause: Co-administration of SSRIs with MAOIs or highly serotonergic drugs. Symptoms: Hyperthermia, muscle rigidity, sweating, myoclonus, altered mental status and vital signs. Prevention: At least 2-week washout between classes (6 weeks after fluoxetine)."}, {"id": "E2_52", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Enumerate the 3 classes of Pre-anesthetic Medications (with examples) and the 4 Stages of General Anesthesia.", "modelAnswer": "Pre-anesthetics: 1) Sedative-hypnotics/anxiolytics (diazepam, midazolam, promethazine), 2) Opioid analgesics (morphine, fentanyl), 3) Parasympatholytics (atropine) + gastric acid reducers (H2RAs, sodium citrate, metoclopramide). Stages: 1) Analgesia, 2) Excitement/Delirium, 3) Surgical anesthesia, 4) Medullary paralysis."}, {"id": "E2_53", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Enumerate the 5 main classes of Antidepressants (with 1 example each) and 4 drugs used to treat Mania/Bipolar Disorder.", "modelAnswer": "Antidepressants: 1) SSRIs (Fluoxetine), 2) SNRIs (Venlafaxine/Duloxetine), 3) Atypicals (Bupropion/Mirtazapine), 4) TCAs (Imipramine/Amitriptyline), 5) MAOIs (Phenelzine/Selegiline). Bipolar/Mania: Lithium, Carbamazepine, Valproic acid, Lamotrigine."}]}, "exam3": {"id": "exam3", "short": "الامتحان الشامل (1–9)", "title": "Comprehensive Final Exam — All 9 Lectures (PO 602)", "sub": "30 MCQ (15M) + 15 T/F (15M) + 8 Written (20M) = 50 Marks", "questions": [{"id": "E3_1", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which loop diuretic has 90% oral bioavailability compared to 60% for furosemide?", "options": ["Bumetanide", "Torsemide", "Metolazone", "Amiloride"], "ans": 0, "exp": "Bumetanide bioavailability is ~90% vs. 60% for furosemide."}, {"id": "E3_2", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Loop diuretics elevate blood glucose because hypokalemia:", "options": ["Stimulates glucagon directly", "Decreases K+-dependent insulin release from beta cells and K+-dependent GLUT-4 glucose uptake", "Blocks renal glucose excretion", "Activates hepatic glycogenolysis"], "ans": 1, "exp": "Both insulin release and GLUT-4 uptake are K+-dependent."}, {"id": "E3_3", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "A patient on enalapril develops a persistent dry cough due to bradykinin accumulation. What is the best switch?", "options": ["Captopril", "Spironolactone", "Losartan (ARB)", "Acetazolamide"], "ans": 2, "exp": "ARBs do not inhibit bradykinin breakdown."}, {"id": "E3_4", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Why is combining an ACE inhibitor with Spironolactone generally avoided in hypertension?", "options": ["Severe hypokalemia", "Metabolic alkalosis", "Drop in Ca2+", "Severe life-threatening hyperkalemia"], "ans": 3, "exp": "Both retain K+."}, {"id": "E3_5", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Bosentan (ETa/ETb blocker) and Ambrisentan (selective ETa blocker) are drugs of choice for:", "options": ["Primary pulmonary hypertension", "Hypertensive emergency", "Pregnancy HTN", "Essential HTN <55 years"], "ans": 0, "exp": "Endothelin receptor antagonists treat primary pulmonary hypertension."}, {"id": "E3_6", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Clonidine is uniquely useful for controlling hypertension caused by:", "options": ["Pheochromocytoma", "Sudden opioid or alcohol withdrawal", "Benign prostatic hyperplasia", "Conn's disease"], "ans": 1, "exp": "Clonidine (central α2 agonist) controls withdrawal HTN."}, {"id": "E3_7", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which three beta-blockers have the best evidence in chronic heart failure when started in small doses?", "options": ["Propranolol, Atenolol, Pindolol", "Timolol, Esmolol, Sotalol", "Bisoprolol, Metoprolol, Carvedilol", "Labetalol, Nadolol, Atenolol"], "ans": 2, "exp": "Small doses of bisoprolol, metoprolol, and carvedilol reduce mortality and remodeling."}, {"id": "E3_8", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Milrinone (PDE-3 inhibitor) is given IV for short-term HF treatment and works by:", "options": ["Blocking Na+/K+ ATPase", "Blocking L-type Ca2+ channels", "Opening K+ channels", "Increasing cAMP in heart (↑contractility) and blood vessels (inhibiting MLC kinase -> VD)"], "ans": 3, "exp": "Dual inotropic + vasodilator action via ↑cAMP."}, {"id": "E3_9", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L2+L3] A patient taking Nicorandil or Isosorbide Mononitrate takes Sildenafil and develops fatal hypotension because:", "options": ["Both raise cGMP synergistically causing profound vasodilation", "Sildenafil blocks beta-1 receptors", "Nicorandil causes MetHb", "Sildenafil causes coronary spasm"], "ans": 0, "exp": "Nitrates/nicorandil + PDE5i = severe hypotension."}, {"id": "E3_10", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "How is nitrate tolerance prevented with transdermal nitroglycerin patches?", "options": ["Doubling the patch dose", "Applying the patch for 12 hours and removing it for 12 hours (daily nitrate-free interval)", "Taking sildenafil at night", "Exposing the patch to light"], "ans": 1, "exp": "10-12 h drug holiday regenerates mtALDH2 and -SH groups."}, {"id": "E3_11", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Which contractile protein is NOT normally present in serum and is released specifically upon myonecrosis in Acute MI?", "options": ["Aldosterone", "Bradykinin", "Troponin I", "Renin"], "ans": 2, "exp": "Troponin I (and CK-MB) diagnose Acute MI."}, {"id": "E3_12", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which beta-blocker is ultra-short-acting IV for acute arrhythmias during surgery or emergencies?", "options": ["Propranolol", "Metoprolol", "Sotalol", "Esmolol"], "ans": 3, "exp": "Esmolol is ultra-short-acting IV Class II antiarrhythmic."}, {"id": "E3_13", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L2+L4] A HF patient on digoxin is prescribed Cholestyramine. How should digoxin be timed?", "options": ["At least 1-2 hours before or 4-6 hours after cholestyramine", "Simultaneously with cholestyramine", "Only at midnight", "Double the digoxin dose"], "ans": 0, "exp": "Resins bind digoxin, warfarin, and fat-soluble vitamins ADEK."}, {"id": "E3_14", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which lipid-lowering drug inhibits adipose lipolysis and was the FIRST shown to reduce CAD mortality, though limited by flushing?", "options": ["Ezetimibe", "Niacin (Nicotinic acid / Vitamin B3)", "Probucol", "Fenofibrate"], "ans": 1, "exp": "Niacin causes flushing, palpitations, and GI upset."}, {"id": "E3_15", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which antacid acts both chemically (MgO2) and physically (SiO2 demulcent coat over the ulcer) with a laxative effect?", "options": ["Aluminum hydroxide", "Calcium carbonate", "Magnesium trisilicate", "Sodium bicarbonate"], "ans": 2, "exp": "Mg trisilicate (MgO2-SiO2-H2O)."}, {"id": "E3_16", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L4+L5+L8] Which H2-blocker inhibits CYP450 (potentiating quinidine/warfarin/phenytoin) AND inhibits renal tubular secretion of pramipexole?", "options": ["Famotidine", "Ranitidine", "Nizatidine", "Cimetidine"], "ans": 3, "exp": "Cimetidine is a major CYP450 and renal tubular secretion inhibitor."}, {"id": "E3_17", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L5+L6] Why should patients with peptic ulcer disease avoid caffeine-containing beverages?", "options": ["Caffeine stimulates gastric HCl secretion", "Caffeine neutralizes PPIs", "Caffeine causes constipation", "Caffeine blocks H2 receptors"], "ans": 0, "exp": "Methylxanthines stimulate gastric HCl secretion."}, {"id": "E3_18", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L3+L6] Why does nicotine worsen angina pectoris?", "options": ["It causes bradycardia", "It stimulates sympathetic ganglia/adrenal medulla, raising HR/BP and causing coronary vasoconstriction", "It blocks nitrates", "It causes hypoglycemia"], "ans": 1, "exp": "Decreases coronary blood flow while increasing cardiac work."}, {"id": "E3_19", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which drug is given IV to control cocaine-induced seizures?", "options": ["Haloperidol", "Atropine", "Diazepam", "Propranolol"], "ans": 2, "exp": "IV diazepam controls cocaine-induced seizures."}, {"id": "E3_20", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which antidepressant is used to reduce cigarette craving during nicotine withdrawal, yet is CI in seizure-prone or bulimic patients?", "options": ["Fluoxetine", "Mirtazapine", "Amitriptyline", "Bupropion"], "ans": 3, "exp": "Bupropion helps smoking cessation but lowers seizure threshold at high doses."}, {"id": "E3_21", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L6+L7] Ketamine is a derivative of which hallucinogen, and how are its recovery hallucinations reduced?", "options": ["Phencyclidine (PCP); reduced by adding an inhalation anesthetic", "LSD; reduced by naloxone", "THC; reduced by atropine", "Cocaine; reduced by epinephrine"], "ans": 0, "exp": "Ketamine is a PCP derivative; inhalation anesthetics reduce recovery hallucinations."}, {"id": "E3_22", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Which of the following is an AMIDE local anesthetic?", "options": ["Procaine", "Lignocaine (Lidocaine) / Prilocaine", "Benzocaine", "Cocaine"], "ans": 1, "exp": "Esters: cocaine, procaine, benzocaine. Amides: lignocaine, prilocaine."}, {"id": "E3_23", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which classic triad indicates acute morphine overdose?", "options": ["Mydriasis, hypertension, diarrhea", "Tachycardia, hyperthermia, seizures", "Pin-point pupil, marked respiratory depression, coma", "Dry mouth, urinary retention, agitation"], "ans": 2, "exp": "Reversed by IV Naloxone."}, {"id": "E3_24", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L2+L7+L8] Which set of drugs from across the syllabus can cause Drug-Induced Parkinsonism?", "options": ["ACEIs, statins, and PPIs", "Morphine, lidocaine, and aspirin", "Nitrates, sildenafil, and caffeine", "Haloperidol, metoclopramide, reserpine, and alpha-methyldopa"], "ans": 3, "exp": "All block dopamine receptors or deplete/impair central dopamine."}, {"id": "E3_25", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "How is the 'on-off' effect of Levodopa managed?", "options": ["Sustained-release L-dopa or co-administration of COMT inhibitors (Entacapone)", "Adding Vitamin B6", "Adding Haloperidol", "Stopping Carbidopa"], "ans": 0, "exp": "Smooths out L-dopa plasma fluctuations."}, {"id": "E3_26", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Memantine acts as a neuroprotective agent in Alzheimer's disease by:", "options": ["Inhibiting acetylcholinesterase", "Antagonizing NMDA glutamate receptors to prevent excitotoxicity", "Inhibiting MAO-B", "Blocking D2 receptors"], "ans": 1, "exp": "Prevents glutamate-mediated neuronal excitotoxicity."}, {"id": "E3_27", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Which antipsychotic is the EXCEPTION that lacks antiemetic activity?", "options": ["Chlorpromazine", "Haloperidol", "Aripiprazole", "Prochlorperazine"], "ans": 2, "exp": "Aripiprazole lacks antiemetic effect."}, {"id": "E3_28", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "SNRIs (venlafaxine, duloxetine) are preferred over SSRIs when depression is accompanied by:", "options": ["Bulimia nervosa", "Bipolar mania", "Insomnia only", "Chronic painful symptoms (backache, fibromyalgia, postherpetic neuralgia)"], "ans": 3, "exp": "Dual 5-HT/NE reuptake inhibition relieves chronic pain."}, {"id": "E3_29", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L2+L9] Which alpha-blockers manage a tyramine-induced hypertensive crisis in a patient taking an MAOI?", "options": ["Phentolamine and prazosin", "Propranolol and atenolol", "Verapamil and diltiazem", "Digoxin and milrinone"], "ans": 0, "exp": "Alpha-blockers reverse catecholamine-induced vasoconstriction."}, {"id": "E3_30", "section": "MCQ (0.5 Mark)", "type": "mcq", "marks": 0.5, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "[Cross-Link L1+L2+L9] Why should Sodium Bicarbonate (NaHCO3) antacids be avoided in patients with hypertension or heart failure?", "options": ["They cause hypocalcemia", "They cause significant sodium retention and fluid overload", "They block ACE inhibitors", "They cause severe diarrhea"], "ans": 1, "exp": "Sodium load worsens HTN and HF fluid overload."}, {"id": "E3_31", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Loop diuretics are the only diuretic class useful in Acute Renal Failure to maintain adequate GFR.", "ans": 0, "exp": "Via prostaglandin-mediated renal vasodilation."}, {"id": "E3_32", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Pindolol (an ISA beta-blocker) is the most effective beta-blocker in classic stable angina.", "ans": 1, "exp": "All beta-blockers are effective in angina EXCEPT ISA beta-blockers like pindolol."}, {"id": "E3_33", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "In cyanide toxicity, IV sodium nitrite converts Hb to MetHb to trap cyanide, then IV sodium thiosulfate converts it to non-toxic thiocyanate.", "ans": 0, "exp": "Classic two-step cyanide antidote."}, {"id": "E3_34", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Verapamil and diltiazem are more effective against ventricular arrhythmias than atrial arrhythmias.", "ans": 1, "exp": "More effective against atrial/supraventricular arrhythmias."}, {"id": "E3_35", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Fish oil (omega-3) reduces plasma triglycerides but increases total cholesterol.", "ans": 0, "exp": "Stated explicitly in the hyperlipidemia lecture."}, {"id": "E3_36", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Prolonged PPI therapy can cause vitamin B12 deficiency, decreased Ca2+ absorption, and C. difficile colitis.", "ans": 0, "exp": "Use calcium citrate for Ca2+ supplementation."}, {"id": "E3_37", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Bismuth salts act primarily by chemically neutralizing gastric HCl.", "ans": 1, "exp": "Bismuth does NOT neutralize HCl; it has antimicrobial, anti-pepsin, and mucus/PGE2 actions."}, {"id": "E3_38", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Deep puffs of cigarette smoke produce high blood nicotine levels that have a mild sedative/calming effect via serotonin and opiate activity.", "ans": 0, "exp": "Short quick puffs = stimulant; deep puffs = calming."}, {"id": "E3_39", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Amphetamine decreases morphine's central depressant effect, whereas phenothiazines, MAOIs, and TCAs increase it.", "ans": 0, "exp": "Important CNS drug interaction."}, {"id": "E3_40", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Nitrous oxide strongly depresses the respiratory and vasomotor centers.", "ans": 1, "exp": "N2O produces anesthesia WITHOUT depressing respiratory or vasomotor centers."}, {"id": "E3_41", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Antipsychotics with strong anticholinergic activity (e.g., chlorpromazine, olanzapine) have a lower risk of EPS.", "ans": 0, "exp": "Anticholinergic effect helps rebalance striatal DA/ACh."}, {"id": "E3_42", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "In Parkinson's disease, reducing L-dopa dose relieves dyskinesia without causing rigidity to return.", "ans": 1, "exp": "Reducing L-dopa relieves dyskinesia BUT rigidity returns."}, {"id": "E3_43", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Imipramine has been used for bed-wetting in children >6 years, and amitriptyline for migraine and neuropathic pain.", "ans": 0, "exp": "Classic non-depression uses of TCAs."}, {"id": "E3_44", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Phenytoin causes gingival hyperplasia, nystagmus/ataxia, peripheral neuropathy, and osteoporosis.", "ans": 0, "exp": "Classic phenytoin adverse effects."}, {"id": "E3_45", "section": "True/False (1 Mark)", "type": "tf", "marks": 1, "difficulty": "Easy", "reasoning": "Direct Recall", "q": "Using a single antimicrobial for H. pylori achieves 80-90% eradication.", "ans": 1, "exp": "Single antimicrobial is only 30-40%; multidrug regimens achieve 80-90%."}, {"id": "E3_46", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Give Reason: [Cross-Link L1+L2] Furosemide predisposes a CHF patient on Digoxin to Digitalis Toxicity, whereas Spironolactone is beneficial.", "modelAnswer": "Furosemide causes hypokalemia, and since K+ competes with digoxin for Na+/K+ ATPase, low K+ increases digoxin binding/toxicity. Spironolactone spares K+, antagonizes hyperaldosteronism, and reduces cardiac remodeling."}, {"id": "E3_47", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: Amiodarone causes both thyroid dysfunction and blue skin discoloration.", "modelAnswer": "Amiodarone contains iodine and is structurally related to thyroxine (causing hyper/hypothyroidism), and iodine accumulates in the skin causing blue discoloration and photosensitivity."}, {"id": "E3_48", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Medium", "reasoning": "Deduction & Inference", "q": "Give Reason: Chlorpromazine or Haloperidol is used to treat Amphetamine overdose.", "modelAnswer": "They block central D2 receptors (relieving amphetamine psychosis) AND block alpha-adrenergic receptors (relieving amphetamine-induced hypertension)."}, {"id": "E3_49", "section": "Give Reason (2 Marks)", "type": "written", "marks": 2, "difficulty": "Hard", "reasoning": "Application & Analysis", "q": "Give Reason: [Cross-Link L8+L9] Both TCAs and First-Generation Antipsychotics cause dry mouth, blurred vision, urinary retention, constipation, and orthostatic hypotension.", "modelAnswer": "Both classes non-selectively block muscarinic receptors (atropine-like anticholinergic side effects) and alpha-1 adrenergic receptors (orthostatic hypotension)."}, {"id": "E3_50", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on the Drug of Choice for: (1) HTN + Diabetes, (2) HTN + CKD (SCr > 3), (3) HTN + Asthma, (4) HTN Emergency, (5) Acute SVT, (6) Opioid Overdose.", "modelAnswer": "1) ACE inhibitors. 2) CCBs. 3) CCBs or ARBs. 4) IV Sodium Nitroprusside. 5) IV Adenosine. 6) IV Naloxone (or oral Naltrexone)."}, {"id": "E3_51", "section": "Short Notes (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Write short notes on the two mechanisms of Nitrate Tolerance and the 4 mechanisms of Beta-blockers in Classic Stable Angina.", "modelAnswer": "Nitrate tolerance: 1) Free radicals inhibit mtALDH2. 2) Depletion of -SH groups (prevented by 10-12 h nitrate-free interval). Beta-blockers in angina: 1) ↓HR & contractility (↓O2 demand), 2) ↑diastolic filling time (↑O2 supply), 3) Prevent coronary blood steal, 4) Metabolic switch from fat to carbohydrate utilization."}, {"id": "E3_52", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Enumerate 6 Signature Adverse Effects and their causative drugs from across the Pharmacology II course.", "modelAnswer": "Examples: 1) SLE-like syndrome (Hydralazine, Procainamide). 2) Cinchonism (Quinidine). 3) Blue skin & pulmonary fibrosis (Amiodarone). 4) Yellow vision (Digoxin). 5) Gingival hyperplasia (Nifedipine, Phenytoin). 6) Tardive dyskinesia / NMS (1st-gen Antipsychotics) or Increased salivation (Clozapine/PCP)."}, {"id": "E3_53", "section": "Enumerate (3 Marks)", "type": "written", "marks": 3, "difficulty": "Medium", "reasoning": "Direct Recall", "q": "Enumerate 6 Contraindicated/Fatal Drug Interactions from across the Pharmacology II course.", "modelAnswer": "1) Nitrates/Nicorandil + Sildenafil (severe hypotension). 2) ACEIs + NSAIDs (acute drop in GFR). 3) Verapamil + Beta-blockers/Digoxin (heart block). 4) SSRIs + MAOIs (Serotonin syndrome). 5) L-Dopa/Tyramine + MAOIs (Hypertensive crisis). 6) Aliskiren + P-gp inhibitors OR Sucralfate + PPIs/Antacids."}]}};
+const EXAM_IDS = ['exam1','exam2','exam3'];
+
+let state = {
+  activeExam: 'exam1',
+  mode: 'practice',
+  starred: {},
+  mistakes: {},
+  exams: {
+    exam1: {answers:{}, written:{}, writtenEval:{}, submitted:false, bestScore:null},
+    exam2: {answers:{}, written:{}, writtenEval:{}, submitted:false, bestScore:null},
+    exam3: {answers:{}, written:{}, writtenEval:{}, submitted:false, bestScore:null}
+  }
+};
+let spFilter = null;
+
+try{
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(raw){
+    const p = JSON.parse(raw);
+    state = Object.assign(state, p);
+    document.getElementById('resumeBadge').style.display = 'inline-block';
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),2200); }
+function goHome(){ if(document.referrer && document.referrer.includes(location.host)) history.back(); else location.href='index.html'; }
+function openM(id){ document.getElementById(id).classList.add('show'); }
+function closeM(id){ document.getElementById(id).classList.remove('show'); }
+
+function curEx(){ return EXAMS[state.activeExam]; }
+function curSt(){ return state.exams[state.activeExam]; }
+
+function allQs(){
+  const out=[];
+  EXAM_IDS.forEach(id => EXAMS[id].questions.forEach(q => out.push(Object.assign({_exId:id}, q))));
+  return out;
+}
+
+function setMode(m){
+  if(state.mode===m) return;
+  state.mode=m; save();
+  document.getElementById('btnPrac').classList.toggle('active', m==='practice');
+  document.getElementById('btnExam').classList.toggle('active', m==='exam');
+  toast(m==='practice'?'⚡ تم التبديل إلى وضع التدريب الفوري':'📝 تم التبديل إلى وضع الامتحان (Bubble Sheet)');
+  render();
+}
+function toggleFilter(f){
+  spFilter = (spFilter===f)?null:f;
+  document.getElementById('btnStar').classList.toggle('active-star', spFilter==='star');
+  document.getElementById('btnErr').classList.toggle('active-err', spFilter==='err');
+  render();
+}
+
+function updateDash(){
+  let done=0;
+  EXAM_IDS.forEach(id=>{ if(state.exams[id].submitted || state.exams[id].bestScore!==null) done++; });
+  document.getElementById('statComp').textContent = `${done} / 3`;
+  const pct = Math.round((done/3)*100);
+  document.getElementById('statPct').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+  const b = curSt().bestScore;
+  document.getElementById('statBest').textContent = b!==null ? b : '—';
+  document.getElementById('starCnt').textContent = Object.keys(state.starred).length;
+  document.getElementById('errCnt').textContent = Object.keys(state.mistakes).length;
+}
+
+function renderTabs(){
+  document.getElementById('examTabs').innerHTML = EXAM_IDS.map(id=>{
+    const ex = EXAMS[id], st = state.exams[id];
+    const done = (st.submitted || st.bestScore!==null) ? ' ✅' : '';
+    const sub = st.bestScore!==null ? `أعلى درجة: ${st.bestScore} / 50` : '50 درجة (53 سؤال)';
+    return `<button class="tab ${state.activeExam===id && !spFilter?'active':''}" onclick="state.activeExam='${id}';spFilter=null;document.getElementById('btnStar').classList.remove('active-star');document.getElementById('btnErr').classList.remove('active-err');save();render()">
+      <span>${ex.short}${done}</span><span class="tab-sub">${sub}</span>
+    </button>`;
+  }).join('');
+}
+
+function render(){
+  updateDash();
+  renderTabs();
+  const qs = spFilter==='star' ? allQs().filter(q=>state.starred[q.id])
+           : spFilter==='err'  ? allQs().filter(q=>state.mistakes[q.id])
+           : curEx().questions;
+
+  const st = curSt();
+  const navBox = document.getElementById('navBox');
+  if(state.mode==='exam' && !spFilter){
+    navBox.classList.add('show');
+    document.getElementById('navGrid').innerHTML = qs.map((q,i)=>{
+      let cls='nav-dot';
+      if(state.starred[q.id]) cls+=' starred';
+      if(q.type==='mcq'||q.type==='tf'){
+        if(st.answers[q.id]!==undefined) cls += st.submitted ? (st.answers[q.id]===q.ans?' correct':' wrong') : ' answered';
+      } else {
+        if(st.writtenEval[q.id]==='correct') cls+=' correct';
+        else if(st.writtenEval[q.id]==='wrong') cls+=' wrong';
+        else if((st.written[q.id]||'').trim()) cls+=' answered';
+      }
+      return `<button class="${cls}" onclick="document.getElementById('qc-${q.id}')?.scrollIntoView({behavior:'smooth',block:'center'})">${i+1}</button>`;
+    }).join('');
+  } else navBox.classList.remove('show');
+
+  document.getElementById('submitBar').style.display = (!spFilter && qs.length) ? 'flex' : 'none';
+  const listEl = document.getElementById('qList');
+  if(!qs.length){ listEl.innerHTML='<div class="empty">لا توجد أسئلة في هذا القسم حالياً.</div>'; return; }
+
+  const isPrac = state.mode==='practice' || !!spFilter;
+  const lets = ['A','B','C','D'];
+  listEl.innerHTML = qs.map((q, idx)=>{
+    const exSt = q._exId ? state.exams[q._exId] : st;
+    const starOn = !!state.starred[q.id];
+    let body='';
+    if(q.type==='mcq'||q.type==='tf'){
+      const opts = q.type==='tf'?['True','False']:q.options;
+      const lbls = q.type==='tf'?['T','F']:lets;
+      const ch = exSt.answers[q.id];
+      const rev = (isPrac && ch!==undefined) || (!isPrac && exSt.submitted);
+      body = `<div class="opts">${opts.map((op,oi)=>{
+        let cls='opt';
+        if(ch===oi) cls+=' selected';
+        if(rev){ if(oi===q.ans) cls+=' correct'; else if(ch===oi) cls+=' wrong'; }
+        return `<div class="${cls}" onclick="pick('${q.id}',${oi},'${q._exId||state.activeExam}')"><div class="bubble">${lbls[oi]}</div><div>${op}</div></div>`;
+      }).join('')}</div>
+      <div class="exp-box ${rev?'show':''}"><strong>Answer: ${lbls[q.ans]}</strong> — ${q.exp}</div>`;
+    } else {
+      const val = (exSt.written[q.id]||'').replace(/</g,'&lt;');
+      const ev = exSt.writtenEval[q.id];
+      body = `<textarea class="written-area" placeholder="Write your answer..." oninput="saveW('${q.id}',this.value,'${q._exId||state.activeExam}')">${val}</textarea>
+      <div class="w-actions">
+        <button class="btn-sm btn-primary" onclick="document.getElementById('exp-${q.id}').classList.toggle('show')">👁️ الإجابة النموذجية</button>
+        <button class="btn-sm btn-ok ${ev==='correct'?'active':''}" onclick="evalW('${q.id}','correct','${q._exId||state.activeExam}')">✓ صح (${q.marks} درجة)</button>
+        <button class="btn-sm btn-no ${ev==='wrong'?'active':''}" onclick="evalW('${q.id}','wrong','${q._exId||state.activeExam}')">✗ مراجعة</button>
+      </div>
+      <div class="exp-box ${(ev||exSt.submitted)?'show':''}" id="exp-${q.id}"><strong>Model Answer:</strong> ${q.modelAnswer}</div>`;
+    }
+    return `<article class="q-card" id="qc-${q.id}">
+      <div class="q-head">
+        <div class="q-tags">
+          <span class="tag tag-sec">${q.section}</span>
+          <span class="tag tag-mark">${q.marks} Mark${q.marks>1?'s':''}</span>
+          <span class="tag tag-diff">${q.difficulty}</span>
+        </div>
+        <button class="star-btn ${starOn?'starred':''}" onclick="toggleStar('${q.id}')">${starOn?'⭐':'☆'}</button>
+      </div>
+      <div class="q-stem"><span style="color:var(--primary);margin-right:6px">Q${idx+1}.</span>${q.q}</div>
+      ${body}
+    </article>`;
+  }).join('');
+}
+
+function pick(qid, oi, exId){
+  const q = EXAMS[exId].questions.find(x=>x.id===qid);
+  state.exams[exId].answers[qid] = oi;
+  if(state.mode==='practice' || spFilter){
+    if(oi===q.ans) delete state.mistakes[qid]; else state.mistakes[qid]=true;
+  }
+  save(); render();
+}
+function saveW(qid, v, exId){ state.exams[exId].written[qid]=v; save(); }
+function evalW(qid, res, exId){
+  state.exams[exId].writtenEval[qid]=res;
+  if(res==='correct') delete state.mistakes[qid]; else state.mistakes[qid]=true;
+  save(); render();
+}
+function toggleStar(qid){ if(state.starred[qid]) delete state.starred[qid]; else state.starred[qid]=true; save(); render(); }
+
+function submitExam(){
+  const ex = curEx(), st = curSt();
+  st.submitted = true;
+  let score = 0, mcqM = 0, tfM = 0, wrM = 0;
+  ex.questions.forEach(q=>{
+    let ok = false;
+    if(q.type==='mcq'||q.type==='tf') ok = st.answers[q.id] === q.ans;
+    else ok = st.writtenEval[q.id] === 'correct';
+    if(ok){
+      score += q.marks;
+      if(q.type==='mcq') mcqM += q.marks;
+      else if(q.type==='tf') tfM += q.marks;
+      else wrM += q.marks;
+      delete state.mistakes[q.id];
+    } else state.mistakes[q.id] = true;
+  });
+  if(st.bestScore===null || score > st.bestScore) st.bestScore = score;
+  save(); render();
+  const pct = Math.round((score/50)*100);
+  const p = document.getElementById('resultPanel');
+  p.classList.add('show');
+  p.innerHTML = `<h3 style="color:var(--primary-dark)">🏆 نتيجة ${ex.short}</h3>
+    <div style="font-size:1.5rem;font-weight:900;color:${pct>=70?'var(--success)':'var(--warn)'};margin:6px 0">${score} / 50 درجة (${pct}%) • أعلى درجة: ${st.bestScore} / 50</div>
+    <div class="res-grid">
+      <div class="res-card">MCQ: ${mcqM} / 15</div>
+      <div class="res-card">True / False: ${tfM} / 15</div>
+      <div class="res-card">المقالي (Written): ${wrM} / 20</div>
+    </div>`;
+  p.scrollIntoView({behavior:'smooth'});
+}
+
+function resetExam(){
+  if(!confirm('إعادة المحاولة للامتحان الحالي مع الاحتفاظ بأعلى درجة؟')) return;
+  const b = curSt().bestScore;
+  state.exams[state.activeExam] = {answers:{}, written:{}, writtenEval:{}, submitted:false, bestScore:b};
+  document.getElementById('resultPanel').classList.remove('show');
+  save(); render(); toast('↺ تم تصفير المحاولة مع حفظ أعلى درجة');
+}
+
+function openTransfer(){
+  document.getElementById('trCode').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  openM('trModal');
+}
+function copyTr(){ const el=document.getElementById('trCode'); el.select(); navigator.clipboard?.writeText(el.value); toast('📋 تم نسخ كود الحفظ'); }
+function importTr(){
+  try{ state = Object.assign(state, JSON.parse(decodeURIComponent(escape(atob(document.getElementById('trCode').value.trim()))))); save(); closeM('trModal'); render(); toast('✅ تم استعادة التقدم'); }
+  catch(e){ toast('⚠️ كود غير صالح'); }
+}
+
+/* Pure-JS A4 PDF Exporter */
+function openPdf(){ document.getElementById('pdfStatus').textContent=''; openM('pdfModal'); }
+function wrap(ctx, txt, maxW){
+  const words=String(txt||'').split(/\s+/), lines=[]; let l='';
+  for(const w of words){ const t=l?l+' '+w:w; if(ctx.measureText(t).width>maxW && l){lines.push(l);l=w;} else l=t; }
+  if(l) lines.push(l); return lines;
+}
+function makePdf(jpegs){
+  const objs=['',''], kids=[];
+  const add=s=>{objs.push(s);return objs.length;};
+  jpegs.forEach((d,i)=>{
+    const bin=atob(d.split(',')[1]);
+    const im=add(`<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>
+stream
+${bin}
+endstream`);
+    const cs=`q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
+    const ct=add(`<< /Length ${cs.length} >>
+stream
+${cs}
+endstream`);
+    const pg=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+    kids.push(`${pg} 0 R`);
+  });
+  objs[0]=`<< /Type /Catalog /Pages 2 0 R >>`;
+  objs[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
+  let pdf='%PDF-1.4
+', off=[0];
+  objs.forEach((o,i)=>{ off.push(pdf.length); pdf+=`${i+1} 0 obj
+${o}
+endobj
+`; });
+  const xp=pdf.length; pdf+=`xref
+0 ${objs.length+1}
+0000000000 65535 f 
+`;
+  for(let i=1;i<=objs.length;i++) pdf+=String(off[i]).padStart(10,'0')+' 00000 n 
+';
+  pdf+=`trailer
+<< /Size ${objs.length+1} /Root 1 0 R >>
+startxref
+${xp}
+%%EOF`;
+  const arr=new Uint8Array(pdf.length); for(let i=0;i<pdf.length;i++) arr[i]=pdf.charCodeAt(i)&0xff;
+  return new Blob([arr],{type:'application/pdf'});
+}
+function exportPDF(withAns){
+  const st=document.getElementById('pdfStatus'); st.textContent='⏳ جاري تجهيز الـ PDF...';
+  const ex=curEx();
+  setTimeout(()=>{
+    const W=1240, H=1754, M=60, CW=W-M*2, pages=[]; let cv, ctx, y=0;
+    const np=()=>{
+      cv=document.createElement('canvas'); cv.width=W; cv.height=H; ctx=cv.getContext('2d');
+      ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,108);
+      ctx.fillStyle='#fff'; ctx.font='bold 26px Arial'; ctx.textAlign='left'; ctx.fillText(ex.title, M, 48);
+      ctx.fillStyle='#cbd5e1'; ctx.font='17px Arial'; ctx.fillText(ex.sub, M, 80);
+      ctx.fillStyle='#34d399'; ctx.font='bold 19px Arial'; ctx.textAlign='right';
+      ctx.fillText(withAns?'With Answers & Explanations':'Questions Only (50 Marks)', W-M, 62);
+      ctx.textAlign='left'; y=136; pages.push(cv);
+    };
+    const chk=h=>{ if(y+h>H-90) np(); };
+    np(); let lastS=''; const lets=['A','B','C','D'];
+    ex.questions.forEach((q,i)=>{
+      if(q.section!==lastS){
+        lastS=q.section; chk(66);
+        ctx.fillStyle='#e5f4f1'; ctx.fillRect(M,y,CW,42);
+        ctx.fillStyle='#0f766e'; ctx.fillRect(M,y,6,42);
+        ctx.fillStyle='#064e3b'; ctx.font='bold 20px Arial'; ctx.fillText(q.section, M+16, y+28); y+=56;
+      }
+      ctx.font='bold 19px Arial'; const sl=wrap(ctx, `Q${i+1}. ${q.q}`, CW);
+      chk(26+sl.length*26+(q.type==='mcq'?135:(q.type==='tf'?70:125))+(withAns?90:0));
+      ctx.fillStyle='#64748b'; ctx.font='bold 14px Arial'; ctx.fillText(`[${q.marks} Mark(s)] [${q.difficulty}]`, M, y); y+=22;
+      ctx.fillStyle='#0f172a'; ctx.font='bold 19px Arial'; sl.forEach(l=>{ctx.fillText(l,M,y);y+=26;}); y+=4;
+      if(q.type==='mcq'||q.type==='tf'){
+        const opts=q.type==='tf'?['True','False']:q.options, lbls=q.type==='tf'?['T','F']:lets;
+        opts.forEach((op,oi)=>{
+          const ok=withAns && oi===q.ans;
+          ctx.beginPath(); ctx.arc(M+14,y-6,11,0,Math.PI*2);
+          if(ok){ctx.fillStyle='#15803d';ctx.fill();} else {ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.stroke();}
+          ctx.fillStyle=ok?'#fff':'#334155'; ctx.font='bold 14px Arial'; ctx.textAlign='center'; ctx.fillText(lbls[oi],M+14,y-1);
+          ctx.textAlign='left'; ctx.fillStyle=ok?'#15803d':'#1e293b'; ctx.font=(ok?'bold ':'')+'18px Arial';
+          const ol=wrap(ctx,op,CW-40); ol.forEach((l,li)=>ctx.fillText(l,M+36,y+li*24)); y+=Math.max(29,ol.length*24+5);
+        });
+      } else if(!withAns){
+        ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1.5;
+        for(let r=0;r<4;r++){ ctx.beginPath(); ctx.moveTo(M,y+18); ctx.lineTo(W-M,y+18); ctx.stroke(); y+=30; }
+      }
+      if(withAns){
+        const txt=(q.type==='mcq'||q.type==='tf')?('Explanation: '+q.exp):('Model Answer: '+q.modelAnswer);
+        ctx.font='16px Arial'; const el=wrap(ctx,txt,CW-30); const bh=el.length*22+20; chk(bh+12);
+        ctx.fillStyle='#eff6ff'; ctx.fillRect(M,y,CW,bh); ctx.fillStyle='#1d4ed8'; ctx.fillRect(M,y,5,bh);
+        ctx.fillStyle='#1e293b'; el.forEach((l,li)=>ctx.fillText(l,M+15,y+22+li*22)); y+=bh+12;
+      } else y+=10;
+    });
+    pages.forEach((c,i)=>{ const x=c.getContext('2d'); x.fillStyle='#64748b'; x.font='15px Arial'; x.textAlign='center'; x.fillText(`Page ${i+1} / ${pages.length} • Pharmacy Platform Ultimate`, W/2, H-30); });
+    const blob=makePdf(pages.map(c=>c.toDataURL('image/jpeg',0.90)));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Pharmacology2_${state.activeExam}_${withAns?'Answers':'Questions'}.pdf`; a.click();
+    st.textContent=`✅ تم تحميل الـ PDF (${pages.length} صفحة)`;
+  }, 50);
+}
+
+document.getElementById('btnPrac').classList.toggle('active', state.mode==='practice');
+document.getElementById('btnExam').classList.toggle('active', state.mode==='exam');
+render();
+</script>
+</body>
+</html>

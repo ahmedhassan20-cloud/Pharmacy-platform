@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacy Platform Ultimate — Pharmacology II (9 Lectures)</title>
+<style>
+:root{
+  --bg:#f0fdf4; --surface:#ffffff; --surface-2:#f8fafc; --border:#d1fae5; --border-2:#e2e8f0;
+  --text:#0f172a; --muted:#475569; --primary:#0f766e; --primary-dark:#064e3b; --primary-light:#10b981;
+  --accent:#059669; --danger:#dc2626; --danger-bg:#fef2f2; --warn:#d97706; --warn-bg:#fffbeb;
+  --success:#15803d; --success-bg:#f0fdf4; --info:#1d4ed8; --info-bg:#eff6ff;
+  --shadow:0 4px 16px rgba(6,78,59,.08); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.18s ease}
+input,textarea,select{font-family:inherit}
+
+/* Header */
+.topbar{background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#10b981 100%);color:#fff;padding:16px 20px;box-shadow:0 6px 24px rgba(6,78,59,.22);position:sticky;top:0;z-index:100}
+.topbar-inner{max-width:1220px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;font-weight:800;border:1px solid rgba(255,255,255,.28)}
+.brand h1{font-size:1.18rem;font-weight:800;letter-spacing:-.2px}
+.brand p{font-size:.78rem;opacity:.9}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tbtn{background:rgba(255,255,255,.16);color:#fff;padding:8px 13px;border-radius:10px;font-size:.84rem;font-weight:700;border:1px solid rgba(255,255,255,.24);display:inline-flex;align-items:center;gap:6px}
+.tbtn:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+.tbtn.solid{background:#fff;color:var(--primary-dark)}
+.tbtn.solid:hover{background:#ecfdf5}
+
+/* Main container */
+.container{max-width:1220px;margin:18px auto 48px;padding:0 16px}
+
+/* Dashboard */
+.dash{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.dash-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dash-stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat-pill{background:var(--surface-2);border:1px solid var(--border-2);padding:6px 12px;border-radius:999px;font-size:.83rem;font-weight:700;color:var(--text)}
+.stat-pill span{color:var(--primary)}
+.prog-track{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0f766e,#10b981);width:0%;transition:width .35s ease}
+
+/* Tabs */
+.tabs-wrap{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin}
+.tab-btn{flex:0 0 auto;background:var(--surface);color:var(--text);border:1.5px solid var(--border-2);border-radius:12px;padding:9px 14px;font-size:.85rem;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:142px}
+.tab-btn:hover{border-color:var(--primary-light)}
+.tab-btn.active{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;border-color:#064e3b;box-shadow:0 6px 16px rgba(15,118,110,.25)}
+.tab-sub{font-size:.73rem;opacity:.82;font-weight:600}
+.tab-badge{font-size:.72rem;background:rgba(16,185,129,.16);color:var(--primary-dark);padding:1px 7px;border-radius:999px;margin-top:2px}
+.tab-btn.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
+
+/* Controls bar */
+.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mode-switch{display:inline-flex;background:#e2e8f0;padding:4px;border-radius:11px;gap:4px}
+.mode-btn{padding:7px 14px;border-radius:8px;font-size:.84rem;font-weight:700;background:transparent;color:var(--muted)}
+.mode-btn.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(15,118,110,.28)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fsel{padding:7px 11px;border-radius:9px;border:1px solid var(--border-2);background:#fff;font-size:.83rem;font-weight:600;color:var(--text)}
+.fbtn{padding:7px 12px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.83rem;font-weight:700;color:var(--text)}
+.fbtn.active-star{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+.fbtn.active-err{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.fbtn.reset-btn{color:var(--danger);border-color:#fecaca}
+.fbtn.reset-btn:hover{background:var(--danger-bg)}
+
+/* Bubble Navigator (Exam Mode) */
+.nav-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;box-shadow:var(--shadow);display:none}
+.nav-box.show{display:block}
+.nav-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nav-dot{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.8rem;font-weight:800;color:var(--text);position:relative}
+.nav-dot.answered{background:#d1fae5;border-color:#10b981;color:#065f46}
+.nav-dot.correct{background:#15803d;border-color:#15803d;color:#fff}
+.nav-dot.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
+.nav-dot.starred::after{content:"★";position:absolute;top:-5px;right:-4px;font-size:11px;color:#f59e0b}
+
+/* Question Card */
+.q-list{display:flex;flex-direction:column;gap:14px}
+.q-card{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:border-color .2s}
+.q-card:hover{border-color:#a7f3d0}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.q-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:.73rem;font-weight:800;padding:3px 9px;border-radius:999px;direction:ltr}
+.tag-sec{background:#e0f2fe;color:#0369a1}
+.tag-easy{background:#dcfce7;color:#166534}
+.tag-med{background:#fef3c7;color:#92400e}
+.tag-hard{background:#fee2e2;color:#991b1b}
+.tag-reas{background:#f1f5f9;color:#334155}
+.star-btn{background:transparent;font-size:1.35rem;line-height:1;padding:4px 8px;border-radius:8px;color:#cbd5e1}
+.star-btn.starred{color:#f59e0b}
+.star-btn:hover{background:#fffbeb}
+.q-stem{direction:ltr;text-align:left;font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:14px}
+.q-num{color:var(--primary);margin-right:6px}
+
+/* Options */
+.opts{display:flex;flex-direction:column;gap:8px;direction:ltr;text-align:left}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--border-2);border-radius:11px;background:#fff;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--primary-light);background:#f0fdf4}
+.opt.selected{border-color:var(--primary);background:#ecfdf5}
+.opt.correct{border-color:var(--success);background:#dcfce7}
+.opt.wrong{border-color:var(--danger);background:#fee2e2}
+.bubble{width:28px;height:28px;border-radius:50%;border:2px solid #94a3b8;display:grid;place-items:center;font-weight:800;font-size:.82rem;flex-shrink:0;color:#334155;background:#fff}
+.opt.selected .bubble{border-color:var(--primary);background:var(--primary);color:#fff}
+.opt.correct .bubble{border-color:var(--success);background:var(--success);color:#fff}
+.opt.wrong .bubble{border-color:var(--danger);background:var(--danger);color:#fff}
+.opt-txt{font-size:.94rem;font-weight:600;color:var(--text)}
+
+/* Written */
+.written-box{direction:ltr;text-align:left}
+.written-area{width:100%;min-height:84px;padding:11px 13px;border:1.5px solid var(--border-2);border-radius:10px;font-size:.93rem;resize:vertical;margin-bottom:10px}
+.written-area:focus{outline:none;border-color:var(--primary)}
+.w-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:rtl}
+.btn-sm{padding:7px 13px;border-radius:9px;font-size:.82rem;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ok{background:#dcfce7;color:#166534;border:1.5px solid #86efac}
+.btn-ok.active{background:#15803d;color:#fff;border-color:#15803d}
+.btn-no{background:#fee2e2;color:#991b1b;border:1.5px solid #fca5a5}
+.btn-no.active{background:#dc2626;color:#fff;border-color:#dc2626}
+
+/* Explanation */
+.exp-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--info-bg);border-left:4px solid var(--info);direction:ltr;text-align:left;font-size:.9rem;display:none}
+.exp-box.show{display:block}
+.exp-ans{font-weight:800;color:var(--success);margin-bottom:4px}
+
+/* Submit & Results */
+.submit-bar{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.submit-btn{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:13px 32px;border-radius:12px;font-size:1rem;font-weight:800;box-shadow:0 8px 20px rgba(6,78,59,.25)}
+.submit-btn:hover{transform:translateY(-2px)}
+.result-panel{background:var(--surface);border:2px solid var(--primary-light);border-radius:var(--radius);padding:20px;margin-top:20px;box-shadow:var(--shadow);display:none}
+.result-panel.show{display:block}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.res-card{background:var(--surface-2);border:1px solid var(--border-2);border-radius:11px;padding:12px}
+.res-card h4{font-size:.85rem;color:var(--primary-dark);margin-bottom:8px}
+.res-row{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:4px;font-weight:600}
+
+/* Modals */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:960px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal-sm{max-width:560px}
+.modal-head{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:1.02rem;font-weight:800}
+.close-x{background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:8px;font-size:1.1rem;font-weight:800}
+.modal-body{padding:16px 18px;overflow-y:auto}
+.ref-search{width:100%;padding:10px 14px;border:1.5px solid var(--border-2);border-radius:10px;margin-bottom:12px;font-size:.9rem}
+.ref-table{width:100%;border-collapse:collapse;font-size:.82rem;direction:ltr;text-align:left}
+.ref-table th{background:#0f766e;color:#fff;padding:9px 10px;position:sticky;top:0}
+.ref-table td{padding:8px 10px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.ref-table tr:nth-child(even){background:#f8fafc}
+
+/* Toast */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:.86rem;font-weight:700;z-index:300;opacity:0;transition:.25s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+.empty-state{text-align:center;padding:40px 20px;background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;color:var(--muted);font-weight:700}
+@media(max-width:640px){.topbar{padding:12px}.brand h1{font-size:1rem}.tbtn{padding:7px 10px;font-size:.78rem}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">💊</div>
+      <div>
+        <h1>Pharmacy Platform Ultimate — Pharmacology II</h1>
+        <p>Learn it, practice it, ice it • الـ 9 محاضرات كاملة بالترابطات التراكمية</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
+      <button class="tbtn" onclick="openRefModal()">📚 الجدول المرجعي</button>
+      <button class="tbtn" onclick="openTransferModal()">🔄 نقل التقدم</button>
+      <button class="tbtn solid" onclick="openPdfModal()">📄 حفظ PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="dash">
+    <div class="dash-top">
+      <div class="dash-stats">
+        <div class="stat-pill">الإنجاز العام: <span id="statCompleted">0 / 9</span> مكتمل</div>
+        <div class="stat-pill">أعلى درجة للمحاضرة: <span id="statBest">—</span></div>
+        <div class="stat-pill">إجمالي الأسئلة: <span id="statTotalQ">0</span></div>
+        <div class="stat-pill" id="resumeBadge" style="display:none;background:#ecfdf5;color:#065f46;border-color:#a7f3d0">✓ تم استرجاع تقدمك تلقائياً</div>
+      </div>
+      <div style="font-size:.82rem;font-weight:700;color:var(--primary-dark)" id="statPercent">0%</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </section>
+
+  <nav class="tabs-wrap" id="examTabs"></nav>
+
+  <section class="controls">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnModePractice" onclick="setMode('practice')">⚡ وضع التدريب الفوري</button>
+      <button class="mode-btn" id="btnModeExam" onclick="setMode('exam')">📝 وضع الامتحان (Bubble Sheet)</button>
+    </div>
+    <div class="filters">
+      <select class="fsel" id="filterSec" onchange="renderQuestions()">
+        <option value="all">كل الأقسام</option>
+        <option value="MCQ">MCQ</option>
+        <option value="True/False">True / False</option>
+        <option value="Give Reason">Give Reason</option>
+        <option value="Short Notes">Short Notes</option>
+        <option value="Enumerate">Enumerate</option>
+      </select>
+      <select class="fsel" id="filterDiff" onchange="renderQuestions()">
+        <option value="all">كل المستويات</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+      </select>
+      <button class="fbtn" id="btnStarFilter" onclick="toggleSpecialFilter('star')">الأسئلة المميزة ⭐ (<span id="starCount">0</span>)</button>
+      <button class="fbtn" id="btnErrFilter" onclick="toggleSpecialFilter('err')">بنك أخطائي ❌ (<span id="errCount">0</span>)</button>
+      <button class="fbtn reset-btn" onclick="openResetModal()">↺ إعادة المحاولة</button>
+    </div>
+  </section>
+
+  <section class="nav-box" id="navBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <strong style="font-size:.9rem;color:var(--primary-dark)">خريطة الأسئلة (Bubble Sheet Navigator)</strong>
+      <span style="font-size:.78rem;color:var(--muted)">أخضر فاتح: مُجاب | ★: سؤال مميز</span>
+    </div>
+    <div class="nav-grid" id="navGrid"></div>
+  </section>
+
+  <section class="q-list" id="qList"></section>
+
+  <div class="submit-bar" id="submitBar">
+    <button class="submit-btn" onclick="submitExam()">✅ تصحيح الامتحان وعرض التحليل</button>
+  </div>
+
+  <section class="result-panel" id="resultPanel"></section>
+</main>
+
+<!-- Reference Table Modal -->
+<div class="modal-bg" id="refModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 الجدول المرجعي الشامل — Pharmacology II</h3>
+      <button class="close-x" onclick="closeModal('refModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="refExamNotice" style="display:none;background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:8px 12px;border-radius:9px;font-size:.82rem;font-weight:700;margin-bottom:10px">⚠️ تنبيه: أنت حالياً في وضع الامتحان، الجدول متاح للمراجعة عند الحاجة.</div>
+      <input type="text" class="ref-search" id="refSearch" placeholder="ابحث باسم الدواء، المجموعة، الميكانيزم، أو الاستخدام..." oninput="renderRefTable()">
+      <div style="overflow-x:auto">
+        <table class="ref-table">
+          <thead><tr><th>Drug Class</th><th>Key Members</th><th>Mechanism of Action</th><th>Main Uses</th><th>Adverse Effects &amp; CI</th></tr></thead>
+          <tbody id="refBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Export Modal -->
+<div class="modal-bg" id="pdfModal">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📄 تصدير الامتحان كملف A4 PDF</h3>
+      <button class="close-x" onclick="closeModal('pdfModal')">×</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
+      <p style="font-size:.86rem;color:var(--muted)">اختر النسخة المطلوبة (تصدير مباشر بدون إنترنت بجودة A4):</p>
+      <button class="btn-sm btn-primary" style="padding:12px" onclick="exportPDF('current', false)">📝 نسخة الأسئلة فقط للحل (المحاضرة الحالية)</button>
+      <button class="btn-sm btn-primary" style="padding:12px;background:#15803d" onclick="exportPDF('current', true)">✅ نسخة الإجابات والشرح (المحاضرة الحالية)</button>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:4px 0">
+      <button class="btn-sm" style="padding:11px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b" onclick="exportPDF('starred', true)">⭐ تصدير كل الأسئلة المميزة (سؤال + إجابة + شرح)</button>
+      <button class="btn-sm" style="padding:11px;background:#fee2e2;color:#991b1b;border:1px solid #ef4444" onclick="exportPDF('mistakes', true)">❌ تصدير بنك أخطائي بالكامل (سؤال + إجابة + شرح)</button>
+      <div id="pdfStatus" style="font-size:.82rem;color:var(--primary-dark);font-weight:700;text-align:center;min-height:20px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Modal -->
+<div class="modal-bg" id="transferModal">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🔄 نقل التقدم بين الموبايل واللاب</h3>
+      <button class="close-x" onclick="closeModal('transferModal')">×</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
+      <p style="font-size:.84rem;color:var(--muted)">انسخ كود الحفظ من جهازك الحالي والصقه في الجهاز الآخر لاستعادة كل إجاباتك ودرجاتك وأخطائك والأسئلة المميزة:</p>
+      <textarea id="transferCode" style="width:100%;height:100px;padding:10px;border:1.5px solid #cbd5e1;border-radius:10px;direction:ltr;font-size:.78rem"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-sm btn-primary" onclick="copyTransferCode()">📋 نسخ كود الحفظ</button>
+        <button class="btn-sm btn-ok" onclick="importTransferCode()">📥 استعادة من الكود</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reset Modal -->
+<div class="modal-bg" id="resetModal">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>↺ إعادة المحاولة</h3>
+      <button class="close-x" onclick="closeModal('resetModal')">×</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
+      <p style="font-size:.88rem">هل تريد مسح إجابات المحاضرة الحالية للبدء من جديد مع <strong>الاحتفاظ بأعلى درجة</strong> مسجلة؟</p>
+      <button class="btn-sm btn-primary" style="padding:11px" onclick="resetCurrentAttempt()">نعم، إعادة المحاولة (مع حفظ أعلى درجة)</button>
+      <button class="btn-sm btn-no" style="padding:10px" onclick="wipeAllData()">مسح جميع البيانات والدرجات نهائياً</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- External Data Files (same folder on GitHub Pages) -->
+<script src="pharma_p1.js"></script>
+<script src="pharma_p2.js"></script>
+
+<script>
+const STORAGE_KEY = 'pharma_platform_v2_pharmacology2_full';
+const EXAMS = [].concat(window.PHARMA_P1 || [], window.PHARMA_P2 || []);
+const REF_DATA = [].concat(window.PHARMA_REF_P1 || [], window.PHARMA_REF_P2 || []);
+
+let state = {
+  activeExam: 0,
+  mode: 'practice',
+  answers: {},      // qId -> index (0-3 or 0-1)
+  written: {},      // qId -> text
+  writtenEval: {},  // qId -> 'correct' | 'wrong'
+  submitted: {},    // examIdx -> bool
+  bestScores: {},   // examIdx -> percentage
+  completed: {},    // examIdx -> bool
+  starred: {},      // qId -> true
+  mistakes: {}      // qId -> true
+};
+let specialFilter = null; // 'star' | 'err' | null
+
+function safeLoad(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      document.getElementById('resumeBadge').style.display = 'inline-block';
+    }
+  }catch(e){}
+}
+function safeSave(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+function goHome(){
+  if(document.referrer && document.referrer.includes(location.host)) history.back();
+  else location.href = 'index.html';
+}
+function openModal(id){ document.getElementById(id).classList.add('show'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+function getAllQuestions(){
+  const all = [];
+  EXAMS.forEach((ex, idx)=> ex.questions.forEach(q => all.push(Object.assign({_examIdx:idx, _examTitle:ex.title}, q))));
+  return all;
+}
+
+function updateDashboard(){
+  const totalEx = EXAMS.length;
+  const compCount = Object.values(state.completed).filter(Boolean).length;
+  const pct = totalEx ? Math.round((compCount/totalEx)*100) : 0;
+  document.getElementById('statCompleted').textContent = compCount + ' / ' + totalEx;
+  document.getElementById('statPercent').textContent = pct + '%';
+  document.getElementById('progFill').style.width = pct + '%';
+  const best = state.bestScores[state.activeExam];
+  document.getElementById('statBest').textContent = (best !== undefined) ? best + '%' : '—';
+  document.getElementById('statTotalQ').textContent = getAllQuestions().length;
+  document.getElementById('starCount').textContent = Object.keys(state.starred).length;
+  document.getElementById('errCount').textContent = Object.keys(state.mistakes).length;
+}
+
+function renderTabs(){
+  const wrap = document.getElementById('examTabs');
+  wrap.innerHTML = '';
+  EXAMS.forEach((ex, i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (i === state.activeExam && !specialFilter ? ' active' : '');
+    const done = state.completed[i] ? ' ✅' : '';
+    const best = state.bestScores[i] !== undefined ? `أعلى: ${state.bestScores[i]}%` : `${ex.questions.length} سؤال`;
+    btn.innerHTML = `<span>${ex.shortTitle}${done}</span><span class="tab-sub">${ex.doc}</span><span class="tab-badge">${best}</span>`;
+    btn.onclick = ()=>{
+      specialFilter = null;
+      state.activeExam = i;
+      updateFilterButtons();
+      safeSave();
+      renderAll();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function setMode(m){
+  if(state.mode === m) return;
+  state.mode = m;
+  safeSave();
+  document.getElementById('btnModePractice').classList.toggle('active', m==='practice');
+  document.getElementById('btnModeExam').classList.toggle('active', m==='exam');
+  showToast(m === 'practice' ? '⚡ تم التبديل إلى وضع التدريب الفوري' : '📝 تم التبديل إلى وضع الامتحان (Bubble Sheet)');
+  renderAll();
+}
+
+function toggleSpecialFilter(type){
+  specialFilter = (specialFilter === type) ? null : type;
+  updateFilterButtons();
+  renderAll();
+}
+function updateFilterButtons(){
+  document.getElementById('btnStarFilter').classList.toggle('active-star', specialFilter === 'star');
+  document.getElementById('btnErrFilter').classList.toggle('active-err', specialFilter === 'err');
+}
+
+function getFilteredQuestions(){
+  let list = [];
+  if(specialFilter === 'star'){
+    list = getAllQuestions().filter(q => state.starred[q.id]);
+  } else if(specialFilter === 'err'){
+    list = getAllQuestions().filter(q => state.mistakes[q.id]);
+  } else if(EXAMS[state.activeExam]){
+    list = EXAMS[state.activeExam].questions;
+  }
+  const sec = document.getElementById('filterSec').value;
+  const diff = document.getElementById('filterDiff').value;
+  return list.filter(q => (sec==='all' || q.section===sec) && (diff==='all' || q.difficulty===diff));
+}
+
+function renderNavigator(qs){
+  const box = document.getElementById('navBox');
+  const grid = document.getElementById('navGrid');
+  if(state.mode !== 'exam' || specialFilter){ box.classList.remove('show'); return; }
+  box.classList.add('show');
+  grid.innerHTML = '';
+  const isSub = !!state.submitted[state.activeExam];
+  qs.forEach((q, idx)=>{
+    const d = document.createElement('button');
+    d.className = 'nav-dot';
+    d.textContent = idx + 1;
+    if(state.starred[q.id]) d.classList.add('starred');
+    const isObj = q.type === 'mcq' || q.type === 'tf';
+    if(isObj){
+      if(state.answers[q.id] !== undefined){
+        if(isSub) d.classList.add(state.answers[q.id] === q.ans ? 'correct' : 'wrong');
+        else d.classList.add('answered');
+      }
+    } else {
+      if(state.writtenEval[q.id] === 'correct') d.classList.add('correct');
+      else if(state.writtenEval[q.id] === 'wrong') d.classList.add('wrong');
+      else if((state.written[q.id]||'').trim()) d.classList.add('answered');
+    }
+    d.onclick = ()=> document.getElementById('qcard-'+q.id)?.scrollIntoView({behavior:'smooth', block:'center'});
+    grid.appendChild(d);
+  });
+}
+
+function renderQuestions(){
+  const listEl = document.getElementById('qList');
+  const qs = getFilteredQuestions();
+  renderNavigator(qs);
+  document.getElementById('submitBar').style.display = (!specialFilter && qs.length) ? 'flex' : 'none';
+
+  if(!EXAMS.length){
+    listEl.innerHTML = '<div class="empty-state">⚠️ تأكد من وجود ملفي <code>pharma_p1.js</code> و <code>pharma_p2.js</code> في نفس الفولدر مع هذا الملف.</div>';
+    return;
+  }
+  if(!qs.length){
+    listEl.innerHTML = '<div class="empty-state">لا توجد أسئلة مطابقة للفلتر الحالي.</div>';
+    return;
+  }
+
+  const isPractice = state.mode === 'practice' || !!specialFilter;
+  const isSub = !!state.submitted[state.activeExam];
+  const letters = ['A','B','C','D'];
+
+  listEl.innerHTML = qs.map((q, idx)=>{
+    const diffCls = q.difficulty==='Easy'?'tag-easy':(q.difficulty==='Hard'?'tag-hard':'tag-med');
+    const starred = state.starred[q.id] ? 'starred' : '';
+    const starChar = state.starred[q.id] ? '⭐' : '☆';
+    let bodyHtml = '';
+
+    if(q.type === 'mcq' || q.type === 'tf'){
+      const opts = q.type === 'tf' ? ['True', 'False'] : q.options;
+      const lbls = q.type === 'tf' ? ['T', 'F'] : letters;
+      const chosen = state.answers[q.id];
+      const reveal = (isPractice && chosen !== undefined) || (!isPractice && isSub);
+      bodyHtml = `<div class="opts">` + opts.map((op, oi)=>{
+        let cls = 'opt';
+        if(chosen === oi) cls += ' selected';
+        if(reveal){
+          if(oi === q.ans) cls += ' correct';
+          else if(chosen === oi && oi !== q.ans) cls += ' wrong';
+        }
+        return `<div class="${cls}" onclick="selectOpt('${q.id}', ${oi})">
+          <div class="bubble">${lbls[oi]}</div>
+          <div class="opt-txt">${op}</div>
+        </div>`;
+      }).join('') + `</div>
+      <div class="exp-box ${reveal?'show':''}">
+        <div class="exp-ans">Correct Answer: ${lbls[q.ans]} — ${opts[q.ans]}</div>
+        <div><strong>Explanation:</strong> ${q.exp}</div>
+      </div>`;
+    } else {
+      const val = (state.written[q.id] || '').replace(/</g,'&lt;');
+      const ev = state.writtenEval[q.id];
+      const showAns = ev !== undefined || isSub;
+      bodyHtml = `<div class="written-box">
+        <textarea class="written-area" placeholder="Write your answer here..." oninput="saveWritten('${q.id}', this.value)">${val}</textarea>
+        <div class="w-actions">
+          <button class="btn-sm btn-primary" onclick="toggleExp('${q.id}')">👁️ إظهار الإجابة النموذجية</button>
+          <button class="btn-sm btn-ok ${ev==='correct'?'active':''}" onclick="evalWritten('${q.id}','correct')">✓ إجابتي صحيحة</button>
+          <button class="btn-sm btn-no ${ev==='wrong'?'active':''}" onclick="evalWritten('${q.id}','wrong')">✗ أحتاج مراجعتها</button>
+        </div>
+        <div class="exp-box ${showAns?'show':''}" id="exp-${q.id}">
+          <div class="exp-ans">Model Answer:</div>
+          <div>${q.modelAnswer}</div>
+        </div>
+      </div>`;
+    }
+
+    return `<article class="q-card" id="qcard-${q.id}">
+      <div class="q-head">
+        <div class="q-tags">
+          <span class="tag tag-sec">${q.section}</span>
+          <span class="tag ${diffCls}">${q.difficulty}</span>
+          <span class="tag tag-reas">${q.reasoning}</span>
+        </div>
+        <button class="star-btn ${starred}" title="إضافة للأسئلة المميزة" onclick="toggleStar('${q.id}')">${starChar}</button>
+      </div>
+      <div class="q-stem"><span class="q-num">Q${idx+1}.</span>${q.q}</div>
+      ${bodyHtml}
+    </article>`;
+  }).join('');
+}
+
+function selectOpt(qId, optIdx){
+  const q = getAllQuestions().find(x => x.id === qId);
+  if(!q) return;
+  state.answers[qId] = optIdx;
+  if(state.mode === 'practice' || specialFilter){
+    if(optIdx === q.ans) delete state.mistakes[qId];
+    else state.mistakes[qId] = true;
+  }
+  safeSave();
+  updateDashboard();
+  renderQuestions();
+}
+
+function saveWritten(qId, val){
+  state.written[qId] = val;
+  safeSave();
+}
+function toggleExp(qId){
+  document.getElementById('exp-'+qId)?.classList.toggle('show');
+}
+function evalWritten(qId, status){
+  state.writtenEval[qId] = status;
+  if(status === 'correct') delete state.mistakes[qId];
+  else state.mistakes[qId] = true;
+  safeSave();
+  updateDashboard();
+  renderQuestions();
+}
+function toggleStar(qId){
+  if(state.starred[qId]) delete state.starred[qId];
+  else state.starred[qId] = true;
+  safeSave();
+  updateDashboard();
+  renderQuestions();
+}
+
+function submitExam(){
+  const ex = EXAMS[state.activeExam];
+  if(!ex) return;
+  state.submitted[state.activeExam] = true;
+  let correct = 0, total = ex.questions.length;
+  const byDiff = {Easy:[0,0], Medium:[0,0], Hard:[0,0]};
+  const bySec = {};
+
+  ex.questions.forEach(q=>{
+    if(!bySec[q.section]) bySec[q.section] = [0,0];
+    bySec[q.section][1]++;
+    if(byDiff[q.difficulty]) byDiff[q.difficulty][1]++;
+    let ok = false;
+    if(q.type==='mcq' || q.type==='tf'){
+      ok = state.answers[q.id] === q.ans;
+    } else {
+      ok = state.writtenEval[q.id] === 'correct';
+    }
+    if(ok){
+      correct++;
+      bySec[q.section][0]++;
+      if(byDiff[q.difficulty]) byDiff[q.difficulty][0]++;
+      delete state.mistakes[q.id];
+    } else {
+      state.mistakes[q.id] = true;
+    }
+  });
+
+  const pct = total ? Math.round((correct/total)*100) : 0;
+  state.completed[state.activeExam] = true;
+  if(state.bestScores[state.activeExam] === undefined || pct > state.bestScores[state.activeExam]){
+    state.bestScores[state.activeExam] = pct;
+  }
+  safeSave();
+  renderAll();
+
+  const panel = document.getElementById('resultPanel');
+  panel.classList.add('show');
+  panel.innerHTML = `
+    <h3 style="color:var(--primary-dark);margin-bottom:8px">📊 تحليل الأداء — ${ex.title}</h3>
+    <div style="font-size:1.35rem;font-weight:900;color:${pct>=70?'var(--success)':'var(--warn)'}">
+      النتيجة: ${correct} / ${total} (${pct}%) • أعلى درجة محفوظة: ${state.bestScores[state.activeExam]}%
+    </div>
+    <div class="res-grid">
+      <div class="res-card">
+        <h4>حسب مستوى الصعوبة</h4>
+        ${Object.entries(byDiff).map(([k,v])=> v[1]?`<div class="res-row"><span>${k}</span><span>${v[0]}/${v[1]} (${Math.round(v[0]/v[1]*100)}%)</span></div>`:'').join('')}
+      </div>
+      <div class="res-card">
+        <h4>حسب نوع السؤال</h4>
+        ${Object.entries(bySec).map(([k,v])=>`<div class="res-row"><span>${k}</span><span>${v[0]}/${v[1]} (${Math.round(v[0]/v[1]*100)}%)</span></div>`).join('')}
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-sm btn-no" onclick="specialFilter='err';updateFilterButtons();renderAll()">❌ مراجعة الأخطاء فقط</button>
+      <button class="btn-sm btn-primary" onclick="openPdfModal()">📄 حفظ النتيجة PDF</button>
+    </div>`;
+  panel.scrollIntoView({behavior:'smooth'});
+}
+
+function openRefModal(){
+  document.getElementById('refExamNotice').style.display = (state.mode==='exam') ? 'block' : 'none';
+  renderRefTable();
+  openModal('refModal');
+}
+function renderRefTable(){
+  const q = (document.getElementById('refSearch').value || '').toLowerCase();
+  const rows = REF_DATA.filter(r => Object.values(r).some(v => String(v).toLowerCase().includes(q)));
+  document.getElementById('refBody').innerHTML = rows.map(r => `<tr>
+    <td><strong>${r.cls}</strong></td><td>${r.members}</td><td>${r.moa}</td><td>${r.uses}</td><td>${r.ae}</td>
+  </tr>`).join('');
+}
+
+function openTransferModal(){
+  try{
+    const json = JSON.stringify(state);
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    document.getElementById('transferCode').value = b64;
+  }catch(e){}
+  openModal('transferModal');
+}
+function copyTransferCode(){
+  const el = document.getElementById('transferCode');
+  el.select();
+  navigator.clipboard?.writeText(el.value);
+  showToast('📋 تم نسخ كود الحفظ بنجاح');
+}
+function importTransferCode(){
+  try{
+    const b64 = document.getElementById('transferCode').value.trim();
+    const json = decodeURIComponent(escape(atob(b64)));
+    const parsed = JSON.parse(json);
+    state = Object.assign(state, parsed);
+    safeSave();
+    closeModal('transferModal');
+    renderAll();
+    showToast('✅ تم استعادة تقدمك بنجاح');
+  }catch(e){
+    showToast('⚠️ كود غير صالح، تأكد من نسخه بالكامل');
+  }
+}
+
+function openResetModal(){ openModal('resetModal'); }
+function resetCurrentAttempt(){
+  const ex = EXAMS[state.activeExam];
+  if(ex){
+    ex.questions.forEach(q=>{
+      delete state.answers[q.id];
+      delete state.written[q.id];
+      delete state.writtenEval[q.id];
+    });
+    delete state.submitted[state.activeExam];
+  }
+  safeSave();
+  closeModal('resetModal');
+  document.getElementById('resultPanel').classList.remove('show');
+  renderAll();
+  showToast('↺ تم تصفير المحاولة مع الاحتفاظ بأعلى درجة');
+}
+function wipeAllData(){
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  location.reload();
+}
+
+/* ===== Pure-JS A4 Canvas PDF Exporter ===== */
+function openPdfModal(){ document.getElementById('pdfStatus').textContent=''; openModal('pdfModal'); }
+
+function wrapText(ctx, text, maxW){
+  const words = String(text||'').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for(const w of words){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function buildPdfFromJpegs(jpegs){
+  const objs = [];
+  const addObj = (str) => { objs.push(str); return objs.length; };
+  const pagesKids = [];
+  const pageObjIds = [];
+  // Reserve 1: Catalog, 2: Pages
+  objs.push(''); objs.push('');
+  jpegs.forEach((dataUrl, i)=>{
+    const bin = atob(dataUrl.split(',')[1]);
+    const imgId = addObj(`<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`);
+    const contentStr = `q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
+    const contId = addObj(`<< /Length ${contentStr.length} >>\nstream\n${contentStr}\nendstream`);
+    const pageId = addObj(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${imgId} 0 R >> >> /Contents ${contId} 0 R >>`);
+    pageObjIds.push(pageId);
+    pagesKids.push(`${pageId} 0 R`);
+  });
+  objs[0] = `<< /Type /Catalog /Pages 2 0 R >>`;
+  objs[1] = `<< /Type /Pages /Kids [${pagesKids.join(' ')}] /Count ${pageObjIds.length} >>`;
+
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  objs.forEach((o, idx)=>{
+    offsets.push(pdf.length);
+    pdf += `${idx+1} 0 obj\n${o}\nendobj\n`;
+  });
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=objs.length;i++) pdf += String(offsets[i]).padStart(10,'0') + ' 00000 n \n';
+  pdf += `trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+  const arr = new Uint8Array(pdf.length);
+  for(let i=0;i<pdf.length;i++) arr[i] = pdf.charCodeAt(i) & 0xff;
+  return new Blob([arr], {type:'application/pdf'});
+}
+
+function exportPDF(scope, withAnswers){
+  const status = document.getElementById('pdfStatus');
+  let title = '', sub = '', qs = [];
+  if(scope === 'current'){
+    const ex = EXAMS[state.activeExam];
+    if(!ex) return;
+    title = 'Pharmacology II — ' + ex.shortTitle;
+    sub = ex.title;
+    qs = ex.questions;
+  } else if(scope === 'starred'){
+    title = 'Pharmacology II — Featured Questions';
+    sub = 'All Starred Questions';
+    qs = getAllQuestions().filter(q => state.starred[q.id]);
+  } else {
+    title = 'Pharmacology II — Mistake Bank';
+    sub = 'All Missed Questions';
+    qs = getAllQuestions().filter(q => state.mistakes[q.id]);
+  }
+  if(!qs.length){ status.textContent = 'لا توجد أسئلة لتصديرها في هذا القسم.'; return; }
+  status.textContent = '⏳ جاري تجهيز صفحات الـ A4 PDF...';
+
+  setTimeout(()=>{
+    const W = 1240, H = 1754, M = 60, CW = W - M*2;
+    const pages = [];
+    let canvas, ctx, y = 0;
+
+    const newPage = ()=>{
+      canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,W,H);
+      // Header bar
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,W,108);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 28px Arial';
+      ctx.textAlign = 'left'; ctx.fillText(title, M, 48);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '18px Arial';
+      ctx.fillText(sub, M, 80);
+      ctx.fillStyle = '#34d399'; ctx.font = 'bold 20px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText(withAnswers ? 'With Answers & Explanations' : 'Questions Only Sheet', W - M, 62);
+      ctx.textAlign = 'left';
+      y = 136;
+      pages.push(canvas);
+    };
+
+    const ensureSpace = (h)=>{ if(y + h > H - 90) newPage(); };
+    newPage();
+
+    let lastSec = '';
+    const letters = ['A','B','C','D'];
+    qs.forEach((q, idx)=>{
+      if(q.section !== lastSec){
+        lastSec = q.section;
+        ensureSpace(70);
+        ctx.fillStyle = '#e5f4f1'; ctx.fillRect(M, y, CW, 44);
+        ctx.fillStyle = '#0f766e'; ctx.fillRect(M, y, 6, 44);
+        ctx.fillStyle = '#064e3b'; ctx.font = 'bold 21px Arial';
+        ctx.fillText(q.section, M + 18, y + 29);
+        y += 60;
+      }
+
+      ctx.font = 'bold 20px Arial';
+      const stemLines = wrapText(ctx, `Q${idx+1}. ${q.q}`, CW);
+      let estH = 26 + stemLines.length*27 + (q.type==='mcq'?140:(q.type==='tf'?75:130)) + (withAnswers?95:0);
+      ensureSpace(estH);
+
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 15px Arial';
+      ctx.fillText(`[${q.difficulty}] [${q.reasoning}]`, M, y);
+      y += 24;
+
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 20px Arial';
+      stemLines.forEach(l => { ctx.fillText(l, M, y); y += 27; });
+      y += 6;
+
+      if(q.type === 'mcq' || q.type === 'tf'){
+        const opts = q.type==='tf' ? ['True','False'] : q.options;
+        const lbls = q.type==='tf' ? ['T','F'] : letters;
+        opts.forEach((op, oi)=>{
+          const isCorr = withAnswers && oi === q.ans;
+          ctx.beginPath();
+          ctx.arc(M + 14, y - 6, 11, 0, Math.PI*2);
+          if(isCorr){ ctx.fillStyle = '#15803d'; ctx.fill(); }
+          else { ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.stroke(); }
+          ctx.fillStyle = isCorr ? '#ffffff' : '#334155';
+          ctx.font = 'bold 14px Arial'; ctx.textAlign = 'center';
+          ctx.fillText(lbls[oi], M + 14, y - 1);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = isCorr ? '#15803d' : '#1e293b';
+          ctx.font = (isCorr ? 'bold ' : '') + '18px Arial';
+          const oLines = wrapText(ctx, op, CW - 40);
+          oLines.forEach((ol, li)=>{ ctx.fillText(ol, M + 36, y + li*24); });
+          y += Math.max(30, oLines.length*24 + 6);
+        });
+      } else if(!withAnswers){
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+        for(let r=0;r<4;r++){
+          ctx.beginPath(); ctx.moveTo(M, y+18); ctx.lineTo(W-M, y+18); ctx.stroke();
+          y += 32;
+        }
+      }
+
+      if(withAnswers){
+        const ansText = (q.type==='mcq'||q.type==='tf') ? ('Explanation: ' + q.exp) : ('Model Answer: ' + q.modelAnswer);
+        ctx.font = '17px Arial';
+        const eLines = wrapText(ctx, ansText, CW - 30);
+        const boxH = eLines.length*23 + 22;
+        ensureSpace(boxH + 14);
+        ctx.fillStyle = '#eff6ff'; ctx.fillRect(M, y, CW, boxH);
+        ctx.fillStyle = '#1d4ed8'; ctx.fillRect(M, y, 5, boxH);
+        ctx.fillStyle = '#1e293b';
+        eLines.forEach((el, li)=> ctx.fillText(el, M + 16, y + 24 + li*23));
+        y += boxH + 14;
+      } else {
+        y += 12;
+      }
+    });
+
+    // Footers
+    pages.forEach((cv, i)=>{
+      const c = cv.getContext('2d');
+      c.fillStyle = '#64748b'; c.font = '16px Arial'; c.textAlign = 'center';
+      c.fillText(`Page ${i+1} / ${pages.length}  •  Pharmacy Platform Ultimate`, W/2, H - 32);
+    });
+
+    const jpegs = pages.map(cv => cv.toDataURL('image/jpeg', 0.90));
+    const blob = buildPdfFromJpegs(jpegs);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Pharmacology2_${scope}_${withAnswers?'Answers':'Questions'}.pdf`;
+    a.click();
+    status.textContent = `✅ تم تحميل ملف PDF (${pages.length} صفحة) بنجاح!`;
+  }, 60);
+}
+
+function renderAll(){
+  updateDashboard();
+  renderTabs();
+  renderQuestions();
+}
+
+safeLoad();
+document.getElementById('btnModePractice').classList.toggle('active', state.mode==='practice');
+document.getElementById('btnModeExam').classList.toggle('active', state.mode==='exam');
+renderAll();
+</script>
+</body>
+</html>

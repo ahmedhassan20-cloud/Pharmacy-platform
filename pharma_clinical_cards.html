@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharmacology II — Clinical Case Simulator & Smart Flashcards</title>
+<style>
+:root{
+  --bg:#f0fdf4; --surface:#ffffff; --border:#d1fae5; --border-2:#e2e8f0;
+  --text:#0f172a; --muted:#475569; --primary:#0f766e; --primary-dark:#064e3b; --primary-light:#10b981;
+  --success:#15803d; --danger:#dc2626; --warn:#d97706; --info:#1d4ed8;
+  --shadow:0 4px 18px rgba(6,78,59,.09); --radius:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.18s}
+
+.topbar{background:linear-gradient(135deg,#064e3b 0%,#0f766e 55%,#10b981 100%);color:#fff;padding:15px 20px;box-shadow:0 6px 24px rgba(6,78,59,.22);position:sticky;top:0;z-index:100}
+.topbar-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.28)}
+.brand h1{font-size:1.15rem;font-weight:800}
+.brand p{font-size:.78rem;opacity:.9}
+.tbtn{background:rgba(255,255,255,.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:.84rem;font-weight:700;border:1px solid rgba(255,255,255,.25)}
+.tbtn:hover{background:rgba(255,255,255,.3)}
+
+.container{max-width:1100px;margin:18px auto 50px;padding:0 16px}
+
+/* Mode Switcher */
+.main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mtab{background:var(--surface);border:2px solid var(--border-2);border-radius:14px;padding:14px 16px;font-size:.98rem;font-weight:800;color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px}
+.mtab.active{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;border-color:#064e3b}
+
+/* Stats Bar */
+.stats-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#f8fafc;border:1px solid var(--border-2);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+.pill span{color:var(--primary)}
+.fbtn{padding:7px 12px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.82rem;font-weight:700;color:var(--text)}
+.fbtn.active-err{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.fbtn.active-ok{background:#dcfce7;border-color:#10b981;color:#065f46}
+
+/* Clinical Cases */
+.case-card{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.case-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.c-badge{background:#e0f2fe;color:#0369a1;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;direction:ltr}
+.vignette{direction:ltr;text-align:left;background:#f8fafc;border-left:4px solid var(--primary);padding:13px 15px;border-radius:10px;font-size:.96rem;color:#1e293b;margin-bottom:12px}
+.c-q{direction:ltr;text-align:left;font-size:1.02rem;font-weight:800;margin-bottom:12px;color:var(--text)}
+.opts{display:flex;flex-direction:column;gap:8px;direction:ltr;text-align:left}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1.5px solid var(--border-2);border-radius:11px;background:#fff;cursor:pointer}
+.opt:hover{border-color:var(--primary-light);background:#f0fdf4}
+.opt.correct{border-color:var(--success);background:#dcfce7}
+.opt.wrong{border-color:var(--danger);background:#fee2e2}
+.bub{width:28px;height:28px;border-radius:50%;border:2px solid #94a3b8;display:grid;place-items:center;font-weight:800;font-size:.82rem;flex-shrink:0}
+.opt.correct .bub{background:var(--success);border-color:var(--success);color:#fff}
+.opt.wrong .bub{background:var(--danger);border-color:var(--danger);color:#fff}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eff6ff;border-left:4px solid var(--info);direction:ltr;text-align:left;font-size:.9rem;display:none}
+.exp.show{display:block}
+
+/* Flashcards */
+.fc-wrap{max-width:680px;margin:0 auto}
+.fc-stage{perspective:1200px;margin:14px 0}
+.fc-card{position:relative;width:100%;min-height:270px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:26px 24px;box-shadow:0 12px 30px rgba(6,78,59,.12);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(180deg,#ecfdf5 0%,#ffffff 100%);border-color:var(--primary-light)}
+.fc-tag{position:absolute;top:14px;left:16px;font-size:.75rem;font-weight:800;background:#e0f2fe;color:#0369a1;padding:3px 10px;border-radius:999px;direction:ltr}
+.fc-hint{position:absolute;bottom:12px;font-size:.76rem;color:var(--muted);font-weight:700}
+.fc-text{direction:ltr;font-size:1.15rem;font-weight:800;color:var(--text);line-height:1.55}
+.fc-back .fc-text{color:var(--primary-dark);font-size:1.05rem}
+.fc-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fc-btn{padding:10px 18px;border-radius:11px;font-size:.88rem;font-weight:800}
+.btn-nav{background:#fff;border:1.5px solid var(--border-2);color:var(--text)}
+.btn-know{background:#15803d;color:#fff}
+.btn-rev{background:#d97706;color:#fff}
+.prog-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#0f766e,#10b981);transition:width .3s}
+
+.empty{text-align:center;padding:36px;background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;color:var(--muted);font-weight:700}
+@media(max-width:600px){.main-tabs{grid-template-columns:1fr} .fc-text{font-size:1.02rem}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">🩺</div>
+      <div>
+        <h1>Pharmacology II — Clinical Cases &amp; Smart Flashcards</h1>
+        <p>محاكي الحالات الإكلينيكية (24 حالة) + بنك الفلاش كاردز الذكي (40 كارت) • حفظ تلقائي</p>
+      </div>
+    </div>
+    <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="main-tabs">
+    <button class="mtab active" id="tabCases" onclick="switchView('cases')">🩺 محاكي الحالات الإكلينيكية (24 حالة)</button>
+    <button class="mtab" id="tabCards" onclick="switchView('cards')">🃏 بنك الفلاش كاردز الذكي (40 كارت)</button>
+  </div>
+
+  <!-- Clinical Cases View -->
+  <section id="viewCases">
+    <div class="stats-bar">
+      <div class="pills">
+        <div class="pill">تم حلها: <span id="cSolved">0 / 24</span></div>
+        <div class="pill">الإجابات الصحيحة: <span id="cCorrect">0</span></div>
+        <div class="pill">أخطاء الحالات: <span id="cWrong">0</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="fbtn" id="btnCaseErr" onclick="toggleCaseErr()">❌ عرض الأخطاء فقط</button>
+        <button class="fbtn" style="color:var(--danger)" onclick="resetCases()">↺ إعادة المحاولة</button>
+      </div>
+    </div>
+    <div id="casesList"></div>
+  </section>
+
+  <!-- Flashcards View -->
+  <section id="viewCards" style="display:none">
+    <div class="stats-bar">
+      <div class="pills">
+        <div class="pill">الكارت: <span id="fcPos">1 / 40</span></div>
+        <div class="pill">حفظته ✓: <span id="fcKnown">0</span></div>
+        <div class="pill">محتاج مراجعة ↻: <span id="fcRev">0</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="fbtn" id="btnFcRevOnly" onclick="toggleFcRevOnly()">↻ كروت المراجعة فقط</button>
+        <button class="fbtn" onclick="shuffleCards()">🔀 خلط الكروت</button>
+        <button class="fbtn" style="color:var(--danger)" onclick="resetCards()">↺ تصفير</button>
+      </div>
+    </div>
+    <div class="fc-wrap">
+      <div class="prog-track"><div class="prog-fill" id="fcProg" style="width:0%"></div></div>
+      <div id="fcStageWrap"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const STORAGE_KEY = 'pharma2_clinical_cards_v1';
+const CASES = [{"id": "C1", "lec": "L1 • HTN & CKD", "vignette": "A 62-year-old postmenopausal woman with essential hypertension (155/95 mmHg), osteoporosis, and a history of recurrent renal calcium oxalate stones needs a first-line antihypertensive.", "q": "Which drug is the MOST appropriate choice for this patient?", "opts": ["Furosemide", "Hydrochlorothiazide", "Spironolactone", "Acetazolamide"], "ans": 1, "exp": "Thiazides stimulate PTH-mediated Ca2+ reabsorption in the distal tubule, reducing hypercalciuria (preventing Ca2+ stones) and preserving bone density in osteoporosis."}, {"id": "C2", "lec": "L1 • RAAS & Renal", "vignette": "A 59-year-old hypertensive male with chronic kidney disease has a serum creatinine (SCr) of 3.8 mg/dL. He is currently taking an ACE inhibitor, and his renal function is rapidly deteriorating.", "q": "What is the most appropriate pharmacological action?", "opts": ["Switch to an ARB (Losartan)", "Add an NSAID for inflammation", "Stop the ACE inhibitor and switch to a Calcium Channel Blocker (CCB)", "Add Spironolactone"], "ans": 2, "exp": "When SCr > 3 mg/dL, blocking RAAS (ACEIs or ARBs) is contraindicated because efferent vasodilation sharply drops GFR and aggravates acute renal failure. CCBs are the DOC when SCr > 3 mg/dL."}, {"id": "C3", "lec": "L1 • Diuretics", "vignette": "A patient with severe renal failure (anuria) and elevated intracranial pressure is brought to the ER. A junior resident suggests IV Mannitol.", "q": "Why is IV Mannitol strictly CONTRAINDICATED in this patient?", "opts": ["It causes severe hypokalemia", "It is not filtered, stays in the blood, increases preload, and precipitates Heart Failure", "It causes metabolic alkalosis", "It causes severe hypoglycemia"], "ans": 1, "exp": "In renal failure, mannitol cannot be filtered by the glomerulus; it remains in the vascular compartment drawing fluid in, raising preload and causing heart failure."}, {"id": "C4", "lec": "L2 • Pregnancy HTN", "vignette": "A 29-year-old pregnant woman in her second trimester presents with sustained hypertension (150/95 mmHg).", "q": "Which drug is the FIRST-LINE drug of choice?", "opts": ["Enalapril", "Losartan", "Alpha-Methyldopa", "Hydralazine"], "ans": 2, "exp": "Order of choice in pregnancy HTN: 1) α-Methyldopa > 2) Nifedipine > 3) Labetalol (β-blocker) > 4) Hydralazine. ACEIs/ARBs are teratogenic."}, {"id": "C5", "lec": "L2 • HTN Emergency", "vignette": "A 65-year-old man arrives at the ER with BP 220/130 mmHg and hypertensive encephalopathy. IV Sodium Nitroprusside infusion is initiated.", "q": "Which precaution AND antidote combination is required for Sodium Nitroprusside?", "opts": ["Protect from light with opaque foil; minimize cyanide toxicity with Sodium Thiosulfate + Hydroxocobalamin (B12)", "Give orally with food; antidote is Atropine", "Combine with Sildenafil; antidote is Naloxone", "Expose to sunlight to activate; antidote is Vitamin B6"], "ans": 0, "exp": "Nitroprusside is photosensitive (must be fresh and covered with opaque foil) and can release cyanide/thiocyanate, minimized by sodium thiosulfate + hydroxocobalamin."}, {"id": "C6", "lec": "L2 • Heart Failure + AF", "vignette": "A 70-year-old man presents with chronic congestive heart failure (LVEF 32%) accompanied by Atrial Fibrillation (AF) with a rapid ventricular rate.", "q": "Which drug is uniquely indicated as STARTING therapy in this specific combination?", "opts": ["Verapamil", "Digoxin", "High-dose Propranolol", "Nifedipine"], "ans": 1, "exp": "Digoxin is the only drug that simultaneously increases ventricular contractility (+ve inotropy) and decreases AV conduction velocity (rate control in AF)."}, {"id": "C7", "lec": "L1 + L2 • Digitalis Toxicity", "vignette": "A CHF patient taking Digoxin and Furosemide develops anorexia, vomiting, yellow vision, serum K+ of 2.8 mEq/L, and ventricular arrhythmia WITH heart block.", "q": "After stopping Digoxin and correcting K+, which antiarrhythmic is specifically indicated for ventricular arrhythmia WITH heart block?", "opts": ["Verapamil", "Propranolol", "Phenytoin", "Quinidine"], "ans": 2, "exp": "Furosemide-induced hypokalemia precipitated digoxin toxicity. Phenytoin is specifically used for digitalis-induced ventricular arrhythmia WITH heart block (Atropine for bradycardia/block; Lidocaine for ventricular arrhythmia; Digibind for severe toxicity)."}, {"id": "C8", "lec": "L2 + L3 • Angina", "vignette": "A 52-year-old man experiences severe chest pain at 3:00 AM while resting in bed. Coronary angiography confirms coronary vasospasm (Prinzmetal/variant angina).", "q": "Which drug is FIRST-LINE for prophylaxis, and which class is CONTRAINDICATED?", "opts": ["First-line: Propranolol; CI: Nitrates", "First-line: Long-acting DHP CCB (e.g., Amlodipine/Nifedipine); CI: Beta-blockers", "First-line: Digoxin; CI: Aspirin", "First-line: Pindolol; CI: CCBs"], "ans": 1, "exp": "Vaso-selective CCBs relax coronary spasm (1st line). Beta-blockers are contraindicated in Prinzmetal angina because blocking coronary β2 (VD) leaves unopposed α1 vasoconstriction."}, {"id": "C9", "lec": "L2 + L3 • Fatal Interaction", "vignette": "A 60-year-old man taking Isosorbide Mononitrate (or Nicorandil) for chronic angina takes Sildenafil for erectile dysfunction and collapses with BP 65/40 mmHg.", "q": "What is the mechanism of this life-threatening interaction?", "opts": ["Synergistic elevation of cGMP causing profound vasodilation and severe hypotension", "Severe coronary vasospasm", "Complete AV heart block", "Methemoglobinemia"], "ans": 0, "exp": "Nitrates and nicorandil increase cGMP synthesis while sildenafil (PDE-5 inhibitor) blocks cGMP breakdown, causing catastrophic hypotension."}, {"id": "C10", "lec": "L3 • Acute MI", "vignette": "A 64-year-old man has crushing retrosternal chest pain lasting 35 minutes unrelieved by 3 sublingual nitroglycerin tablets. ECG shows ST elevation and elevated Troponin I. He develops cardiogenic shock.", "q": "Which IV infusion is indicated specifically for his cardiogenic shock?", "opts": ["IV Lidocaine", "IV Dobutamine", "IV Propranolol", "IV Verapamil"], "ans": 1, "exp": "In Acute MI, IV Dobutamine treats cardiogenic shock, whereas IV Lidocaine treats MI-induced arrhythmias."}, {"id": "C11", "lec": "L4 • Arrhythmia Emergency", "vignette": "A 38-year-old woman presents to the ER with acute supraventricular tachycardia (SVT, HR 190 bpm). The physician administers a rapid IV bolus of the drug of choice, which restores normal rhythm within 15 seconds.", "q": "What drug was given, and what is its antidote if toxicity occurs?", "opts": ["Verapamil; Atropine", "Amiodarone; Digibind", "Adenosine; Theophylline", "Lidocaine; Phenytoin"], "ans": 2, "exp": "IV Adenosine (15 sec duration) is the DOC for abolishing acute SVT; Theophylline is its antidote."}, {"id": "C12", "lec": "L4 • Antiarrhythmic Toxicity", "vignette": "A 68-year-old man on long-term antiarrhythmic therapy develops progressive dyspnea (interstitial pulmonary fibrosis), corneal deposits, hypothyroidism, and bluish skin discoloration.", "q": "Which drug is responsible for this toxicity profile?", "opts": ["Quinidine", "Procainamide", "Sotalol", "Amiodarone"], "ans": 3, "exp": "Amiodarone (Class III, iodine-containing, t½ 25-60 days) causes pulmonary fibrosis, thyroid dysfunction, corneal opacities, and blue skin discoloration."}, {"id": "C13", "lec": "L4 • Hyperlipidemia", "vignette": "A 55-year-old diabetic man has very high plasma triglycerides (680 mg/dL), low HDL, and is at high risk for acute pancreatitis.", "q": "Which drug class is FIRST-LINE therapy for this patient?", "opts": ["Fibrates (e.g., Fenofibrate / Gemfibrozil)", "Bile acid sequestering resins", "Ezetimibe", "Probucol"], "ans": 0, "exp": "Fibrates activate lipoprotein lipase, causing a marked (~30%) reduction in TGs and preventing pancreatitis in patients with very high TGs."}, {"id": "C14", "lec": "L3 + L5 • GI Interaction", "vignette": "A patient with coronary artery disease taking Clopidogrel and low-dose Aspirin is prescribed Omeprazole for a gastric ulcer.", "q": "What is the main clinical concern with this combination?", "opts": ["Omeprazole neutralizes aspirin chemically", "PPIs can decrease the metabolic activation of Clopidogrel, reducing its antiplatelet effect", "Clopidogrel causes severe hyperkalemia with PPIs", "Omeprazole causes immediate GI bleeding"], "ans": 1, "exp": "PPIs can reduce clopidogrel activation (and omeprazole also interferes with hepatic oxidation of warfarin, phenytoin, and diazepam)."}, {"id": "C15", "lec": "L5 • Peptic Ulcer", "vignette": "A 32-year-old pregnant woman taking NSAIDs for rheumatoid arthritis asks for Misoprostol to prevent gastric ulcers.", "q": "Why must Misoprostol be REFUSED in this patient?", "opts": ["It causes severe constipation", "It causes blackening of the stool", "It stimulates uterine contractions and can cause abortion", "It causes hypophosphatemia"], "ans": 2, "exp": "Misoprostol (PGE1 analog) stimulates uterine contractions and is strictly contraindicated in pregnancy."}, {"id": "C16", "lec": "L6 • CNS Stimulants", "vignette": "On a hot summer day, a 25-year-old man is brought to the ER with agitation, BP 195/115 mmHg, tachycardia, body temperature 41°C, dilated pupils, and generalized tonic-clonic seizures. He has a perforated nasal septum.", "q": "What substance did he abuse, and what IV drug controls his seizures?", "opts": ["Heroin; Naloxone", "LSD; Atropine", "Nicotine; Bupropion", "Cocaine; IV Diazepam"], "ans": 3, "exp": "Cocaine uniquely causes nasal septum necrosis (vasoconstriction) and fatal hyperthermia (impairs sweating/cutaneous VD). IV Diazepam controls cocaine-induced seizures."}, {"id": "C17", "lec": "L6 + L8 • Stimulant Overdose", "vignette": "A 22-year-old college student abusing high-dose amphetamines presents with paranoia, auditory hallucinations resembling schizophrenia, and severe hypertension.", "q": "Which drug relieves BOTH his psychotic symptoms and his hypertension?", "opts": ["Haloperidol or Chlorpromazine", "Naloxone", "Atropine", "Propranolol alone"], "ans": 0, "exp": "Chlorpromazine or haloperidol block D2 receptors (relieving amphetamine psychosis) AND block α-receptors (relieving hypertension)."}, {"id": "C18", "lec": "L7 • Opioid Overdose", "vignette": "A 30-year-old man is found unconscious with a respiratory rate of 5 breaths/min and pin-point pupils.", "q": "What is the immediate life-saving IV antidote?", "opts": ["Flumazenil", "IV Naloxone", "Atropine", "Pentazocine"], "ans": 1, "exp": "Pin-point pupils + marked respiratory depression + coma = classic opioid overdose triad, reversed by IV Naloxone (competitive opioid antagonist)."}, {"id": "C19", "lec": "L7 • Tramadol Interaction", "vignette": "A patient taking Fluoxetine (SSRI) for depression is prescribed Tramadol for severe back pain and develops CNS excitation and seizures.", "q": "Why did this occur, and why does Naloxone only PARTIALLY reverse Tramadol?", "opts": ["Tramadol blocks GABA receptors directly", "Tramadol inhibits MAO irreversibly", "Tramadol weakly inhibits NE and serotonin reuptake in addition to μ-opioid binding", "Tramadol is an NMDA antagonist"], "ans": 2, "exp": "Tramadol's non-opioid NE/5-HT reuptake inhibition interacts with SSRIs/TCAs/MAOIs causing CNS excitation/seizures and is unaffected by naloxone."}, {"id": "C20", "lec": "L8 • Parkinson's Disease", "vignette": "A 69-year-old man with Parkinson's disease treated with Levodopa/Carbidopa starts taking an OTC multivitamin containing high-dose Vitamin B6 (pyridoxine) and notices his rigidity and bradykinesia suddenly worsen.", "q": "What caused this loss of therapeutic effect?", "opts": ["Vitamin B6 blocks dopamine receptors in the striatum", "Vitamin B6 inhibits COMT", "Vitamin B6 causes hepatic necrosis", "Vitamin B6 increases peripheral breakdown of Levodopa, diminishing its effectiveness"], "ans": 3, "exp": "Pyridoxine (Vitamin B6) accelerates peripheral decarboxylation/breakdown of L-dopa, reducing CNS delivery."}, {"id": "C21", "lec": "L8 • Antipsychotic Emergency", "vignette": "A 40-year-old schizophrenic patient started on Haloperidol develops extreme lead-pipe muscle rigidity, fever of 40.5°C, stupor, unstable blood pressure, and myoglobinemia.", "q": "What is the diagnosis and specific drug treatment after stopping Haloperidol?", "opts": ["Neuroleptic Malignant Syndrome (NMS); treat with Dantrolene or Bromocriptine", "Tardive dyskinesia; treat with Benztropine", "Serotonin syndrome; treat with Diazepam", "Cinchonism; treat with Lidocaine"], "ans": 0, "exp": "NMS is a fatal reaction to antipsychotics treated by stopping the drug, supportive care, and giving dantrolene or bromocriptine."}, {"id": "C22", "lec": "L2 + L9 • MAOI Crisis", "vignette": "A 50-year-old woman taking Phenelzine (MAOI) for depression eats aged cheese and smoked herring at a dinner party. She develops an occipital headache, stiff neck, tachycardia, and BP 215/125 mmHg.", "q": "What is this reaction, and which drugs help manage the hypertension?", "opts": ["Serotonin syndrome; Naloxone", "Tyramine-induced Hypertensive Crisis; Phentolamine or Prazosin", "Anaphylaxis; Epinephrine", "Lithium toxicity; Haloperidol"], "ans": 1, "exp": "MAOIs block gut MAO breakdown of tyramine, triggering massive catecholamine release. Alpha-blockers (phentolamine or prazosin) manage the crisis."}, {"id": "C23", "lec": "L9 • Antidepressant Washout", "vignette": "A psychiatrist plans to switch a depressed patient from Fluoxetine to Phenelzine (MAOI).", "q": "How long must the washout period be after stopping Fluoxetine before initiating the MAOI?", "opts": ["24 hours", "1 week", "At least 6 weeks (compared to 2 weeks for other SSRIs)", "No washout is needed"], "ans": 2, "exp": "To prevent fatal Serotonin Syndrome, at least 2 weeks washout is needed between SSRIs and MAOIs—EXCEPT Fluoxetine, which requires at least 6 weeks."}, {"id": "C24", "lec": "L9 • Epilepsy Contraindication", "vignette": "A 9-year-old child is diagnosed with Petit Mal (absence) epilepsy. A resident suggests starting Phenytoin.", "q": "Why is Phenytoin an INCORRECT choice here?", "opts": ["Phenytoin is only effective in status epilepticus", "Phenytoin causes severe hyperkalemia", "Phenytoin is only given IV", "Phenytoin is strictly contraindicated in Petit Mal epilepsy (effective in partial, tonic-clonic, and status epilepticus)"], "ans": 3, "exp": "Phenytoin is effective in partial seizures, generalized tonic-clonic seizures, and status epilepticus, but is contraindicated in petit mal epilepsy and pregnancy."}];
+const CARDS = [{"cat": "L1 • Diuretics", "f": "Why is there NO diuretic acting on the main Na+ reabsorption site in the PCT?", "b": "PCT reabsorbs 60–65% of Na+; blocking it would cause severe, life-threatening Na+ and water loss."}, {"cat": "L1 • Diuretics", "f": "Only Thiazide-like diuretic effective in CKD (GFR < 30–40 mL/min)?", "b": "Metolazone."}, {"cat": "L1 • Diuretics", "f": "Only Diuretic class useful in Acute Renal Failure to maintain GFR?", "b": "Loop Diuretics (Furosemide) — dilate renal vascular bed via PGE2/PGI2."}, {"cat": "L1 • Diuretics", "f": "How do Loop diuretics elevate blood glucose?", "b": "Hypokalemia decreases K+-dependent insulin secretion from β-cells AND K+-dependent GLUT-4 glucose uptake."}, {"cat": "L1 • Diuretics", "f": "Aldosterone antagonists (Spironolactone) vs. Direct ENaC blockers (Amiloride) onset?", "b": "Spironolactone: slow onset (2–3 days, decreases new Na+ channel synthesis). Amiloride/Triamterene: rapid action."}, {"cat": "L1 • RAAS", "f": "Serum Creatinine (SCr) cutoff for blocking RAAS?", "b": "Normal: 0.3–1.2 mg/dL. ≤ 3 mg/dL: cautious RAAS block with monitoring. > 3 mg/dL: CONTRAINDICATED (aggravates ARF)."}, {"cat": "L1 • RAAS", "f": "Captopril vs. Lisinopril unique features?", "b": "Captopril: -SH group, short duration (3x/day), immune S/E. Lisinopril: NOT a prodrug, NOT metabolized by liver."}, {"cat": "L1 • RAAS", "f": "Why are ARBs more potent/complete Ang II blockers than ACEIs?", "b": "Non-ACE enzymes (Chymase, Cathepsin G/A) still convert Ang I → Ang II during ACEI therapy; ARBs block AT1 directly."}, {"cat": "L1 • RAAS", "f": "Aliskiren side effect & major drug interaction?", "b": "Side effect: Diarrhea. Interaction: CI with P-gp inhibitors (ketoconazole, verapamil, clarithromycin, amiodarone)."}, {"cat": "L2 • Vasodilators", "f": "Hydralazine signature adverse effect & high-risk group?", "b": "SLE-like syndrome (arthritis, rash, renal impairment), especially in slow acetylators."}, {"cat": "L2 • Vasodilators", "f": "How does Diazoxide counter hypoglycemia?", "b": "Opens K+ channels in pancreatic β-cells → hyperpolarization → ↓Ca2+ influx → inhibits insulin release."}, {"cat": "L2 • Sympatholytics", "f": "Phenoxybenzamine vs. Prazosin vs. Tamsulosin uses?", "b": "Phenoxybenzamine: Pheochromocytoma. Prazosin: Resistant HTN & HF. Tamsulosin (α1A): BPH ONLY."}, {"cat": "L2 • Heart Failure", "f": "Sacubitril (in Entresto) mechanism of action?", "b": "Inhibits Neprilysin, preventing breakdown of Atrial Natriuretic Peptide (ANP) → vasodilation & diuresis."}, {"cat": "L2 • Heart Failure", "f": "Digoxin therapeutic plasma level & dosing schedule?", "b": "Optimum: 1–2 ng/mL (arrhythmias > 2 ng/mL). Regimen: 1 tablet/day for 5 days/week (2-day drug holiday)."}, {"cat": "L2 • Heart Failure", "f": "4 Predisposing factors to Digitalis Toxicity?", "b": "1) Hypokalemia, 2) Hypercalcemia, 3) Hypomagnesemia, 4) Renal impairment."}, {"cat": "L3 • Angina", "f": "Why is Isosorbide Mononitrate long-acting (10 h) orally?", "b": "It undergoes NO hepatic first-pass metabolism (unlike other organic nitrates which have ~10% oral bioavailability)."}, {"cat": "L3 • Angina", "f": "Two theories of Nitrate Tolerance & how to prevent it?", "b": "1) Free radicals inhibit mtALDH2. 2) Depletion of -SH groups. Prevention: 10–12 h daily nitrate-free interval."}, {"cat": "L3 • Angina", "f": "Newer antianginals: Trimetazidine, Nicorandil, Ranolazine, Ivabradine MOAs?", "b": "Trimetazidine: pFox inhibitor. Nicorandil: K+ opener + nitrate (CI sildenafil). Ranolazine: Late Na+ blocker. Ivabradine: SA node Funny (If) channel blocker."}, {"cat": "L3 • Acute MI", "f": "Troponin I significance in Acute MI?", "b": "Contractile protein NOT normally found in serum; released ONLY when myonecrosis occurs."}, {"cat": "L4 • Arrhythmia", "f": "Quinidine signature toxicity & small-dose paradox?", "b": "Cinchonism (tinnitus, deafness, blurred vision, GI) & Torsades de pointes. Small dose: vagolytic → paradoxical tachycardia."}, {"cat": "L4 • Arrhythmia", "f": "Procainamide two differences from Quinidine & fatal toxicity?", "b": "Chemically related to procaine & less atropine-like. Toxicities: Fatal agranulocytosis, SLE-like syndrome, rash/fever."}, {"cat": "L4 • Arrhythmia", "f": "Class IB (Lidocaine) effect on APD & ERP?", "b": "Activates K+ channels → rapid repolarization → SHORTENS Phase 3, APD, and ERP. Given IV only (high first-pass)."}, {"cat": "L4 • Hyperlipidemia", "f": "Statins H-M-G-CO-A-R adverse effects & timing?", "b": "Hepatic dysfunction, Myopathy/rhabdomyolysis, GIT upset, Cataract, Renal dysfunction. Taken AT NIGHT (peak synthesis)."}, {"cat": "L4 • Hyperlipidemia", "f": "Bile Acid Resins (Cholestyramine) non-lipid use & dosing rule?", "b": "Relieves pruritus in partial biliary obstruction. Give other drugs (digoxin, warfarin) 1–2 h BEFORE or 4–6 h AFTER."}, {"cat": "L5 • Peptic Ulcer", "f": "PPIs duration for Duodenal vs. Gastric ulcer & resynthesis time?", "b": "Duodenal: 4 weeks. Gastric: 8 weeks. H+/K+-ATPase resynthesis takes ~18 hours."}, {"cat": "L5 • Peptic Ulcer", "f": "Why should Sucralfate NOT be given with PPIs, H2RAs, or Antacids?", "b": "Sucralfate requires an ACIDIC medium to activate into negatively charged sucrose sulfate that coats the ulcer."}, {"cat": "L5 • Peptic Ulcer", "f": "Carbenoxolone & NaHCO3 contraindication in heart disease?", "b": "Both cause Na+/water retention; Carbenoxolone also increases K+ excretion (hypokalemia)."}, {"cat": "L6 • Stimulants", "f": "Caffeine doses: Alertness vs. Anxiety vs. Spinal cord vs. Lethal?", "b": "100–200 mg: alertness. 1.5 g: anxiety/tremors. 2–5 g: spinal cord. 10 g (~100 cups): lethal arrhythmias."}, {"cat": "L6 • Stimulants", "f": "Nicotine biphasic effect: Low dose vs. High dose?", "b": "Low dose: ganglionic stimulation (depolarization) → arousal. High dose: ganglionic blockade → respiratory/medullary paralysis."}, {"cat": "L6 • Stimulants", "f": "Why does Methylphenidate have less abuse potential than Cocaine?", "b": "It enters the brain much more slowly than cocaine and does not spike synaptic dopamine as rapidly."}, {"cat": "L6 • Hallucinogens", "f": "Rimonabant (CB1 antagonist) use & limiting adverse effect?", "b": "Effective for obesity (decreases appetite/weight), but limited by psychiatric disturbances (anxiety and depression)."}, {"cat": "L7 • Anesthetics", "f": "Thiopental advantages vs. why it cannot be used alone?", "b": "Acts in 30 sec for 4–7 min pleasantly, but lacks analgesia and repeated doses accumulate in fat causing delayed recovery & respiratory depression."}, {"cat": "L7 • Anesthetics", "f": "Nitrous Oxide (N2O) % for Analgesia vs. Maintenance?", "b": "50% N2O + 50% O2 for analgesia (obstetrics/injuries). 70% N2O + 30% O2 for maintenance (with other agents)."}, {"cat": "L7 • Opioids", "f": "Pentazocine receptors & effect in a morphine addict?", "b": "Stimulates κ & σ, blocks μ & δ. Precipitates acute withdrawal symptoms in morphine addicts."}, {"cat": "L8 • Parkinson's", "f": "Why is Carbidopa combined with Levodopa, and how is On-Off effect treated?", "b": "Carbidopa inhibits peripheral dopa decarboxylase (cannot cross BBB), cutting L-dopa dose ~10-fold. On-off treated with sustained-release L-dopa or COMT inhibitors (Entacapone)."}, {"cat": "L8 • Parkinson's", "f": "Tolcapone vs. Entacapone safety difference?", "b": "Tolcapone can cause serious hepatic necrosis (requires liver function monitoring)."}, {"cat": "L8 • Alzheimer's", "f": "Competitive AChEI, Hepatotoxic AChEI, and NMDA antagonist?", "b": "Competitive: Galantamine. Hepatotoxic: Tacrine. NMDA antagonist: Memantine."}, {"cat": "L8 • Psychosis", "f": "4 Types of EPS in chronological order of onset?", "b": "1) Dystonias (hours–days), 2) Akathisia (days–weeks), 3) Parkinsonism (weeks–months), 4) Tardive dyskinesia (months–years, often irreversible)."}, {"cat": "L9 • Depression", "f": "Mirtazapine MOA & clinical advantage?", "b": "Blocks presynaptic α2 and 5-HT2 receptors. Markedly sedating (antihistaminic) without antimuscarinic or sexual side effects → great for depressed patients with insomnia."}, {"cat": "L9 • Epilepsy & GI", "f": "Vigabatrin vs. Gabapentin mechanisms?", "b": "Vigabatrin: inhibits GABA transaminase (↑GABA). Gabapentin: mechanism unknown (does NOT act on GABA receptors and is NOT converted to GABA)."}];
+
+let state = {
+  view: 'cases',
+  caseAns: {},     // id -> idx
+  fcStatus: {},    // cardIdx -> 'known' | 'review'
+  fcOrder: CARDS.map((_,i)=>i),
+  fcPos: 0
+};
+let caseErrOnly = false;
+let fcRevOnly = false;
+
+try{ const raw = localStorage.getItem(STORAGE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+function goHome(){ if(document.referrer && document.referrer.includes(location.host)) history.back(); else location.href='index.html'; }
+
+function switchView(v){
+  state.view = v; save();
+  document.getElementById('tabCases').classList.toggle('active', v==='cases');
+  document.getElementById('tabCards').classList.toggle('active', v==='cards');
+  document.getElementById('viewCases').style.display = v==='cases' ? 'block' : 'none';
+  document.getElementById('viewCards').style.display = v==='cards' ? 'block' : 'none';
+  if(v==='cases') renderCases(); else renderCard();
+}
+
+/* ===== Clinical Cases ===== */
+function toggleCaseErr(){
+  caseErrOnly = !caseErrOnly;
+  document.getElementById('btnCaseErr').classList.toggle('active-err', caseErrOnly);
+  renderCases();
+}
+function selectCaseOpt(id, oi){
+  state.caseAns[id] = oi;
+  save(); renderCases();
+}
+function resetCases(){
+  state.caseAns = {};
+  caseErrOnly = false;
+  document.getElementById('btnCaseErr').classList.remove('active-err');
+  save(); renderCases();
+}
+function renderCases(){
+  let solved=0, corr=0, wrong=0;
+  CASES.forEach(c=>{
+    if(state.caseAns[c.id]!==undefined){
+      solved++;
+      if(state.caseAns[c.id]===c.ans) corr++; else wrong++;
+    }
+  });
+  document.getElementById('cSolved').textContent = `${solved} / ${CASES.length}`;
+  document.getElementById('cCorrect').textContent = corr;
+  document.getElementById('cWrong').textContent = wrong;
+
+  const list = caseErrOnly ? CASES.filter(c=> state.caseAns[c.id]!==undefined && state.caseAns[c.id]!==c.ans) : CASES;
+  const el = document.getElementById('casesList');
+  if(!list.length){ el.innerHTML = '<div class="empty">ممتاز! لا توجد حالات خاطئة حالياً.</div>'; return; }
+  const lets = ['A','B','C','D'];
+  el.innerHTML = list.map((c, idx)=>{
+    const ch = state.caseAns[c.id];
+    const done = ch !== undefined;
+    return `<article class="case-card">
+      <div class="case-meta">
+        <span class="c-badge">${c.lec}</span>
+        <strong style="font-size:.84rem;color:var(--primary-dark)">Case #${idx+1}</strong>
+      </div>
+      <div class="vignette">${c.vignette}</div>
+      <div class="c-q">${c.q}</div>
+      <div class="opts">${c.opts.map((op, oi)=>{
+        let cls='opt';
+        if(done){ if(oi===c.ans) cls+=' correct'; else if(oi===ch) cls+=' wrong'; }
+        return `<div class="${cls}" onclick="selectCaseOpt('${c.id}',${oi})"><div class="bub">${lets[oi]}</div><div>${op}</div></div>`;
+      }).join('')}</div>
+      <div class="exp ${done?'show':''}"><strong>Clinical Explanation:</strong> ${c.exp}</div>
+    </article>`;
+  }).join('');
+}
+
+/* ===== Smart Flashcards ===== */
+function getActiveDeck(){
+  const ord = state.fcOrder || CARDS.map((_,i)=>i);
+  return fcRevOnly ? ord.filter(i => state.fcStatus[i]==='review') : ord;
+}
+function toggleFcRevOnly(){
+  fcRevOnly = !fcRevOnly;
+  state.fcPos = 0;
+  document.getElementById('btnFcRevOnly').classList.toggle('active-err', fcRevOnly);
+  renderCard();
+}
+function shuffleCards(){
+  const arr = CARDS.map((_,i)=>i);
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  state.fcOrder = arr; state.fcPos = 0; save(); renderCard();
+}
+function resetCards(){
+  state.fcStatus = {}; state.fcPos = 0; fcRevOnly = false;
+  document.getElementById('btnFcRevOnly').classList.remove('active-err');
+  save(); renderCard();
+}
+function markCard(st){
+  const deck = getActiveDeck();
+  if(!deck.length) return;
+  const realIdx = deck[state.fcPos];
+  state.fcStatus[realIdx] = st;
+  if(state.fcPos < deck.length - 1) state.fcPos++;
+  save(); renderCard();
+}
+function moveCard(d){
+  const deck = getActiveDeck();
+  if(!deck.length) return;
+  state.fcPos = (state.fcPos + d + deck.length) % deck.length;
+  save(); renderCard();
+}
+function renderCard(){
+  const known = Object.values(state.fcStatus).filter(x=>x==='known').length;
+  const rev = Object.values(state.fcStatus).filter(x=>x==='review').length;
+  document.getElementById('fcKnown').textContent = known;
+  document.getElementById('fcRev').textContent = rev;
+  document.getElementById('fcProg').style.width = Math.round((known/CARDS.length)*100) + '%';
+
+  const deck = getActiveDeck();
+  const wrap = document.getElementById('fcStageWrap');
+  if(!deck.length){
+    document.getElementById('fcPos').textContent = '0 / 0';
+    wrap.innerHTML = '<div class="empty">لا توجد كروت في قائمة المراجعة حالياً.</div>';
+    return;
+  }
+  if(state.fcPos >= deck.length) state.fcPos = 0;
+  document.getElementById('fcPos').textContent = `${state.fcPos+1} / ${deck.length}`;
+  const c = CARDS[deck[state.fcPos]];
+  wrap.innerHTML = `
+    <div class="fc-stage">
+      <div class="fc-card" id="fcCard" onclick="this.classList.toggle('flipped')">
+        <div class="fc-face">
+          <span class="fc-tag">${c.cat}</span>
+          <div class="fc-text">${c.f}</div>
+          <span class="fc-hint">👆 اضغط على الكارت لقلبه ومعرفة الإجابة</span>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="fc-tag">Answer</span>
+          <div class="fc-text">${c.b}</div>
+          <span class="fc-hint">👆 اضغط للعودة للسؤال</span>
+        </div>
+      </div>
+    </div>
+    <div class="fc-controls">
+      <button class="fc-btn btn-nav" onclick="moveCard(-1)">◀ السابق</button>
+      <button class="fc-btn btn-rev" onclick="markCard('review')">↻ محتاج مراجعة</button>
+      <button class="fc-btn btn-know" onclick="markCard('known')">✓ حفظته</button>
+      <button class="fc-btn btn-nav" onclick="moveCard(1)">التالي ▶</button>
+    </div>`;
+}
+
+switchView(state.view);
+</script>
+</body>
+</html>
