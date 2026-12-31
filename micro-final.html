@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة الميكروبيولوجيا الصيدلانية — PM502</title>
+<style>
+:root {
+  --navy: #0f172a;
+  --navy-2: #1e293b;
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --teal-soft: #e6f4f1;
+  --emerald: #15803d;
+  --emerald-soft: #ecfdf5;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --bg: #f8fafc;
+  --bg-page: #f0f7f4;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: var(--bg-page);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-bottom: 84px;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+/* Dismissible Tip Bar */
+.tip-bar {
+  background: #064e3b;
+  color: #ecfdf5;
+  border: 1px solid #047857;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.tip-close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.tip-close:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* Top Progress Dashboard */
+.top-header {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #10b981 100%);
+  color: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.15);
+}
+
+.header-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brand-title {
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.brand-sub {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-decoration: none;
+  min-height: 40px;
+}
+
+.btn:active { transform: scale(0.98); }
+
+.btn-header {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.btn-home { background: #fef3c7; color: #78350f; border-color: #fde68a; }
+.btn-home:hover { background: #fde68a; }
+.btn-header:hover { background: rgba(255, 255, 255, 0.22); }
+
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+
+.btn-emerald { background: var(--emerald); color: #fff; }
+.btn-emerald:hover { background: #166534; }
+
+.btn-outline { background: #fff; color: var(--navy); border-color: #cbd5e1; }
+.btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #b91c1c; }
+
+.btn-sm { padding: 7px 12px; font-size: 0.82rem; min-height: 34px; border-radius: 8px; }
+
+/* Progress Summary Panel */
+.progress-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #10b981);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+  width: 0%;
+}
+
+.exam-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.exam-mini-card {
+  background: rgba(6, 78, 59, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exam-mini-title {
+  font-size: 0.82rem;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.exam-mini-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.78rem;
+}
+
+.mini-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.mini-status.done { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+.mini-status.prog { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+.mini-status.none { background: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
+
+.mini-best {
+  color: #a7f3d0;
+  font-weight: 800;
+  direction: ltr;
+}
+
+/* Mode Toggle Bar */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.mode-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 44px;
+}
+
+.mode-btn:hover { border-color: var(--teal); }
+
+.mode-btn.active {
+  background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+}
+
+/* Dynamic Top Tabs */
+.tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+
+.tab-btn:hover { border-color: var(--teal); background: #f8fafc; }
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+  color: #ffffff;
+  border-color: #059669;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+}
+
+.tab-score-pill {
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  direction: ltr;
+}
+.tab-btn.active .tab-score-pill { background: rgba(255, 255, 255, 0.2); }
+
+.tab-btn.tab-star {
+  border-color: #f59e0b;
+  color: #b45309;
+  background: #fffbeb;
+}
+.tab-btn.tab-star.active {
+  background: #d97706;
+  color: #fff;
+  border-color: #d97706;
+}
+
+.tab-btn.tab-mistake {
+  border-color: #f87171;
+  color: #b91c1c;
+  background: #fef2f2;
+}
+.tab-btn.tab-mistake.active {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+/* Filters Bar */
+.filters-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.filter-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* Bubble Sheet Question Navigator */
+.nav-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.nav-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  direction: ltr;
+}
+
+.nav-dot {
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-dot.answered {
+  background: var(--teal);
+  color: #fff;
+  border-color: var(--teal);
+}
+
+.nav-dot.starred::after {
+  content: '★';
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  font-size: 11px;
+  color: #f59e0b;
+}
+
+/* Section Banner */
+.section-banner {
+  background: var(--teal-soft);
+  border-right: 5px solid var(--teal);
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 18px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+
+.section-marks {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #99f6e4;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.q-card.q-correct { border-color: var(--emerald); }
+.q-card.q-wrong { border-color: var(--red); }
+
+.q-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.q-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.badge-num { background: var(--navy); color: #fff; }
+.badge-source { background: #e0e7ff; color: #3730a3; }
+.badge-mark { background: var(--teal-soft); color: var(--teal); }
+.badge-easy { background: #dcfce7; color: #166534; }
+.badge-medium { background: #fef3c7; color: #92400e; }
+.badge-hard { background: #fee2e2; color: #991b1b; }
+.badge-reason { background: #f1f5f9; color: #334155; }
+
+.star-btn {
+  background: #fff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.star-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+.star-btn.starred { background: #fffbeb; border-color: #f59e0b; color: #f59e0b; }
+
+.q-stem {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+  line-height: 1.55;
+}
+
+/* MCQ & TF Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--navy);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+  min-height: 46px;
+}
+
+.opt-btn:hover { border-color: var(--teal); background: #f0fdfa; }
+
+.opt-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #475569;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.opt-btn.selected { border-color: var(--teal); background: var(--teal-soft); }
+.opt-btn.selected .opt-bubble { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+.opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #065f46; }
+.opt-btn.correct .opt-bubble { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+.opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+.opt-btn.wrong .opt-bubble { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* Written & Matching */
+.written-area {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 0.94rem;
+  resize: vertical;
+  margin-bottom: 10px;
+  direction: ltr;
+  text-align: left;
+}
+.written-area:focus { outline: none; border-color: var(--teal); }
+
+.self-grade-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.sg-btn {
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+}
+.sg-btn.sg-full.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.sg-btn.sg-part.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+.sg-btn.sg-zero.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+.match-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  align-items: center;
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.match-left { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+
+.match-select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.match-select.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+.match-select.wrong { border-color: var(--red); background: var(--red-soft); }
+
+/* Explanation Box */
+.exp-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  border-left: 4px solid var(--blue);
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.model-ans-label { font-weight: 800; color: var(--emerald); margin-bottom: 4px; }
+.exp-title { font-weight: 800; color: #1d4ed8; margin-top: 6px; margin-bottom: 2px; }
+
+/* Submit Bar & Analytics */
+.submit-bar {
+  background: var(--card);
+  border: 1.5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.analytics-card {
+  background: var(--card);
+  border: 2px solid var(--teal);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.1);
+}
+
+.score-hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.score-big {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--teal);
+  direction: ltr;
+}
+
+.stat-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.stat-group {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.stat-group h4 { font-size: 0.9rem; margin-bottom: 8px; color: var(--navy); }
+.stat-row { margin-bottom: 8px; font-size: 0.82rem; }
+.stat-row-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 700; }
+.stat-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.stat-fill { height: 100%; background: var(--teal); border-radius: 999px; }
+
+.weak-box {
+  margin-top: 14px;
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Collection Header (Starred / Mistakes) */
+.collection-header {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* Modals */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 14px;
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-head {
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-head h3 { font-size: 1.02rem; }
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Reference Table */
+.ref-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ref-tab {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ref-tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.ref-search {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  margin-bottom: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.ref-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.ref-table th, .ref-table td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+.ref-table th { background: var(--teal-soft); color: var(--teal-dark); font-weight: 800; }
+
+.exam-reminder-banner {
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.code-area {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-family: monospace;
+  font-size: 0.82rem;
+  direction: ltr;
+  text-align: left;
+  word-break: break-all;
+}
+
+.pdf-opt-group { margin-bottom: 14px; }
+.pdf-opt-group > label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+.pdf-radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pdf-radio-card {
+  flex: 1;
+  min-width: 180px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.pdf-radio-card:has(input:checked) { border-color: var(--teal); background: var(--teal-soft); color: var(--teal-dark); }
+
+/* Bottom Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  background: #064e3b;
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 2000;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 720px) {
+  .exam-mini-grid { grid-template-columns: 1fr; }
+  .match-row { grid-template-columns: 1fr; }
+  .brand-title { font-size: 1.18rem; }
+  .container { padding: 10px; }
+  .toast { max-width: 92vw; white-space: normal; text-align: center; }
+}
+
+@media print {
+  .tip-bar, .top-header, .mode-bar, .tabs-bar, .filters-bar, .nav-panel, .submit-bar, .star-btn, .toast, .modal-overlay, .collection-header .btn {
+    display: none !important;
+  }
+  body { background: #fff; padding: 0; }
+  .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- DISMISSIBLE TIP BAR -->
+  <div class="tip-bar" id="tip-bar">
+    <span>لضمان حفظ تقدمك وأخطائك تلقائيًا، افتح الرابط دائمًا من نفس المتصفح (Chrome أو Safari) وتجنب التصفح الخفي.</span>
+    <button class="tip-close" onclick="dismissTip()" title="إغلاق">✕</button>
+  </div>
+
+  <!-- TOP PROGRESS DASHBOARD -->
+  <header class="top-header">
+    <div class="header-top-row">
+      <div>
+        <div class="brand-title">منصة الميكروبيولوجيا الصيدلانية — PM502</div>
+        <div class="brand-sub">Prof. Abdel-Nasser El-Moghazy • Learn it, practice it, ice it</div>
+      </div>
+      <div class="action-bar">
+        <a id="homeBackBtn" href="./index.html" class="btn btn-home" style="display:none;">🏠 الرجوع للرئيسية</a>
+        <button class="btn btn-header" onclick="openRefModal()">الجدول المرجعي</button>
+        <button class="btn btn-header" onclick="openTransferModal()">نقل التقدم</button>
+        <button class="btn btn-header" onclick="openResetModal()">إعادة المحاولة</button>
+        <button class="btn btn-header" onclick="openPdfModal()">تحميل PDF</button>
+      </div>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-head">
+        <span id="overall-count-label">0 / 3 امتحانات مكتملة</span>
+        <span id="overall-pct-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overall-progress-fill"></div>
+      </div>
+      <div class="exam-mini-grid" id="exam-mini-grid"></div>
+    </div>
+  </header>
+
+  <!-- MODE TOGGLE BAR -->
+  <div class="mode-bar">
+    <div class="mode-group">
+      <button class="mode-btn" id="btn-mode-practice" onclick="setMode('practice')">وضع التدريب الفوري</button>
+      <button class="mode-btn" id="btn-mode-exam" onclick="setMode('exam')">وضع البابل شيت</button>
+    </div>
+    <div style="font-size:0.84rem; color:var(--muted); font-weight:700;" id="active-exam-summary">
+      المجموع الكلي للامتحان: 50 درجة
+    </div>
+  </div>
+
+  <!-- DYNAMIC TOP TABS -->
+  <nav class="tabs-bar" id="tabs-bar">
+    <button class="tab-btn" id="tab-exam1" onclick="setTab('exam1')"></button>
+    <button class="tab-btn" id="tab-exam2" onclick="setTab('exam2')"></button>
+    <button class="tab-btn" id="tab-exam3" onclick="setTab('exam3')"></button>
+    <button class="tab-btn tab-star" id="tab-starred" style="display:none;" onclick="setTab('starred')">
+      الأسئلة المعلّمة ⭐ (<span id="starred-count">0</span>)
+    </button>
+    <button class="tab-btn tab-mistake" id="tab-mistakes" style="display:none;" onclick="setTab('mistakes')">
+      بنك أخطائي ❌ (<span id="mistakes-count">0</span>)
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content"></main>
+</div>
+
+<!-- BOTTOM TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- REFERENCE TABLE MODAL -->
+<div class="modal-overlay" id="modal-ref">
+  <div class="modal-box" style="max-width:880px;">
+    <div class="modal-head">
+      <h3>الجدول المرجعي — Pharmaceutical Microbiology (PM502)</h3>
+      <button class="modal-close" onclick="closeModal('modal-ref')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="exam-reminder-banner" id="ref-exam-reminder" style="display:none;">
+        ملاحظة: أنت حاليًا في وضع البابل شيت. الجدول المرجعي متاح لك للمراجعة، ويُفضل حل الامتحان دون مساعدة لقياس مستواك الحقيقي.
+      </div>
+      <div class="ref-tabs" id="ref-tabs">
+        <button class="ref-tab active" onclick="setRefTab(0)">1. Sterilization Cycles & Mechanisms</button>
+        <button class="ref-tab" onclick="setRefTab(1)">2. Indicators, Sterility & Aseptic Area</button>
+        <button class="ref-tab" onclick="setRefTab(2)">3. Pyrogens & Antibacterial Classes</button>
+        <button class="ref-tab" onclick="setRefTab(3)">4. Non-Antibiotics, Antivirals & Resistance</button>
+      </div>
+      <input type="text" class="ref-search" id="ref-search-input" placeholder="ابحث عن أي مصطلح، دواء، درجة حرارة، أو ميكروب..." oninput="renderRefTable()">
+      <div id="ref-table-container" class="ltr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PDF EXPORT MODAL -->
+<div class="modal-overlay" id="modal-pdf">
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-head">
+      <h3>تحميل الامتحان بصيغة PDF (A4)</h3>
+      <button class="modal-close" onclick="closeModal('modal-pdf')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pdf-opt-group">
+        <label>نطاق التحميل:</label>
+        <div class="pdf-radio-row">
+          <label class="pdf-radio-card">
+            <input type="radio" name="pdfScope" value="current" checked>
+            <span>الامتحان الحالي فقط</span>
+          </label>
+          <label class="pdf-radio-card">
+            <input type="radio" name="pdfScope" value="all">
+            <span>المنصة بالكامل (الـ 3 امتحانات)</span>
+          </label>
+        </div>
+      </div>
+      <div class="pdf-opt-group">
+        <label>نوع النسخة:</label>
+        <div class="pdf-radio-row">
+          <label class="pdf-radio-card">
+            <input type="radio" name="pdfVersion" value="questions" checked>
+            <span>نسخة الأسئلة فقط للحل</span>
+          </label>
+          <label class="pdf-radio-card">
+            <input type="radio" name="pdfVersion" value="answers">
+            <span>نسخة الإجابات والشرح</span>
+          </label>
+        </div>
+      </div>
+      <div id="pdf-status" style="font-size:0.86rem; font-weight:700; color:var(--teal); margin-bottom:12px; min-height:22px;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-primary" id="btn-generate-pdf" onclick="handleMainPdfExport()">توليد وتحميل PDF</button>
+        <a class="btn btn-emerald" id="pdf-direct-link" style="display:none;" download="PM502_Exam.pdf">إعادة التحميل</a>
+        <button class="btn btn-outline" onclick="window.print()">معاينة الطباعة A4</button>
+        <button class="btn btn-outline" onclick="copyPlainTextExport()">نسخ النص</button>
+        <button class="btn btn-outline" onclick="closeModal('modal-pdf')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFER PROGRESS MODAL -->
+<div class="modal-overlay" id="modal-transfer">
+  <div class="modal-box" style="max-width:580px;">
+    <div class="modal-head">
+      <h3>نقل التقدم بين الموبايل واللابتوب</h3>
+      <button class="modal-close" onclick="closeModal('modal-transfer')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-primary btn-sm" id="tr-tab-export" onclick="switchTransferTab('export')">نسخ كود الحفظ</button>
+        <button class="btn btn-outline btn-sm" id="tr-tab-import" onclick="switchTransferTab('import')">استعادة بكود الحفظ</button>
+      </div>
+      <div id="tr-panel-export">
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:8px;">
+          انسخ الكود التالي وأرسله لنفسك ثم الصقه في الجهاز الآخر لاستعادة جميع درجاتك والأسئلة المعلّمة وبنك أخطائك:
+        </p>
+        <textarea class="code-area" id="export-code-box" readonly></textarea>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="btn btn-emerald" onclick="copyExportCode()">نسخ كود الحفظ</button>
+          <button class="btn btn-outline" onclick="closeModal('modal-transfer')">إغلاق</button>
+        </div>
+      </div>
+      <div id="tr-panel-import" style="display:none;">
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:8px;">
+          الصق كود الحفظ الذي نسخته من جهازك الآخر هنا ثم اضغط استعادة:
+        </p>
+        <textarea class="code-area" id="import-code-box" placeholder="Paste saved code here..."></textarea>
+        <div id="import-msg" style="font-size:0.84rem; font-weight:700; margin-top:8px; min-height:20px;"></div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="btn btn-primary" onclick="applyImportCode()">استعادة التقدم</button>
+          <button class="btn btn-outline" onclick="closeModal('modal-transfer')">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div class="modal-overlay" id="modal-reset">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-head">
+      <h3>إعادة المحاولة / إدارة البيانات</h3>
+      <button class="modal-close" onclick="closeModal('modal-reset')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.9rem; margin-bottom:14px;">
+        اختر الإجراء المطلوب للامتحان الحالي (<strong id="reset-exam-name"></strong>):
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-primary" onclick="resetCurrentExam()">
+          إعادة محاولة الامتحان الحالي (مع الاحتفاظ بأعلى درجة محفوظة)
+        </button>
+        <button class="btn btn-danger" onclick="wipeAllData()">
+          مسح جميع البيانات المحفوظة بالكامل من المتصفح
+        </button>
+        <button class="btn btn-outline" onclick="closeModal('modal-reset')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. VERIFIED PM502 EXAM DATA (3 EXAMS × 50 MARKS = 168 QUESTIONS)
+   ============================================================================ */
+const EXAMS = {
+  exam1: {
+    id: 'exam1',
+    arLabel: 'الامتحان الأول (محاضرات 1–5)',
+    shortAr: 'الامتحان الأول',
+    enTitle: 'PM502 Exam 1: Lectures 1–5 (Sterilization, Validation & Aseptic Area)',
+    questions: [
+      // 30 MCQ × 0.5 = 15
+      { id:'e1_q1', num:1, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Dry heat sterilization kills microorganisms primarily by:',
+        options:['Formation of thymine dimers','Coagulation of structural proteins','Alkylation of nucleic acids','Oxidation of microbial proteins'],
+        ans:3, exp:'Dry heat destroys microbes via oxidation of microbial proteins, whereas moist heat acts by protein coagulation and denaturation.' },
+      { id:'e1_q2', num:2, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which standard hot air oven cycle is officially used at 170°C?',
+        options:['60 minutes','120 minutes','30 minutes','90 minutes'],
+        ans:0, exp:'Standard hot air oven cycles are 160°C for 2 hours, 170°C for 1 hour (60 min), and 180°C for 30 minutes.' },
+      { id:'e1_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'In an infrared (IR) conveyor belt oven, glassware and instruments reach approximately 180°C for:',
+        options:['30 minutes','17 minutes','60 minutes','5 minutes'],
+        ans:1, exp:'Infrared radiation is absorbed and converted to heat, exposing items to about 180°C for 17 minutes.' },
+      { id:'e1_q4', num:4, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Before dry heat sterilization, washed and rinsed laboratory glassware should be dried at:',
+        options:['37°C','65°C','56°C','100°C'],
+        ans:1, exp:'Glassware is washed in hot water with detergent, rinsed well, and dried at 65°C prior to dry heat sterilization.' },
+      { id:'e1_q5', num:5, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Which of the following pharmaceutical items is BEST sterilized by dry heat rather than autoclaving?',
+        options:['Soft paraffin ointment base and talc dusting powder','Surgical cotton gowns','Plastic disposable syringes','Nutrient broth'],
+        ans:0, exp:'Oils, waxes, paraffin, and anhydrous powders cannot be penetrated by steam and are damaged by moisture, making dry heat ideal.' },
+      { id:'e1_q6', num:6, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'A unique advantage of high-temperature dry heat sterilization over standard moist-heat autoclaving is its ability to:',
+        options:['Sterilize aqueous IV infusions','Operate at lower temperatures in shorter cycles','Sterilize thermolabile plastics','Achieve depyrogenation by destroying bacterial endotoxins'],
+        ans:3, exp:'High dry-heat temperatures effectively destroy heat-stable bacterial endotoxins (pyrogens), which standard moist-heat cycles cannot achieve as well.' },
+      { id:'e1_q7', num:7, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'During moist heat sterilization, heated wet proteins undergo denaturation by releasing free:',
+        options:['Sulfhydryl (-SH) groups','Methyl groups','Carboxyl (-COOH) groups','Phosphate groups'],
+        ans:0, exp:'Wet proteins heated by moist heat release free -SH groups and form smaller peptide chains that recombine into abnormal complexes.' },
+      { id:'e1_q8', num:8, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'In the flash method of milk pasteurization, milk is heated at:',
+        options:['62°C for 30 minutes then cooled to 7°C','56°C for 1 hour','72°C for 15 seconds then rapidly cooled to 4°C','100°C for 5 minutes'],
+        ans:2, exp:'Flash pasteurization heats milk at 72°C for 15 seconds followed by rapid cooling to 4°C (holding method is 62°C for 30 min -> 7°C).' },
+      { id:'e1_q9', num:9, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Cholera vaccine is sterilized by moist heat below 100°C using:',
+        options:['72°C for 15 seconds','55°C for 15 minutes','56°C for 1 hour','62°C for 30 minutes'],
+        ans:2, exp:'Cholera vaccine is heated at 56°C for 1 hour (plague vaccine at 55°C for 15 min) to kill microbes without destroying antigenicity.' },
+      { id:'e1_q10', num:10, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'According to the British Pharmacopoeia (B.P.), the official autoclaving condition is:',
+        options:['121°C for 15 minutes','100°C for 90 minutes','160°C for 2 hours','115–116°C for 30 minutes'],
+        ans:3, exp:'B.P. specifies 115–116°C for 30 minutes, whereas U.S.P. specifies 121°C for 15 minutes.' },
+      { id:'e1_q11', num:11, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which type of autoclave has an entry door on one side and an exit door on the other to separate clean and unclean areas in pharmaceutical facilities?',
+        options:['Benchtop autoclave','Gravity displacement tabletop unit','Infrared conveyor sterilizer','Double-door (pass-through) autoclave'],
+        ans:3, exp:'A double-door (pass-through) autoclave separates unclean loading zones from sterile cleanroom unloading zones.' },
+      { id:'e1_q12', num:12, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'If a bacterial species in a liquid suspension is completely killed when exposed to 75°C for 10 minutes (the lowest temperature achieving complete killing in 10 minutes), 75°C represents its:',
+        options:['Thermal Death Point (TDP)','Sterility Assurance Level','Thermal Death Time (TDT)','Decimal Reduction Time'],
+        ans:0, exp:'Thermal Death Point (TDP) is the lowest temperature that kills all bacteria in a liquid suspension in 10 minutes; TDT is the minimum time at a fixed temperature.' },
+      { id:'e1_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Which ranking correctly orders microbial sensitivity to radiation sterilization from MOST sensitive to MOST resistant?',
+        options:['Moulds & yeasts > vegetative bacteria > bacterial spores','Vegetative bacteria > moulds & yeasts > bacterial spores & viruses','Viruses > vegetative bacteria > spores','Spores & viruses > moulds & yeasts > vegetative bacteria'],
+        ans:1, exp:'Vegetative bacteria are most sensitive to irradiation, followed by moulds and yeasts, while bacterial spores and viruses are most resistant.' },
+      { id:'e1_q14', num:14, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'The most commonly validated gamma radiation dose from a Cobalt-60 (60Co) source used to sterilize medical devices is:',
+        options:['50 kGy','5 kGy','25 kGy','15 kGy'],
+        ans:2, exp:'25 kGy (kilo-Gray) is the standard validated gamma irradiation dose for medical devices.' },
+      { id:'e1_q15', num:15, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'UV radiation exerts its direct lethal effect on microbial DNA primarily by inducing:',
+        options:['Expulsion of orbital electrons','Protein cross-linking','Alkylation of imino groups','Formation of covalent thymine dimers'],
+        ans:3, exp:'UV light causes covalent bonding between adjacent thymine bases (thymine dimers), inhibiting DNA replication.' },
+      { id:'e1_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Which statement accurately describes an indirect bactericidal effect of UV radiation?',
+        options:['Generation of H2O2 and ozone (O3)','Disruption of disulfide bonds via chlorine','Elevation of load temperature to 180°C','Mechanical entrapment of microbes'],
+        ans:0, exp:'Indirectly, UV radiation produces oxidizing agents including hydrogen peroxide (H2O2) and ozone (O3), which degrade DNA.' },
+      { id:'e1_q17', num:17, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which sterilization method physically removes contaminating microorganisms without killing them?',
+        options:['Gamma irradiation','Filtration','Autoclaving','Ethylene oxide gas'],
+        ans:1, exp:'Filtration is a mechanical removal method that retains microorganisms on/within the filter rather than killing them.' },
+      { id:'e1_q18', num:18, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Which bacterial filter is made of compressed asbestos blended with cellulose, imparts alkalinity to the filtrate, and may shed loose fibers?',
+        options:['Nylon membrane filter','Sintered borosilicate glass filter','Fibrous pad filter','Sintered ceramic candle'],
+        ans:2, exp:'Fibrous pads (asbestos + cellulose) are suitable for viscous liquids and clog less, but shed fibers, impart alkalinity, and adsorb medicaments.' },
+      { id:'e1_q19', num:19, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Unlike depth filters (ceramics, glass, fibrous pads), membrane filters retain bacteria because their pores are:',
+        options:['Made of hollow porcelain cylinders','Smaller in diameter than the bacteria','Coated with bactericidal glutaraldehyde','Larger than bacteria with sharp irregular turns'],
+        ans:1, exp:'Membrane filters (PVC, nylon) act as surface sieves with pores smaller than bacterial diameters, offering high flow rate and no drug adsorption.' },
+      { id:'e1_q20', num:20, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Ethylene oxide gas kills microorganisms and spores primarily through:',
+        options:['Formation of thymine dimers','Coagulation by saturated steam','Oxidation of cell lipids','Alkylation of -SH, -NH2, -OH, -COOH, and nucleic acid imino groups'],
+        ans:3, exp:'Ethylene oxide is a cold gaseous alkylating agent active against proteins and nucleic acids.' },
+      { id:'e1_q21', num:21, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
+        stem:'Why is ethylene oxide mixed with CO2 during sterilization?',
+        options:['To raise relative humidity to 70%','Because concentrations above 3% in air are highly flammable and explosive','To neutralize its strong acidic pH','To enable penetration into crystalline solids'],
+        ans:1, exp:'Ethylene oxide at >3% in air is highly flammable and explosive, so it is diluted with CO2 (and it still cannot penetrate crystals).' },
+      { id:'e1_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'For optimal room fumigation with formaldehyde gas, the recommended relative humidity and temperature are approximately:',
+        options:['70% RH and 22°C','40% RH and 100°C','95% RH and 56°C','20% RH and 37°C'],
+        ans:0, exp:'Formaldehyde gas works best at ~70% relative humidity (60–80% over 3–5 h) and ~22°C.' },
+      { id:'e1_q23', num:23, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which liquid chemical sterilant (1%–2% solution) acts as a strong protein cross-linker to sterilize heat-sensitive endoscopes and bronchoscopes?',
+        options:['Benzalkonium chloride','70% isopropyl alcohol','Glutaraldehyde','Sodium benzoate'],
+        ans:2, exp:'Immersion in 1–2% glutaraldehyde solution sterilizes delicate lensed instruments like endoscopes, bronchoscopes, and dialysis equipment.' },
+      { id:'e1_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which physical indicator method is specifically used to monitor the integrity and performance of sterilizing membrane filters?',
+        options:['Dosimeter','Hygrometer','Thermocouples','Bubble point pressure technique'],
+        ans:3, exp:'Filtration validation uses the bubble point pressure technique alongside flow rate and filter integrity checks.' },
+      { id:'e1_q25', num:25, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
+        stem:'In autoclave chemical validation, a sealed witness tube containing benzoic acid verifies that the temperature reached:',
+        options:['121°C','100°C','115°C','160°C'],
+        ans:0, exp:'Witness tubes contain solids melting at target sterilization temperatures: acetanilide for 115°C and benzoic acid for 121°C.' },
+      { id:'e1_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Browne\'s tube indicates successful steam sterilization at 121°C for 15 minutes when its heat-sensitive dye changes color from:',
+        options:['Red to green','Beige to black','Purple to yellow','White to brown'],
+        ans:0, exp:'Browne\'s tube contains a red heat-sensitive dye that turns green after 121°C for 15 minutes.' },
+      { id:'e1_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which biological indicator organism is used to validate ionizing radiation sterilization?',
+        options:['Bacillus subtilis var. niger','Pseudomonas diminuta','Bacillus pumilus','Geobacillus stearothermophilus'],
+        ans:2, exp:'Spores of Bacillus pumilus (and Micrococcus radiodurans) are highly radiation-resistant and validate ionizing radiation sterilization.' },
+      { id:'e1_q28', num:28, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
+        stem:'In a self-contained biological indicator (SCBI) containing modified Tryptic Soy Broth (TSB) with a pH indicator for steam sterilization, a transition from purple to yellow with turbidity after incubation signifies:',
+        options:['Normal chemical confirmation of 121°C','The autoclave pressure gauge malfunctioned','Bacterial survival/growth — sterilization failed','Sterilization succeeded and all spores were killed'],
+        ans:2, exp:'Purple-to-yellow transition and/or turbidity indicates viable G. stearothermophilus spore growth, meaning the sterilization cycle failed.' },
+      { id:'e1_q29', num:29, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'During pharmacopoeial sterility testing, Trypticase Soya Broth (TSB) is incubated for 14 days primarily to detect:',
+        options:['Strictly anaerobic bacteria only','Fungi and highly aerobic bacteria such as Bacillus spp.','Viruses and prions','Endotoxins and pyrogens'],
+        ans:1, exp:'FTM detects aerobic and anaerobic bacteria, while TSB replaced Sabouraud\'s dextrose medium to detect fungi and highly aerobic bacteria (e.g., Bacillus spp.) over 14 days.' },
+      { id:'e1_q30', num:30, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'HEPA filters installed in pharmaceutical aseptic areas must achieve at least:',
+        options:['95% efficiency at 0.45 µm','99.97% efficiency at 0.3 µm','99.0% efficiency at 1.0 µm','90% efficiency at 0.22 µm'],
+        ans:1, exp:'High-Efficiency Particulate Air (HEPA) filters provide 99.97% efficiency for particles of 0.3 µm size.' },
+
+      // 15 T/F × 1 = 15
+      { id:'e1_q31', num:31, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Sterilization is an "all or none" process, meaning a system is either completely sterile or non-sterile.',
+        ans:true, exp:'Sterility is an absolute term requiring complete destruction or removal of all living microorganisms including spores.' },
+      { id:'e1_q32', num:32, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Flaming involves heating metal loops and wires in a Bunsen flame until they become red hot.',
+        ans:false, exp:'Heating until red hot is Red Heat; Flaming passes items (scalpels, tube mouths, slides) through the flame briefly without heating to redness.' },
+      { id:'e1_q33', num:33, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Incineration is suitable for reusable stainless steel surgical instruments because it leaves no ash or damage.',
+        ans:false, exp:'Incineration destroys contaminated/pathological materials by burning, resulting in loss of the article; it is only for disposable waste.' },
+      { id:'e1_q34', num:34, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Pasteurization is classified as a true sterilization method because it eliminates all bacterial endospores in milk.',
+        ans:false, exp:'Pasteurization uses mild heat below 100°C to reduce microbes and prevent food spoilage; it is NOT a sterilization method.' },
+      { id:'e1_q35', num:35, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Tyndallization (fractional sterilization) involves steaming at 100°C for 30 minutes on three successive days with incubation at 37°C in between.',
+        ans:true, exp:'Day 1 kills vegetative cells; incubation at 37°C allows spores to germinate so Days 2 and 3 kill the newly germinated cells.' },
+      { id:'e1_q36', num:36, type:'tf', marks:1, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Autoclaving is the ideal sterilization method for oily injections, talc powders, and anhydrous ointment bases.',
+        ans:false, exp:'Autoclaving is unsuitable for oils, powders, and anhydrous substances because steam cannot penetrate them; dry heat is used instead.' },
+      { id:'e1_q37', num:37, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'The vacuum system in an autoclave removes trapped air from the chamber before saturated steam is injected.',
+        ans:true, exp:'Removing air via the vacuum system ensures pure saturated steam penetration throughout the load.' },
+      { id:'e1_q38', num:38, type:'tf', marks:1, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Radiation with energy lower than an electron\'s binding energy causes ionization by expelling the electron from the atom.',
+        ans:false, exp:'Lower energy causes excitation (shifting the electron to a higher energy level); ionization occurs only when energy equals or exceeds the binding energy.' },
+      { id:'e1_q39', num:39, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Filtration sterilization effectively removes bacterial endotoxins (pyrogens) from parenteral solutions.',
+        ans:false, exp:'A key disadvantage of standard filtration sterilization is that it does not remove endotoxins.' },
+      { id:'e1_q40', num:40, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Sintered glass filters are made of borosilicate glass, are reusable, and are easily cleaned, though they have a slow flow rate and clog rapidly.',
+        ans:true, exp:'Borosilicate sintered glass filters are reusable and easy to clean, unlike ceramics, but suffer from slow flow and rapid clogging.' },
+      { id:'e1_q41', num:41, type:'tf', marks:1, diff:'Hard', reason:'Direct Recall',
+        stem:'Ethylene oxide gas easily penetrates crystalline drug powders, making it the preferred method for sterilizing crystalline substances.',
+        ans:false, exp:'Ethylene oxide cannot penetrate crystals and is therefore unsuitable for sterilizing crystalline substances.' },
+      { id:'e1_q42', num:42, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'A test tablet used as a chemical indicator for autoclaving contains 75% starch, 24% lactose, and 1% magnesium trisilicate, turning from white/hard to brown/gelatinous after sterilization.',
+        ans:true, exp:'Those exact proportions and physical/color change verify steam autoclave exposure.' },
+      { id:'e1_q43', num:43, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'In the membrane filtration sterility test, the <0.45 µm membrane filter is cut into two halves: one half is placed into FTM and the other into TSB.',
+        ans:true, exp:'Dividing the filter between FTM and TSB under aseptic conditions screens simultaneously for aerobic/anaerobic bacteria and fungi over 14+ days.' },
+      { id:'e1_q44', num:44, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'In a pharmaceutical aseptic area, sinks and drains should be maximized inside critical Grade A/B zones to simplify daily washing.',
+        ans:false, exp:'Drains and sinks must be minimized or completely avoided in critical Grade A/B zones to prevent microbial growth.' },
+      { id:'e1_q45', num:45, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Entry into an aseptic area follows the strict sequence: Black area (non-sterile) -> Grey area (washing/changing) -> White area (aseptic area).',
+        ans:true, exp:'Personnel progress sequentially from Black to Grey to White/Aseptic areas with strict gowning and 70% alcohol hand sanitization.' },
+
+      // 4 Define × 1 = 4
+      { id:'e1_q46', num:46, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Define: Sterilization.',
+        model:'A process of complete destruction or removal of all living microorganisms within a system, including bacterial spores; it is an absolute ("all or none") term.',
+        exp:'Key terms: complete destruction/removal, all living microorganisms including spores, absolute/all-or-none.' },
+      { id:'e1_q47', num:47, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Define: Thermal Death Time (TDT).',
+        model:'The minimum time required to kill all bacteria in a particular liquid culture at a certain fixed temperature.',
+        exp:'TDT measures minimum TIME at a fixed temperature (contrast with TDP, which is lowest temperature in 10 minutes).' },
+      { id:'e1_q48', num:48, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Aseptic Area.',
+        model:'A specially designed, controlled environment complying with ISO 14644 and GMP standards where sterile pharmaceutical products are prepared, filled, or handled without microbial, particulate, or pyrogen contamination.',
+        exp:'Key points: controlled environment, ISO 14644 & GMP compliance, prevents microbial, particulate, and pyrogen contamination.' },
+      { id:'e1_q49', num:49, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Sterilization Indicators.',
+        model:'Quality control devices (physical, chemical, or biological) used to verify that equipment and materials have been exposed to the required conditions to achieve microbial inactivation and confirm the sterilizer is working properly.',
+        exp:'Mention the 3 categories (physical, chemical, biological) and their verification purpose.' },
+
+      // 4 Give Reason × 2 = 8
+      { id:'e1_q50', num:50, type:'give_reason', marks:2, diff:'Medium', reason:'Application & Analysis',
+        stem:'Give reason: The rate of dry heat transfer through dusting powders (such as talc and kaolin) is very slow.',
+        model:'Because powders have low thermal conductivity and air trapped between their particles acts as a thermal insulator, slowing layer-by-layer heat penetration.',
+        exp:'Include both low thermal conductivity and the insulating effect of trapped inter-particle air.' },
+      { id:'e1_q51', num:51, type:'give_reason', marks:2, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Give reason: Serratia marcescens is specifically selected to test whether bacterial filters are bacteria-proof.',
+        model:'Because (1) it is a very small bacterium capable of challenging filter pores, and (2) it produces a characteristic red pigment that aids visual detection of any passage/growth in the filtrate (filtered at >=0.5 atm, 50 mL incubated at 25°C for 5 days).',
+        exp:'Two essential reasons: very small size + red pigment aiding detection.' },
+      { id:'e1_q52', num:52, type:'give_reason', marks:2, diff:'Medium', reason:'Application & Analysis',
+        stem:'Give reason: Aseptic areas maintain positive air pressure differentials (except when handling toxic/pathogenic agents) and coved (rounded) wall-to-floor junctions.',
+        model:'Positive pressure directs airflow outward from cleaner rooms to less clean rooms preventing contaminated air ingress (negative pressure is used only to contain toxic/pathogenic agents). Coved/rounded corners eliminate cracks and ledges where dust and microbes accumulate, enabling easy cleaning.',
+        exp:'Cover both positive/negative pressure cascades and coving (rounded junctions).' },
+      { id:'e1_q53', num:53, type:'give_reason', marks:2, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Give reason: Formaldehyde gas becomes less effective in the presence of organic matter.',
+        model:'Because in the presence of organic matter, formaldehyde forms protective coatings around microorganisms, shielding them from chemical inactivation.',
+        exp:'Protective coating formation around microorganisms is the exact syllabus explanation.' },
+
+      // 1 Matching (4 pairs × 1 = 4)
+      { id:'e1_q54', num:54, type:'matching', marks:4, diff:'Medium', reason:'Direct Recall',
+        stem:'Match each sterilization method (Column A) with its standard biological indicator organism (Column B):',
+        pairs:[
+          { left:'Moist heat / Autoclave (121°C)', right:'Geobacillus (Bacillus) stearothermophilus (ATCC 7953)' },
+          { left:'Dry heat (160°C) & Ethylene oxide', right:'Bacillus subtilis var. niger (ATCC 9372)' },
+          { left:'Ionizing radiation (Gamma rays)', right:'Bacillus pumilus' },
+          { left:'Liquid membrane filtration (0.22 µm)', right:'Pseudomonas diminuta' }
+        ],
+        distractors:['Escherichia coli'],
+        exp:'Each sterilization process is validated using the organism maximally resistant to (or small enough to challenge) that specific method.' },
+
+      // 2 Short Notes × 2 = 4
+      { id:'e1_q55', num:55, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Enumerate FOUR HVAC / environmental parameters required in an aseptic area (with exact numbers from the lecture).',
+        model:'(1) HEPA filters with 99.97% efficiency at 0.3 µm; (2) Positive air pressure cascade; (3) Air changes: 20–40 per hour; (4) Temperature: 18–25°C; (5) Relative humidity: 40–60% (and laminar airflow velocity 0.3–0.45 m/s).',
+        exp:'0.5 mark for each accurate parameter with its exact numerical specification.' },
+      { id:'e1_q56', num:56, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Write short notes on the TWO formats of monitoring sterility of the finished product (Sterility Testing methods) and state the required incubation period.',
+        model:'(1) Direct Inoculation Method: adding liquid sample, suspended solid sample, or immersing medical devices directly into FTM and TSB; (2) Membrane Filtration Method: passing sample through a <0.45 µm membrane filter, cutting the membrane into two halves, and placing one half into FTM and the other into TSB aseptically. Both require 14 days incubation and checking for turbidity (no turbidity = sterile).',
+        exp:'Include both methods, FTM + TSB, <0.45 µm pore size, 14-day incubation, and turbidity interpretation.' }
+    ]
+  },
+
+  exam2: {
+    id: 'exam2',
+    arLabel: 'الامتحان الثاني (محاضرات 6–11)',
+    shortAr: 'الامتحان الثاني',
+    enTitle: 'PM502 Exam 2: Lectures 6–11 (Pyrogens, Antimicrobials, Non-Antibiotics & Resistance)',
+    questions: [
+      // 30 MCQ × 0.5 = 15
+      { id:'e2_q1', num:1, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Bacterial endotoxin is chemically a lipopolysaccharide (LPS) located in the outer membrane of:',
+        options:['Gram-negative bacteria','Enveloped viruses','Yeasts and moulds','Gram-positive bacteria only'],
+        ans:0, exp:'Endotoxin is LPS from the outer cell membrane of Gram-negative bacteria (e.g., E. coli, Pseudomonas, Klebsiella, Proteus, Enterobacter).' },
+      { id:'e2_q2', num:2, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which structural portion of Gram-negative lipopolysaccharide (LPS) is responsible for most of its biological/pyrogenic activities?',
+        options:['Peptidoglycan layer','Core polysaccharide','O-specific side chain','Hydrophobic Lipid A'],
+        ans:3, exp:'LPS has a hydrophilic antigenic polysaccharide chain and a hydrophobic Lipid A group responsible for its biological toxicity and pyrogenicity.' },
+      { id:'e2_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Compared with the LAL assay, an advantage of the Rabbit Pyrogen Test (RPT) is that RPT:',
+        options:['Requires no laboratory animals','Responds to both bacterial endotoxins and some non-endotoxin pyrogens','Gives exact quantitative yellow color readings','Uses amoebocytes from Atlantic horseshoe crabs'],
+        ans:1, exp:'RPT measures rabbit temperature rise after IV ear-vein injection and detects both endotoxins and non-endotoxin pyrogens.' },
+      { id:'e2_q4', num:4, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'The LAL reagent used in endotoxin testing is extracted from the blood cells (amoebocytes) of:',
+        options:['Bacillus stearothermophilus','Acremonium chrysogenum','Limulus polyphemus (Atlantic horseshoe crab)','New Zealand white rabbits'],
+        ans:2, exp:'Limulus amoebocyte lysate (LAL) is extracted from Limulus polyphemus (while TAL comes from Asian Tachypleus crabs).' },
+      { id:'e2_q5', num:5, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
+        stem:'In the LAL gel-clot cascade, the endotoxin-activated clotting enzyme directly converts:',
+        options:['Proenzyme to Factor B','Coagulogen to coagulin','Peptidoglycan to D-Ala','Factor C to LPS'],
+        ans:1, exp:'Endotoxin converts proenzyme -> clotting enzyme, which cleaves coagulogen into coagulin that cross-links into a gel clot.' },
+      { id:'e2_q6', num:6, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'In the gel-clot LAL procedure, samples and controls are incubated with LAL reagent at:',
+        options:['25°C for 5 days','56°C for 60 minutes','37°C for 60 minutes','37°C for 14 days'],
+        ans:2, exp:'Gel-clot LAL samples are incubated at 37°C for 60 minutes, then tubes are inverted to check for a firm gel clot.' },
+      { id:'e2_q7', num:7, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which LAL assay variant is quantitative and produces a yellow color directly proportional to endotoxin concentration via Factor C activation?',
+        options:['Sham conditioning assay','Chromogenic LAL assay','Direct inoculation assay','Gel-clot method'],
+        ans:1, exp:'The chromogenic LAL assay activates clotting Factor C -> Factor B -> pro-clotting enzyme -> clotting enzyme -> yellow chromogenic substrate.' },
+      { id:'e2_q8', num:8, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which of the following antimicrobial agents is classified as bacteriostatic?',
+        options:['Meropenem','Ceftriaxone','Tetracycline','Amoxicillin'],
+        ans:2, exp:'Tetracyclines, macrolides, clindamycin, sulfonamides, linezolid, and chloramphenicol are bacteriostatic; penicillins, cephalosporins, and carbapenems are bactericidal.' },
+      { id:'e2_q9', num:9, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which antimicrobial agent is produced naturally by the fungus Acremonium chrysogenum (formerly Cephalosporium)?',
+        options:['Streptomycin','Cephalosporins','Griseofulvin','Bacitracin'],
+        ans:1, exp:'Fungi produce penicillins (Penicillium rubens/notatum), cephalosporins (Acremonium chrysogenum), and griseofulvin (Penicillium griseofulvum).' },
+      { id:'e2_q10', num:10, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which antimicrobial group is produced completely through chemical synthesis in a laboratory (synthetic)?',
+        options:['Penicillin G and Streptomycin','Amoxicillin and Methicillin','Erythromycin and Nystatin','Sulfonamides and Fluoroquinolones'],
+        ans:3, exp:'Sulfonamides and fluoroquinolones are fully synthetic; Penicillin G/streptomycin are natural; amoxicillin/methicillin are semi-synthetic.' },
+      { id:'e2_q11', num:11, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'The lethal enzymatic target of β-lactam antibiotics in bacterial cell wall synthesis is:',
+        options:['DNA gyrase','Transpeptidase (Penicillin-Binding Proteins, PBPs)','Peptidyl transferase','RNA polymerase β-subunit'],
+        ans:1, exp:'β-lactams bind PBPs (transpeptidase), blocking final peptidoglycan cross-linking and causing cell lysis.' },
+      { id:'e2_q12', num:12, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'How do penicillinase-resistant penicillins (such as oxacillin) resist destruction by Staphylococcus aureus penicillinase?',
+        options:['By carrying a bulky chemical side chain that sterically blocks penicillinase binding','By containing clavulanic acid inside the molecule','By inhibiting bacterial DNA gyrase','By lacking a β-lactam ring'],
+        ans:0, exp:'Oxacillin\'s bulky side chain sterically hinders penicillinase from binding and cleaving the β-lactam ring, treating MSSA.' },
+      { id:'e2_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Replacing the amino group of ampicillin with a carboxyl group yields carbenicillin, enabling it to penetrate the outer membrane porins of:',
+        options:['Methicillin-resistant Staphylococcus aureus (MRSA)','Mycobacterium tuberculosis','Pseudomonas aeruginosa','Candida albicans'],
+        ans:2, exp:'Carbenicillin is an antipseudomonal carboxypenicillin whose carboxyl group allows porin entry in Pseudomonas aeruginosa.' },
+      { id:'e2_q14', num:14, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which combination pairs a β-lactamase inhibitor with ampicillin (marketed as Unasyn)?',
+        options:['Sulbactam','Cilastatin','Clavulanic acid','Trimethoprim'],
+        ans:0, exp:'Sulbactam is combined with ampicillin (Unasyn/sultamicillin), while clavulanic acid is combined with amoxicillin (Augmentin).' },
+      { id:'e2_q15', num:15, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which cephalosporin is a 4th-generation agent combining strong Gram-positive activity (MSSA, streptococci) with potent anti-pseudomonal Gram-negative coverage?',
+        options:['Cefoxitin','Ceftriaxone','Cefazolin','Cefepime'],
+        ans:3, exp:'Cefepime (4th generation) combines the best of 1st and 3rd generations, covering both MSSA/streptococci and Pseudomonas aeruginosa.' },
+      { id:'e2_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Aztreonam (a monobactam) binds specifically to PBP3 and is clinically active ONLY against:',
+        options:['Obligate anaerobic bacteria','Gram-positive cocci including MRSA','Aerobic Gram-negative rods','Acid-fast mycobacteria'],
+        ans:2, exp:'Aztreonam targets PBP3 strictly in aerobic Gram-negative rods (including P. aeruginosa and Enterobacterales) and is stable to most β-lactamases.' },
+      { id:'e2_q17', num:17, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which antibiotic acts at an EARLY stage of cell wall synthesis as a cyclic analog of D-alanine to block formation of D-Ala-D-Ala building blocks in drug-resistant TB?',
+        options:['Cycloserine','Vancomycin','Polymyxin B','Imipenem'],
+        ans:0, exp:'Cycloserine competitively inhibits the two enzymes that build D-Ala-D-Ala (whereas vancomycin caps finished D-Ala-D-Ala ends).' },
+      { id:'e2_q18', num:18, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Polymyxin B and colistin disrupt Gram-negative bacterial membranes by competitively displacing which divalent cations from membrane lipid phosphate groups?',
+        options:['Na+ and K+','Mg2+ and Ca2+','Cu2+ and Hg2+','Fe2+ and Zn2+'],
+        ans:1, exp:'Polymyxins displace Mg2+ and Ca2+ from negatively charged phosphate groups on Gram-negative outer LPS and cytoplasmic phospholipids.' },
+      { id:'e2_q19', num:19, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Tetracyclines inhibit bacterial protein synthesis by binding the 30S ribosomal subunit and:',
+        options:['Blocking aminoacyl-tRNA attachment to the A site','Inhibiting peptidyl transferase','Blocking RNA polymerase','Breaking DNA strands'],
+        ans:0, exp:'Tetracyclines bind the 30S subunit and block aminoacyl-tRNA from attaching to the A site on the mRNA-ribosome complex.' },
+      { id:'e2_q20', num:20, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which macrolide is classically used as a clinical alternative to penicillin in patients allergic to β-lactam antibiotics?',
+        options:['Gentamicin','Streptomycin','Nalidixic acid','Erythromycin'],
+        ans:3, exp:'Erythromycin (50S inhibitor) is clinically used in place of penicillin in patients with penicillin/β-lactam allergy.' },
+      { id:'e2_q21', num:21, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which fluoroquinolone generation adds broad anaerobic coverage on top of 3rd-generation Gram-positive, Gram-negative, and atypical activity?',
+        options:['4th generation (trovafloxacin)','2nd generation (ciprofloxacin)','3rd generation (levofloxacin)','1st generation (nalidixic acid)'],
+        ans:0, exp:'Per the lecture classification table, 4th-generation quinolones (trovafloxacin) provide broad anaerobic coverage in addition to 3rd-gen spectrum.' },
+      { id:'e2_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Rifampicin is effective orally in tuberculous meningitis because it inhibits bacterial RNA polymerase β-subunit and:',
+        options:['Binds ergosterol in fungal membranes','Is completely unabsorbed from the GI tract','Penetrates well into cerebrospinal fluid (CSF)','Acts as a PABA analog'],
+        ans:2, exp:'Rifampicin is bactericidal against M. tuberculosis, active orally, and penetrates CSF effectively for tuberculous meningitis.' },
+      { id:'e2_q23', num:23, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Combining sulfamethoxazole with trimethoprim (co-trimoxazole / Septrin) changes their antimicrobial effect from:',
+        options:['Synergistic to antagonistic','Bactericidal to bacteriostatic','Narrow-spectrum to antifungal','Bacteriostatic to bactericidal'],
+        ans:3, exp:'Individually bacteriostatic folic acid pathway inhibitors become synergistic and bactericidal when combined in co-trimoxazole.' },
+      { id:'e2_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which statement about phenols and phenolics as disinfectants is CORRECT?',
+        options:['They are more active at acidic pH and reduced by organic matter','Their activity increases when diluted','They are reliably sporicidal','They are completely non-irritating to skin and tissues'],
+        ans:0, exp:'Phenols are rapidly bactericidal (not sporicidal), more active at acid pH, reduced by dilution and organic matter, and toxic/damaging to tissues.' },
+      { id:'e2_q25', num:25, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
+        stem:'Ethyl alcohol (70%) is normally not sporicidal, EXCEPT when formulated with:',
+        options:['Sodium benzoate','1% HCl or H2SO4','70% isopropanol','Zinc oxide'],
+        ans:1, exp:'Pure/70% ethanol is not sporicidal, but ethyl alcohol containing 1% HCl or H2SO4 can be used as a sporicidal agent.' },
+      { id:'e2_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'A 2% aqueous solution of glutaraldehyde is bactericidal, tuberculocidal, and virucidal in 10 minutes, and becomes sporicidal in:',
+        options:['30 minutes','14 days','15 minutes','3 to 10 hours'],
+        ans:3, exp:'2% glutaraldehyde kills bacteria/TB/viruses in 10 minutes and kills resistant bacterial spores in 3 to 10 hours.' },
+      { id:'e2_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which organic acid preservative acts as an efficient aerial bactericide when sprayed into an area to destroy airborne microorganisms?',
+        options:['Sorbic acid','Acetic acid','Lactic acid','Propionic acid'],
+        ans:2, exp:'Lactic acid is an efficient aerial bactericide when sprayed; acetic preserves vegetables, propionic inhibits mold in baking/cheeses, sorbic preserves bakery/soft drinks.' },
+      { id:'e2_q28', num:28, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Zidovudine treats and prevents HIV infection by potently inhibiting:',
+        options:['Bacterial peptidyl transferase','Reverse transcriptase','Viral DNA polymerase','Fungal ergosterol synthesis'],
+        ans:1, exp:'Zidovudine blocks HIV reverse transcriptase, preventing viral genetic material copying.' },
+      { id:'e2_q29', num:29, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which antifungal disrupts fungal cell division rather than acting directly on ergosterol or RNA metabolism?',
+        options:['Flucytosine','Nystatin','Amphotericin B','Griseofulvin'],
+        ans:3, exp:'Griseofulvin disrupts fungal cell division (amphotericin B/nystatin bind ergosterol; azoles block ergosterol synthesis; flucytosine inhibits RNA/protein metabolism).' },
+      { id:'e2_q30', num:30, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'In methicillin-resistant Staphylococcus aureus (MRSA), β-lactam resistance arises primarily from target-site modification via expression of:',
+        options:['Modified PBP2a (PBP2\') with reduced β-lactam affinity','Efflux pumps of the RND family','Aminoglycoside-modifying enzymes','Mutated DNA gyrase'],
+        ans:0, exp:'MRSA expresses modified PBP2a (PBP2\') transpeptidases that retain cell-wall catalytic function while showing reduced affinity for β-lactams.' },
+
+      // 15 T/F × 1 = 15
+      { id:'e2_q31', num:31, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'The release of lipopolysaccharide (LPS) from Gram-negative bacteria occurs primarily after bacterial death and cell lysis.',
+        ans:true, exp:'LPS is an integral outer-membrane structural component released when Gram-negative bacteria die and lyse.' },
+      { id:'e2_q32', num:32, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Physiological effects of injected pyrogens include elevated inflammatory cytokines, fever, hypotension, lymphopenia, and neutrophilia.',
+        ans:true, exp:'Pyrogens trigger cytokine release leading to dose-dependent fever, coagulation, hypotension, lymphopenia, neutrophilia, cortisol, and acute-phase proteins.' },
+      { id:'e2_q33', num:33, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Selective toxicity means an ideal antimicrobial agent is toxic to the microbial cell while sparing the host\'s cells.',
+        ans:true, exp:'Selective toxicity is one of the 7 essential properties of an ideal antimicrobial agent.' },
+      { id:'e2_q34', num:34, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Penicillin actively dissolves and breaks down an already finished, cross-linked bacterial peptidoglycan cell wall.',
+        ans:false, exp:'Penicillin has no "scissors" to cut finished cross-linked walls; it only blocks PBPs from stitching new wall during active bacterial growth.' },
+      { id:'e2_q35', num:35, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Penicillin G (benzylpenicillin) is acid-stable and is routinely administered orally for systemic infections.',
+        ans:false, exp:'Penicillin G is acid-labile and β-lactamase sensitive, so it is given only parenterally (Penicillin V is acid-stable and oral).' },
+      { id:'e2_q36', num:36, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Carbapenems (imipenem and meropenem) are effective against ESBL-producing Enterobacterales, Pseudomonas aeruginosa, Gram-positive cocci, and anaerobes such as Bacteroides fragilis.',
+        ans:true, exp:'Carbapenems possess the broadest antibacterial spectrum, used for serious infections like peritonitis from GI rupture.' },
+      { id:'e2_q37', num:37, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Chloramphenicol binds to the 50S ribosomal subunit and inhibits the enzyme peptidyl transferase.',
+        ans:true, exp:'Chloramphenicol is a bacteriostatic 50S protein synthesis inhibitor targeting peptidyl transferase.' },
+      { id:'e2_q38', num:38, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'First-generation quinolones (such as nalidixic acid and cinoxacin) exhibit potent activity against Pseudomonas species.',
+        ans:false, exp:'1st-gen quinolones cover Gram-negative bacteria EXCEPT Pseudomonas; antipseudomonal coverage starts with 2nd-gen quinolones (e.g., ciprofloxacin).' },
+      { id:'e2_q39', num:39, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Iodine denatures microbial proteins by combining with the amino acid tyrosine, whereas chlorine disrupts disulfide bonds.',
+        ans:true, exp:'Both halogens denature proteins via these exact distinct mechanisms.' },
+      { id:'e2_q40', num:40, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Quaternary ammonium compounds (such as benzalkonium chloride) are sporicidal and more effective against Gram-negative than Gram-positive bacteria.',
+        ans:false, exp:'QACs are NOT sporicidal and are more effective against Gram-positive bacteria than Gram-negative bacteria.' },
+      { id:'e2_q41', num:41, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Formalin is a 37% aqueous solution of formaldehyde gas used to preserve biological specimens and inactivate microbes in vaccines.',
+        ans:true, exp:'Formaldehyde gas is commonly used as 37% aqueous formalin, though it is strongly irritating to mucous membranes.' },
+      { id:'e2_q42', num:42, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Type II interferon (IFN-γ) activates immune cells such as macrophages and natural killer (NK) cells, especially against intracellular pathogens.',
+        ans:true, exp:'Type I (IFN-α/β) drives early antiviral defense, Type II (IFN-γ) activates macrophages/NK cells, and Type III (IFN-λ) protects mucosal surfaces.' },
+      { id:'e2_q43', num:43, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Metronidazole acts by causing DNA strand breakage and is active against both pathogenic protozoa (Trichomonas, Entamoeba, Giardia) and anaerobic bacteria (Bacteroides, Clostridia).',
+        ans:true, exp:'Metronidazole treats protozoal infections, anaerobic abdominal surgical infections, and pseudomembranous colitis.' },
+      { id:'e2_q44', num:44, type:'tf', marks:1, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Combining fusidic acid with certain penicillins against Staphylococcus aureus always produces strong synergism because both drugs are individually bactericidal.',
+        ans:false, exp:'Despite both being bactericidal against S. aureus, fusidic acid and some penicillins demonstrate mutual antagonism when combined.' },
+      { id:'e2_q45', num:45, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Transduction is the transfer of bacterial DNA from one bacterium to another mediated by a bacteriophage (a virus that infects bacteria).',
+        ans:true, exp:'Conjugation uses plasmids/sex pilus, Transduction uses a bacteriophage, and Transformation is uptake of naked free DNA.' },
+
+      // 4 Define × 1 = 4
+      { id:'e2_q46', num:46, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Define: Pyrogens.',
+        model:'A broad range of exogenous or endogenous substances that can produce a rise in body temperature (fever) in humans or animals, particularly after parenteral administration.',
+        exp:'Include fever-producing property and exogenous vs. endogenous categories.' },
+      { id:'e2_q47', num:47, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Differentiate briefly between Disinfectants and Antiseptics.',
+        model:'Disinfectants are chemical agents used on non-living (inanimate) surfaces/objects to destroy or reduce harmful microbes; Antiseptics are chemical agents applied topically to living tissues (skin, mucous membranes) to kill or inhibit pathogens.',
+        exp:'Contrast inanimate surfaces (disinfectants) with living tissues (antiseptics).' },
+      { id:'e2_q48', num:48, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Antimicrobial Resistance.',
+        model:'The ability of a microorganism to survive and multiply in the presence of an antimicrobial agent concentration that would normally inhibit or kill that species.',
+        exp:'Key terms: survive and multiply in the presence of normally inhibitory/lethal concentrations.' },
+      { id:'e2_q49', num:49, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Bacterial Transformation.',
+        model:'A mechanism of horizontal gene transfer in which a competent bacterium takes up free (naked) DNA directly from its surrounding environment and integrates it into its chromosome or maintains it as a plasmid.',
+        exp:'Key terms: uptake of free/naked DNA from surroundings by a competent bacterium.' },
+
+      // 4 Give Reason × 2 = 8
+      { id:'e2_q50', num:50, type:'give_reason', marks:2, diff:'Hard', reason:'Application & Analysis',
+        stem:'Give reason: Clavulanic acid has very little antibacterial activity on its own, yet it is routinely combined with amoxicillin (Augmentin).',
+        model:'Because amoxicillin\'s β-lactam ring is easily hydrolyzed by bacterial β-lactamases; clavulanic acid contains a β-lactam ring that tricks and strongly binds β-lactamase enzymes, blocking them so amoxicillin remains active (synergism by protecting the companion drug from destruction).',
+        exp:'Explain β-lactamase inhibition and protection of amoxicillin.' },
+      { id:'e2_q51', num:51, type:'give_reason', marks:2, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Give reason: Rapidly growing bacteria are much more susceptible to the bactericidal action of penicillin than stationary/resting bacteria.',
+        model:'Because penicillin cannot cut or dissolve an already finished, cross-linked peptidoglycan wall; it only blocks PBPs from stitching new peptidoglycan cross-links while the bacterium is actively dividing and synthesizing new wall, leading to osmotic rupture and lysis.',
+        exp:'Contrast finished cross-linked walls with active cell-wall synthesis.' },
+      { id:'e2_q52', num:52, type:'give_reason', marks:2, diff:'Medium', reason:'Application & Analysis',
+        stem:'Give reason: Isopropanol is preferred over ethyl alcohol in cosmetic formulations as a solvent or preservative.',
+        model:'Because isopropanol is a more effective bactericide than ethanol and is less volatile (evaporates more slowly).',
+        exp:'Two key reasons: stronger bactericidal potency + lower volatility.' },
+      { id:'e2_q53', num:53, type:'give_reason', marks:2, diff:'Medium', reason:'Deduction & Inference',
+        stem:'Give reason: Acquisition of resistance via conjugation spreads through a bacterial population much faster than simple spontaneous mutation.',
+        model:'Because conjugation directly transfers mobile R-plasmids carrying multiple resistance genes (r-genes) from donor to recipient cells via a sex pilus, turning recipients into new donors rapidly across the population.',
+        exp:'Mention R-plasmids, r-genes, sex pilus, and rapid donor conversion.' },
+
+      // 1 Matching (4 pairs × 1 = 4)
+      { id:'e2_q54', num:54, type:'matching', marks:4, diff:'Medium', reason:'Direct Recall',
+        stem:'Match each drug (Column A) with its specific clinical/antimicrobial target or use (Column B):',
+        pairs:[
+          { left:'Vancomycin', right:'Methicillin-resistant Staphylococcus aureus (MRSA) systemic Gram+ infections' },
+          { left:'Idoxuridine', right:'Topical treatment of herpes simplex keratitis (eye infection)' },
+          { left:'Nystatin', right:'Specific polyene antifungal against Candida albicans (skin/mouth/GI)' },
+          { left:'Tobramycin', right:'Pseudomonas and gentamicin-resistant Gram-negative infections / eye drops' }
+        ],
+        distractors:['Inhibits HIV reverse transcriptase'],
+        exp:'Each agent has a hallmark clinical indication highlighted in the PM502 lectures.' },
+
+      // 2 Short Notes × 2 = 4
+      { id:'e2_q55', num:55, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Enumerate the THREE mechanisms by which antimicrobial drug combinations achieve Synergism, giving ONE lecture example for each.',
+        model:'(1) One drug potentiates the activity of the other — e.g., Trimethoprim + Sulfonamides; (2) One drug assists the other to penetrate into the bacterial cell — e.g., β-lactam antibiotics + Aminoglycosides; (3) One drug protects the other from enzymatic destruction — e.g., Clavulanic acid + Amoxicillin.',
+        exp:'State all 3 mechanisms paired with their exact lecture examples.' },
+      { id:'e2_q56', num:56, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Enumerate the FOUR main mechanisms of bacterial resistance to antimicrobials with one concrete example from the lectures.',
+        model:'(1) Enzymatic drug inactivation (e.g., β-lactamases, aminoglycoside-modifying enzymes); (2) Modification of the antibiotic target site (e.g., PBP2a in MRSA, rRNA mutations for macrolides/tetracyclines); (3) Efflux pumps actively expelling drug out (e.g., RND family in Gram-negative bacteria); (4) Reduced drug uptake via altered outer membrane/cell wall (plus development of an alternate metabolic pathway).',
+        exp:'0.5 mark for each mechanism accurately paired with a lecture example.' }
+    ]
+  },
+
+  exam3: {
+    id: 'exam3',
+    arLabel: 'الامتحان الشامل (المنهج كامل)',
+    shortAr: 'الامتحان الشامل',
+    enTitle: 'PM502 Exam 3: Comprehensive Final (Lectures 1–11)',
+    questions: [
+      // 30 MCQ × 0.5 = 15
+      { id:'e3_q1', num:1, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which dry heat technique sterilizes bacteriological loops, straight wires, and tips of forceps by holding them in a Bunsen flame until glowing red?',
+        options:['Flaming','Red heat','Incineration','Infrared tunnel'],
+        ans:1, exp:'Red heat heats flame-tolerant metal tools (loops, wires, forceps tips, spatulas) to redness in a Bunsen flame.' },
+      { id:'e3_q2', num:2, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'The shortest standard hot air oven sterilization cycle requires:',
+        options:['121°C for 15 minutes','180°C for 30 minutes','170°C for 1 hour','160°C for 2 hours'],
+        ans:1, exp:'At 180°C, the standard hot air oven cycle is 30 minutes (versus 1h at 170°C and 2h at 160°C).' },
+      { id:'e3_q3', num:3, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Plague vaccine is sterilized by moist heat below 100°C at:',
+        options:['62°C for 30 minutes','56°C for 1 hour','72°C for 15 seconds','55°C for 15 minutes'],
+        ans:3, exp:'Plague vaccine is heated at 55°C for 15 minutes (cholera vaccine at 56°C for 1 hour) to preserve antigenicity.' },
+      { id:'e3_q4', num:4, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'A single exposure to flowing live steam at 100°C inside a double-walled perforated box requires how long for sterilization by steaming?',
+        options:['60 minutes','90 minutes','30 minutes','15 minutes'],
+        ans:1, exp:'Single-exposure steaming is carried out at 100°C for 90 minutes (boiling is 30 min; drinking water boiling is 5 min).' },
+      { id:'e3_q5', num:5, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which autoclave component prevents excess pressure build-up inside the vessel?',
+        options:['Cooling system','Safety valve','Perforated shelf','Trap'],
+        ans:1, exp:'The safety valve prevents hazardous excess pressure build-up; the trap removes air/condensate and the cooling system cools wastewater.' },
+      { id:'e3_q6', num:6, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which autoclave category typically has a compact 16–40 liter chamber and is the most common type in clinical and research labs?',
+        options:['Large-scale hospital autoclave (500–1500+ L)','Double-door pass-through sterilizer','Small-scale university autoclave (20–300 L)','Benchtop (tabletop) autoclave'],
+        ans:3, exp:'Benchtop (tabletop) autoclaves hold 16–40 L and are most common in clinical/research labs.' },
+      { id:'e3_q7', num:7, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'A pharmaceutical manufacturer wants a cold, continuous sterilization process that deeply penetrates sealed final packaging with zero chemical residues and no aeration required. The optimal choice is:',
+        options:['UV radiation','Hot air oven','Formaldehyde fumigation','Gamma irradiation (60Co)'],
+        ans:3, exp:'Gamma irradiation is a cold, continuous process with deep penetration through final sealed packaging and zero residuals or aeration time.' },
+      { id:'e3_q8', num:8, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Prolonged unprotected human exposure to UV radiation used for surface/air disinfection carries the hazard of:',
+        options:['High-pressure steam burns','Residual toxic alkylating gas','Eye damage, skin burns, and skin cancer','Radioactive Cobalt-60 contamination'],
+        ans:2, exp:'UV light has poor penetration and can damage human eyes and cause skin burns and skin cancer upon prolonged exposure.' },
+      { id:'e3_q9', num:9, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Which bacterial filter consists of hollow porcelain cylinders (candles) closed at one end that trap microbes within long, irregular pores larger than bacterial diameter?',
+        options:['Membrane filters','Sintered glass filters','Sintered ceramic filters','Fibrous pads'],
+        ans:2, exp:'Sintered ceramic filters (porcelain candles) use tortuous depth pores larger than microbes; they are reusable/autoclavable but leak, adsorb drugs, and are hard to clean.' },
+      { id:'e3_q10', num:10, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which chemical indicator uses paper strips coated with thermochromic ink that reveals the black word "Autoclaved" on a pale background after saturated steam exposure?',
+        options:['Klintex paper','Browne\'s tube','Hour-glass','Royce and Bowler\'s sachet'],
+        ans:0, exp:'Klintex paper loses its colored coating in saturated steam, displaying "Autoclaved" in black (paper strips display "STERILE").' },
+      { id:'e3_q11', num:11, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
+        stem:'Which chemical indicator specifically monitors and validates ethylene oxide (EtO) gas sterilization by changing color only when a lethal gas concentration threshold is absorbed?',
+        options:['Browne\'s tube','Witness tube with acetanilide','Royce and Bowler\'s sachet','Test tablet'],
+        ans:2, exp:'Royce and Bowler\'s sachet reacts quantitatively with penetrating EtO gas and changes color only when adequate lethal EtO exposure occurs.' },
+      { id:'e3_q12', num:12, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Rapid-readout biological indicators detect active bacterial metabolism within 1–3 hours (or minutes) using:',
+        options:['Specialized enzyme fluorescence technology','Bubble point pressure readings','Melting benzoic acid crystals','Manual colony counting on agar after 14 days'],
+        ans:0, exp:'Rapid-readout BIs use enzyme fluorescence to deliver clearance in 1–3 hours versus 24–48 hours for standard SCBIs.' },
+      { id:'e3_q13', num:13, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which culture medium is used in pharmacopoeial sterility testing to detect BOTH aerobic and anaerobic bacteria?',
+        options:['Sabouraud\'s dextrose broth','MacConkey agar','Fluid Thioglycolate Medium (FTM)','Trypticase Soya Broth (TSB)'],
+        ans:2, exp:'FTM supports both aerobic and anaerobic bacteria, whereas TSB detects fungi and highly aerobic bacteria like Bacillus spp.' },
+      { id:'e3_q14', num:14, type:'mcq', marks:0.5, diff:'Medium', reason:'Application & Analysis',
+        stem:'Personnel microbiological monitoring inside an aseptic area is performed using which pair of methods?',
+        options:['Contact plate method and finger dab method','Gel-clot and chromogenic assay','Rabbit ear-vein and sham test','Bubble point and dosimeter'],
+        ans:0, exp:'Personal monitoring uses contact plates (chest, forehead, armpit, arm, footies) and the finger dab method (right and left hand fingers).' },
+      { id:'e3_q15', num:15, type:'mcq', marks:0.5, diff:'Hard', reason:'Direct Recall',
+        stem:'Which validated disinfectant is routinely used for surface sanitation in aseptic areas alongside rotated agents and H2O2/formaldehyde fogging?',
+        options:['Acetic acid','70% Isopropyl Alcohol (IPA)','2% Copper sulfate','37% Formalin'],
+        ans:1, exp:'Aseptic area sanitation uses validated disinfectants such as 70% IPA with rotation of disinfectants and periodic H2O2/formaldehyde fogging.' },
+      { id:'e3_q16', num:16, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'An alternative endotoxin lysate reagent (TAL) similar to LAL is extracted from which Asian horseshoe crab genus?',
+        options:['Limulus','Geobacillus','Pseudomonas','Tachypleus'],
+        ans:3, exp:'LAL is extracted from Atlantic Limulus polyphemus, whereas TAL comes from Asian Tachypleus species.' },
+      { id:'e3_q17', num:17, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which preliminary step in the Rabbit Pyrogen Test familiarizes rabbits with handling and temperature recording without any injection?',
+        options:['Media fill simulation','Main product test','Sham conditioning','Chromogenic activation'],
+        ans:2, exp:'Preliminary sham conditioning involves handling and recording control temperatures with no injection prior to the main IV ear-vein product test.' },
+      { id:'e3_q18', num:18, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'Which substance is classified as a fungistatic preservative (inhibitory, not lethal to fungi) rather than a fungicide?',
+        options:['Miconazole','Sodium benzoate','Amphotericin B','Hydrogen peroxide'],
+        ans:1, exp:'Sodium benzoate is listed as a fungistatic agent/preservative, whereas miconazole is a fungicide.' },
+      { id:'e3_q19', num:19, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which antibiotic is naturally produced by bacteria of the genus Bacillus or Streptomyces and inhibits Gram-positive bacterial cell wall synthesis?',
+        options:['Cephalosporin','Penicillin G','Griseofulvin','Bacitracin'],
+        ans:3, exp:'Bacteria (Streptomyces and Bacillus) produce bacitracin, polymyxin, gentamicin, streptomycin, tetracycline, etc.; fungi produce penicillins, cephalosporins, and griseofulvin.' },
+      { id:'e3_q20', num:20, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which 1st-generation parenteral cephalosporin specializes in Gram-positive infections (MSSA and streptococci) such as cellulitis, pneumonia, and endocarditis?',
+        options:['Cefepime','Ceftazidime','Cefoxitin','Cefazolin'],
+        ans:3, exp:'1st-generation cephalosporins include parenteral cefazolin and oral cephalexin/cefadroxil (Gram-positive specialists).' },
+      { id:'e3_q21', num:21, type:'mcq', marks:0.5, diff:'Hard', reason:'Application & Analysis',
+        stem:'Among 3rd-generation cephalosporins, which pair provides strong coverage specifically against Pseudomonas aeruginosa?',
+        options:['Cefaclor and cefoxitin','Cephalexin and cefadroxil','Ceftazidime and cefoperazone','Ceftriaxone and cefotaxime'],
+        ans:2, exp:'While ceftriaxone and cefotaxime cover Enterobacterales, H. influenzae, Neisseria, and S. pneumoniae strongly, Pseudomonas aeruginosa is strongly covered by ceftazidime and cefoperazone.' },
+      { id:'e3_q22', num:22, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which aminoglycoside is used as a primary drug against Mycobacterium tuberculosis as well as various Gram-negative bacteria?',
+        options:['Streptomycin','Neomycin','Gentamicin','Tobramycin'],
+        ans:0, exp:'Streptomycin is active against Mycobacterium tuberculosis (primary TB drug) and Gram-negative bacteria/some streptococci.' },
+      { id:'e3_q23', num:23, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Clindamycin is a narrow-spectrum 50S inhibitor particularly useful for skin and soft tissue infections (cellulitis, abscesses, impetigo) that acts by preventing:',
+        options:['Peptide bond formation and/or translocation of tRNA from A-site to P-site','Folic acid synthesis','Peptidoglycan cross-linking','DNA supercoiling'],
+        ans:0, exp:'Clindamycin binds the 50S ribosomal subunit to block peptide bond formation and/or A-to-P site tRNA translocation.' },
+      { id:'e3_q24', num:24, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which broad-spectrum antimicrobial class includes nitrofurazone (topical wounds) and nitrofurantoin (urinary tract infections)?',
+        options:['Macrolides','Monobactams','Nitrofurans','Polyenes'],
+        ans:2, exp:'Nitrofurans (nitrofurazone, nitrofurantoin) are broad-spectrum agents used for topical wounds and UTIs.' },
+      { id:'e3_q25', num:25, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which heavy metal kills fungi and their spores and is widely used in anti-dandruff shampoos?',
+        options:['Mercury','Selenium','Silver','Copper'],
+        ans:1, exp:'Selenium kills fungi and fungal spores (dandruff shampoos); silver is used in wound dressings/creams; copper sulfate kills algae; zinc chloride in mouthwashes; zinc oxide antifungal.' },
+      { id:'e3_q26', num:26, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which disinfectant/preservative class includes triclosan (antibacterial soap additive) and cresols derived from coal tar (Lysol)?',
+        options:['Phenols and phenolics','Aldehydes','Halogens','Quaternary ammonium compounds'],
+        ans:0, exp:'Cresols (Lysol), triclosan, and biphenols belong to phenols and phenolics.' },
+      { id:'e3_q27', num:27, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which antiviral drug is effective against a wide range of both DNA and RNA viruses (chronic hepatitis C, Influenza A & B), readily crosses the blood-brain barrier, and can be given by aerosol inhalation, orally, or IV?',
+        options:['Zidovudine','Ribavirin','Acyclovir','Idoxuridine'],
+        ans:1, exp:'Ribavirin covers wide DNA/RNA viruses (chronic Hep C, Influenza A & B), crosses the BBB, has a large Vd, and comes in oral, IV, and inhalation forms.' },
+      { id:'e3_q28', num:28, type:'mcq', marks:0.5, diff:'Easy', reason:'Direct Recall',
+        stem:'How does Amphotericin B selectively kill fungal cells?',
+        options:['By binding ergosterol in fungal cell membranes, causing ion and macromolecule leakage','By inhibiting folic acid synthesis','By blocking viral reverse transcriptase','By inhibiting bacterial DNA gyrase'],
+        ans:0, exp:'Amphotericin B is a selective fungicidal polyene that binds ergosterol, altering membrane permeability and causing cell death.' },
+      { id:'e3_q29', num:29, type:'mcq', marks:0.5, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Combining erythromycin with lincosamides (such as clindamycin) is an example of:',
+        options:['Synergism by enhanced penetration','Synergism by potentiation','β-lactamase protection','Drug antagonism'],
+        ans:3, exp:'Erythromycin and lincosamides (and fusidic acid + some penicillins) exhibit antimicrobial antagonism when combined.' },
+      { id:'e3_q30', num:30, type:'mcq', marks:0.5, diff:'Medium', reason:'Direct Recall',
+        stem:'Which bacterial resistance mechanism uses specialized membrane proteins (such as the RND family in Gram-negative bacteria) to actively pump antibiotics out of the cell?',
+        options:['Efflux pumps','Alternate metabolic pathway','Enzymatic inactivation','Target-site mutation'],
+        ans:0, exp:'Efflux pumps actively transport antimicrobials out of the bacterial cell, lowering intracellular drug concentration.' },
+
+      // 15 T/F × 1 = 15
+      { id:'e3_q31', num:31, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Heat sterilization is the simplest, most effective, and most inexpensive physical sterilization method.',
+        ans:true, exp:'Heat (dry or moist) is the simplest, most effective, and inexpensive sterilization approach depending on material heat tolerance.' },
+      { id:'e3_q32', num:32, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Boiling water at 100°C for 30 minutes kills all vegetative microbes, viruses, and all resistant bacterial endospores.',
+        ans:false, exp:'Boiling at 100°C for 30 min kills everything EXCEPT some resistant bacterial endospores.' },
+      { id:'e3_q33', num:33, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'The cooling system in an autoclave cools discharged wastewater to prevent damage to the sewer system.',
+        ans:true, exp:'The autoclave cooling system lowers wastewater temperature before discharge to protect plumbing/sewer lines.' },
+      { id:'e3_q34', num:34, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Gamma rays act only directly on microbial DNA and do not produce free radicals or H2O2.',
+        ans:false, exp:'Gamma rays have both direct action on DNA and indirect action via free radicals and H2O2.' },
+      { id:'e3_q35', num:35, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Membrane filters are reusable after autoclaving and show high adsorption of filtered medicaments.',
+        ans:false, exp:'Membrane filters are single-use (used once and discarded) and exhibit NO adsorption of medicaments.' },
+      { id:'e3_q36', num:36, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'In an hour-glass chemical indicator, a solid melts at the sterilization temperature and requires the exact exposure time to flow through a central capillary constriction.',
+        ans:true, exp:'Thus the hour-glass monitors BOTH temperature and exposure time.' },
+      { id:'e3_q37', num:37, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Horizontal or vertical Laminar Air Flow (LAF) cabinets supply HEPA-filtered air in parallel streams (0.3–0.45 m/s) to prevent turbulence currents.',
+        ans:true, exp:'Parallel laminar airflow sweeps particles away cleanly without turbulence.' },
+      { id:'e3_q38', num:38, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Exogenous pyrogens originate inside the host body and are irrelevant to parenteral drug manufacturing.',
+        ans:false, exp:'Exogenous pyrogens arise from OUTSIDE the body (water, packaging, equipment, raw materials) and cause fever after parenteral injection.' },
+      { id:'e3_q39', num:39, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Parenteral administration introduces substances via routes other than the gastrointestinal (oral) tract, typically by injection or infusion.',
+        ans:true, exp:'Parenteral products bypass the GI tract and therefore require strict sterility and pyrogen-free standards.' },
+      { id:'e3_q40', num:40, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Peptidoglycan biosynthesis occurs across three cellular stages: the cytoplasm, cell membrane, and periplasm.',
+        ans:true, exp:'Peptidoglycan precursors are built in the cytoplasm, transported across the membrane (Lipid II), and cross-linked in the periplasm.' },
+      { id:'e3_q41', num:41, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Tetracyclines are first-line therapy for atypical bacteria including Mycoplasma pneumoniae, Chlamydia trachomatis, and Rickettsia species.',
+        ans:true, exp:'Tetracyclines are also used for acne, cholera, brucellosis, plague, malaria, and syphilis.' },
+      { id:'e3_q42', num:42, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Zinc chloride is used in mouthwashes, whereas zinc oxide acts as an antifungal agent and ZnO nanoparticles show activity against E. coli.',
+        ans:true, exp:'Zinc ions/particles bind bacterial surfaces, disrupting membranes and altering cell shape.' },
+      { id:'e3_q43', num:43, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Organic mercury compounds such as thimerosal and mercurochrome are used to disinfect skin wounds and are reliably sporicidal.',
+        ans:false, exp:'Heavy metals (silver, mercury, copper, zinc) kill vegetative cells by inactivating proteins and are NOT sporicidal (only selenium kills fungal spores).' },
+      { id:'e3_q44', num:44, type:'tf', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Acyclovir is a nucleoside analog that inhibits viral DNA polymerase and is active against Herpes simplex and Herpes zoster (including chickenpox).',
+        ans:true, exp:'Acyclovir stops viral DNA copying in HSV and VZV infections.' },
+      { id:'e3_q45', num:45, type:'tf', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Combining a β-lactam antibiotic with an aminoglycoside is an example of synergism in which one drug assists the other to penetrate into the bacterial cell.',
+        ans:true, exp:'Cell-wall damage by the β-lactam facilitates entry of the aminoglycoside into the bacterial cell.' },
+
+      // 4 Define × 1 = 4
+      { id:'e3_q46', num:46, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Define: Thermal Death Point (TDP).',
+        model:'The lowest temperature at which all bacteria in a liquid suspension will be killed in 10 minutes.',
+        exp:'TDP focuses on the lowest TEMPERATURE within a fixed 10-minute period.' },
+      { id:'e3_q47', num:47, type:'define', marks:1, diff:'Easy', reason:'Direct Recall',
+        stem:'Define: Preservatives (in pharmaceutical/food microbiology).',
+        model:'Chemical agents added to medicaments, foods, or other products to destroy or inhibit spoilage/pathogenic microorganisms and extend shelf life.',
+        exp:'Key terms: inhibit/destroy spoilage or pathogenic microbes to extend storage/shelf life.' },
+      { id:'e3_q48', num:48, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Interferons.',
+        model:'Host-cell-released proteins (cytokines) that help the immune system fight viruses and other threats by "interfering" with viral replication and warning nearby cells to boost antiviral defenses (Types I, II, III).',
+        exp:'Mention cytokines released by host cells interfering with viral replication.' },
+      { id:'e3_q49', num:49, type:'define', marks:1, diff:'Medium', reason:'Direct Recall',
+        stem:'Define: Bacterial Conjugation.',
+        model:'Horizontal transfer of resistance genes via mobile plasmid (R-plasmid) exchange between a donor and recipient bacterium through direct cell-to-cell contact via a sex pilus.',
+        exp:'Key terms: direct contact, sex pilus, R-plasmid exchange.' },
+
+      // 4 Give Reason × 2 = 8
+      { id:'e3_q50', num:50, type:'give_reason', marks:2, diff:'Medium', reason:'Application & Analysis',
+        stem:'Give reason: Moist heat sterilization works faster and at lower temperatures than dry heat sterilization.',
+        model:'Because water molecules have greater heat penetration capacity than hot air, and moist heat rapidly coagulates and denatures microbial enzymes and structural proteins (releasing free -SH groups), whereas dry heat relies on slower protein oxidation and poor thermal conductivity of air.',
+        exp:'Contrast penetration + protein coagulation (-SH groups) vs. air conductivity + protein oxidation.' },
+      { id:'e3_q51', num:51, type:'give_reason', marks:2, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Give reason: Trypticase Soya Broth (TSB) replaced Sabouraud\'s dextrose medium in pharmacopoeial sterility testing.',
+        model:'Because TSB proved to support the growth of both fungi AND highly aerobic bacteria (such as Bacillus spp.), offering broader contaminant detection during the 14-day incubation.',
+        exp:'Highlight dual support for fungi and highly aerobic bacteria like Bacillus spp.' },
+      { id:'e3_q52', num:52, type:'give_reason', marks:2, diff:'Medium', reason:'Application & Analysis',
+        stem:'Give reason: When putting on a sterile white uniform before entering an aseptic area, operators must touch only the INSIDE surface of each garment piece and clean hands with 70% alcohol at every step.',
+        model:'To prevent contaminating the sterile outer surface of the uniform with skin flora or shed skin scales, maintaining strict aseptic integrity before entering the White/Aseptic area.',
+        exp:'Explain protection of exterior sterile surface from skin flora/scales.' },
+      { id:'e3_q53', num:53, type:'give_reason', marks:2, diff:'Hard', reason:'Deduction & Inference',
+        stem:'Give reason: A bactericidal drug combined with a bacteriostatic drug may result in antimicrobial antagonism.',
+        model:'Because many bactericidal agents (such as β-lactams/penicillins) require actively growing and dividing bacteria to exert their lethal action, whereas bacteriostatic agents halt bacterial growth and multiplication, reducing the efficacy of the bactericidal drug.',
+        exp:'Explain why halting bacterial growth blunts growth-dependent bactericidal killing.' },
+
+      // 1 Matching (4 pairs × 1 = 4)
+      { id:'e3_q54', num:54, type:'matching', marks:4, diff:'Medium', reason:'Direct Recall',
+        stem:'Match each agent/indicator (Column A) with its exact defining property (Column B):',
+        pairs:[
+          { left:'Acetanilide witness tube', right:'Melts to verify 115°C autoclave temperature' },
+          { left:'Benzalkonium chloride', right:'QAC surfactant preservative in eye drops and nasal sprays' },
+          { left:'Flucytosine', right:'Antifungal interfering with fungal RNA and protein metabolism' },
+          { left:'Sorbic acid', right:'Preservative for bakery products, soft drinks, cheeses, and dried fruits' }
+        ],
+        distractors:['Destroys bacterial spores in 10 minutes'],
+        exp:'High-yield cross-course properties from indicators, preservatives, and antifungals.' },
+
+      // 2 Short Notes × 2 = 4
+      { id:'e3_q55', num:55, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Compare Direct Inoculation vs. Membrane Filtration sterility testing, and state how results are interpreted.',
+        model:'Direct Inoculation adds liquid samples, suspended solid samples, or immerses medical devices directly into FTM and TSB. Membrane Filtration filters liquid samples through a <0.45 µm membrane, cuts the membrane into two halves, and transfers one half to FTM and one to TSB aseptically. After 14 days incubation, clarity (no change) means sterile; turbidity indicates viable microbial growth (non-sterile).',
+        exp:'Include both procedures, 14-day incubation, and clarity vs. turbidity interpretation.' },
+      { id:'e3_q56', num:56, type:'short_notes', marks:2, diff:'Medium', reason:'Direct Recall',
+        stem:'Enumerate the Gowning Sequence for putting on a sterile white uniform before entering an aseptic area (from the lecture procedure).',
+        model:'After washing, removing street clothes under UV, crossing the bench, and cleaning hands with 70% alcohol (repeated at each step while touching only the inside surface): (1) Trouser and Gown -> (2) Head Mask -> (3) Nose Mask -> (4) Shoe Covers -> (5) Surgical Gloves.',
+        exp:'Exact 5-step sequence with 70% alcohol hand sanitization between steps.' }
+    ]
+  }
+};
+
+const EXAM_ORDER = ['exam1', 'exam2', 'exam3'];
+
+/* ============================================================================
+   2. SEARCHABLE REFERENCE TABLE DATA (4 CATEGORIES)
+   ============================================================================ */
+const REF_DATA = [
+  {
+    headers: ['Method / Agent', 'Standard Conditions / Dose', 'Mechanism & Key Notes'],
+    rows: [
+      ['Hot Air Oven (Dry Heat)', '160°C / 2h • 170°C / 1h • 180°C / 30 min', 'Oxidation of microbial proteins; penetrates oils, waxes, powders; achieves depyrogenation. Dry glassware at 65°C first.'],
+      ['Infrared (IR) Oven', '180°C for ~17 minutes (conveyor tunnel)', 'IR radiation absorbed and converted into thermal energy for glassware/instruments.'],
+      ['Pasteurization (Not Sterilization)', 'Holding: 62°C/30m -> 7°C | Flash: 72°C/15s -> 4°C', 'Mild moist heat (<100°C) preventing food/milk spoilage; does not kill spores.'],
+      ['Vaccine Sterilization (<100°C)', 'Cholera: 56°C / 1h | Plague: 55°C / 15 min', 'Kills organisms without destroying antigenicity.'],
+      ['Boiling / Steaming (100°C)', 'Boiling: 100°C/30m (drinking water 5m) | Steaming: 100°C/90m', 'Boiling kills vegetative cells & viruses except some endospores; steaming uses double-walled perforated box.'],
+      ['Tyndallization (Fractional)', '100°C live steam 30 min × 3 successive days + 37°C incubation', 'Day 1 kills vegetative cells; 37°C germinates spores; Days 2 & 3 kill germinated cells.'],
+      ['Autoclave (Moist Heat >100°C)', 'B.P.: 115–116°C / 30 min | U.S.P.: 121°C / 15 min', 'Protein coagulation & denaturation (releases free -SH groups); unsuitable for oils, powders, heat-labile plastics.'],
+      ['Gamma Irradiation (Ionizing)', 'Cobalt-60 (60Co); validated dose = 25 kGy', 'Direct DNA damage + indirect free radicals & H2O2; cold continuous process, deep penetration, zero residue.'],
+      ['UV Light (Non-Ionizing)', 'Surface, air, water & hood decontamination', 'Excitation -> covalent thymine dimers in DNA + indirect H2O2/O3; poor penetration; eye/skin cancer hazard.'],
+      ['Ethylene Oxide (EtO)', '1–4 h; mixed with CO2 (>3% in air is explosive)', 'Cold alkylation of -SH, -NH2, -OH, -COOH & nucleic acid imino groups; cannot penetrate crystals.'],
+      ['Formaldehyde Gas', '70% RH (60–80%), 22°C, 3–5 hours', 'Strong reducing/alkylating agent; room fumigation; organic matter forms protective coatings around microbes.'],
+      ['Glutaraldehyde (Liquid)', '1%–2% immersion (10 min cidal; 3–10 h sporicidal)', 'Protein cross-linker & alkylator for endoscopes, bronchoscopes, dialysis tools.']
+    ]
+  },
+  {
+    headers: ['Category / Test', 'Indicator / Specification', 'Interpretation & Key Details'],
+    rows: [
+      ['Physical Indicators', 'Dry heat: thermocouples+timer | Autoclave: pressure/vacuum+thermocouples | EtO: +hygrometer | Radiation: dosimeter | Filtration: bubble point', 'Continuous instrumental monitoring of cycle parameters.'],
+      ['Chemical — Autoclave', 'Witness tubes (Acetanilide 115°C, Benzoic acid 121°C); Klintex ("Autoclaved"); Test tablet (75% starch, 24% lactose, 1% Mg trisilicate -> brown/gelatinous); Browne\'s tube (red->green); Hour-glass; Paper strips ("STERILE")', 'Immediate visual verification of temperature or temp + time.'],
+      ['Chemical — EtO', 'Royce and Bowler\'s sachet', 'Absorbent changes color only after lethal EtO gas concentration is absorbed.'],
+      ['Biological Indicators', 'Autoclave/VH2O2: G. stearothermophilus (ATCC 7953) | Dry heat/EtO: B. subtilis var. niger (ATCC 9372) | Radiation: B. pumilus / M. radiodurans | Filtration: P. diminuta / S. marcescens', 'SCBI purple -> yellow/turbid = failure. Rapid-readout BIs use enzyme fluorescence (1–3 h).'],
+      ['Sterility Testing', 'Direct Inoculation & Membrane Filtration (<0.45 µm cut in 2 halves); FTM (aerobic/anaerobic bacteria) + TSB (fungi + aerobic Bacillus spp.); 14 days', 'No turbidity = sterile; turbidity = viable contamination (non-sterile).'],
+      ['Aseptic Area (ISO 14644/GMP)', 'HEPA 99.97% at 0.3 µm; Positive pressure; 20–40 ACH; 18–25°C; 40–60% RH; LAF 0.3–0.45 m/s; Coving; No sinks/drains in Grade A/B', 'Entry: Black -> Grey -> White -> Aseptic. Gowning: Trouser/Gown -> Head Mask -> Nose Mask -> Shoe Covers -> Gloves (70% alcohol each step).']
+    ]
+  },
+  {
+    headers: ['Topic / Drug Class', 'Examples', 'Mechanism, Spectrum & Clinical Highlights'],
+    rows: [
+      ['Pyrogens & Endotoxins', 'Gram-ve LPS (Lipid A = active toxic moiety)', 'Released after cell death/lysis. Causes fever, cytokines, hypotension, lymphopenia, neutrophilia.'],
+      ['Pyrogen Assays', 'RPT (rabbit ear vein + sham conditioning) vs LAL (Limulus polyphemus) / TAL (Tachypleus)', 'RPT detects endotoxin + non-endotoxin. Gel-clot LAL: 37°C/60m (coagulogen->coagulin). Chromogenic LAL: quantitative yellow via Factor C -> Factor B.'],
+      ['Penicillins', 'Pen G (parenteral, acid-labile), Pen V (oral), Oxacillin (penicillinase-resistant, MSSA), Ampicillin/Amoxicillin (porins), Carbenicillin (Pseudomonas), Augmentin (clavulanate), Unasyn (sulbactam)', 'Bind PBPs (transpeptidase) blocking new peptidoglycan cross-linking; bactericidal on rapidly growing cells.'],
+      ['Cephalosporins', '1st: Cefazolin/Cephalexin (Gram+) | 2nd: Cefoxitin/Cefaclor (Gram-/anaerobes) | 3rd: Ceftriaxone/Cefotaxime (Gram-); Ceftazidime (Pseudomonas) | 4th: Cefepime (Gram+ & Pseudomonas)', 'Bactericidal PBP inhibitors with progressive β-lactamase stability and Gram-negative expansion.'],
+      ['Carbapenems & Monobactams', 'Imipenem/Cilastatin, Meropenem | Aztreonam (monobactam)', 'Carbapenems: broadest (ESBL, Pseudomonas, Gram+, B. fragilis). Aztreonam: PBP3 in aerobic Gram-negative rods ONLY.'],
+      ['Vancomycin & Cycloserine', 'Vancomycin (MRSA) | Cycloserine (drug-resistant TB)', 'Vancomycin caps D-Ala-D-Ala ends; Cycloserine (D-alanine analog) blocks early D-Ala-D-Ala synthesis.'],
+      ['Polymyxins', 'Polymyxin B, Colistin (Polymyxin E)', 'Displace Mg2+ & Ca2+ from Gram-ve membrane phosphates -> leakage (narrow Gram-ve).'],
+      ['30S & 50S Protein Inhibitors', '30S: Aminoglycosides (Streptomycin TB, Gentamicin, Tobramycin), Tetracyclines (A-site; Mycoplasma/Chlamydia/Rickettsia) | 50S: Chloramphenicol (peptidyl transferase), Clindamycin, Macrolides (Erythromycin = Pen allergy alt)', 'Aminoglycosides bactericidal; Tetracyclines, Chloramphenicol, Clindamycin, Macrolides bacteriostatic.'],
+      ['Nucleic Acid & Folate', 'Quinolones (DNA gyrase: Gen 1 Nalidixic no Pseudo -> Gen 2 Cipro -> Gen 3 Levo -> Gen 4 Trova anaerobes) | Rifampicin (RNA pol β-subunit, CSF/TB) | TMP/SMX (folic acid -> bactericidal)', 'Nitrofurans (nitrofurazone/nitrofurantoin) for topical wounds & UTIs.']
+    ]
+  },
+  {
+    headers: ['Category / Agent', 'Examples', 'Mechanism & Key Clinical/Industrial Notes'],
+    rows: [
+      ['Non-Antibiotics', 'Phenols (Lysol, triclosan; acid pH, not sporicidal) | Halogens (Iodine->tyrosine; Chlorine->disulfide bonds) | Alcohols (70% ethanol +1% HCl/H2SO4 = sporicidal; isopropanol less volatile) | QACs (Benzalkonium Cl, Gram+>Gram-) | Aldehydes (Formalin 37%, Glutaraldehyde 2%)', 'Heavy metals: Silver (wounds), Mercury (thimerosal), Copper (algae), Selenium (fungi/spores, dandruff), Zinc (ZnCl2 mouthwash, ZnO antifungal). Organic acids: Lactic (aerial bactericide), Sorbic, Propionic, Acetic, Benzoic.'],
+      ['Antivirals & Interferons', 'Acyclovir (HSV/VZV DNA pol), Zidovudine (HIV RT), Idoxuridine (HSV keratitis), Ribavirin (DNA/RNA, Hep C, Influenza A/B, crosses BBB)', 'Interferons: Type I (α/β early antiviral), Type II (γ activates macrophages/NK), Type III (λ mucosal).'],
+      ['Antifungals & Antiprotozoals', 'Amphotericin B & Nystatin (polyenes -> bind ergosterol; Nystatin vs Candida) | Azoles (ergosterol synthesis) | Flucytosine (RNA/protein) | Griseofulvin (cell division) | Metronidazole (DNA strand breakage)', 'Metronidazole covers Trichomonas, Entamoeba, Giardia, and anaerobes (Bacteroides, Clostridia, pseudomembranous colitis).'],
+      ['Combinations & Resistance', 'Synergism: TMP/SMX, β-lactam+AG, Amox+Clav | Antagonism: Fusidic acid+Penicillin, Erythromycin+Lincosamides', '4 Resistance Mechanisms: (1) Enzymatic inactivation, (2) Target modification (PBP2a in MRSA), (3) Efflux pumps (RND), (4) Reduced uptake / alternate pathway. HGT: Conjugation (R-plasmid/pilus), Transduction (phage), Transformation (naked DNA).']
+    ]
+  }
+];
+
+/* ============================================================================
+   3. STATE & LOCALSTORAGE PERSISTENCE
+   ============================================================================ */
+const STORAGE_KEY = 'pm502_micro_platform_ultimate_v1';
+
+function createDefaultState() {
+  return {
+    mode: 'practice',
+    tab: 'exam1',
+    tipDismissed: false,
+    filters: { section: 'all', diff: 'all', reason: 'all' },
+    starred: [],
+    mistakes: {},
+    exams: {
+      exam1: { answers: {}, revealed: {}, selfGrades: {}, submitted: false, bestScore: null, lastScore: null },
+      exam2: { answers: {}, revealed: {}, selfGrades: {}, submitted: false, bestScore: null, lastScore: null },
+      exam3: { answers: {}, revealed: {}, selfGrades: {}, submitted: false, bestScore: null, lastScore: null }
+    },
+    mistakeRetries: {}
+  };
+}
+
+let state = createDefaultState();
+let currentRefTab = 0;
+let toastTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return false;
+    const def = createDefaultState();
+    state = {
+      ...def,
+      ...parsed,
+      filters: { ...def.filters, ...(parsed.filters || {}) },
+      starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+      mistakes: parsed.mistakes && typeof parsed.mistakes === 'object' ? parsed.mistakes : {},
+      mistakeRetries: parsed.mistakeRetries && typeof parsed.mistakeRetries === 'object' ? parsed.mistakeRetries : {},
+      exams: {
+        exam1: { ...def.exams.exam1, ...(parsed.exams && parsed.exams.exam1 ? parsed.exams.exam1 : {}) },
+        exam2: { ...def.exams.exam2, ...(parsed.exams && parsed.exams.exam2 ? parsed.exams.exam2 : {}) },
+        exam3: { ...def.exams.exam3, ...(parsed.exams && parsed.exams.exam3 ? parsed.exams.exam3 : {}) }
+      }
+    };
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+function dismissTip() {
+  state.tipDismissed = true;
+  saveState();
+  const bar = document.getElementById('tip-bar');
+  if (bar) bar.style.display = 'none';
+}
+
+/* ============================================================================
+   4. QUESTION LOOKUP & SCORING ENGINE
+   ============================================================================ */
+function findQuestionById(qid) {
+  for (const eid of EXAM_ORDER) {
+    const q = EXAMS[eid].questions.find(item => item.id === qid);
+    if (q) return { examId: eid, exam: EXAMS[eid], q };
+  }
+  return null;
+}
+
+function isWrittenType(type) {
+  return type === 'define' || type === 'give_reason' || type === 'short_notes';
+}
+
+function getSectionKey(type) {
+  if (type === 'mcq') return 'mcq';
+  if (type === 'tf') return 'tf';
+  return 'written';
+}
+
+function evaluateQuestionScore(examId, q) {
+  const es = state.exams[examId];
+  const ans = es.answers[q.id];
+  if (q.type === 'mcq') {
+    if (ans === undefined || ans === null) return { answered: false, earned: 0, correct: false };
+    const ok = Number(ans) === q.ans;
+    return { answered: true, earned: ok ? q.marks : 0, correct: ok };
+  }
+  if (q.type === 'tf') {
+    if (ans === undefined || ans === null) return { answered: false, earned: 0, correct: false };
+    const ok = Boolean(ans) === q.ans;
+    return { answered: true, earned: ok ? q.marks : 0, correct: ok };
+  }
+  if (q.type === 'matching') {
+    const map = ans && typeof ans === 'object' ? ans : {};
+    let filled = 0, earned = 0;
+    q.pairs.forEach((p, idx) => {
+      if (map[idx]) {
+        filled++;
+        if (map[idx] === p.right) earned += 1;
+      }
+    });
+    return { answered: filled === q.pairs.length, earned, correct: earned === q.marks };
+  }
+  const sg = es.selfGrades[q.id];
+  const hasText = typeof ans === 'string' && ans.trim().length > 0;
+  if (sg !== undefined && sg !== null) {
+    return { answered: true, earned: Number(sg), correct: Number(sg) === q.marks };
+  }
+  return { answered: hasText, earned: 0, correct: false };
+}
+
+function computeExamScore(examId) {
+  const exam = EXAMS[examId];
+  let totalEarned = 0, totalPossible = 0, answeredCount = 0;
+  const byDiff = { Easy: { e: 0, p: 0 }, Medium: { e: 0, p: 0 }, Hard: { e: 0, p: 0 } };
+  const byReason = { 'Direct Recall': { e: 0, p: 0 }, 'Deduction & Inference': { e: 0, p: 0 }, 'Application & Analysis': { e: 0, p: 0 } };
+  const bySec = { mcq: { e: 0, p: 0 }, tf: { e: 0, p: 0 }, written: { e: 0, p: 0 } };
+
+  exam.questions.forEach(q => {
+    const res = evaluateQuestionScore(examId, q);
+    totalEarned += res.earned;
+    totalPossible += q.marks;
+    if (res.answered) answeredCount++;
+    if (byDiff[q.diff]) { byDiff[q.diff].e += res.earned; byDiff[q.diff].p += q.marks; }
+    if (byReason[q.reason]) { byReason[q.reason].e += res.earned; byReason[q.reason].p += q.marks; }
+    const sk = getSectionKey(q.type);
+    bySec[sk].e += res.earned;
+    bySec[sk].p += q.marks;
+  });
+
+  const pct = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 0;
+  return { totalEarned, totalPossible, pct, answeredCount, totalQuestions: exam.questions.length, byDiff, byReason, bySec };
+}
+
+function recordMistake(qid, examId) {
+  state.mistakes[qid] = { examId, ts: Date.now() };
+}
+
+function removeMistake(qid) {
+  delete state.mistakes[qid];
+  delete state.mistakeRetries[qid];
+  saveState();
+  updateTopUI();
+  if (state.tab === 'mistakes' && Object.keys(state.mistakes).length === 0) {
+    state.tab = 'exam1';
+    saveState();
+  }
+  renderMain();
+  showToast('تمت إزالة السؤال من بنك أخطائك');
+}
+
+/* ============================================================================
+   5. MODE & TAB CONTROLS (STRICT NON-INVERTED LOGIC)
+   ============================================================================ */
+function setMode(newMode) {
+  state.mode = newMode;
+  saveState();
+  updateTopUI();
+  renderMain();
+  if (newMode === 'practice') {
+    showToast('أنت الآن في وضع التدريب الفوري');
+  } else {
+    showToast('أنت الآن في وضع البابل شيت');
+  }
+}
+
+function setTab(newTab) {
+  state.tab = newTab;
+  saveState();
+  updateTopUI();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateTopUI() {
+  if (state.tipDismissed) {
+    const bar = document.getElementById('tip-bar');
+    if (bar) bar.style.display = 'none';
+  }
+
+  // Mode buttons (active button is solid #0f766e with ✓)
+  const btnP = document.getElementById('btn-mode-practice');
+  const btnE = document.getElementById('btn-mode-exam');
+  if (state.mode === 'practice') {
+    btnP.classList.add('active');
+    btnP.textContent = '✓ وضع التدريب الفوري';
+    btnE.classList.remove('active');
+    btnE.textContent = 'وضع البابل شيت';
+  } else {
+    btnE.classList.add('active');
+    btnE.textContent = '✓ وضع البابل شيت';
+    btnP.classList.remove('active');
+    btnP.textContent = 'وضع التدريب الفوري';
+  }
+
+  // Top Dashboard Progress & Mini Cards
+  let completed = 0;
+  const miniGrid = document.getElementById('exam-mini-grid');
+  miniGrid.innerHTML = '';
+
+  EXAM_ORDER.forEach(eid => {
+    const es = state.exams[eid];
+    const ex = EXAMS[eid];
+    const stats = computeExamScore(eid);
+    const isDone = es.submitted || es.bestScore !== null;
+    if (isDone) completed++;
+
+    let statusHtml = '<span class="mini-status none">لم يبدأ</span>';
+    if (isDone) statusHtml = '<span class="mini-status done">مكتمل ✅</span>';
+    else if (stats.answeredCount > 0) statusHtml = `<span class="mini-status prog">قيد الحل (${stats.answeredCount}/${stats.totalQuestions})</span>`;
+
+    const bestHtml = es.bestScore !== null
+      ? `<span class="mini-best">${es.bestScore} / 50 (${Math.round((es.bestScore / 50) * 100)}%)</span>`
+      : `<span class="mini-best" style="color:#94a3b8;">— / 50</span>`;
+
+    const card = document.createElement('div');
+    card.className = 'exam-mini-card';
+    card.innerHTML = `<div class="exam-mini-title">${ex.arLabel}</div><div class="exam-mini-meta">${statusHtml}${bestHtml}</div>`;
+    miniGrid.appendChild(card);
+
+    // Update Exam Tab button
+    const tbtn = document.getElementById('tab-' + eid);
+    if (tbtn) {
+      tbtn.classList.toggle('active', state.tab === eid);
+      const badge = es.bestScore !== null ? ` ✅ <span class="tab-score-pill">${es.bestScore}/50</span>` : '';
+      tbtn.innerHTML = `${ex.arLabel}${badge}`;
+    }
+  });
+
+  const overallPct = Math.round((completed / EXAM_ORDER.length) * 100);
+  document.getElementById('overall-count-label').textContent = `${completed} / 3 امتحانات مكتملة`;
+  document.getElementById('overall-pct-label').textContent = `${overallPct}%`;
+  document.getElementById('overall-progress-fill').style.width = `${overallPct}%`;
+
+  // Dynamic Starred Tab
+  const starCount = state.starred.length;
+  const tabStar = document.getElementById('tab-starred');
+  document.getElementById('starred-count').textContent = starCount;
+  tabStar.style.display = starCount > 0 ? 'inline-flex' : 'none';
+  tabStar.classList.toggle('active', state.tab === 'starred');
+
+  // Dynamic Mistakes Tab
+  const misCount = Object.keys(state.mistakes).length;
+  const tabMis = document.getElementById('tab-mistakes');
+  document.getElementById('mistakes-count').textContent = misCount;
+  tabMis.style.display = misCount > 0 ? 'inline-flex' : 'none';
+  tabMis.classList.toggle('active', state.tab === 'mistakes');
+
+  // Active exam summary
+  const summaryEl = document.getElementById('active-exam-summary');
+  if (EXAMS[state.tab]) {
+    const sc = computeExamScore(state.tab);
+    summaryEl.textContent = `تمت الإجابة على ${sc.answeredCount} من ${sc.totalQuestions} سؤال • الدرجة الكلية: 50 درجة`;
+  } else if (state.tab === 'starred') {
+    summaryEl.textContent = `الأسئلة المعلّمة للمراجعة: ${starCount} سؤال`;
+  } else {
+    summaryEl.textContent = `بنك أخطائي الموحّد: ${misCount} سؤال`;
+  }
+}
+
+/* ============================================================================
+   6. INTERACTION HANDLERS
+   ============================================================================ */
+function toggleStar(qid) {
+  const idx = state.starred.indexOf(qid);
+  if (idx >= 0) {
+    state.starred.splice(idx, 1);
+    showToast('تمت إزالة النجمة من السؤال');
+  } else {
+    state.starred.push(qid);
+    showToast('تم حفظ السؤال في الأسئلة المعلّمة ⭐');
+  }
+  saveState();
+  updateTopUI();
+  if (state.tab === 'starred' && state.starred.length === 0) {
+    state.tab = 'exam1';
+    saveState();
+  }
+  renderMain();
+}
+
+function selectMcq(examId, qid, optIdx) {
+  const es = state.exams[examId];
+  es.answers[qid] = optIdx;
+  if (state.mode === 'practice') {
+    es.revealed[qid] = true;
+    const found = findQuestionById(qid);
+    if (found && optIdx !== found.q.ans) recordMistake(qid, examId);
+  }
+  saveState();
+  updateTopUI();
+  renderMain();
+}
+
+function selectTf(examId, qid, val) {
+  const es = state.exams[examId];
+  es.answers[qid] = val;
+  if (state.mode === 'practice') {
+    es.revealed[qid] = true;
+    const found = findQuestionById(qid);
+    if (found && val !== found.q.ans) recordMistake(qid, examId);
+  }
+  saveState();
+  updateTopUI();
+  renderMain();
+}
+
+function updateWritten(examId, qid, text) {
+  state.exams[examId].answers[qid] = text;
+  saveState();
+}
+
+function revealWritten(examId, qid) {
+  state.exams[examId].revealed[qid] = true;
+  saveState();
+  renderMain();
+}
+
+function setSelfGrade(examId, qid, score) {
+  const es = state.exams[examId];
+  es.selfGrades[qid] = score;
+  if (score === 0) recordMistake(qid, examId);
+  saveState();
+  updateTopUI();
+  renderMain();
+}
+
+function selectMatch(examId, qid, pairIdx, value) {
+  const es = state.exams[examId];
+  if (!es.answers[qid] || typeof es.answers[qid] !== 'object') es.answers[qid] = {};
+  es.answers[qid][pairIdx] = value;
+  if (state.mode === 'practice') {
+    const found = findQuestionById(qid);
+    if (found) {
+      const filled = Object.keys(es.answers[qid]).filter(k => es.answers[qid][k]).length;
+      if (filled === found.q.pairs.length) {
+        es.revealed[qid] = true;
+        const res = evaluateQuestionScore(examId, found.q);
+        if (!res.correct) recordMistake(qid, examId);
+      }
+    }
+  }
+  saveState();
+  updateTopUI();
+  renderMain();
+}
+
+function submitExam(examId) {
+  const es = state.exams[examId];
+  const exam = EXAMS[examId];
+  es.submitted = true;
+  exam.questions.forEach(q => {
+    es.revealed[q.id] = true;
+    const res = evaluateQuestionScore(examId, q);
+    if (!res.correct) {
+      if (isWrittenType(q.type)) {
+        if (es.selfGrades[q.id] === 0) recordMistake(q.id, examId);
+      } else {
+        recordMistake(q.id, examId);
+      }
+    }
+  });
+  const stats = computeExamScore(examId);
+  es.lastScore = stats.totalEarned;
+  if (es.bestScore === null || stats.totalEarned > es.bestScore) {
+    es.bestScore = stats.totalEarned;
+  }
+  saveState();
+  updateTopUI();
+  renderMain();
+  showToast(`تم تسليم الامتحان! درجتك: ${stats.totalEarned} / 50 (${stats.pct}%)`);
+  const ana = document.getElementById('analytics-section');
+  if (ana) ana.scrollIntoView({ behavior: 'smooth' });
+}
+
+function setFilter(key, val) {
+  state.filters[key] = val;
+  saveState();
+  renderMain();
+}
+
+/* Mistake Bank Re-solve */
+function retryMistakeOption(qid, val) {
+  state.mistakeRetries[qid] = val;
+  saveState();
+  renderMain();
+}
+
+/* ============================================================================
+   7. RENDERING ENGINE
+   ============================================================================ */
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function diffBadgeClass(d) {
+  if (d === 'Easy') return 'badge-easy';
+  if (d === 'Medium') return 'badge-medium';
+  return 'badge-hard';
+}
+
+function renderMain() {
+  const root = document.getElementById('main-content');
+  if (state.tab === 'starred') {
+    renderStarredView(root);
+  } else if (state.tab === 'mistakes') {
+    renderMistakesView(root);
+  } else {
+    renderExamView(root, state.tab);
+  }
+}
+
+function renderAnalyticsHtml(examId) {
+  const es = state.exams[examId];
+  const s = computeExamScore(examId);
+  const bestText = es.bestScore !== null ? `${es.bestScore} / 50 (${Math.round((es.bestScore / 50) * 100)}%)` : `${s.totalEarned} / 50`;
+
+  const makeBars = (obj, labelMap) => Object.keys(obj).map(k => {
+    const item = obj[k];
+    const pct = item.p > 0 ? Math.round((item.e / item.p) * 100) : 0;
+    const lbl = labelMap && labelMap[k] ? labelMap[k] : k;
+    return `<div class="stat-row">
+      <div class="stat-row-top"><span>${lbl}</span><span class="ltr">${item.e}/${item.p} (${pct}%)</span></div>
+      <div class="stat-track"><div class="stat-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const weakAreas = [];
+  Object.keys(s.bySec).forEach(k => {
+    const it = s.bySec[k];
+    if (it.p > 0 && (it.e / it.p) < 0.7) {
+      weakAreas.push(k === 'mcq' ? 'أسئلة الاختيار من متعدد (MCQ)' : k === 'tf' ? 'أسئلة الصح والخطأ (T/F)' : 'الأسئلة المقالية والتوصيل');
+    }
+  });
+  Object.keys(s.byDiff).forEach(k => {
+    const it = s.byDiff[k];
+    if (it.p > 0 && (it.e / it.p) < 0.7) weakAreas.push(`مستوى الصعوبة: ${k}`);
+  });
+
+  return `
+    <section class="analytics-card" id="analytics-section">
+      <div class="score-hero">
+        <div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--muted);">نتيجة الامتحان وتحليل الأداء</div>
+          <div class="score-big">${s.totalEarned} / 50 (${s.pct}%)</div>
+          <div style="font-size:0.86rem; color:var(--emerald); font-weight:700;">أعلى درجة محفوظة لهذا الامتحان: <span class="ltr">${bestText}</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          ${Object.keys(state.mistakes).length > 0 ? `<button class="btn btn-danger btn-sm" onclick="setTab('mistakes')">فتح بنك أخطائي ❌</button>` : ''}
+          <button class="btn btn-outline btn-sm" onclick="openResetModal()">إعادة المحاولة</button>
+        </div>
+      </div>
+      <div class="stat-bars-grid">
+        <div class="stat-group"><h4>الدقة حسب القسم</h4>${makeBars(s.bySec, { mcq:'MCQ (15)', tf:'True / False (15)', written:'Written & Matching (20)' })}</div>
+        <div class="stat-group"><h4>الدقة حسب الصعوبة</h4>${makeBars(s.byDiff)}</div>
+        <div class="stat-group"><h4>الدقة حسب نوع التفكير</h4>${makeBars(s.byReason)}</div>
+      </div>
+      ${weakAreas.length > 0 ? `<div class="weak-box">نقاط تحتاج لمراجعة إضافية: ${weakAreas.join(' • ')}</div>` : `<div class="weak-box" style="background:var(--emerald-soft); border-color:#86efac; color:#166534;">أداء ممتاز ومتوازن في جميع الأقسام ومستويات الصعوبة!</div>`}
+    </section>
+  `;
+}
+
+function renderExamView(root, examId) {
+  const exam = EXAMS[examId];
+  const es = state.exams[examId];
+  const f = state.filters;
+
+  let html = '';
+
+  // Filters Bar
+  html += `
+    <div class="filters-bar">
+      <div class="filter-item">
+        <span>القسم:</span>
+        <select class="filter-select" onchange="setFilter('section', this.value)">
+          <option value="all" ${f.section==='all'?'selected':''}>الكل</option>
+          <option value="mcq" ${f.section==='mcq'?'selected':''}>MCQ</option>
+          <option value="tf" ${f.section==='tf'?'selected':''}>True / False</option>
+          <option value="written" ${f.section==='written'?'selected':''}>Written & Matching</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <span>الصعوبة:</span>
+        <select class="filter-select" onchange="setFilter('diff', this.value)">
+          <option value="all" ${f.diff==='all'?'selected':''}>الكل</option>
+          <option value="Easy" ${f.diff==='Easy'?'selected':''}>Easy</option>
+          <option value="Medium" ${f.diff==='Medium'?'selected':''}>Medium</option>
+          <option value="Hard" ${f.diff==='Hard'?'selected':''}>Hard</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <span>التفكير:</span>
+        <select class="filter-select" onchange="setFilter('reason', this.value)">
+          <option value="all" ${f.reason==='all'?'selected':''}>الكل</option>
+          <option value="Direct Recall" ${f.reason==='Direct Recall'?'selected':''}>Direct Recall</option>
+          <option value="Deduction & Inference" ${f.reason==='Deduction & Inference'?'selected':''}>Deduction & Inference</option>
+          <option value="Application & Analysis" ${f.reason==='Application & Analysis'?'selected':''}>Application & Analysis</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  // Bubble Sheet Navigator Grid in Exam Mode
+  if (state.mode === 'exam') {
+    const sc = computeExamScore(examId);
+    html += `
+      <div class="nav-panel">
+        <div class="nav-panel-head">
+          <span>خريطة الأسئلة (وضع البابل شيت)</span>
+          <span style="color:var(--teal);">مجاب: ${sc.answeredCount} / ${sc.totalQuestions}</span>
+        </div>
+        <div class="nav-grid">
+          ${exam.questions.map(q => {
+            const res = evaluateQuestionScore(examId, q);
+            const isStar = state.starred.includes(q.id);
+            return `<button class="nav-dot ${res.answered?'answered':''} ${isStar?'starred':''}" onclick="document.getElementById('card-${q.id}')?.scrollIntoView({behavior:'smooth',block:'center'})">${q.num}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Show Analytics if submitted
+  if (es.submitted) {
+    html += renderAnalyticsHtml(examId);
+  }
+
+  const sections = [
+    { key: 'mcq', title: 'Section 1: Multiple Choice Questions (MCQ)', marksText: '30 Questions × 0.5 = 15 Marks', types: ['mcq'] },
+    { key: 'tf', title: 'Section 2: True or False Questions', marksText: '15 Questions × 1 = 15 Marks', types: ['tf'] },
+    { key: 'written', title: 'Section 3: Written & Matching Questions (Definitions, Give Reason, Matching, Short Notes)', marksText: '20 Marks Total', types: ['define', 'give_reason', 'matching', 'short_notes'] }
+  ];
+
+  let visibleCount = 0;
+
+  sections.forEach(sec => {
+    if (f.section !== 'all' && f.section !== sec.key) return;
+    const qs = exam.questions.filter(q =>
+      sec.types.includes(q.type) &&
+      (f.diff === 'all' || q.diff === f.diff) &&
+      (f.reason === 'all' || q.reason === f.reason)
+    );
+    if (qs.length === 0) return;
+
+    html += `
+      <div class="section-banner">
+        <div class="section-title ltr">${sec.title}</div>
+        <div class="section-marks ltr">${sec.marksText}</div>
+      </div>
+    `;
+
+    qs.forEach(q => {
+      visibleCount++;
+      html += renderQuestionCard(examId, q, null);
+    });
+  });
+
+  if (visibleCount === 0) {
+    html += `<div class="q-card" style="text-align:center; padding:32px; color:var(--muted); font-weight:700;">لا توجد أسئلة مطابقة للفلاتر المختارة حاليًا.</div>`;
+  }
+
+  // Bottom Submit / Analytics Bar
+  html += `
+    <div class="submit-bar">
+      <button class="btn btn-primary" onclick="submitExam('${examId}')">
+        ${es.submitted ? 'تحديث النتيجة وتحليل الأداء' : 'تسليم الامتحان وعرض النتيجة والتحليل'}
+      </button>
+    </div>
+  `;
+
+  root.innerHTML = html;
+}
+
+function renderQuestionCard(examId, q, sourceLabel) {
+  const es = state.exams[examId];
+  const isStar = state.starred.includes(q.id);
+  const showFeedback = (state.mode === 'practice' && es.revealed[q.id]) || es.submitted;
+  const res = evaluateQuestionScore(examId, q);
+  let cardStateClass = '';
+  if (showFeedback && !isWrittenType(q.type) && res.answered) {
+    cardStateClass = res.correct ? 'q-correct' : 'q-wrong';
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
+  let bodyHtml = '';
+
+  if (q.type === 'mcq') {
+    const sel = es.answers[q.id];
+    bodyHtml = `<div class="options-list ltr">` + q.options.map((opt, idx) => {
+      let cls = '';
+      if (showFeedback) {
+        if (idx === q.ans) cls = 'correct';
+        else if (sel === idx && idx !== q.ans) cls = 'wrong';
+      } else if (sel === idx) {
+        cls = 'selected';
+      }
+      return `<button class="opt-btn ${cls}" onclick="selectMcq('${examId}','${q.id}',${idx})">
+        <span class="opt-bubble">${letters[idx]}</span>
+        <span>${escapeHtml(opt)}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  } else if (q.type === 'tf') {
+    const sel = es.answers[q.id];
+    bodyHtml = `<div class="options-list ltr">` + [true, false].map(val => {
+      let cls = '';
+      if (showFeedback) {
+        if (val === q.ans) cls = 'correct';
+        else if (sel === val && val !== q.ans) cls = 'wrong';
+      } else if (sel === val) {
+        cls = 'selected';
+      }
+      return `<button class="opt-btn ${cls}" onclick="selectTf('${examId}','${q.id}',${val})">
+        <span class="opt-bubble">${val ? 'T' : 'F'}</span>
+        <span>${val ? 'True' : 'False'}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  } else if (q.type === 'matching') {
+    const map = es.answers[q.id] && typeof es.answers[q.id] === 'object' ? es.answers[q.id] : {};
+    const allRights = [...q.pairs.map(p => p.right), ...(q.distractors || [])].sort();
+    bodyHtml = `<div class="match-grid ltr">` + q.pairs.map((p, idx) => {
+      const val = map[idx] || '';
+      let cls = '';
+      if (showFeedback && val) cls = val === p.right ? 'correct' : 'wrong';
+      return `<div class="match-row">
+        <div class="match-left">${idx + 1}. ${escapeHtml(p.left)}</div>
+        <select class="match-select ${cls}" onchange="selectMatch('${examId}','${q.id}',${idx},this.value)">
+          <option value="">-- Select Matching Item --</option>
+          ${allRights.map(r => `<option value="${escapeHtml(r)}" ${val === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('') + `</div>`;
+  } else {
+    const txt = typeof es.answers[q.id] === 'string' ? es.answers[q.id] : '';
+    const sg = es.selfGrades[q.id];
+    const half = q.marks / 2;
+    bodyHtml = `
+      <textarea class="written-area" placeholder="Write your academic English answer here..." oninput="updateWritten('${examId}','${q.id}',this.value)">${escapeHtml(txt)}</textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="btn btn-outline btn-sm" onclick="revealWritten('${examId}','${q.id}')">إظهار الإجابة النموذجية</button>
+      </div>
+    `;
+    if (showFeedback) {
+      bodyHtml += `
+        <div class="self-grade-row">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--muted);">قيّم إجابتك لتحسب في المجموع:</span>
+          <button class="sg-btn sg-full ${sg===q.marks?'active':''}" onclick="setSelfGrade('${examId}','${q.id}',${q.marks})">صحيح (${q.marks})</button>
+          <button class="sg-btn sg-part ${sg===half?'active':''}" onclick="setSelfGrade('${examId}','${q.id}',${half})">نصف درجة (${half})</button>
+          <button class="sg-btn sg-zero ${sg===0?'active':''}" onclick="setSelfGrade('${examId}','${q.id}',0)">خطأ (0)</button>
+        </div>
+      `;
+    }
+  }
+
+  let expHtml = '';
+  if (showFeedback) {
+    if (isWrittenType(q.type)) {
+      expHtml = `<div class="exp-box ltr">
+        <div class="model-ans-label">Model Answer:</div>
+        <div>${escapeHtml(q.model)}</div>
+        <div class="exp-title">Explanation / Key Points:</div>
+        <div>${escapeHtml(q.exp)}</div>
+      </div>`;
+    } else if (q.type === 'matching') {
+      expHtml = `<div class="exp-box ltr">
+        <div class="model-ans-label">Correct Pairs:</div>
+        ${q.pairs.map((p, i) => `<div><strong>${i+1}. ${escapeHtml(p.left)}</strong> → ${escapeHtml(p.right)}</div>`).join('')}
+        <div class="exp-title">Explanation:</div>
+        <div>${escapeHtml(q.exp)}</div>
+      </div>`;
+    } else {
+      const corrLabel = q.type === 'mcq' ? `${letters[q.ans]}) ${q.options[q.ans]}` : (q.ans ? 'True' : 'False');
+      expHtml = `<div class="exp-box ltr">
+        <div class="model-ans-label">Correct Answer: ${escapeHtml(corrLabel)}</div>
+        <div class="exp-title">Explanation:</div>
+        <div>${escapeHtml(q.exp)}</div>
+      </div>`;
+    }
+  }
+
+  return `
+    <article class="q-card ${cardStateClass}" id="card-${q.id}">
+      <div class="q-top">
+        <div class="q-badges">
+          <span class="badge badge-num">Q${q.num}</span>
+          ${sourceLabel ? `<span class="badge badge-source">${sourceLabel}</span>` : ''}
+          <span class="badge badge-mark ltr">${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'}</span>
+          <span class="badge ${diffBadgeClass(q.diff)} ltr">${q.diff}</span>
+          <span class="badge badge-reason ltr">${q.reason}</span>
+        </div>
+        <button class="star-btn ${isStar?'starred':''}" onclick="toggleStar('${q.id}')" title="تعليم السؤال للمراجعة">
+          ${isStar ? '⭐' : '☆'}
+        </button>
+      </div>
+      <div class="q-stem ltr">${escapeHtml(q.stem)}</div>
+      ${bodyHtml}
+      ${expHtml}
+    </article>
+  `;
+}
+
+function renderStarredView(root) {
+  const items = state.starred.map(findQuestionById).filter(Boolean);
+  let html = `
+    <div class="collection-header">
+      <div>
+        <h2 style="font-size:1.12rem; color:var(--navy);">الأسئلة المعلّمة للمراجعة ⭐ (${items.length})</h2>
+        <div style="font-size:0.84rem; color:var(--muted);">مجمّعة من جميع الامتحانات مع اسم الامتحان المصدر لكل سؤال.</div>
+      </div>
+      <button class="btn btn-primary" onclick="exportCollectionPdf('starred')">تحميل الأسئلة المعلّمة PDF</button>
+    </div>
+  `;
+  items.forEach(({ examId, exam, q }) => {
+    html += renderQuestionCard(examId, q, exam.shortAr);
+  });
+  root.innerHTML = html;
+}
+
+function renderMistakesView(root) {
+  const qids = Object.keys(state.mistakes);
+  const items = qids.map(findQuestionById).filter(Boolean);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  let html = `
+    <div class="collection-header">
+      <div>
+        <h2 style="font-size:1.12rem; color:var(--red);">بنك أخطائي الموحّد ❌ (${items.length})</h2>
+        <div style="font-size:0.84rem; color:var(--muted);">أعد حل الأسئلة التي أخطأت فيها؛ عند الإجابة الصحيحة يمكنك إزالتها من بنك الأخطاء.</div>
+      </div>
+      <button class="btn btn-danger" onclick="exportCollectionPdf('mistakes')">تحميل أخطائي PDF</button>
+    </div>
+  `;
+
+  items.forEach(({ examId, exam, q }) => {
+    const retry = state.mistakeRetries[q.id];
+    const isStar = state.starred.includes(q.id);
+    let body = '';
+    let mastered = false;
+
+    if (q.type === 'mcq') {
+      mastered = retry !== undefined && Number(retry) === q.ans;
+      body = `<div class="options-list ltr">` + q.options.map((opt, idx) => {
+        let cls = '';
+        if (retry !== undefined) {
+          if (idx === q.ans) cls = 'correct';
+          else if (Number(retry) === idx) cls = 'wrong';
+        }
+        return `<button class="opt-btn ${cls}" onclick="retryMistakeOption('${q.id}',${idx})">
+          <span class="opt-bubble">${letters[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>`;
+      }).join('') + `</div>`;
+    } else if (q.type === 'tf') {
+      mastered = retry !== undefined && Boolean(retry) === q.ans;
+      body = `<div class="options-list ltr">` + [true, false].map(val => {
+        let cls = '';
+        if (retry !== undefined) {
+          if (val === q.ans) cls = 'correct';
+          else if (Boolean(retry) === val) cls = 'wrong';
+        }
+        return `<button class="opt-btn ${cls}" onclick="retryMistakeOption('${q.id}',${val})">
+          <span class="opt-bubble">${val ? 'T' : 'F'}</span>
+          <span>${val ? 'True' : 'False'}</span>
+        </button>`;
+      }).join('') + `</div>`;
+    } else if (q.type === 'matching') {
+      body = `<div class="exp-box ltr">
+        <div class="model-ans-label">Correct Matching Pairs:</div>
+        ${q.pairs.map((p, i) => `<div><strong>${i+1}. ${escapeHtml(p.left)}</strong> → ${escapeHtml(p.right)}</div>`).join('')}
+      </div>`;
+      mastered = true;
+    } else {
+      body = `<div class="exp-box ltr">
+        <div class="model-ans-label">Model Answer:</div>
+        <div>${escapeHtml(q.model)}</div>
+      </div>`;
+      mastered = true;
+    }
+
+    const showExp = retry !== undefined || isWrittenType(q.type) || q.type === 'matching';
+    html += `
+      <article class="q-card ${mastered ? 'q-correct' : ''}">
+        <div class="q-top">
+          <div class="q-badges">
+            <span class="badge badge-source">${exam.shortAr}</span>
+            <span class="badge badge-num">Q${q.num}</span>
+            <span class="badge ${diffBadgeClass(q.diff)} ltr">${q.diff}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${mastered ? `<button class="btn btn-emerald btn-sm" onclick="removeMistake('${q.id}')">تم الإتقان — إزالة ✓</button>` : ''}
+            <button class="star-btn ${isStar?'starred':''}" onclick="toggleStar('${q.id}')">${isStar ? '⭐' : '☆'}</button>
+          </div>
+        </div>
+        <div class="q-stem ltr">${escapeHtml(q.stem)}</div>
+        ${body}
+        ${showExp ? `<div class="exp-box ltr"><div class="exp-title">Explanation:</div><div>${escapeHtml(q.exp)}</div></div>` : ''}
+      </article>
+    `;
+  });
+
+  root.innerHTML = html;
+}
+
+/* ============================================================================
+   8. MODALS: REFERENCE TABLE, TRANSFER PROGRESS, RESET
+   ============================================================================ */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openRefModal() {
+  document.getElementById('ref-exam-reminder').style.display = state.mode === 'exam' ? 'block' : 'none';
+  renderRefTable();
+  openModal('modal-ref');
+}
+
+function setRefTab(idx) {
+  currentRefTab = idx;
+  document.querySelectorAll('#ref-tabs .ref-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+  renderRefTable();
+}
+
+function renderRefTable() {
+  const q = (document.getElementById('ref-search-input').value || '').trim().toLowerCase();
+  const data = REF_DATA[currentRefTab];
+  const rows = data.rows.filter(r => !q || r.some(cell => cell.toLowerCase().includes(q)));
+  const container = document.getElementById('ref-table-container');
+  if (rows.length === 0) {
+    container.innerHTML = '<p style="text-align:center; padding:18px; color:var(--muted);">No matching records found.</p>';
+    return;
+  }
+  container.innerHTML = `<table class="ref-table">
+    <thead><tr>${data.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function openTransferModal() {
+  const json = JSON.stringify(state);
+  const code = btoa(unescape(encodeURIComponent(json)));
+  document.getElementById('export-code-box').value = code;
+  document.getElementById('import-msg').textContent = '';
+  switchTransferTab('export');
+  openModal('modal-transfer');
+}
+
+function switchTransferTab(which) {
+  const isExp = which === 'export';
+  document.getElementById('tr-panel-export').style.display = isExp ? 'block' : 'none';
+  document.getElementById('tr-panel-import').style.display = isExp ? 'none' : 'block';
+  document.getElementById('tr-tab-export').className = isExp ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+  document.getElementById('tr-tab-import').className = !isExp ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function copyExportCode() {
+  const val = document.getElementById('export-code-box').value;
+  copyTextFallback(val);
+  showToast('تم نسخ كود الحفظ بنجاح ✓');
+}
+
+function applyImportCode() {
+  const code = (document.getElementById('import-code-box').value || '').trim();
+  const msg = document.getElementById('import-msg');
+  if (!code) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'الرجاء لصق كود الحفظ أولاً.';
+    return;
+  }
+  try {
+    const json = decodeURIComponent(escape(atob(code)));
+    const parsed = JSON.parse(json);
+    if (!parsed || !parsed.exams) throw new Error('Invalid');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+    loadState();
+    updateTopUI();
+    renderMain();
+    closeModal('modal-transfer');
+    showToast('تمت استعادة تقدمك بنجاح ✓');
+  } catch (e) {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'كود الحفظ غير صالح أو غير مكتمل. تأكد من نسخه بالكامل.';
+  }
+}
+
+function openResetModal() {
+  const target = EXAMS[state.tab] ? EXAMS[state.tab].arLabel : EXAMS.exam1.arLabel;
+  document.getElementById('reset-exam-name').textContent = target;
+  openModal('modal-reset');
+}
+
+function resetCurrentExam() {
+  const eid = EXAMS[state.tab] ? state.tab : 'exam1';
+  const prevBest = state.exams[eid].bestScore;
+  state.exams[eid] = { answers: {}, revealed: {}, selfGrades: {}, submitted: false, bestScore: prevBest, lastScore: null };
+  saveState();
+  updateTopUI();
+  renderMain();
+  closeModal('modal-reset');
+  showToast('تمت إعادة ضبط الامتحان مع الاحتفاظ بأعلى درجة');
+}
+
+function wipeAllData() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = createDefaultState();
+  saveState();
+  updateTopUI();
+  renderMain();
+  closeModal('modal-reset');
+  showToast('تم مسح جميع البيانات المحفوظة');
+}
+
+/* ============================================================================
+   9. PURE-JS A4 CANVAS PDF EXPORTER (1240 × 1754 px, VECTOR CIRCLES, ZERO DEPS)
+   ============================================================================ */
+let lastPdfUrl = null;
+
+function openPdfModal() {
+  document.getElementById('pdf-status').textContent = '';
+  document.getElementById('pdf-direct-link').style.display = 'none';
+  openModal('modal-pdf');
+}
+
+function copyPlainTextExport() {
+  const scope = document.querySelector('input[name="pdfScope"]:checked')?.value || 'current';
+  const version = document.querySelector('input[name="pdfVersion"]:checked')?.value || 'questions';
+  const withAns = version === 'answers';
+  const examIds = scope === 'all' ? EXAM_ORDER : [EXAMS[state.tab] ? state.tab : 'exam1'];
+  const letters = ['A', 'B', 'C', 'D'];
+  let out = '';
+  examIds.forEach(eid => {
+    const ex = EXAMS[eid];
+    out += `\n=== ${ex.enTitle} ===\n\n`;
+    ex.questions.forEach(q => {
+      out += `Q${q.num} [${q.diff} | ${q.reason} | ${q.marks} Mark(s)]: ${q.stem}\n`;
+      if (q.type === 'mcq') {
+        q.options.forEach((o, i) => out += `  ${letters[i]}. ${o}\n`);
+        if (withAns) out += `  Correct: ${letters[q.ans]} | ${q.exp}\n`;
+      } else if (q.type === 'tf') {
+        out += `  (T) True   (F) False\n`;
+        if (withAns) out += `  Correct: ${q.ans ? 'True' : 'False'} | ${q.exp}\n`;
+      } else if (q.type === 'matching') {
+        q.pairs.forEach((p, i) => out += `  ${i+1}. ${p.left}  --->  ${withAns ? p.right : '__________'}\n`);
+      } else if (withAns) {
+        out += `  Model Answer: ${q.model}\n  Explanation: ${q.exp}\n`;
+      }
+      out += '\n';
+    });
+  });
+  copyTextFallback(out);
+  showToast('تم نسخ نص الامتحان للحافظة ✓');
+}
+
+function wrapText(ctx, text, maxWidth) {
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = words[i];
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+
+function buildBinaryPdfFromJpegs(jpegBytesArray) {
+  const chunks = [];
+  const offsets = [0];
+  let byteLen = 0;
+
+  const pushStr = s => {
+    const arr = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) arr[i] = s.charCodeAt(i) & 0xff;
+    chunks.push(arr);
+    byteLen += arr.length;
+  };
+  const pushBytes = u8 => {
+    chunks.push(u8);
+    byteLen += u8.length;
+  };
+  const markObj = () => offsets.push(byteLen);
+
+  pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+  const n = jpegBytesArray.length;
+  const pageObjIds = [];
+  // Obj 1: Catalog, Obj 2: Pages
+  markObj();
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  const kidsRefs = [];
+  for (let i = 0; i < n; i++) {
+    const pageId = 3 + i * 3;
+    pageObjIds.push(pageId);
+    kidsRefs.push(`${pageId} 0 R`);
+  }
+  markObj();
+  pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kidsRefs.join(' ')}] /Count ${n} >>\nendobj\n`);
+
+  for (let i = 0; i < n; i++) {
+    const pageId = 3 + i * 3;
+    const imgId = pageId + 1;
+    const contentId = pageId + 2;
+    const jpeg = jpegBytesArray[i];
+
+    // Page object (A4 = 595.28 x 841.89 pt)
+    markObj();
+    pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+
+    // Image XObject
+    markObj();
+    pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);
+    pushBytes(jpeg);
+    pushStr('\nendstream\nendobj\n');
+
+    // Content stream
+    const stream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+    markObj();
+    pushStr(`${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
+  }
+
+  const xrefPos = byteLen;
+  pushStr(`xref\n0 ${offsets.length}\n`);
+  pushStr('0000000000 65535 f \n');
+  for (let i = 1; i < offsets.length; i++) {
+    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function dataUrlToUint8(dataUrl) {
+  const b64 = dataUrl.split(',')[1];
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+
+function generatePdfDocument(title, subtitle, modeBadgeAr, itemsWithMeta, withAnswers, filename) {
+  const W = 1240, H = 1754, MARGIN = 60, CW = W - MARGIN * 2;
+  const FOOTER_Y = 1715, BOTTOM_LIMIT = 1660;
+  const pages = [];
+  let canvas, ctx, y;
+
+  const newPage = () => {
+    canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Dark Navy Header Bar (y = 0..108)
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, W, 108);
+
+    // Left title & subtitle
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = 'bold 26px system-ui, Segoe UI, Arial, sans-serif';
+    ctx.fillText(title, MARGIN, 48, CW - 280);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 17px system-ui, Segoe UI, Arial, sans-serif';
+    ctx.fillText(subtitle, MARGIN, 82, CW - 280);
+
+    // Right Arabic Mode Badge
+    ctx.fillStyle = withAnswers ? '#15803d' : '#0f766e';
+    const bw = 240, bh = 38, bx = W - MARGIN - bw, by = 35;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 10);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 17px Segoe UI, Tahoma, Arial, sans-serif';
+    ctx.fillText(modeBadgeAr, bx + bw / 2, by + 25);
+    ctx.textAlign = 'left';
+
+    pages.push({ canvas, ctx });
+    y = 136;
+  };
+
+  const ensureSpace = needed => {
+    if (y + needed > BOTTOM_LIMIT) newPage();
+  };
+
+  const drawSectionBanner = (secTitle, secMarks) => {
+    ensureSpace(64);
+    ctx.fillStyle = '#e5f4f1';
+    ctx.fillRect(MARGIN, y, CW, 46);
+    ctx.fillStyle = '#0f766e';
+    ctx.fillRect(MARGIN, y, 6, 46);
+    ctx.fillStyle = '#0f766e';
+    ctx.font = 'bold 20px system-ui, Segoe UI, Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(secTitle, MARGIN + 18, y + 30);
+    if (secMarks) {
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 17px system-ui, Segoe UI, Arial, sans-serif';
+      ctx.fillText(secMarks, W - MARGIN - 14, y + 29);
+      ctx.textAlign = 'left';
+    }
+    y += 60;
+  };
+
+  const drawBubble = (cx, cy, letter, filledGreen) => {
+    const r = 11;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    if (filledGreen) {
+      ctx.fillStyle = '#15803d';
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+    } else {
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#64748b';
+      ctx.stroke();
+      ctx.fillStyle = '#334155';
+    }
+    ctx.font = 'bold 13px system-ui, Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(letter, cx, cy + 0.5);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+  };
+
+  const letters = ['A', 'B', 'C', 'D'];
+  newPage();
+
+  let lastBanner = '';
+
+  itemsWithMeta.forEach(item => {
+    if (item.banner && item.banner !== lastBanner) {
+      drawSectionBanner(item.banner, item.bannerMarks || '');
+      lastBanner = item.banner;
+    }
+
+    const q = item.q;
+    // Measure block height before drawing
+    ctx.font = 'bold 19px system-ui, Segoe UI, Arial, sans-serif';
+    const stemLines = wrapText(ctx, `Q${q.num}. ${q.stem}`, CW);
+    let estH = 26 + stemLines.length * 26 + 12;
+
+    if (q.type === 'mcq') {
+      ctx.font = '600 17px system-ui, Segoe UI, Arial, sans-serif';
+      q.options.forEach(opt => {
+        estH += wrapText(ctx, opt, CW - 44).length * 24 + 8;
+      });
+    } else if (q.type === 'tf') {
+      estH += 36;
+    } else if (q.type === 'matching') {
+      estH += q.pairs.length * 30 + 16;
+    } else {
+      const lineCount = q.type === 'define' ? 2 : 4;
+      estH += lineCount * 30 + 10;
+    }
+
+    let ansBoxLines = [];
+    if (withAnswers) {
+      ctx.font = '16px system-ui, Segoe UI, Arial, sans-serif';
+      const corrStr = q.type === 'mcq'
+        ? `Correct Answer: ${letters[q.ans]}) ${q.options[q.ans]}`
+        : q.type === 'tf'
+          ? `Correct Answer: ${q.ans ? 'True' : 'False'}`
+          : q.type === 'matching'
+            ? `Correct Pairs: ` + q.pairs.map((p, i) => `${i+1}->${p.right}`).join(' | ')
+            : `Model Answer: ${q.model}`;
+      const cLines = wrapText(ctx, corrStr, CW - 34);
+      const eLines = wrapText(ctx, `Explanation: ${q.exp}`, CW - 34);
+      ansBoxLines = { cLines, eLines };
+      estH += (cLines.length + eLines.length) * 22 + 34;
+    }
+
+    ensureSpace(estH + 14);
+
+    // Metadata line
+    ctx.fillStyle = '#475569';
+    ctx.font = 'bold 14px system-ui, Segoe UI, Arial, sans-serif';
+    const srcTag = item.sourceTag ? `[${item.sourceTag}] ` : '';
+    ctx.fillText(`${srcTag}[${q.diff}] [${q.reason}] [${q.marks} ${q.marks === 1 ? 'Mark' : 'Marks'}]`, MARGIN, y);
+    y += 24;
+
+    // Stem
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 19px system-ui, Segoe UI, Arial, sans-serif';
+    stemLines.forEach(ln => {
+      ctx.fillText(ln, MARGIN, y);
+      y += 26;
+    });
+    y += 6;
+
+    // Options / Lines
+    if (q.type === 'mcq') {
+      q.options.forEach((opt, idx) => {
+        const isCorr = withAnswers && idx === q.ans;
+        drawBubble(MARGIN + 14, y - 5, letters[idx], isCorr);
+        ctx.fillStyle = isCorr ? '#15803d' : '#1e293b';
+        ctx.font = isCorr ? 'bold 17px system-ui, Segoe UI, Arial, sans-serif' : '600 17px system-ui, Segoe UI, Arial, sans-serif';
+        const oLines = wrapText(ctx, opt, CW - 44);
+        oLines.forEach(ol => {
+          ctx.fillText(ol, MARGIN + 36, y);
+          y += 24;
+        });
+        y += 4;
+      });
+    } else if (q.type === 'tf') {
+      const tCorr = withAnswers && q.ans === true;
+      const fCorr = withAnswers && q.ans === false;
+      drawBubble(MARGIN + 14, y - 5, 'T', tCorr);
+      ctx.fillStyle = tCorr ? '#15803d' : '#1e293b';
+      ctx.font = tCorr ? 'bold 17px system-ui, Segoe UI, Arial, sans-serif' : '600 17px system-ui, Segoe UI, Arial, sans-serif';
+      ctx.fillText('True', MARGIN + 36, y);
+
+      drawBubble(MARGIN + 170, y - 5, 'F', fCorr);
+      ctx.fillStyle = fCorr ? '#15803d' : '#1e293b';
+      ctx.font = fCorr ? 'bold 17px system-ui, Segoe UI, Arial, sans-serif' : '600 17px system-ui, Segoe UI, Arial, sans-serif';
+      ctx.fillText('False', MARGIN + 192, y);
+      y += 30;
+    } else if (q.type === 'matching') {
+      ctx.font = '600 16px system-ui, Segoe UI, Arial, sans-serif';
+      q.pairs.forEach((p, idx) => {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText(`${idx + 1}. ${p.left}`, MARGIN + 10, y);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(MARGIN + 460, y + 4);
+        ctx.lineTo(W - MARGIN, y + 4);
+        ctx.stroke();
+        if (withAnswers) {
+          ctx.fillStyle = '#15803d';
+          ctx.font = 'bold 15px system-ui, Segoe UI, Arial, sans-serif';
+          ctx.fillText(p.right, MARGIN + 468, y, CW - 472);
+          ctx.font = '600 16px system-ui, Segoe UI, Arial, sans-serif';
+        }
+        y += 30;
+      });
+    } else {
+      const lineCount = q.type === 'define' ? 2 : 4;
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < lineCount; i++) {
+        y += 26;
+        ctx.beginPath();
+        ctx.moveTo(MARGIN, y);
+        ctx.lineTo(W - MARGIN, y);
+        ctx.stroke();
+        y += 4;
+      }
+      y += 8;
+    }
+
+    // With Answers soft blue box
+    if (withAnswers) {
+      const { cLines, eLines } = ansBoxLines;
+      const boxH = (cLines.length + eLines.length) * 22 + 22;
+      ctx.fillStyle = '#eff6ff';
+      ctx.beginPath();
+      ctx.roundRect(MARGIN, y, CW, boxH, 8);
+      ctx.fill();
+      ctx.fillStyle = '#2563eb';
+      ctx.fillRect(MARGIN, y, 5, boxH);
+
+      let by = y + 22;
+      ctx.fillStyle = '#15803d';
+      ctx.font = 'bold 16px system-ui, Segoe UI, Arial, sans-serif';
+      cLines.forEach(cl => { ctx.fillText(cl, MARGIN + 16, by); by += 22; });
+      ctx.fillStyle = '#1e293b';
+      ctx.font = '15px system-ui, Segoe UI, Arial, sans-serif';
+      eLines.forEach(el => { ctx.fillText(el, MARGIN + 16, by); by += 22; });
+      y += boxH + 14;
+    }
+
+    // Subtle divider
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(MARGIN, y);
+    ctx.lineTo(W - MARGIN, y);
+    ctx.stroke();
+    y += 18;
+  });
+
+  // Add page numbers & encode JPEGs
+  const jpegs = pages.map((p, idx) => {
+    p.ctx.fillStyle = '#64748b';
+    p.ctx.font = '600 15px system-ui, Arial, sans-serif';
+    p.ctx.textAlign = 'center';
+    p.ctx.fillText(`Page ${idx + 1} / ${pages.length}`, W / 2, FOOTER_Y);
+    return dataUrlToUint8(p.canvas.toDataURL('image/jpeg', 0.92));
+  });
+
+  const blob = buildBinaryPdfFromJpegs(jpegs);
+  if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
+  lastPdfUrl = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = lastPdfUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  return { url: lastPdfUrl, pageCount: pages.length, filename };
+}
+
+function handleMainPdfExport() {
+  const scope = document.querySelector('input[name="pdfScope"]:checked')?.value || 'current';
+  const version = document.querySelector('input[name="pdfVersion"]:checked')?.value || 'questions';
+  const withAns = version === 'answers';
+  const status = document.getElementById('pdf-status');
+  status.textContent = 'جاري تجهيز صفحات الـ PDF بدقة A4...';
+
+  setTimeout(() => {
+    const examIds = scope === 'all' ? EXAM_ORDER : [EXAMS[state.tab] ? state.tab : 'exam1'];
+    const items = [];
+    examIds.forEach(eid => {
+      const ex = EXAMS[eid];
+      ex.questions.forEach(q => {
+        let banner = `${ex.enTitle} — `;
+        let marks = '';
+        if (q.type === 'mcq') { banner += 'Section 1: MCQ'; marks = '15 Marks'; }
+        else if (q.type === 'tf') { banner += 'Section 2: True / False'; marks = '15 Marks'; }
+        else { banner += 'Section 3: Written & Matching'; marks = '20 Marks'; }
+        items.push({ q, banner, bannerMarks: marks });
+      });
+    });
+
+    const title = scope === 'all' ? 'PM502 Complete Exam Bank (Exams 1–3)' : EXAMS[examIds[0]].enTitle;
+    const sub = 'Pharmaceutical Microbiology • Prof. Abdel-Nasser El-Moghazy • 50 Marks / Exam';
+    const badge = withAns ? 'نسخة الإجابات والشرح' : 'نسخة الأسئلة فقط للحل';
+    const fname = `PM502_${scope}_${version}.pdf`;
+
+    const res = generatePdfDocument(title, sub, badge, items, withAns, fname);
+    status.textContent = `تم توليد الملف بنجاح (${res.pageCount} صفحة A4).`;
+    const link = document.getElementById('pdf-direct-link');
+    link.href = res.url;
+    link.download = res.filename;
+    link.style.display = 'inline-flex';
+  }, 40);
+}
+
+function exportCollectionPdf(kind) {
+  const isStar = kind === 'starred';
+  const ids = isStar ? state.starred : Object.keys(state.mistakes);
+  const found = ids.map(findQuestionById).filter(Boolean);
+  if (found.length === 0) return;
+
+  showToast('جاري تجهيز ملف الـ PDF...');
+  setTimeout(() => {
+    const items = found.map(({ exam, q }) => ({
+      q,
+      sourceTag: exam.id.toUpperCase(),
+      banner: isStar ? 'Starred Questions Collection (With Answers & Explanations)' : 'Personal Mistake Bank (With Answers & Explanations)',
+      bannerMarks: `${found.length} Questions`
+    }));
+    const title = isStar ? 'PM502 — Starred Questions Review' : 'PM502 — Personal Mistake Bank';
+    const sub = 'Pharmaceutical Microbiology • Questions + Correct Answers + Explanations';
+    const badge = 'نسخة الإجابات والشرح';
+    const fname = isStar ? 'PM502_Starred_Questions.pdf' : 'PM502_Mistake_Bank.pdf';
+    const res = generatePdfDocument(title, sub, badge, items, true, fname);
+    showToast(`تم تحميل الملف بنجاح (${res.pageCount} صفحة A4) ✓`);
+  }, 40);
+}
+
+/* ============================================================================
+   10. INITIALIZATION
+   ============================================================================ */
+
+// Smart Home Button Detection: shows ONLY inside unified PWA repo
+(function detectUnifiedHost() {
+  try {
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      fetch('./courses.js', { method: 'HEAD', cache: 'no-store' })
+        .then(function(res) {
+          if (res && res.ok) {
+            var btn = document.getElementById('homeBackBtn');
+            if (btn) btn.style.display = 'inline-flex';
+          }
+        }).catch(function() {});
+    }
+  } catch (e) {}
+})();
+
+window.addEventListener('DOMContentLoaded', () => {
+  const restored = loadState();
+  updateTopUI();
+  renderMain();
+  if (restored) {
+    setTimeout(() => showToast('تم استرجاع تقدمك المحفوظ تلقائيًا'), 300);
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PM502 Interactive Revision Hub — Pharmacy Platform</title>
+<style>
+  :root {
+    --emerald-900: #064e3b;
+    --emerald-800: #065f46;
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-500: #10b981;
+    --teal-700: #0f766e;
+    --teal-600: #0d9488;
+    --mint-bg: #f0fdf4;
+    --mint-soft: #ecfdf5;
+    --mint-tint: #d1fae5;
+    --card: #ffffff;
+    --border: #a7f3d0;
+    --border-soft: #d1fae5;
+    --slate-border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(6, 95, 70, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--mint-bg);
+    color: var(--text);
+    line-height: 1.58;
+    min-height: 100vh;
+    padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .ltr {
+    direction: ltr;
+    text-align: left;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  /* Dismissible Tip Bar */
+  .tip-bar {
+    background: var(--emerald-900);
+    color: #ecfdf5;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid rgba(167, 243, 208, 0.25);
+  }
+  .tip-bar-inner {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tip-close {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .tip-close:hover { background: rgba(255,255,255,0.28); }
+
+  /* Header & Progress Dashboard */
+  .topbar {
+    background: linear-gradient(135deg, var(--emerald-800) 0%, var(--teal-700) 100%);
+    color: #fff;
+    padding: 16px 14px 18px;
+    box-shadow: 0 6px 22px rgba(6, 95, 70, 0.18);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .topbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(167,243,208,0.45);
+    color: #a7f3d0;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .brand-title { font-size: 19px; font-weight: 900; color: #fff; }
+  .brand-sub { font-size: 12px; color: #d1fae5; margin-top: 2px; direction: ltr; text-align: right; }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .btn {
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    min-height: 38px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-header {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border-color: rgba(255,255,255,0.28);
+  }
+  .btn-header:hover { background: rgba(255,255,255,0.24); }
+  .btn-home {
+    background: #ffffff;
+    color: var(--emerald-800);
+    border-color: #ffffff;
+  }
+  .btn-home:hover { background: var(--mint-soft); }
+  .btn-emerald { background: var(--emerald-600); color: #fff; }
+  .btn-emerald:hover { background: var(--emerald-700); }
+  .btn-teal { background: var(--teal-700); color: #fff; }
+  .btn-teal:hover { background: var(--emerald-800); }
+  .btn-navy { background: #0f172a; color: #fff; }
+  .btn-outline { background: #fff; color: var(--emerald-900); border-color: var(--slate-border); }
+  .btn-outline:hover { background: var(--mint-soft); border-color: var(--emerald-500); }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; min-height: 34px; border-radius: 8px; }
+
+  /* Progress Dashboard Panel */
+  .dash-panel {
+    background: rgba(6, 78, 59, 0.42);
+    border: 1px solid rgba(167, 243, 208, 0.25);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .dash-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #ecfdf5;
+    margin-bottom: 7px;
+  }
+  .dash-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 11px;
+  }
+  .dash-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6ee7b7, #10b981);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .dash-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .dash-mini {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(167, 243, 208, 0.2);
+    border-radius: 10px;
+    padding: 8px 11px;
+  }
+  .dash-mini-label { font-size: 11.5px; color: #a7f3d0; font-weight: 700; }
+  .dash-mini-val { font-size: 13px; color: #ffffff; font-weight: 800; margin-top: 2px; }
+
+  /* Hub Navigation Tabs */
+  .hub-nav-wrap {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(6, 95, 70, 0.06);
+  }
+  .hub-nav {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hub-tab {
+    flex: 1 1 180px;
+    background: var(--mint-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 9px 12px;
+    cursor: pointer;
+    text-align: right;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .hub-tab:hover { border-color: var(--emerald-500); background: var(--mint-soft); }
+  .hub-tab.active {
+    background: var(--emerald-600);
+    border-color: var(--emerald-600);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+  .hub-tab-title { font-size: 13px; font-weight: 800; color: var(--emerald-900); }
+  .hub-tab-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .hub-tab.active .hub-tab-title { color: #fff; }
+  .hub-tab.active .hub-tab-sub { color: #d1fae5; }
+
+  .hub-tab.tab-star {
+    background: var(--amber-soft);
+    border-color: #fcd34d;
+  }
+  .hub-tab.tab-star .hub-tab-title { color: #92400e; }
+  .hub-tab.tab-star.active {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .hub-tab.tab-star.active .hub-tab-title,
+  .hub-tab.tab-star.active .hub-tab-sub { color: #fff; }
+
+  .hub-tab.tab-mistake {
+    background: var(--red-soft);
+    border-color: #fca5a5;
+  }
+  .hub-tab.tab-mistake .hub-tab-title { color: #991b1b; }
+  .hub-tab.tab-mistake.active {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .hub-tab.tab-mistake.active .hub-tab-title,
+  .hub-tab.tab-mistake.active .hub-tab-sub { color: #fff; }
+
+  .container {
+    max-width: 1180px;
+    margin: 16px auto 50px;
+    padding: 0 14px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Reusable Cards & Controls */
+  .section-head {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-right: 5px solid var(--emerald-600);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-head h2 { margin: 0 0 3px; font-size: 16.5px; color: var(--emerald-900); }
+  .section-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .pill {
+    background: #fff;
+    border: 1.5px solid var(--slate-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--emerald-900);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .pill:hover { border-color: var(--emerald-600); background: var(--mint-soft); }
+  .pill.active { background: var(--emerald-600); color: #fff; border-color: var(--emerald-600); }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Star Button */
+  .star-btn {
+    background: #fff;
+    border: 1.5px solid var(--slate-border);
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .star-btn:hover { border-color: var(--amber); color: var(--amber); }
+  .star-btn.starred { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
+
+  /* ===== TAB 1: STERILIZATION LAB & NUMBERS ===== */
+  .case-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .case-tag {
+    background: var(--mint-soft);
+    color: var(--emerald-800);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 8px;
+    direction: ltr;
+  }
+  .case-item {
+    direction: ltr;
+    text-align: left;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #0f172a;
+    background: var(--mint-bg);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--emerald-600);
+    padding: 13px 15px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+  }
+  .case-hint {
+    direction: ltr;
+    text-align: left;
+    font-size: 12.5px;
+    color: #92400e;
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    padding: 8px 12px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .case-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    direction: ltr;
+  }
+  .case-opt {
+    background: #f8fafc;
+    border: 1.5px solid var(--slate-border);
+    border-radius: 11px;
+    padding: 11px 13px;
+    text-align: left;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .case-opt:hover { border-color: var(--emerald-600); background: var(--mint-soft); }
+  .case-opt.correct { border-color: var(--green); background: var(--green-soft); color: #14532d; }
+  .case-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .feedback-box {
+    margin-top: 12px;
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 14px;
+    direction: ltr;
+    text-align: left;
+    font-size: 13.5px;
+  }
+
+  /* Flashcards */
+  .fc-stage { max-width: 720px; margin: 0 auto; }
+  .fc-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .flashcard {
+    background: linear-gradient(145deg, #ffffff 0%, var(--mint-soft) 100%);
+    border: 2px solid var(--emerald-600);
+    border-radius: 18px;
+    min-height: 225px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.12);
+    transition: transform 0.18s ease, background 0.18s ease;
+    direction: ltr;
+    user-select: none;
+  }
+  .flashcard.flipped {
+    background: linear-gradient(145deg, var(--emerald-900) 0%, var(--teal-700) 100%);
+    color: #fff;
+    border-color: var(--emerald-500);
+  }
+  .fc-cat {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--mint-tint);
+    color: var(--emerald-900);
+    margin-bottom: 12px;
+  }
+  .flashcard.flipped .fc-cat { background: rgba(255,255,255,0.18); color: #a7f3d0; }
+  .fc-main { font-size: 20px; font-weight: 900; white-space: pre-line; line-height: 1.5; }
+  .flashcard.flipped .fc-main { font-size: 16.5px; font-weight: 700; color: #f8fafc; }
+  .fc-tap { font-size: 12px; color: var(--muted); margin-top: 14px; direction: rtl; }
+  .flashcard.flipped .fc-tap { color: #a7f3d0; }
+  .fc-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+
+  /* ===== TAB 2: VISUAL INDICATORS LAB ===== */
+  .vi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+  .vi-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vi-head { direction: ltr; text-align: left; }
+  .vi-title { font-size: 15.5px; font-weight: 900; color: var(--emerald-900); }
+  .vi-cat { font-size: 11.5px; font-weight: 700; color: var(--teal-700); }
+  .vi-preview {
+    height: 76px;
+    border-radius: 12px;
+    border: 2px solid rgba(15,23,42,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    transition: all 0.28s ease;
+    direction: ltr;
+    text-align: center;
+    padding: 8px;
+  }
+  .vi-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .vi-toggle {
+    border: 1.5px solid var(--slate-border);
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    color: #0f172a;
+  }
+  .vi-toggle.active { background: var(--emerald-700); color: #fff; border-color: var(--emerald-700); }
+  .vi-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    direction: ltr;
+    text-align: left;
+    background: var(--mint-bg);
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .bio-table-wrap { overflow-x: auto; direction: ltr; }
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+  .clean-table th { background: var(--emerald-800); color: #fff; padding: 9px 11px; text-align: left; }
+  .clean-table td { padding: 9px 11px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: top; }
+  .clean-table tr:nth-child(even) { background: var(--mint-bg); }
+
+  /* ===== TAB 3: INTERACTIVE BACTERIAL CELL MAP ===== */
+  .cell-layout { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; align-items: start; }
+  .svg-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .cell-svg { width: 100%; height: auto; display: block; user-select: none; }
+  .hotspot { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
+  .hotspot:hover { opacity: 0.9; filter: brightness(1.05); }
+  .hotspot.active-zone { filter: drop-shadow(0 0 8px rgba(5, 150, 105, 0.72)); }
+  .zone-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .zone-detail-card {
+    background: var(--card);
+    border: 2px solid var(--emerald-600);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .zd-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .zd-title-ar { font-size: 16px; font-weight: 900; color: var(--emerald-900); }
+  .zd-title-en { font-size: 13.5px; font-weight: 800; color: var(--teal-700); direction: ltr; text-align: left; margin-bottom: 8px; }
+  .zd-badge { background: var(--mint-tint); color: var(--emerald-900); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; direction: ltr; }
+  .zd-summary {
+    direction: ltr; text-align: left; font-size: 13px; color: #334155;
+    background: var(--mint-bg); border-left: 4px solid var(--emerald-600);
+    padding: 9px 12px; border-radius: 8px; margin-bottom: 12px;
+  }
+  .zd-group {
+    direction: ltr; text-align: left; border: 1px solid var(--border-soft);
+    border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; background: #fff;
+  }
+  .zd-group h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--emerald-900); }
+  .zd-group ul { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+  .zd-group li { margin-bottom: 5px; }
+
+  /* ===== TAB 4: RADAR, TRAPS & COMPARISONS ===== */
+  .radar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 11px; }
+  .radar-card {
+    background: #fff; border: 1.5px solid var(--border-soft); border-radius: 12px;
+    padding: 12px 14px; direction: ltr; text-align: left; box-shadow: var(--shadow);
+  }
+  .radar-card.r-yes { border-left: 5px solid var(--green); }
+  .radar-card.r-no { border-left: 5px solid var(--red); }
+  .radar-card.r-cond { border-left: 5px solid var(--amber); }
+  .radar-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .radar-name { font-size: 14px; font-weight: 800; color: #0f172a; }
+  .r-pill { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .r-pill-yes { background: var(--green-soft); color: var(--green); }
+  .r-pill-no { background: var(--red-soft); color: var(--red); }
+  .r-pill-cond { background: var(--amber-soft); color: var(--amber); }
+  .radar-detail { font-size: 12.5px; color: var(--muted); }
+
+  .trap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .trap-card {
+    background: #fff; border: 1.5px solid #fde68a; border-left: 5px solid var(--amber);
+    border-radius: 12px; padding: 13px 15px; direction: ltr; text-align: left; box-shadow: var(--shadow);
+  }
+  .trap-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .trap-tag {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 6px;
+  }
+  .trap-title { font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 5px; }
+  .trap-body { font-size: 13px; color: #334155; }
+
+  .search-input {
+    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 13.5px; margin-bottom: 12px; font-family: inherit; background: #fff;
+  }
+  .comp-card {
+    background: #fff; border: 1.5px solid var(--border-soft); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .comp-card h3 { margin: 0 0 10px; font-size: 15px; color: var(--emerald-800); direction: ltr; text-align: left; }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(6, 78, 59, 0.55);
+    display: none; align-items: center; justify-content: center; z-index: 1000; padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; width: 100%; max-width: 580px; max-height: 88vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-head {
+    background: linear-gradient(135deg, var(--emerald-800), var(--teal-700));
+    color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-head h3 { font-size: 16px; }
+  .modal-close {
+    background: rgba(255,255,255,0.18); border: none; color: #fff;
+    width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+
+  .code-area {
+    width: 100%; min-height: 110px; padding: 10px; border-radius: 10px;
+    border: 1.5px solid var(--slate-border); font-family: monospace; font-size: 12px;
+    direction: ltr; text-align: left; word-break: break-all;
+  }
+
+  .pdf-radio-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .pdf-radio-card {
+    border: 1.5px solid var(--slate-border); border-radius: 10px; padding: 10px 12px;
+    cursor: pointer; display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 13px;
+  }
+  .pdf-radio-card:has(input:checked) {
+    border-color: var(--emerald-600); background: var(--mint-soft); color: var(--emerald-900);
+  }
+
+  /* Bottom Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(24px);
+    background: var(--emerald-900); color: #fff; padding: 11px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; box-shadow: 0 10px 28px rgba(6, 78, 59, 0.35);
+    opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 2000; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .dash-cards { grid-template-columns: 1fr; }
+    .cell-layout { grid-template-columns: 1fr; }
+    .case-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .brand-title { font-size: 16px; }
+    .hub-tab { flex: 1 1 46%; padding: 8px 9px; }
+    .hub-tab-title { font-size: 12px; }
+    .toast { max-width: 92vw; white-space: normal; text-align: center; }
+  }
+  @media print {
+    .tip-bar, .topbar, .hub-nav-wrap, .sub-tabs, .star-btn, .toast, .modal-overlay, .btn { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .card, .vi-card, .trap-card, .comp-card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. DISMISSIBLE TIP BAR -->
+<div class="tip-bar" id="tipBar">
+  <div class="tip-bar-inner">
+    <span>لضمان حفظ تقدمك وأخطائك تلقائيًا، افتح الرابط دائمًا من نفس المتصفح (Chrome أو Safari) وتجنب التصفح الخفي.</span>
+    <button class="tip-close" id="tipCloseBtn" type="button" title="إغلاق">✕</button>
+  </div>
+</div>
+
+<!-- 2. TOP HEADER & PROGRESS DASHBOARD -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <div>
+        <div class="brand-row">
+          <span class="badge">PM502</span>
+          <span class="brand-title">المعمل والمراجعة التفاعلية — Pharmaceutical Microbiology</span>
+        </div>
+        <div class="brand-sub">Pharmacy Platform — Learn it, practice it, ice it (All 11 Lectures Visual &amp; High-Yield Hub)</div>
+      </div>
+      <div class="header-actions">
+        <a id="homeBackBtn" class="btn btn-home" href="./index.html" style="display:none;">🏠 الرئيسية</a>
+        <button class="btn btn-header" id="openTransferBtn" type="button">نقل التقدم</button>
+        <button class="btn btn-header" id="openResetBtn" type="button">إعادة المحاولة</button>
+        <button class="btn btn-header" id="openPdfBtn" type="button">تحميل PDF</button>
+      </div>
+    </div>
+
+    <div class="dash-panel">
+      <div class="dash-head">
+        <span id="dashOverallLabel">التقدم الكلي في المعمل: 0 / 35</span>
+        <span id="dashOverallPct">0%</span>
+      </div>
+      <div class="dash-track"><div class="dash-fill" id="dashFill"></div></div>
+      <div class="dash-cards">
+        <div class="dash-mini">
+          <div class="dash-mini-label">حالات التعقيم</div>
+          <div class="dash-mini-val" id="dashCasesVal">0/14 مجاب • أعلى درجة: —/14</div>
+        </div>
+        <div class="dash-mini">
+          <div class="dash-mini-label">كروت الأرقام المثبّتة</div>
+          <div class="dash-mini-val" id="dashCardsVal">0/21 محفوظ</div>
+        </div>
+        <div class="dash-mini">
+          <div class="dash-mini-label">المعلّمة والأخطاء</div>
+          <div class="dash-mini-val" id="dashMetaVal">⭐ 0 معلّمة • ❌ 0 أخطاء</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 3. DYNAMIC TOP TABS -->
+<nav class="hub-nav-wrap">
+  <div class="hub-nav">
+    <button class="hub-tab active" data-tab="tab1" type="button">
+      <div class="hub-tab-title">1. مختبر التعقيم والأرقام</div>
+      <div class="hub-tab-sub">14 حالة عملية + 21 كارت أرقام</div>
+    </button>
+    <button class="hub-tab" data-tab="tab2" type="button">
+      <div class="hub-tab-title">2. المختبر البصري للمؤشرات</div>
+      <div class="hub-tab-sub">11 مؤشر بصري + جدول التحقق</div>
+    </button>
+    <button class="hub-tab" data-tab="tab3" type="button">
+      <div class="hub-tab-title">3. خريطة الخلية والمضادات</div>
+      <div class="hub-tab-sub">SVG تفاعلي للأهداف والمقاومة</div>
+    </button>
+    <button class="hub-tab" data-tab="tab4" type="button">
+      <div class="hub-tab-title">4. الخُدع والمقارنات الذهبية</div>
+      <div class="hub-tab-sub">رادار + 17 مطب + 7 جداول</div>
+    </button>
+    <button class="hub-tab tab-star" data-tab="tabStarred" id="navTabStarred" style="display:none;" type="button">
+      <div class="hub-tab-title">المعلّمة للمراجعة ⭐ (<span id="starredCountBadge">0</span>)</div>
+      <div class="hub-tab-sub">حالات + كروت + مطبّات</div>
+    </button>
+    <button class="hub-tab tab-mistake" data-tab="tabMistakes" id="navTabMistakes" style="display:none;" type="button">
+      <div class="hub-tab-title">بنك أخطائي ❌ (<span id="mistakesCountBadge">0</span>)</div>
+      <div class="hub-tab-sub">أعد حل حالات التعقيم الخاطئة</div>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ==================== TAB 1 ==================== -->
+  <section id="tab1" class="panel active">
+    <div class="section-head">
+      <div>
+        <h2>مختبر اختيار طريقة التعقيم ومصيدة الأرقام (Lectures 1–6)</h2>
+        <p>تدرّب على اختيار طريقة التعقيم المناسبة لكل مستحضر صيدلي مع سبب رفض باقي الطرق، وثبّت كل أرقام المنهج بالكروت السريعة.</p>
+      </div>
+      <div class="sub-tabs" style="margin:0;">
+        <button class="pill active" data-t1mode="cases" type="button">محاكي حالات التعقيم (14 حالة)</button>
+        <button class="pill" data-t1mode="cards" type="button">كروت حفظ الأرقام (21 كارت)</button>
+      </div>
+    </div>
+
+    <div id="t1CasesView">
+      <div class="card">
+        <div class="case-meta">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="caseCounter" class="case-tag">Case 1 / 14</span>
+            <span id="caseCat" class="case-tag" style="background:#f8fafc;color:#334155;border-color:#cbd5e1;"></span>
+            <span id="caseScoreBadge" class="case-tag" style="background:var(--green-soft);color:var(--green);border-color:#86efac;">Score: 0 / 0</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button id="caseStarBtn" class="star-btn" type="button" title="تعليم الحالة للمراجعة">☆</button>
+            <button id="showHintBtn" class="btn btn-outline btn-sm" type="button">تلميح (Hint)</button>
+            <button id="prevCaseBtn" class="btn btn-outline btn-sm" type="button">السابق</button>
+            <button id="nextCaseBtn" class="btn btn-emerald btn-sm" type="button">الحالة التالية</button>
+          </div>
+        </div>
+        <div id="caseItemText" class="case-item"></div>
+        <div id="caseHintText" class="case-hint"></div>
+        <div id="caseOptionsWrap" class="case-options"></div>
+        <div id="caseFeedbackWrap" class="feedback-box" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div id="t1CardsView" style="display:none;">
+      <div id="fcCatPills" class="sub-tabs"></div>
+      <div class="fc-stage">
+        <div class="fc-topbar">
+          <span id="fcProgressText" style="font-size:13px;font-weight:800;color:var(--emerald-900);"></span>
+          <button id="fcStarBtn" class="star-btn" type="button" title="تعليم الكارت للمراجعة">☆</button>
+        </div>
+        <div id="flashcardBox" class="flashcard" role="button" tabindex="0">
+          <div id="fcCat" class="fc-cat"></div>
+          <div id="fcMain" class="fc-main"></div>
+          <div id="fcTap" class="fc-tap">اضغط على الكارت لقلبه وعرض الأرقام الدقيقة</div>
+        </div>
+        <div class="fc-controls">
+          <button id="fcPrevBtn" class="btn btn-outline btn-sm" type="button">الكارت السابق</button>
+          <button id="fcFlipBtn" class="btn btn-navy btn-sm" type="button">اقلب الكارت</button>
+          <button id="fcKnownBtn" class="btn btn-emerald btn-sm" type="button">حفظته تمام ✓</button>
+          <button id="fcNextBtn" class="btn btn-teal btn-sm" type="button">الكارت التالي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2 ==================== -->
+  <section id="tab2" class="panel">
+    <div class="section-head">
+      <div>
+        <h2>المختبر البصري للمؤشرات وتغيّر الألوان (Validation &amp; Pyrogens)</h2>
+        <p>اضغط بين "قبل" و"بعد" في كل مؤشر لمشاهدة تغيّر اللون والحالة الفيزيائية فعليًا وتثبيتها بالذاكرة البصرية، بالإضافة لجدول المؤشرات البيولوجية الكامل.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="viAllBeforeBtn" class="btn btn-outline btn-sm" type="button">عرض الكل: قبل الاختبار</button>
+        <button id="viAllAfterBtn" class="btn btn-emerald btn-sm" type="button">عرض الكل: بعد الاختبار</button>
+      </div>
+    </div>
+
+    <div id="viGrid" class="vi-grid"></div>
+
+    <div class="card" style="margin-top:18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:15.5px;color:var(--emerald-900);">جدول المؤشرات البيولوجية والفيزيائية المجمع (Master Validation Table)</h3>
+        <button id="bioQuizToggleBtn" class="btn btn-navy btn-sm" type="button">إخفاء الأسماء لاختبار نفسك</button>
+      </div>
+      <div id="bioTableWrap" class="bio-table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3 ==================== -->
+  <section id="tab3" class="panel">
+    <div class="section-head">
+      <div>
+        <h2>خريطة الخلية البكتيرية التفاعلية للمضادات الحيوية والمقاومة (Lectures 7–11)</h2>
+        <p>اضغط على أي جزء في الخلية البكتيرية (أو من الأزرار أسفل الرسم) ليظهر لك فورًا كل الأدوية، الميكانيزم، الأجيال، وآليات المقاومة.</p>
+      </div>
+    </div>
+
+    <div class="cell-layout">
+      <div class="svg-card">
+        <svg class="cell-svg" viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Bacterial Cell Target Map">
+          <defs>
+            <linearGradient id="cytoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f0fdf4" />
+              <stop offset="100%" stop-color="#ccfbf1" />
+            </linearGradient>
+          </defs>
+          <g class="hotspot active-zone" data-zone="cell_wall">
+            <rect x="24" y="28" width="512" height="330" rx="130" ry="130" fill="#fef3c7" stroke="#d97706" stroke-width="14" />
+            <text x="280" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">1. CELL WALL (Peptidoglycan — PBPs / D-Ala-D-Ala)</text>
+          </g>
+          <g class="hotspot" data-zone="cell_membrane">
+            <rect x="46" y="62" width="468" height="270" rx="110" ry="110" fill="url(#cytoGrad)" stroke="#059669" stroke-width="9" />
+            <text x="280" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">2. CELL MEMBRANE (Polymyxins / Fungal Ergosterol)</text>
+          </g>
+          <g class="hotspot" data-zone="ribosome_30s">
+            <ellipse cx="155" cy="158" rx="68" ry="30" fill="#dbeafe" stroke="#2563eb" stroke-width="3" />
+            <text x="155" y="154" text-anchor="middle" font-size="13" font-weight="900" fill="#1e3a8a">30S Ribosome</text>
+            <text x="155" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">AGs • Tetracyclines</text>
+          </g>
+          <g class="hotspot" data-zone="ribosome_50s">
+            <ellipse cx="155" cy="232" rx="74" ry="34" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" />
+            <text x="155" y="228" text-anchor="middle" font-size="13" font-weight="900" fill="#312e81">50S Ribosome</text>
+            <text x="155" y="246" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca">Chloram • Clinda • Macrolides</text>
+          </g>
+          <g class="hotspot" data-zone="nucleic_acid">
+            <rect x="258" y="114" width="222" height="84" rx="22" fill="#fce7f3" stroke="#be185d" stroke-width="3" />
+            <path d="M278 145 Q300 125 322 145 T366 145 T410 145 T454 145" fill="none" stroke="#db2777" stroke-width="3" />
+            <path d="M278 153 Q300 173 322 153 T366 153 T410 153 T454 153" fill="none" stroke="#9d174d" stroke-width="2.5" />
+            <text x="369" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="#831843">4. DNA / RNA Synthesis</text>
+            <text x="369" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9d174d">Quinolones • Rifampicin • Metronidazole • Antivirals</text>
+          </g>
+          <g class="hotspot" data-zone="folic_acid">
+            <rect x="260" y="214" width="218" height="72" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="3" />
+            <text x="369" y="238" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">5. Folic Acid Pathway</text>
+            <text x="369" y="257" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">PABA → DHF → THF</text>
+            <text x="369" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Sulfonamides + Trimethoprim</text>
+          </g>
+          <g class="hotspot" data-zone="resistance">
+            <rect x="140" y="346" width="280" height="46" rx="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="3" />
+            <text x="280" y="366" text-anchor="middle" font-size="12.5" font-weight="900" fill="#7f1d1d">6. Resistance &amp; HGT (R-Plasmid / Efflux / PBP2a)</text>
+            <text x="280" y="383" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Click to inspect 4 Resistance Mechanisms + HGT</text>
+          </g>
+        </svg>
+        <div id="zonePills" class="zone-pills"></div>
+      </div>
+
+      <div id="zoneDetailCard" class="zone-detail-card"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4 ==================== -->
+  <section id="tab4" class="panel">
+    <div class="section-head">
+      <div>
+        <h2>الخُدع والاستثناءات والمقارنات الذهبية (PM502 High-Yield Traps)</h2>
+        <p>كل الأسئلة اللي بتلخبط في الامتحان في مكان واحد: رادار الـ Sporicidal، مطبّات الـ 11 محاضرة، وأشهر 7 جداول مقارنة.</p>
+      </div>
+      <div class="sub-tabs" style="margin:0;">
+        <button class="pill active" data-t4mode="radar" type="button">رادار مين Sporicidal؟</button>
+        <button class="pill" data-t4mode="traps" type="button">مطبّات الامتحان (17 مطب)</button>
+        <button class="pill" data-t4mode="comps" type="button">المقارنات الذهبية (7 جداول)</button>
+      </div>
+    </div>
+
+    <div id="t4RadarView">
+      <div class="sub-tabs" id="radarFilterPills">
+        <button class="pill active" data-rf="all" type="button">الكل (16)</button>
+        <button class="pill" data-rf="yes" type="button">Sporicidal ✓</button>
+        <button class="pill" data-rf="no" type="button">NOT Sporicidal ✗</button>
+        <button class="pill" data-rf="cond" type="button">حالات خاصة واستثناءات ⚡</button>
+      </div>
+      <div id="radarGrid" class="radar-grid"></div>
+    </div>
+
+    <div id="t4TrapsView" style="display:none;">
+      <input id="trapSearch" class="search-input" type="text" placeholder="ابحث في المطبّات (مثلاً: Penicillin, TSB, EtO, Lactic, MRSA, Fusidic, RPT)..." />
+      <div id="trapGrid" class="trap-grid"></div>
+    </div>
+
+    <div id="t4CompsView" style="display:none;">
+      <div id="compsWrap"></div>
+    </div>
+  </section>
+
+  <!-- ==================== DYNAMIC TAB 5: STARRED ==================== -->
+  <section id="tabStarred" class="panel"></section>
+
+  <!-- ==================== DYNAMIC TAB 6: MISTAKE BANK ==================== -->
+  <section id="tabMistakes" class="panel"></section>
+
+</main>
+
+<!-- BOTTOM TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PDF EXPORT MODAL -->
+<div class="modal-overlay" id="modalPdf">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تحميل المراجعة بصيغة PDF (A4)</h3>
+      <button class="modal-close" data-close="modalPdf" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pdf-radio-grid">
+        <label class="pdf-radio-card">
+          <input type="radio" name="pdfScope" value="cases" checked />
+          <span>1. كل حالات التعقيم (14 حالة) بالإجابات والشرح</span>
+        </label>
+        <label class="pdf-radio-card">
+          <input type="radio" name="pdfScope" value="highyield" />
+          <span>2. كل كروت الأرقام (21) ومطبّات الامتحان (17) — High-Yield Sheet</span>
+        </label>
+        <label class="pdf-radio-card">
+          <input type="radio" name="pdfScope" value="starred" />
+          <span>3. المعلّمة للمراجعة ⭐ فقط</span>
+        </label>
+        <label class="pdf-radio-card">
+          <input type="radio" name="pdfScope" value="mistakes" />
+          <span>4. بنك أخطائي ❌ فقط</span>
+        </label>
+      </div>
+      <div id="pdfStatus" style="font-size:13px;font-weight:700;color:var(--emerald-700);margin-bottom:12px;min-height:20px;"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-emerald" id="generatePdfBtn" type="button">توليد وتحميل PDF</button>
+        <a class="btn btn-teal" id="pdfDirectLink" style="display:none;" download="PM502_Revision_Hub.pdf">إعادة التحميل</a>
+        <button class="btn btn-outline" id="printFallbackBtn" type="button">معاينة الطباعة A4</button>
+        <button class="btn btn-outline" data-close="modalPdf" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFER PROGRESS MODAL -->
+<div class="modal-overlay" id="modalTransfer">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>نقل التقدم بين الموبايل واللابتوب</h3>
+      <button class="modal-close" data-close="modalTransfer" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-emerald btn-sm" id="trTabExport" type="button">نسخ كود الحفظ</button>
+        <button class="btn btn-outline btn-sm" id="trTabImport" type="button">استعادة بكود الحفظ</button>
+      </div>
+      <div id="trPanelExport">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+          انسخ الكود التالي وأرسله لنفسك ثم الصقه في الجهاز الآخر لاستعادة كل تقدمك والمعلّمة وبنك أخطائك:
+        </p>
+        <textarea class="code-area" id="exportCodeBox" readonly></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn btn-emerald" id="copyCodeBtn" type="button">نسخ كود الحفظ</button>
+          <button class="btn btn-outline" data-close="modalTransfer" type="button">إغلاق</button>
+        </div>
+      </div>
+      <div id="trPanelImport" style="display:none;">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+          الصق كود الحفظ الذي نسخته من جهازك الآخر هنا ثم اضغط استعادة:
+        </p>
+        <textarea class="code-area" id="importCodeBox" placeholder="Paste your saved code here..."></textarea>
+        <div id="importMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;min-height:18px;"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn btn-emerald" id="applyImportBtn" type="button">استعادة التقدم</button>
+          <button class="btn btn-outline" data-close="modalTransfer" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div class="modal-overlay" id="modalReset">
+  <div class="modal-box" style="max-width:480px;">
+    <div class="modal-head">
+      <h3>إعادة المحاولة / إدارة البيانات</h3>
+      <button class="modal-close" data-close="modalReset" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13.5px;margin-bottom:14px;color:var(--muted);">
+        اختر الإجراء المطلوب لبياناتك المحفوظة في المعمل التفاعلي:
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-emerald" id="resetKeepBestBtn" type="button">
+          إعادة محاولة الحالات والكروت مع الاحتفاظ بأعلى درجة محفوظة
+        </button>
+        <button class="btn btn-red" id="wipeAllBtn" type="button">
+          مسح جميع البيانات المحفوظة بالكامل من المتصفح
+        </button>
+        <button class="btn btn-outline" data-close="modalReset" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================================
+     1. VERBATIM SCIENTIFIC DATA (100% PRESERVED)
+     ========================================================================== */
+  const RAW_STERILIZATION_CASES = [
+    { id: "sc1", item: "Fixed oil vehicle for oily injection & soft paraffin ointment base", category: "Anhydrous / Oily", hint: "Moisture ruins it and steam cannot penetrate anhydrous oils.", options: ["Hot Air Oven (Dry Heat: 160°C/2h, 170°C/1h, or 180°C/30 min)", "Autoclave (Moist Heat: 121°C for 15 min)", "Boiling in water (100°C for 30 min)", "UV Radiation (Non-ionizing)"], answer: 0, whyRight: "Dry heat penetrates anhydrous substances (oils, liquid/soft/hard paraffin, wool fat, beeswax, glycerol) without moisture damage.", whyWrong: "Steam/autoclaving cannot penetrate oils or anhydrous bases, boiling misses spores and mixes water, and UV has poor surface-only penetration." },
+    { id: "sc2", item: "Glass vials & ampoules requiring complete Depyrogenation (endotoxin destruction)", category: "Parenteral Glassware", hint: "Standard moist heat does not reliably destroy bacterial endotoxins (pyrogens).", options: ["Membrane Filtration (0.22 µm)", "High-Temperature Dry Heat (Hot Air Oven)", "Ethylene Oxide Gas", "Pasteurization (72°C for 15 sec)"], answer: 1, whyRight: "High dry-heat temperatures provide true Depyrogenation Capability, effectively destroying heat-stable bacterial endotoxins (pyrogens) on glass vials and ampoules.", whyWrong: "Filtration does NOT remove endotoxins, EtO is low-temperature and does not depyrogenate, and pasteurization is not even sterilization." },
+    { id: "sc3", item: "Dusting powders (Talc & Kaolin) and Paraffin wound dressing", category: "Powders & Dressings", hint: "Heat transfers slowly due to trapped air, yet steam would cake or fail to penetrate.", options: ["Autoclave (121°C / 15 min)", "Dry Heat Sterilization (Hot Air Oven)", "Glutaraldehyde 2% Immersion", "Tyndallization (100°C × 3 days)"], answer: 1, whyRight: "Dry heat penetrates anhydrous powders (talc, kaolin) and soft-paraffin-coated dressings without wetting or caking them.", whyWrong: "Autoclaving, tyndallization, and liquid glutaraldehyde all involve moisture/liquids that destroy powders and cannot penetrate paraffin." },
+    { id: "sc4", item: "Prepacked disposable plastic syringes, catheters, transfusion sets & surgical gloves", category: "Heat-Sensitive Disposables", hint: "Must be sterilized cold INSIDE final sealed packaging for long shelf life.", options: ["Hot Air Oven (170°C / 1 h)", "Gamma Rays (Ionizing Radiation from Cobalt-60, 25 kGy)", "Red Heat in Bunsen Flame", "Boiling in water (100°C / 30 min)"], answer: 1, whyRight: "Gamma irradiation (25 kGy from ⁶⁰Co) is a cold process with deep penetration that sterilizes prepacked heat-sensitive disposables inside their final sealed packaging with no residuals.", whyWrong: "Dry heat melts plastics/rubber, red heat burns them, and boiling melts/wets them and fails to kill all spores." },
+    { id: "sc5", item: "Thermolabile liquid pharmaceutical solution (Infusions, Hormones, or Heat-Sensitive Vaccines)", category: "Thermolabile Liquids", hint: "Cannot tolerate heat; must physically remove microbes quickly from large liquid volumes.", options: ["Filtration Sterilization (0.22 µm Membrane Filter)", "Autoclave (121°C / 15 min)", "Hot Air Oven (160°C / 2 h)", "Incineration"], answer: 0, whyRight: "Filtration is the preferred method for heat-sensitive liquids (infusions, hormones, vaccines); membrane filters offer high flow rate and zero medicament adsorption.", whyWrong: "Thermal methods (autoclave, oven, incineration) denature and destroy thermolabile hormones, proteins, and vaccines." },
+    { id: "sc6", item: "Cholera Vaccine and Plague Vaccine (preserving antigenicity)", category: "Bacterial Vaccines", hint: "Mild moist heat below 100°C just enough to kill the organism without ruining antigens.", options: ["Moist Heat <100°C Water Bath (Cholera: 56°C/1h; Plague: 55°C/15 min)", "Autoclave (121°C / 15 min)", "Hot Air Oven (180°C / 30 min)", "Flaming over Bunsen burner"], answer: 0, whyRight: "Heating at 56°C for 1 hour (Cholera) or 55°C for 15 minutes (Plague) kills the microbe while preserving its essential antigenicity.", whyWrong: "Autoclaving, dry heat ovens, and flaming denature vaccine proteins and destroy antigenicity." },
+    { id: "sc7", item: "Microbiological nutrient broth, agar media, surgical dressings & biohazardous lab waste", category: "Aqueous Media & Biohazard", hint: "Gold-standard pressurized saturated steam method.", options: ["Autoclaving (121°C/15 min U.S.P. or 115–116°C/30 min B.P.)", "Hot Air Oven (160°C / 2 h)", "UV Light inside hood", "Ethylene Oxide Gas"], answer: 0, whyRight: "Autoclaving rapidly kills bacteria, viruses, fungi, and tough spores in aqueous media and deeply penetrates dressings; it is also the gold standard for biohazardous waste.", whyWrong: "Dry heat evaporates aqueous media and scorches fabrics; UV cannot penetrate liquids or wrapped packs; EtO is slow, toxic, and unsuitable for liquid media." },
+    { id: "sc8", item: "Delicate heat-sensitive lensed endoscopes, bronchoscopes, ENT & dialysis tools", category: "Delicate Immersible Instruments", hint: "Fully immersible in a 1–2% liquid chemical sterilant.", options: ["Liquid Chemical Sterilization (1–2% Glutaraldehyde Immersion)", "Hot Air Oven (180°C / 30 min)", "Red Heat", "Pasteurization (62°C / 30 min)"], answer: 0, whyRight: "Immersing delicate lensed instruments in 1–2% glutaraldehyde provides high-level disinfection (10 min) and full sporicidal sterilization (3–10 hours) without heat damage.", whyWrong: "Dry heat and red heat ruin delicate lenses and electronics; pasteurization does not sterilize instruments." },
+    { id: "sc9", item: "Thermolabile powders in rubber-capped vials & Eye drops in plastic bottles", category: "Heat-Sensitive Packaged Items", hint: "Powerful penetrating cold gas (mixed with CO₂ to prevent explosion).", options: ["Ethylene Oxide (EtO) Gaseous Sterilization", "Boiling in water (100°C / 30 min)", "Hot Air Oven (170°C / 1 h)", "UV Light"], answer: 0, whyRight: "Ethylene oxide is a cold sporicidal gas with powerful penetration through rubber, plastics, paper, and fabrics—ideal for thermolabile vials and plastic eye-drop bottles.", whyWrong: "Note the TRAP: EtO works on thermolabile powders in vials, though it CANNOT penetrate crystalline substances!" },
+    { id: "sc10", item: "Contaminated pathological material intended for disposal", category: "Disposable Bio-Waste", hint: "Complete destruction by burning—results in total loss of the article.", options: ["Incineration (Dry Heat)", "Membrane Filtration", "Pasteurization", "Sintered Glass Filter"], answer: 0, whyRight: "Incineration completely destroys contaminated pathological material by burning and is used specifically for items meant to be disposed of.", whyWrong: "Filtration is for liquids/gases only, and pasteurization does not sterilize or dispose of pathological waste." },
+    { id: "sc11", item: "Bacteriological inoculating loops, straight wires, forceps tips & metal spatulas", category: "Small Lab Metal Tools", hint: "Held directly in Bunsen flame until glowing.", options: ["Red Heat (Dry Heat)", "Flaming (without redness)", "Formaldehyde Fumigation", "Tyndallization"], answer: 0, whyRight: "Red heat holds inoculating loops, straight wires, forceps tips, and spatulas in a Bunsen flame until red hot—simple and instantaneously effective.", whyWrong: "Flaming is for glass slides/tube mouths/scalpels (without heating to redness); fumigation and tyndallization take hours/days." },
+    { id: "sc12", item: "Air in aseptic rooms, clean surfaces of biological safety cabinets & inoculation hoods", category: "Air & Clean Surfaces", hint: "Non-ionizing radiation causing thymine dimers (poor penetration, surface/air only).", options: ["Ultraviolet (UV) Radiation (+ HEPA Filtration for air)", "Hot Air Oven", "Incineration", "Glutaraldehyde Immersion"], answer: 0, whyRight: "UV radiation is used to sterilize air in aseptic areas, water, vaccine production areas, and decontaminate clean inner surfaces of biosafety cabinets/hoods.", whyWrong: "Remember UV's limitations: poor penetration, spores are highly resistant, and it harms human eyes and skin." },
+    { id: "sc13", item: "Fumigation of empty contaminated hospital rooms after infectious diseases", category: "Room Fumigation", hint: "Colorless irritating gas optimal at ~70% RH and ~22°C for 3–5 hours.", options: ["Formaldehyde Gas Fumigation", "Autoclaving", "Red Heat", "Membrane Filtration"], answer: 0, whyRight: "Formaldehyde gas (at 60–80% / 70% RH and ~22°C for 3–5 hours) is a strong reducing and alkylating agent used for fumigating empty contaminated rooms.", whyWrong: "TRAP: Make sure the room is clean of organic matter—organic matter causes formaldehyde to form protective coatings around microbes!" },
+    { id: "sc14", item: "Milk preservation to kill pathogens and extend usable life (NOT true sterilization)", category: "Food / Dairy", hint: "Mild moist heat below 100°C: Holding or Flash.", options: ["Pasteurization (Holding: 62°C/30m→7°C or Flash: 72°C/15s→4°C)", "Autoclaving (121°C / 15 min)", "Gamma Irradiation (25 kGy)", "Ethylene Oxide"], answer: 0, whyRight: "Pasteurization uses mild heat (<100°C) to reduce microbial burden and prevent milk spoilage while keeping milk quality intact.", whyWrong: "Pasteurization is NOT a true sterilization method because bacterial spores survive." }
+  ];
+
+  // Deterministically shuffle each case's 4 options so the true answer is distributed across A/B/C/D
+  const STERILIZATION_CASES = RAW_STERILIZATION_CASES.map(function (c, idx) {
+    const tagged = c.options.map(function (text, oi) { return { text: text, isCorrect: oi === c.answer }; });
+    let seed = (idx + 1) * 7919 + c.id.charCodeAt(2) * 31;
+    for (let i = tagged.length - 1; i > 0; i--) {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      const j = seed % (i + 1);
+      const tmp = tagged[i]; tagged[i] = tagged[j]; tagged[j] = tmp;
+    }
+    return {
+      id: c.id,
+      item: c.item,
+      category: c.category,
+      hint: c.hint,
+      options: tagged.map(function (x) { return x.text; }),
+      answer: tagged.findIndex(function (x) { return x.isCorrect; }),
+      whyRight: c.whyRight,
+      whyWrong: c.whyWrong
+    };
+  });
+
+  const NUMBER_FLASHCARDS = [
+    { id: "nf1", cat: "Dry Heat", front: "Hot Air Oven — 3 Standard Cycles", back: "160°C for 2 hours (120 min)\n170°C for 1 hour (60 min)\n180°C for 30 minutes" },
+    { id: "nf2", cat: "Dry Heat", front: "Infrared (IR) Conveyor Tunnel Oven", back: "~180°C for ~17 minutes" },
+    { id: "nf3", cat: "Dry Heat", front: "Glassware Pre-Drying Temp (before Dry Heat)", back: "65°C (after washing with hot water & detergent and rinsing)" },
+    { id: "nf4", cat: "Moist Heat", front: "Pasteurization: Holding vs Flash Method", back: "Holding: 62°C for 30 min → cool to 7°C\nFlash: 72°C for 15 sec → rapid cool to 4°C" },
+    { id: "nf5", cat: "Moist Heat", front: "Vaccine Sterilization (<100°C)", back: "Cholera vaccine: 56°C for 1 hour\nPlague vaccine: 55°C for 15 minutes" },
+    { id: "nf6", cat: "Moist Heat", front: "Boiling vs Single Steaming vs Tyndallization (100°C)", back: "Boiling: 100°C for 30 min (Drinking water: 5 min)\nSteaming: 100°C for 90 min\nTyndallization: 100°C for 30 min × 3 consecutive days (incubate 37°C in between)" },
+    { id: "nf7", cat: "Moist Heat", front: "Official Autoclave Conditions (B.P. vs U.S.P.)", back: "B.P.: 115–116°C for 30 minutes\nU.S.P.: 121°C for 15 minutes" },
+    { id: "nf8", cat: "Moist Heat", front: "Autoclave Capacities by Size", back: "Benchtop: 16–40 L\nSmall-scale (universities): 20–300 L\nLarge-scale (hospitals): 500 to >1500 L" },
+    { id: "nf9", cat: "Moist Heat", front: "TDP Fixed Reference Time", back: "10 minutes (lowest temp killing all bacteria in a liquid suspension in 10 min)" },
+    { id: "nf10", cat: "Radiation & Chemical", front: "Gamma Sterilization Source & Validated Dose", back: "Cobalt-60 (⁶⁰Co) isotope — Validated medical device dose: 25 kGy (kilo-Gray)" },
+    { id: "nf11", cat: "Radiation & Chemical", front: "Ethylene Oxide (EtO) Flammability Limit & Exposure", back: ">3% in air is highly flammable & explosive (mixed with CO₂)\nExposure time: 1–4 hours" },
+    { id: "nf12", cat: "Radiation & Chemical", front: "Formaldehyde Gas Optimal Conditions", back: "Relative Humidity: ~70% (60–80%)\nTemperature: ~22°C\nCycle time: 3–5 hours" },
+    { id: "nf13", cat: "Radiation & Chemical", front: "Glutaraldehyde Solution Concentration & Kill Times", back: "1–2% immersion solution\n2% Glutaraldehyde: Bactericidal/Tuberculocidal/Viricidal in 10 min | Sporicidal in 3–10 hours" },
+    { id: "nf14", cat: "Validation & Filters", front: "Witness Tube Melting Chemicals", back: "Acetanilide: 115°C\nBenzoic acid: 121°C" },
+    { id: "nf15", cat: "Validation & Filters", front: "Test Tablet Exact Composition", back: "75% Starch + 24% Lactose + 1% Magnesium trisilicate" },
+    { id: "nf16", cat: "Validation & Filters", front: "SCBI Spore Load & Incubation vs Rapid-Readout", back: "10⁵ or 10⁶ spores (B. stearothermophilus 7953)\nStandard SCBI: 24–48 hours\nRapid-Readout (fluorescence): 1–3 hours" },
+    { id: "nf17", cat: "Validation & Filters", front: "Filtration Challenge & Bacteria-Proof Test Numbers", back: "Sterilizing filter: 0.22 µm (P. diminuta ~0.3×1.0 µm, ASTM F838)\nSerratia marcescens test: ≥0.5 atm pressure, 50 ml collected, 25°C for 5 days" },
+    { id: "nf18", cat: "Validation & Filters", front: "Pharmacopeial Sterility Test Numbers", back: "Membrane pore size: <0.45 µm (cut into 2 halves: FTM + TSB)\nIncubation time: 14 days (14+ days)" },
+    { id: "nf19", cat: "Aseptic & Pyrogens", front: "Aseptic Area HVAC & LAF Exact Specs", back: "HEPA: 99.97% efficiency at 0.3 µm\nLAF Airflow: 0.3–0.45 m/s\nAir Changes: 20–40 / hour\nTemp: 18–25°C | RH: 40–60%" },
+    { id: "nf20", cat: "Aseptic & Pyrogens", front: "Gel-Clot LAL Test Incubation", back: "37°C for 60 minutes (then invert tube to check intact gel clot)" },
+    { id: "nf21", cat: "Drugs & Antiseptics", front: "Key Concentrations in Lectures 9 & 10", back: "Formalin: 37% aqueous formaldehyde\nEthanol / IPA disinfectant: 70%\nSporicidal Ethanol: +1% HCl or H₂SO₄\nSeptrin D.S.: 800 mg SMX + 160 mg TMP" }
+  ];
+
+  const VISUAL_INDICATORS = [
+    { id: "vi1", name: "Browne's Tube", category: "Autoclave Chemical (Temp + Time)", monitors: "Temperature + Exposure Time (121°C for 15 min)", beforeLabel: "قبل التعقيم (Unsterilized)", afterPassLabel: "بعد 121°C / 15 دقيقة (Sterilized ✓)", beforeBg: "#dc2626", beforeColor: "#ffffff", beforeText: "RED DYE", afterBg: "#15803d", afterColor: "#ffffff", afterText: "GREEN DYE ✓", note: "Small sealed glass ampoule containing a red heat-sensitive dye that changes strictly to GREEN after 121°C for 15 min." },
+    { id: "vi2", name: "Test Tablet", category: "Autoclave Chemical", monitors: "Steam Sterilization Cycle (75% starch, 24% lactose, 1% Mg trisilicate)", beforeLabel: "قبل التعقيم", afterPassLabel: "بعد التعقيم ✓", beforeBg: "#f8fafc", beforeColor: "#0f172a", beforeText: "WHITE & HARD", afterBg: "#78350f", afterColor: "#fef3c7", afterText: "BROWN & GELATINOUS ✓", note: "Composition is a favorite MCQ: 75% starch, 24% lactose, 1% magnesium trisilicate." },
+    { id: "vi3", name: "Klintex Paper", category: "Autoclave Chemical (Temp + Steam)", monitors: "Saturated Steam & Temperature", beforeLabel: "قبل التعقيم", afterPassLabel: "بعد التعقيم بالبخار ✓", beforeBg: "#d6c5a3", beforeColor: "#78716c", beforeText: "COLORED COATING (HIDDEN)", afterBg: "#f1f5f9", afterColor: "#0f172a", afterText: "AUTOCLAVED (BLACK)", note: "Coated with thermochromic ink; colored coating disappears in saturated steam so 'Autoclaved' appears in black against a pale background." },
+    { id: "vi4", name: "Witness Tube", category: "Autoclave Chemical (Temperature Only)", monitors: "Target Temperature Attainment ONLY", beforeLabel: "قبل الوصول للحرارة", afterPassLabel: "عند 115°C (Acetanilide) أو 121°C (Benzoic acid)", beforeBg: "#e2e8f0", beforeColor: "#0f172a", beforeText: "SOLID CRYSTALS", afterBg: "#bae6fd", afterColor: "#0369a1", afterText: "MELTED LIQUID ✓", note: "Sealed glass tube: Acetanilide melts at 115°C; Benzoic acid melts at 121°C." },
+    { id: "vi5", name: "Paper Strips (Sterip Tape)", category: "Autoclave Chemical (Temp + Time)", monitors: "Steam Sterilization Tape/Sticker", beforeLabel: "قبل التعقيم", afterPassLabel: "بعد التعقيم ✓", beforeBg: "#fef3c7", beforeColor: "#92400e", beforeText: "NOT STERILIZED", afterBg: "#1e293b", afterColor: "#86efac", afterText: "STERILE ✓", note: "Adhesive tape/stickers changing color during sterilization to display the word 'STERILE'." },
+    { id: "vi6", name: "Hour-Glass Indicator", category: "Autoclave Chemical (Temp + Time)", monitors: "BOTH Temperature AND Exposure Time", beforeLabel: "قبل التعقيم", afterPassLabel: "بعد اكتمال الوقت والحرارة ✓", beforeBg: "#fef08a", beforeColor: "#854d0e", beforeText: "SOLID IN UPPER BULB", afterBg: "#eab308", afterColor: "#ffffff", afterText: "FLOWED TO LOWER BULB ✓", note: "Two bulbs joined by a calibrated capillary constriction; solid melts at target temp and requires the exact exposure time to flow down." },
+    { id: "vi7", name: "SCBI (Steam Biological Indicator)", category: "Biological Indicator (B. stearothermophilus)", monitors: "Actual Spore Killing (Crush & incubate 24–48h)", beforeLabel: "نجاح التعقيم — Sterile ✓", afterPassLabel: "فشل التعقيم — NOT Sterile ✗", beforeBg: "#7e22ce", beforeColor: "#ffffff", beforeText: "PURPLE / RED (SPORES KILLED ✓)", afterBg: "#facc15", afterColor: "#713f12", afterText: "YELLOW / TURBID (VIABLE SPORES ✗)", note: "Polycarbonate vial + polypropylene cap + crushable modified TSB ampoule + 10⁵–10⁶ spores (Cell Line 7953). YELLOW = FAILURE!" },
+    { id: "vi8", name: "Royce & Bowler's Sachet", category: "Ethylene Oxide (EtO) Chemical Indicator", monitors: "Lethal EtO Gas Concentration & Cycle Adequacy", beforeLabel: "تركيز غاز غير كافٍ / فشل ✗", afterPassLabel: "امتصاص تركيز قاتل من EtO ✓", beforeBg: "#fde68a", beforeColor: "#92400e", beforeText: "NO / INCOMPLETE CHANGE ✗", afterBg: "#0f766e", afterColor: "#ffffff", afterText: "COMPLETE COLOR CHANGE ✓", note: "EtO penetrates plastic sachet film and reacts quantitatively with inner solution. Incomplete change flags low gas, poor evacuation, or short cycle." },
+    { id: "vi9", name: "LAL Gel-Clot Assay (37°C / 60 min)", category: "Endotoxin Detection (Limulus polyphemus)", monitors: "Qualitative / Semi-Quantitative LPS Detection", beforeLabel: "خالي من السموم — Negative ✓", afterPassLabel: "يحتوي على Endotoxin — Positive ✗", beforeBg: "#e0f2fe", beforeColor: "#0369a1", beforeText: "LIQUID FLOWS ON INVERSION (NO CLOT)", afterBg: "#1d4ed8", afterColor: "#ffffff", afterText: "FIRM INTACT GEL CLOT AT TOP ✗", note: "Endotoxin activates proenzyme → clotting enzyme → cleaves Coagulogen into Coagulin → visible gel clot." },
+    { id: "vi10", name: "Chromogenic LAL Assay", category: "Quantitative Endotoxin Assay", monitors: "Exact Endotoxin Quantity (Factor C → B → Substrate)", beforeLabel: "بدون Endotoxin", afterPassLabel: "وجود Endotoxin (تركيز أعلى = أصفر أغمق)", beforeBg: "#f8fafc", beforeColor: "#64748b", beforeText: "COLORLESS", afterBg: "#eab308", afterColor: "#422006", afterText: "YELLOW COLOR (∝ LPS QUANTITY)", note: "Endotoxin activates Factor C → Factor B → Pro-clotting enzyme → Clotting enzyme → chromogenic substrate (Yellow intensity ∝ endotoxin)." },
+    { id: "vi11", name: "Sterility Testing (FTM & TSB — 14 Days)", category: "Finished Product Validation", monitors: "Aerobic/Anaerobic Bacteria (FTM) & Fungi/Aerobes (TSB)", beforeLabel: "المنتج معقّم ومطابق — Sterile ✓", afterPassLabel: "تلوث ميكروبي — Non-Sterile ✗", beforeBg: "#ecfdf5", beforeColor: "#065f46", beforeText: "CLEAR MEDIUM (NO TURBIDITY ✓)", afterBg: "#fef3c7", afterColor: "#92400e", afterText: "TURBID MEDIUM (VIABLE GROWTH ✗)", note: "Direct Inoculation or Membrane Filtration (<0.45 µm cut into 2 halves: 1 in FTM, 1 in TSB) incubated 14 days." }
+  ];
+
+  const BIO_INDICATORS = [
+    { method: "Moist Heat / Autoclave (121°C & 134°C)", bio: "Geobacillus (Bacillus) stearothermophilus (ATCC 7953)", phys: "Pressure/vacuum gauge & thermocouples" },
+    { method: "Dry Heat (160°C)", bio: "Bacillus subtilis var. niger", phys: "Thermocouples (various load parts) & timer" },
+    { method: "Ethylene Oxide (EtO)", bio: "Bacillus subtilis var. niger (ATCC 9372)", phys: "Pressure/vacuum gauge, thermocouples & hygrometer" },
+    { method: "Vaporized Hydrogen Peroxide (VH₂O₂)", bio: "Geobacillus stearothermophilus", phys: "Cycle sensors & chemical strips" },
+    { method: "Ionizing Radiation (Gamma)", bio: "Bacillus pumilus & Micrococcus radiodurans", phys: "Radiation dosimeter (Grays [Gy])" },
+    { method: "Membrane Filtration (0.22 µm)", bio: "Pseudomonas diminuta (ASTM F838) & Serratia marcescens", phys: "Bubble point pressure technique" }
+  ];
+
+  const CELL_ZONES = {
+    cell_wall: {
+      title: "1. Cell Wall Synthesis Inhibitors (Peptidoglycan)",
+      arabicTitle: "مثبطات تصنيع جدار الخلية (الببتيدوجليكان)",
+      badge: "Bactericidal",
+      summary: "Peptidoglycan (alternating NAM & NAG polymers) is built in 3 stages: Cytoplasm → Cell Membrane → Periplasm. β-Lactams block Stage 3 cross-linking via PBPs (transpeptidase) and ONLY kill actively growing bacteria (cannot cut existing finished walls).",
+      groups: [
+        { name: "Penicillins (6-Aminopenicillanic acid) — 5 Subclasses", details: [
+          "1) Natural: Penicillin G (Benzylpenicillin) — Acid-labile, β-lactamase sensitive, parenteral ONLY, narrow (S. pyogenes, S. pneumoniae, N. meningitidis).",
+          "2) Acid-Resistant: Penicillin V (Phenoxymethylpenicillin) — Acid-stable, ORAL for minor Gram+ cocci infections.",
+          "3) Penicillinase-Resistant: Oxacillin — Bulky side chain sterically blocks penicillinase; narrow vs penicillinase-producing MSSA (NOT MRSA).",
+          "4) Extended-Spectrum: Ampicillin & Amoxicillin (amino group crosses Gram- porins; acid-stable; Ampicillin covers Listeria/Enterococcus; Amoxicillin 1st-line for otitis media, rhinosinusitis, strep throat) + Carbenicillin (carboxyl group penetrates Pseudomonas aeruginosa porins).",
+          "5) β-Lactamase Inhibitor + Penicillin: Clavulanic acid + Amoxicillin (Augmentin) & Sulbactam + Ampicillin (Unasyn/Sultamicillin) — decoy β-lactam ring blocks enzyme."
+        ]},
+        { name: "Cephalosporins (7-Aminocephalosporanic acid) — Modified ring → higher β-lactamase stability", details: [
+          "1st Gen (Gram+ Specialists): Cefazolin (IV/IM), Cephalexin, Cefadroxil (Oral) — MSSA & Streptococci (cellulitis, pneumonia, endocarditis).",
+          "2nd Gen (Expanded Gram- + Anaerobes): Cefoxitin, Cefaclor — URTIs (otitis media, sinusitis), LRTIs, surgical prophylaxis.",
+          "3rd Gen (Potent Gram-): Ceftriaxone, Cefotaxime (Enterobacterales, H. influenzae, Neisseria, S. pneumoniae; sepsis, gonorrhea, LRTI) | Anti-pseudomonal: Ceftazidime & Cefoperazone.",
+          "4th Gen (Broad + Anti-pseudomonal): Cefepime — combines 1st-gen Gram+ (MSSA) + 3rd-gen Gram- incl. P. aeruginosa (nosocomial pneumonia, complicated UTI, meningitis)."
+        ]},
+        { name: "Carbapenems & Monobactams", details: [
+          "Carbapenems (3-hydroxyethylcarbapenemic acid): Imipenem (+ Cilastatin) & Meropenem — Ultra-broad: ESBL/AmpC Enterobacterales, P. aeruginosa, Acinetobacter, Gram+ cocci, B. fragilis anaerobes. Reserved for severe infections (GI rupture peritonitis).",
+          "Monobactams (3-amino-4-methylmonobactamic acid): Aztreonam — Binds PBP3 in AEROBIC GRAM-NEGATIVE RODS ONLY (incl. P. aeruginosa); stable to most β-lactamases."
+        ]},
+        { name: "Non-β-Lactam Cell Wall Inhibitors", details: [
+          "Vancomycin: Caps D-Ala-D-Ala ends so building blocks cannot cross-link → systemic Gram+ incl. MRSA (septicemia, endocarditis, bone/joint, meningitis).",
+          "Cycloserine: Cyclic analog of D-alanine → competitively inhibits early-stage synthesis of D-Ala-D-Ala → drug-resistant TB."
+        ]}
+      ]
+    },
+    cell_membrane: {
+      title: "2. Cell Membrane Disruptors (Bacterial & Fungal)",
+      arabicTitle: "مضادات تعمل على غشاء الخلية (البكتيريا والفطريات)",
+      badge: "Membrane Leakage",
+      summary: "Disrupt the osmotic barrier of bacterial or fungal plasma membranes, causing lethal leakage of intracellular contents.",
+      groups: [
+        { name: "Bacterial Cell Membrane — Polymyxins (Narrow Gram-Negative ONLY)", details: [
+          "Members: Polymyxin B & Polymyxin E (Colistin).",
+          "Target & Mechanism: Target Gram-negative outer LPS and cytoplasmic membrane phospholipids; competitively displace Mg²⁺ and Ca²⁺ from negatively charged phosphate groups → membrane disruption & cytoplasmic leakage.",
+          "Topical/Ocular Uses: Skin ointment (+ Bacitracin + Neomycin); Eye drops for bacterial conjunctivitis (+ Trimethoprim); Ear drops for otitis externa (+ Neomycin + Hydrocortisone)."
+        ]},
+        { name: "Fungal Cell Membrane — Polyenes & Azoles", details: [
+          "Amphotericin B (Polyene — Fungicidal): Binds ergosterol in fungal cell membrane → alters permeability → leakage of intracellular ions & macromolecules.",
+          "Nystatin (Polyene): Specific action against Candida albicans (skin, mouth, digestive tract).",
+          "Azoles (Ketoconazole, Clotrimazole, Miconazole, Fluconazole): Interfere with ergosterol synthesis and disrupt fungal membrane permeability barrier causing leakage."
+        ]}
+      ]
+    },
+    ribosome_30s: {
+      title: "3A. Protein Synthesis Inhibitors — 30S Ribosomal Subunit",
+      arabicTitle: "مثبطات تصنيع البروتين — وحدة الريبوسوم 30S",
+      badge: "70S Prokaryotic Ribosome (30S)",
+      summary: "Target the 30S subunit of bacterial 70S ribosomes (selective toxicity vs eukaryotic 80S).",
+      groups: [
+        { name: "Aminoglycosides (Broad-Spectrum — Mainly Gram-Negative Aerobes)", details: [
+          "Members: Streptomycin, Gentamicin, Tobramycin, Neomycin, Amikacin, Kanamycin.",
+          "MOA: Bind 30S subunit → block transition during peptide bond formation & stop chain elongation.",
+          "Streptomycin: Primary antitubercular drug (Mycobacterium tuberculosis) + Gram-negatives & some streptococci.",
+          "Gentamicin: Most commonly used for Gram-negative aerobes (E. coli, Klebsiella, S. faecalis, Pseudomonas, Proteus) — sepsis, complicated UTIs, topical bacterial conjunctivitis.",
+          "Tobramycin: Pseudomonas & some gentamicin-resistant organisms; hospital-acquired pneumonia, septicemia, and 0.3% ophthalmic drops (alone or + dexamethasone)."
+        ]},
+        { name: "Tetracyclines (Broad-Spectrum — Bacteriostatic)", details: [
+          "Members: Tetracycline, Oxytetracycline, Chlortetracycline, Doxycycline, Minocycline.",
+          "MOA: Bind 30S subunit → block aminoacyl-tRNA from attaching to the A-site on the mRNA–ribosome complex.",
+          "Uses: 1st-line for Mycoplasma pneumoniae, Chlamydia trachomatis, Chlamydophila pneumoniae, Rickettsia spp. Also acne, cholera, brucellosis, plague, malaria, and syphilis."
+        ]}
+      ]
+    },
+    ribosome_50s: {
+      title: "3B. Protein Synthesis Inhibitors — 50S Ribosomal Subunit & Nitrofurans",
+      arabicTitle: "مثبطات تصنيع البروتين — وحدة الريبوسوم 50S والنيتروفيورانز",
+      badge: "70S Prokaryotic Ribosome (50S)",
+      summary: "Target the 50S ribosomal subunit to arrest peptidyl transfer, translocation, or peptide chain elongation.",
+      groups: [
+        { name: "Chloramphenicol (Broad-Spectrum — Bacteriostatic)", details: [
+          "MOA: Binds 50S subunit and inhibits the enzyme peptidyl transferase.",
+          "Spectrum: Aerobic & anaerobic Gram+ and Gram- bacteria plus atypicals (Rickettsia, Chlamydia, Mycoplasma)."
+        ]},
+        { name: "Clindamycin (Narrow-Spectrum — Bacteriostatic)", details: [
+          "MOA: Binds 50S subunit; prevents peptide bond formation and/or tRNA translocation from A-site to P-site.",
+          "Uses: Skin & soft tissue infections — cellulitis, abscesses, impetigo, wound/bite infections."
+        ]},
+        { name: "Macrolides (Broad-Spectrum — Bacteriostatic)", details: [
+          "Members: Erythromycin, Azithromycin (Zithromax), Clarithromycin.",
+          "MOA: Bind 50S subunit and block peptide elongation.",
+          "Key Clinical Note: Erythromycin is the clinical substitute in patients allergic to penicillin or other β-lactams."
+        ]},
+        { name: "Nitrofurans (Broad-Spectrum)", details: [
+          "Members: Nitrofurazone (topical wounds) and Nitrofurantoin (urinary tract infections)."
+        ]}
+      ]
+    },
+    nucleic_acid: {
+      title: "4. Nucleic Acid Inhibitors (DNA / RNA) & Antivirals",
+      arabicTitle: "مثبطات الأحماض النووية (DNA / RNA) ومضادات الفيروسات",
+      badge: "DNA Gyrase / RNA Pol / Viral Pol",
+      summary: "Interfere with DNA supercoiling, DNA strand integrity, bacterial RNA transcription, or viral nucleic acid replication.",
+      groups: [
+        { name: "Quinolones (Synthetic, Broad-Spectrum, Bactericidal — Inhibit DNA Gyrase)", details: [
+          "1st Gen: Nalidixic acid, Cinoxacin → Gram-negative ONLY (NO Pseudomonas).",
+          "2nd Gen: Norfloxacin, Ciprofloxacin, Enoxacin, Ofloxacin → Gram- (incl. Pseudomonas), some Gram+ (S. aureus), some atypicals.",
+          "3rd Gen: Levofloxacin, Sparfloxacin, Moxifloxacin, Gemifloxacin → Extended Gram+ & atypical coverage.",
+          "4th Gen: Trovafloxacin → Same as 3rd gen + broad anaerobic coverage."
+        ]},
+        { name: "Rifamycins & Metronidazole", details: [
+          "Rifampicin (Rifampin): Binds β-subunit of bacterial RNA polymerase → blocks nascent RNA chain extension. Bactericidal vs M. tuberculosis; active orally; penetrates CSF well → tuberculous meningitis. Often combined (e.g., with erythromycin).",
+          "Metronidazole (Antiprotozoal + Anti-anaerobic): Causes DNA strand breakage. Covers Trichomonas vaginalis, Entamoeba histolytica, Giardia lamblia + anaerobes (Bacteroides, Clostridia; abdominal surgery, pseudomembranous colitis)."
+        ]},
+        { name: "Antiviral & Special Antifungal Nucleic Acid Drugs", details: [
+          "DNA synthesis: Cytarabine | Viral DNA polymerase: Acyclovir (HSV/VZV), Ganciclovir, Idoxuridine (topical HSV keratitis).",
+          "Reverse Transcriptase (HIV): Zidovudine | Broad DNA/RNA: Ribavirin (Hep C, Influenza A/B; crosses BBB, huge Vd due to cellular uptake).",
+          "Interferons (Chronic Hep B & C): Type I (IFN-α/β early antiviral), Type II (IFN-γ activates macrophages/NK), Type III (IFN-λ mucosal surfaces).",
+          "Fungal RNA/Protein & Division: Flucytosine (RNA/protein metabolism) & Griseofulvin (disrupts fungal cell division)."
+        ]}
+      ]
+    },
+    folic_acid: {
+      title: "5. Microbial Metabolic Pathway Inhibitors (Folic Acid)",
+      arabicTitle: "مثبطات المسارات الأيضية (حمض الفوليك)",
+      badge: "Static Alone → Cidal Together!",
+      summary: "Sequential blockade of bacterial folic acid synthesis (PABA → DHF → THF) converts bacteriostatic monotherapy into bactericidal synergism.",
+      groups: [
+        { name: "Sulfonamides + Trimethoprim (Co-trimoxazole / Bactrim / Septrin D.S.)", details: [
+          "Sulfonamides: Synthetic structural analogues of PABA that competitively inhibit folic acid synthesis (broad-spectrum, bacteriostatic alone; enteric forms stay in GI vs systemic forms absorbed into tissues).",
+          "Combination Effect: Pairing Sulfamethoxazole + Trimethoprim (Septrin D.S. = 800 mg SMX + 160 mg TMP) changes effect from BACTERIOSTATIC → BACTERICIDAL.",
+          "Clinical Uses: Urinary tract infections (UTIs), bronchitis, and traveler's diarrhea."
+        ]}
+      ]
+    },
+    resistance: {
+      title: "6. Bacterial Resistance Mechanisms & Horizontal Gene Transfer",
+      arabicTitle: "آليات مقاومة البكتيريا ونقل الجينات الأفقي (HGT)",
+      badge: "Lecture 11 High-Yield",
+      summary: "Bacteria resist antimicrobials via 4 biochemical mechanisms and rapidly spread resistance genes horizontally (NOT vertical parent→offspring).",
+      groups: [
+        { name: "The 4 Biochemical Resistance Mechanisms", details: [
+          "1) Enzymatic Drug Inactivation: Degrading enzymes (β-lactamases destroy penicillins) & Altering enzymes (aminoglycoside-modifying enzymes chemically modify aminoglycosides).",
+          "2) Target Site Modification: MRSA expresses altered PBP2a (PBP2') with low β-lactam affinity but intact catalytic function; rRNA mutations block macrolides & tetracyclines.",
+          "3) Prevention of Intracellular Accumulation: Active Efflux Pumps (common in Gram-negatives; RND family = OMP + PAP + IMP) & Reduced Drug Uptake (altered outer membrane/cell wall).",
+          "4) Alternate Metabolic Pathway: Bypassing the metabolic step blocked by the antimicrobial."
+        ]},
+        { name: "Horizontal Gene Transfer (HGT) — 3 Pathways", details: [
+          "Transformation: Competent cell takes up free naked DNA from lysed cells → integrates into chromosome OR persists as plasmid.",
+          "Transduction: Bacteriophage packages & delivers donor bacterial DNA → recombination → recombinant cell. Two types: Generalized (almost ANY gene) vs Specialized (specific genes near prophage site).",
+          "Conjugation: Direct cell-to-cell R-plasmid (r genes) transfer via Sex pilus, Relaxosome, Transferosome & Type IV secretion system → both cells become New Donors (spreads much faster than mutation)."
+        ]}
+      ]
+    }
+  };
+
+  const SPORICIDAL_RADAR = [
+    { agent: "Autoclave (121°C / 15 min)", status: "yes", label: "Sporicidal ✓", detail: "Pressurized saturated steam kills bacteria, viruses, fungi, and tough bacterial endospores rapidly." },
+    { agent: "Hot Air Oven (160–180°C)", status: "yes", label: "Sporicidal ✓", detail: "Destroys all microbes including spores AND endotoxins (depyrogenation)." },
+    { agent: "Gamma Rays (25 kGy, ⁶⁰Co)", status: "yes", label: "Sporicidal ✓", detail: "Ionizing radiation sterilizes sealed packages; note spores & viruses are most resistant so 25 kGy is validated." },
+    { agent: "Ethylene Oxide & Formaldehyde Gas", status: "yes", label: "Sporicidal ✓", detail: "Cold gaseous chemical sterilants with true sporicidal activity." },
+    { agent: "Hydrogen Peroxide (H₂O₂)", status: "yes", label: "Sporicidal ✓", detail: "Listed directly as a sporicidal oxidizing agent and cleanroom fogging agent." },
+    { agent: "Glutaraldehyde (2% Solution)", status: "yes", label: "Sporicidal (3–10h) ✓", detail: "Bactericidal/tuberculocidal/viricidal in 10 minutes; SPORICIDAL in 3 to 10 hours." },
+    { agent: "Chlorine / Hypochlorites / Chloramines", status: "yes", label: "Can be Sporicidal ✓", detail: "Denature proteins by disrupting disulfide bonds; can be sporicidal." },
+    { agent: "Tyndallization (100°C/30m × 3 days)", status: "yes", label: "Eliminates Spores ✓", detail: "Fractional steam-only process: Day 1 kills vegetative cells, 37°C germinates spores, Days 2 & 3 kill germinated cells." },
+    { agent: "Boiling in Water (100°C / 30 min)", status: "no", label: "NOT Fully Sporicidal ✗", detail: "Kills vegetative microbes and inactivates viruses EXCEPT some resistant bacterial endospores." },
+    { agent: "Pasteurization (<100°C)", status: "no", label: "NOT Sterilization ✗", detail: "Mild heat reducing microbes to prevent milk spoilage; spores survive." },
+    { agent: "UV Radiation (Non-Ionizing)", status: "no", label: "Spores Highly Resistant ✗", detail: "Most vegetative bacteria are susceptible, but bacterial spores are highly resistant and penetration is poor." },
+    { agent: "Phenols & Phenolics", status: "no", label: "NOT Sporicidal ✗", detail: "Bactericidal, fungicidal, virucidal, but generally NOT sporicidal; more active at acid pH." },
+    { agent: "Ethanol 70% & Isopropanol (Plain)", status: "cond", label: "NOT Sporicidal (Unless +1% Acid) ⚡", detail: "Plain ethanol/isopropanol do NOT kill endospores or naked viruses. TRAP: Ethyl alcohol + 1% HCl or H₂SO₄ CAN be used as sporicidal!" },
+    { agent: "Iodine vs Iodophors (Betadine)", status: "cond", label: "Special Nuance ⚡", detail: "Free iodine can be sporicidal, whereas milder iodophors (Betadine) take several minutes and are noted as not effective against bacterial endospores." },
+    { agent: "Heavy Metals (Ag & Hg vs Selenium)", status: "cond", label: "Ag/Hg NO ✗ | Se Fungal Spores ✓", detail: "Silver and Mercury are NOT sporicidal; Selenium kills fungi AND their spores (dandruff shampoos)." },
+    { agent: "Quaternary Ammonium Compounds (Quats)", status: "no", label: "NOT Sporicidal ✗", detail: "Strong vs Gram+, weaker vs Gram-; destroys fungi, amoebas, enveloped viruses, but NOT spores." }
+  ];
+
+  const EXAM_TRAPS = [
+    { id: "trap_0", tag: "Lecture 1 & 2", title: "Dry Heat vs Moist Heat Mechanism Trap", body: "Dry heat kills by OXIDATION of microbial proteins; Moist heat kills by COAGULATION & DENATURATION of proteins (releasing free -SH groups)." },
+    { id: "trap_1", tag: "Lecture 2", title: "TDT vs TDP Mix-Up Trap", body: "TDT = Minimum TIME at a fixed temperature. TDP = Lowest TEMPERATURE that kills all bacteria in a fixed 10 MINUTES." },
+    { id: "trap_2", tag: "Lecture 2", title: "Pasteurization & Tyndallization Rules", body: "Pasteurization is NOT sterilization (just spoilage prevention). Tyndallization works with STEAM heating ONLY (never dry heat)." },
+    { id: "trap_3", tag: "Lecture 3", title: "Filtration Dual Limitation Trap", body: "Filtration does NOT kill microorganisms (it physically removes them mechanically) AND standard filters do NOT remove bacterial endotoxins!" },
+    { id: "trap_4", tag: "Lecture 3", title: "Depth Filters vs Membrane Filters", body: "Ceramic, Glass, and Fibrous pads have pores LARGER than bacteria (trap microbes in long tortuous angled channels). Membrane filters have pores SMALLER than bacteria (no drug adsorption, single-use)." },
+    { id: "trap_5", tag: "Lecture 3", title: "EtO vs Crystals & Formaldehyde vs Organic Matter", body: "EtO penetrates plastic/rubber/paper easily but CANNOT penetrate crystalline substances (and >3% in air explodes → mix with CO₂). Formaldehyde in presence of organic matter forms PROTECTIVE COATINGS around microbes!" },
+    { id: "trap_6", tag: "Lecture 4", title: "Why TSB Replaced Sabouraud's Medium", body: "Trypticase Soya Broth (TSB) replaced Sabouraud's dextrose medium because TSB supports growth of BOTH fungi AND highly aerobic bacteria (such as Bacillus spp.). FTM detects aerobic + anaerobic bacteria." },
+    { id: "trap_7", tag: "Lecture 4", title: "Filtration Validation Does NOT Use Spores!", body: "Unlike thermal/gas/radiation sterilization, liquid membrane filtration uses a tiny vegetative challenge bacterium: Pseudomonas diminuta (0.3×1.0 µm, ASTM F838) or red-pigmented Serratia marcescens." },
+    { id: "trap_8", tag: "Lecture 4", title: "SCBI Color Interpretation Trap", body: "In Steam SCBIs: Purple/Red clear = STERILE (spores dead). YELLOW / Turbid = FAILURE (viable spores survived)! Don't confuse with Browne's tube (Red → Green = Sterile)." },
+    { id: "trap_9", tag: "Lecture 5", title: "Positive vs Negative Pressure in Cleanrooms", body: "Standard aseptic filling rooms use POSITIVE pressure cascades (air flows outward from cleaner to less clean). NEGATIVE pressure sinks are used ONLY when handling toxic or pathogenic agents." },
+    { id: "trap_10", tag: "Lecture 5", title: "Aseptic Entry Slippers & Uniform Rule", body: "Rubber slippers are worn in the preparation room and LEFT OUTSIDE the sterile changing room. Street clothes hang under a UV lamp. Touch ONLY the INSIDE surface of the sterile uniform (donning order: Trouser/Gown → Head Mask → Nose Mask → Shoe Covers → Surgical Gloves)." },
+    { id: "trap_11", tag: "Lecture 6", title: "RPT vs LAL Coverage Advantage", body: "LAL/TAL detect Gram-negative bacterial endotoxins (LPS) ONLY. The Rabbit Pyrogen Test (RPT) detects BOTH bacterial endotoxins AND some non-endotoxin pyrogens." },
+    { id: "trap_12", tag: "Lecture 8", title: "Why Penicillin Cannot Dissolve an Existing Cell Wall", body: "Penicillin has no enzymatic 'scissors' to cut already cross-linked bonds in finished peptidoglycan—it only jams PBPs during active growth so new wall cannot be stitched together." },
+    { id: "trap_13", tag: "Lecture 8", title: "Oxacillin vs Vancomycin (MSSA vs MRSA)", body: "Oxacillin treats penicillinase-producing MSSA (steric hindrance via bulky side chain). MRSA has mutated PBP2a (PBP2') and requires Vancomycin (caps D-Ala-D-Ala)." },
+    { id: "trap_14", tag: "Lecture 8", title: "Aztreonam Ultra-Narrow Spectrum", body: "Aztreonam (Monobactam) binds PBP3 and covers AEROBIC GRAM-NEGATIVE RODS ONLY (including Pseudomonas) — zero Gram+ or anaerobic coverage." },
+    { id: "trap_15", tag: "Lecture 10", title: "Lactic Acid Unique Preservative Role", body: "Lactic acid is an efficient AERIAL BACTERICIDE when sprayed into an area to destroy airborne microorganisms (while Acetic = vegetables, Propionic = baking/cheese, Sorbic = bakery/drinks/dried fruits, Benzoic = foods/pharma/topical antifungal)." },
+    { id: "trap_16", tag: "Lecture 10", title: "Cidal + Cidal Paradox (Mutual Antagonism!)", body: "Usually Cidal + Cidal = Synergistic. TRAP: Fusidic acid + some Penicillins are EACH bactericidal against S. aureus alone, yet show MUTUAL ANTAGONISM when combined! (Also Erythromycin + Lincosamides = antagonism)." }
+  ];
+
+  const GOLDEN_COMPS = [
+    { title: "1. Dry Heat vs. Moist Heat Sterilization", headers: ["Feature", "Dry Heat (Hot Air Oven)", "Moist Heat (Autoclave)"], rows: [
+      ["Mechanism of Killing", "Oxidation of microbial proteins", "Coagulation & denaturation of proteins (releases free -SH groups)"],
+      ["Temp & Time", "Higher & longer (160°C/2h, 170°C/1h, 180°C/30m)", "Lower & faster (121°C/15m U.S.P.; 115–116°C/30m B.P.)"],
+      ["Penetration Power", "Poor (low thermal conductivity of air)", "Deep penetration (high-pressure saturated steam)"],
+      ["Depyrogenation", "YES (destroys endotoxins at high temp)", "NO (standard cycles do not reliably depyrogenate)"],
+      ["Best Applications", "Glassware, oils, waxes, powders (talc/kaolin), paraffin dressing, all-glass syringes", "Aqueous media, broths, surgical dressings, gowns, tools, biohazardous waste"],
+      ["Biological Indicator", "Bacillus subtilis var. niger", "Geobacillus stearothermophilus (ATCC 7953)"]
+    ]},
+    { title: "2. Gamma Rays (Ionizing) vs. UV Light (Non-Ionizing)", headers: ["Feature", "Gamma Rays (⁶⁰Co)", "Ultraviolet (UV) Light"], rows: [
+      ["Atomic Effect", "Ionization (energy ≥ binding energy → expels electron)", "Excitation (lower energy → shifts electron to higher shell)"],
+      ["Direct DNA Effect", "Direct DNA ionization/degradation", "Covalent Thymine Dimers inhibiting DNA replication"],
+      ["Indirect Oxidizers", "Free radicals & H₂O₂", "H₂O₂ & Ozone (O₃)"],
+      ["Penetration & Efficacy", "Deep penetration through sealed packs; high lethality (25 kGy)", "Poor penetration (surfaces/air only); spores highly resistant"],
+      ["Main Uses", "Prepacked disposable syringes, sutures, catheters, gloves, vaccines", "Aseptic air, water, vaccine areas, inner surfaces of biosafety hoods"]
+    ]},
+    { title: "3. The Four Bacterial Filter Types", headers: ["Filter Type", "Composition", "Mechanism", "Advantages", "Disadvantages"], rows: [
+      ["Sintered Ceramics (Candles)", "Porcelain", "Depth trapping (pores > bacteria, long irregular sharp turns)", "Reusable; autoclaved or hot air oven", "Leaking, medicament adsorption, hard to clean"],
+      ["Sintered Glass", "Borosilicate glass", "Depth trapping within pores", "Reusable; easily cleaned", "Slow flow rate; clogs rapidly"],
+      ["Fibrous Pads", "Compressed asbestos + cellulose", "Depth trapping within pores", "Clogs less; good for viscous solutions; autoclavable in holder", "Single-use; imparts alkalinity; sheds fibers; adsorbs drugs; breaks wet under pressure"],
+      ["Membrane Filters", "Microporous plastics (PVC, nylon)", "Surface sieving (pores < bacteria)", "No passage of microbes; NO drug adsorption; high flow; sterility testing counts", "Single-use (discarded after once)"]
+    ]},
+    { title: "4. Rabbit Pyrogen Test (RPT) vs. LAL / TAL Assays", headers: ["Feature", "Rabbit Pyrogen Test (RPT)", "LAL / TAL Assays"], rows: [
+      ["System & Source", "In vivo rabbits (IV ear vein after Sham Conditioning)", "In vitro amebocyte lysate: LAL (Limulus polyphemus) / TAL (Tachypleus)"],
+      ["Scope of Detection", "Bacterial endotoxins AND some non-endotoxin pyrogens", "Gram-negative bacterial endotoxins (LPS) ONLY"],
+      ["Principle / Readout", "Max temperature rise above rabbit's control temp", "Gel-clot (37°C/60m, invert tube), Chromogenic (Factor C → yellow), Turbidimetric"],
+      ["Key Notes", "Depends on contaminant, dose, product, individual animal", "Discovered by Frederick Bang (1950s); fast & sensitive; subject to sample interference"]
+    ]},
+    { title: "5. Aseptic Area Entry Zones (Black → Gray → White)", headers: ["Zone", "Sterility Status", "Required Operator Actions"], rows: [
+      ["1. Black Area", "Non-sterile", "Remove outer street shoes & clothing, swing legs over sill, don rubber slippers (preparation room: wash hands/face/feet with germicidal soap)"],
+      ["2. Gray Area", "Intermediate (supplied with sterile air)", "Leave slippers outside; hang street clothes under UV lamp; cross bench; clean hands with 70% Alcohol; put on sterile hood & mask"],
+      ["3. White Area", "Aseptic Zone", "Put on sterile white suit (touch ONLY inside surface: Trouser/Gown → Head Mask → Nose Mask → Shoe Covers → Surgical Gloves), sanitize with 70% Alcohol at every step → commence work"]
+    ]},
+    { title: "6. Horizontal Gene Transfer: Transformation vs. Transduction vs. Conjugation", headers: ["Mechanism", "DNA Source / Vector", "Cell Requirement", "Key Molecular Machinery / Subtypes"], rows: [
+      ["Transformation", "Free (naked) DNA from lysed cells", "Competent bacterial cell", "Integrates into host chromosome OR persists as a plasmid"],
+      ["Transduction", "Bacteriophage (bacterial virus)", "Donor + Recipient cell (phage-mediated)", "Generalized (almost ANY gene) vs. Specialized (genes near prophage site)"],
+      ["Conjugation", "Mobile / Conjugative R-plasmid (r genes)", "Direct cell-to-cell contact (Donor + Recipient)", "Sex pilus, Relaxosome, Transferosome, Type IV secretion → both become New Donors (faster than mutation)"]
+    ]},
+    { title: "7. Antimicrobial Drug Combinations: Synergism vs. Antagonism", headers: ["Interaction", "Rule & Meaning", "Mechanisms / Classic Examples"], rows: [
+      ["Synergism", "Bactericidal + Bactericidal (combined effect > either alone)", "1) Potentiation: Trimethoprim + Sulfonamides\n2) Assisted penetration: β-lactams + Aminoglycosides\n3) Protection from destruction: Clavulanic acid + Amoxicillin"],
+      ["Antagonism", "Bactericidal + Bacteriostatic (mixture < more potent drug alone)", "• Fusidic acid + some Penicillins (mutual antagonism vs S. aureus even though BOTH are cidal alone!)\n• Erythromycin + Lincosamides"]
+    ]}
+  ];
+
+  /* ==========================================================================
+     2. PERSISTENT STATE & LOCALSTORAGE
+     ========================================================================== */
+  const STORAGE_KEY = "pm502_revision_hub_ultimate_v1";
+
+  function defaultState() {
+    return {
+      activeTab: "tab1",
+      t1Mode: "cases",
+      t4Mode: "radar",
+      caseIdx: 0,
+      caseAnswers: {},
+      bestCaseScore: null,
+      fcCat: "ALL",
+      fcIdx: 0,
+      fcKnown: {},
+      viState: {},
+      activeZone: "cell_wall",
+      radarFilter: "all",
+      starred: [],
+      mistakes: {},
+      mistakeRetries: {},
+      tipDismissed: false
+    };
+  }
+
+  let state = defaultState();
+  let fcFlipped = false;
+  let bioQuizHidden = false;
+  const bioRevealed = {};
+  let toastTimer = null;
+  let lastPdfUrl = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return false;
+      const d = defaultState();
+      state = {
+        ...d,
+        ...p,
+        caseAnswers: p.caseAnswers && typeof p.caseAnswers === "object" ? p.caseAnswers : {},
+        fcKnown: p.fcKnown && typeof p.fcKnown === "object" ? p.fcKnown : {},
+        viState: p.viState && typeof p.viState === "object" ? p.viState : {},
+        starred: Array.isArray(p.starred) ? p.starred : [],
+        mistakes: p.mistakes && typeof p.mistakes === "object" ? p.mistakes : {},
+        mistakeRetries: p.mistakeRetries && typeof p.mistakeRetries === "object" ? p.mistakeRetries : {}
+      };
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
+  }
+
+  function copyTextFallback(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ==========================================================================
+     3. DASHBOARD & DYNAMIC TABS SYNC
+     ========================================================================== */
+  function computeCaseStats() {
+    let answered = 0, correct = 0;
+    STERILIZATION_CASES.forEach(function (c) {
+      if (state.caseAnswers[c.id] !== undefined) {
+        answered++;
+        if (state.caseAnswers[c.id] === c.answer) correct++;
+      }
+    });
+    if (answered > 0 && (state.bestCaseScore === null || correct > state.bestCaseScore)) {
+      state.bestCaseScore = correct;
+    }
+    return { answered: answered, correct: correct };
+  }
+
+  function updateDashboardAndTabs() {
+    const tipBar = document.getElementById("tipBar");
+    if (tipBar) tipBar.style.display = state.tipDismissed ? "none" : "flex";
+
+    const cs = computeCaseStats();
+    const knownCards = Object.keys(state.fcKnown).filter(function (k) { return state.fcKnown[k]; }).length;
+    const totalMastered = cs.answered + knownCards;
+    const totalItems = STERILIZATION_CASES.length + NUMBER_FLASHCARDS.length; // 35
+    const pct = Math.round((totalMastered / totalItems) * 100);
+
+    document.getElementById("dashOverallLabel").textContent = "التقدم الكلي في المعمل: " + totalMastered + " / " + totalItems;
+    document.getElementById("dashOverallPct").textContent = pct + "%";
+    document.getElementById("dashFill").style.width = pct + "%";
+
+    const bestStr = state.bestCaseScore !== null ? state.bestCaseScore + "/14" : "—/14";
+    document.getElementById("dashCasesVal").textContent = cs.answered + "/14 مجاب • أعلى درجة محفوظة: " + bestStr;
+    document.getElementById("dashCardsVal").textContent = knownCards + "/21 محفوظ";
+
+    const starCount = state.starred.length;
+    const misCount = Object.keys(state.mistakes).length;
+    document.getElementById("dashMetaVal").textContent = "⭐ " + starCount + " معلّمة • ❌ " + misCount + " أخطاء";
+
+    const navStar = document.getElementById("navTabStarred");
+    const navMis = document.getElementById("navTabMistakes");
+    document.getElementById("starredCountBadge").textContent = starCount;
+    document.getElementById("mistakesCountBadge").textContent = misCount;
+    navStar.style.display = starCount > 0 ? "block" : "none";
+    navMis.style.display = misCount > 0 ? "block" : "none";
+
+    if (state.activeTab === "tabStarred" && starCount === 0) state.activeTab = "tab1";
+    if (state.activeTab === "tabMistakes" && misCount === 0) state.activeTab = "tab1";
+
+    document.querySelectorAll(".hub-tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-tab") === state.activeTab);
+    });
+    document.querySelectorAll(".panel").forEach(function (p) {
+      p.classList.toggle("active", p.id === state.activeTab);
+    });
+  }
+
+  function toggleStar(id) {
+    const idx = state.starred.indexOf(id);
+    if (idx >= 0) {
+      state.starred.splice(idx, 1);
+      showToast("تمت إزالة النجمة من العنصر");
+    } else {
+      state.starred.push(id);
+      showToast("تم الحفظ في المعلّمة للمراجعة ⭐");
+    }
+    saveState();
+    renderAll();
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    saveState();
+    updateDashboardAndTabs();
+    if (tabId === "tabStarred") renderStarredPanel();
+    if (tabId === "tabMistakes") renderMistakesPanel();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".hub-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      switchTab(tab.getAttribute("data-tab"));
+    });
+  });
+
+  document.getElementById("tipCloseBtn").addEventListener("click", function () {
+    state.tipDismissed = true;
+    saveState();
+    updateDashboardAndTabs();
+  });
+
+  /* ==========================================================================
+     4. TAB 1: STERILIZATION CASES & NUMBER FLASHCARDS
+     ========================================================================== */
+  function syncT1ModeUI() {
+    document.querySelectorAll("[data-t1mode]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-t1mode") === state.t1Mode);
+    });
+    document.getElementById("t1CasesView").style.display = state.t1Mode === "cases" ? "block" : "none";
+    document.getElementById("t1CardsView").style.display = state.t1Mode === "cards" ? "block" : "none";
+  }
+
+  document.querySelectorAll("[data-t1mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.t1Mode = btn.getAttribute("data-t1mode");
+      saveState();
+      syncT1ModeUI();
+      showToast(state.t1Mode === "cases" ? "أنت الآن في محاكي حالات التعقيم" : "أنت الآن في كروت حفظ الأرقام");
+    });
+  });
+
+  function renderCase() {
+    if (state.caseIdx >= STERILIZATION_CASES.length) state.caseIdx = 0;
+    const c = STERILIZATION_CASES[state.caseIdx];
+    const chosen = state.caseAnswers[c.id];
+    const cs = computeCaseStats();
+
+    document.getElementById("caseCounter").textContent = "Case " + (state.caseIdx + 1) + " / " + STERILIZATION_CASES.length;
+    document.getElementById("caseCat").textContent = c.category;
+    document.getElementById("caseScoreBadge").textContent = "Score: " + cs.correct + " / " + cs.answered;
+    document.getElementById("caseItemText").textContent = "Item to Sterilize: " + c.item;
+
+    const starBtn = document.getElementById("caseStarBtn");
+    const isStar = state.starred.indexOf(c.id) !== -1;
+    starBtn.classList.toggle("starred", isStar);
+    starBtn.textContent = isStar ? "⭐" : "☆";
+
+    const hintEl = document.getElementById("caseHintText");
+    hintEl.textContent = "Hint: " + c.hint;
+    hintEl.style.display = "none";
+
+    const optWrap = document.getElementById("caseOptionsWrap");
+    let oHtml = "";
+    c.options.forEach(function (opt, idx) {
+      let cls = "case-opt";
+      if (chosen !== undefined) {
+        if (idx === c.answer) cls += " correct";
+        else if (idx === chosen) cls += " wrong";
+      }
+      oHtml += '<button class="' + cls + '" data-copt="' + idx + '" type="button">' + String.fromCharCode(65 + idx) + ") " + esc(opt) + "</button>";
+    });
+    optWrap.innerHTML = oHtml;
+
+    optWrap.querySelectorAll("[data-copt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const picked = Number(b.getAttribute("data-copt"));
+        state.caseAnswers[c.id] = picked;
+        if (picked !== c.answer) {
+          state.mistakes[c.id] = { ts: Date.now() };
+        }
+        computeCaseStats();
+        saveState();
+        updateDashboardAndTabs();
+        renderCase();
+      });
+    });
+
+    const fb = document.getElementById("caseFeedbackWrap");
+    if (chosen !== undefined) {
+      const ok = chosen === c.answer;
+      fb.style.display = "block";
+      fb.innerHTML = '<div style="font-weight:900;color:' + (ok ? "var(--green)" : "var(--red)") + ';margin-bottom:5px;">'
+        + (ok ? "✓ Correct Choice!" : "✗ Not quite — Correct Method: " + esc(c.options[c.answer]))
+        + "</div>"
+        + '<div style="margin-bottom:4px;"><strong>Why it works:</strong> ' + esc(c.whyRight) + "</div>"
+        + "<div><strong>Why others fail / Exam trap:</strong> " + esc(c.whyWrong) + "</div>";
+    } else {
+      fb.style.display = "none";
+    }
+  }
+
+  document.getElementById("caseStarBtn").addEventListener("click", function () {
+    toggleStar(STERILIZATION_CASES[state.caseIdx].id);
+  });
+  document.getElementById("showHintBtn").addEventListener("click", function () {
+    const el = document.getElementById("caseHintText");
+    el.style.display = el.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("prevCaseBtn").addEventListener("click", function () {
+    state.caseIdx = (state.caseIdx - 1 + STERILIZATION_CASES.length) % STERILIZATION_CASES.length;
+    saveState();
+    renderCase();
+  });
+  document.getElementById("nextCaseBtn").addEventListener("click", function () {
+    state.caseIdx = (state.caseIdx + 1) % STERILIZATION_CASES.length;
+    saveState();
+    renderCase();
+  });
+
+  // Flashcards
+  function getFilteredCards() {
+    if (state.fcCat === "ALL") return NUMBER_FLASHCARDS;
+    return NUMBER_FLASHCARDS.filter(function (f) { return f.cat === state.fcCat; });
+  }
+
+  function renderFcCats() {
+    const cats = ["ALL"];
+    NUMBER_FLASHCARDS.forEach(function (f) { if (cats.indexOf(f.cat) === -1) cats.push(f.cat); });
+    const wrap = document.getElementById("fcCatPills");
+    let h = "";
+    cats.forEach(function (cat) {
+      h += '<button class="pill' + (state.fcCat === cat ? " active" : "") + '" data-fcat="' + esc(cat) + '" type="button">'
+        + (cat === "ALL" ? "كل الأرقام (" + NUMBER_FLASHCARDS.length + ")" : esc(cat)) + "</button>";
+    });
+    wrap.innerHTML = h;
+    wrap.querySelectorAll("[data-fcat]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.fcCat = b.getAttribute("data-fcat");
+        state.fcIdx = 0;
+        fcFlipped = false;
+        saveState();
+        renderFcCats();
+        renderFlashcard();
+      });
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    if (state.fcIdx >= list.length) state.fcIdx = 0;
+    const fc = list[state.fcIdx];
+    const box = document.getElementById("flashcardBox");
+    box.className = "flashcard" + (fcFlipped ? " flipped" : "");
+    document.getElementById("fcCat").textContent = fc.cat + (state.fcKnown[fc.id] ? "  ✓ Mastered" : "");
+    document.getElementById("fcMain").textContent = fcFlipped ? fc.back : fc.front;
+    document.getElementById("fcTap").textContent = fcFlipped ? "اضغط للرجوع للسؤال" : "اضغط على الكارت لقلبه وعرض الأرقام الدقيقة";
+
+    const knownTotal = Object.keys(state.fcKnown).filter(function (k) { return state.fcKnown[k]; }).length;
+    document.getElementById("fcProgressText").textContent = "كارت " + (state.fcIdx + 1) + " من " + list.length + "  |  تم تثبيت: " + knownTotal + " / " + NUMBER_FLASHCARDS.length;
+
+    const starBtn = document.getElementById("fcStarBtn");
+    const isStar = state.starred.indexOf(fc.id) !== -1;
+    starBtn.classList.toggle("starred", isStar);
+    starBtn.textContent = isStar ? "⭐" : "☆";
+
+    const knownBtn = document.getElementById("fcKnownBtn");
+    knownBtn.textContent = state.fcKnown[fc.id] ? "تم الحفظ ✓ (إلغاء)" : "حفظته تمام ✓";
+  }
+
+  function toggleFlip() { fcFlipped = !fcFlipped; renderFlashcard(); }
+  document.getElementById("flashcardBox").addEventListener("click", toggleFlip);
+  document.getElementById("fcFlipBtn").addEventListener("click", toggleFlip);
+  document.getElementById("fcStarBtn").addEventListener("click", function () {
+    const list = getFilteredCards();
+    toggleStar(list[state.fcIdx].id);
+  });
+  document.getElementById("fcPrevBtn").addEventListener("click", function () {
+    const list = getFilteredCards();
+    state.fcIdx = (state.fcIdx - 1 + list.length) % list.length;
+    fcFlipped = false;
+    saveState();
+    renderFlashcard();
+  });
+  document.getElementById("fcNextBtn").addEventListener("click", function () {
+    const list = getFilteredCards();
+    state.fcIdx = (state.fcIdx + 1) % list.length;
+    fcFlipped = false;
+    saveState();
+    renderFlashcard();
+  });
+  document.getElementById("fcKnownBtn").addEventListener("click", function () {
+    const list = getFilteredCards();
+    const fc = list[state.fcIdx];
+    state.fcKnown[fc.id] = !state.fcKnown[fc.id];
+    saveState();
+    updateDashboardAndTabs();
+    renderFlashcard();
+    showToast(state.fcKnown[fc.id] ? "تم تثبيت الكارت ✓" : "تم إلغاء تثبيت الكارت");
+  });
+
+  /* ==========================================================================
+     5. TAB 2: VISUAL INDICATORS LAB (FIXED afterPassLabel!)
+     ========================================================================== */
+  function renderVisualIndicators() {
+    const grid = document.getElementById("viGrid");
+    let h = "";
+    VISUAL_INDICATORS.forEach(function (v) {
+      const mode = state.viState[v.id] || "before";
+      const bg = mode === "before" ? v.beforeBg : v.afterBg;
+      const col = mode === "before" ? v.beforeColor : v.afterColor;
+      const txt = mode === "before" ? v.beforeText : v.afterText;
+      h += '<div class="vi-card">'
+        + '<div class="vi-head"><div class="vi-title">' + esc(v.name) + '</div><div class="vi-cat">' + esc(v.category) + "</div></div>"
+        + '<div class="vi-preview" style="background:' + bg + ";color:" + col + ';">' + esc(txt) + "</div>"
+        + '<div class="vi-toggle-row">'
+        + '<button class="vi-toggle' + (mode === "before" ? " active" : "") + '" data-vi="' + v.id + '" data-vimode="before" type="button">' + esc(v.beforeLabel) + "</button>"
+        + '<button class="vi-toggle' + (mode === "after" ? " active" : "") + '" data-vi="' + v.id + '" data-vimode="after" type="button">' + esc(v.afterPassLabel) + "</button>"
+        + "</div>"
+        + '<div class="vi-note"><strong>Monitors:</strong> ' + esc(v.monitors) + "<br>" + esc(v.note) + "</div>"
+        + "</div>";
+    });
+    grid.innerHTML = h;
+    grid.querySelectorAll("[data-vi]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.viState[btn.getAttribute("data-vi")] = btn.getAttribute("data-vimode");
+        saveState();
+        renderVisualIndicators();
+      });
+    });
+  }
+
+  document.getElementById("viAllBeforeBtn").addEventListener("click", function () {
+    VISUAL_INDICATORS.forEach(function (v) { state.viState[v.id] = "before"; });
+    saveState();
+    renderVisualIndicators();
+  });
+  document.getElementById("viAllAfterBtn").addEventListener("click", function () {
+    VISUAL_INDICATORS.forEach(function (v) { state.viState[v.id] = "after"; });
+    saveState();
+    renderVisualIndicators();
+  });
+
+  function renderBioTable() {
+    let h = '<table class="clean-table"><thead><tr><th>Sterilization Method</th><th>Biological Indicator / Challenge Organism</th><th>Physical / Instrumental Indicator</th></tr></thead><tbody>';
+    BIO_INDICATORS.forEach(function (row, idx) {
+      const hidden = bioQuizHidden && !bioRevealed[idx];
+      h += "<tr>"
+        + '<td style="font-weight:800;color:#0f172a;">' + esc(row.method) + "</td>"
+        + "<td>" + (hidden
+          ? '<button class="btn btn-outline btn-sm" data-biorev="' + idx + '" type="button">اضغط لكشف الميكروب</button>'
+          : '<strong style="color:var(--emerald-800);">' + esc(row.bio) + "</strong>") + "</td>"
+        + "<td>" + esc(row.phys) + "</td>"
+        + "</tr>";
+    });
+    h += "</tbody></table>";
+    const wrap = document.getElementById("bioTableWrap");
+    wrap.innerHTML = h;
+    wrap.querySelectorAll("[data-biorev]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        bioRevealed[Number(b.getAttribute("data-biorev"))] = true;
+        renderBioTable();
+      });
+    });
+  }
+
+  document.getElementById("bioQuizToggleBtn").addEventListener("click", function () {
+    bioQuizHidden = !bioQuizHidden;
+    Object.keys(bioRevealed).forEach(function (k) { delete bioRevealed[k]; });
+    this.textContent = bioQuizHidden ? "إظهار كل أسماء الميكروبات" : "إخفاء الأسماء لاختبار نفسك";
+    renderBioTable();
+  });
+
+  /* ==========================================================================
+     6. TAB 3: INTERACTIVE BACTERIAL CELL MAP
+     ========================================================================== */
+  const zoneLabels = [
+    ["cell_wall", "1. Cell Wall"],
+    ["cell_membrane", "2. Cell Membrane"],
+    ["ribosome_30s", "3A. 30S Ribosome"],
+    ["ribosome_50s", "3B. 50S Ribosome"],
+    ["nucleic_acid", "4. DNA / RNA & Antivirals"],
+    ["folic_acid", "5. Folic Acid"],
+    ["resistance", "6. Resistance & HGT"]
+  ];
+
+  function renderCellMap() {
+    document.querySelectorAll(".hotspot").forEach(function (g) {
+      g.classList.toggle("active-zone", g.getAttribute("data-zone") === state.activeZone);
+    });
+
+    const pWrap = document.getElementById("zonePills");
+    let ph = "";
+    zoneLabels.forEach(function (pair) {
+      ph += '<button class="pill' + (state.activeZone === pair[0] ? " active" : "") + '" data-zpill="' + pair[0] + '" type="button">' + esc(pair[1]) + "</button>";
+    });
+    pWrap.innerHTML = ph;
+    pWrap.querySelectorAll("[data-zpill]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.activeZone = b.getAttribute("data-zpill");
+        saveState();
+        renderCellMap();
+      });
+    });
+
+    const z = CELL_ZONES[state.activeZone] || CELL_ZONES.cell_wall;
+    let dh = '<div class="zd-header">'
+      + '<div class="zd-title-ar">' + esc(z.arabicTitle) + "</div>"
+      + '<span class="zd-badge">' + esc(z.badge) + "</span>"
+      + "</div>"
+      + '<div class="zd-title-en">' + esc(z.title) + "</div>"
+      + '<div class="zd-summary">' + esc(z.summary) + "</div>";
+
+    z.groups.forEach(function (g) {
+      dh += '<div class="zd-group"><h4>' + esc(g.name) + "</h4><ul>";
+      g.details.forEach(function (d) { dh += "<li>" + esc(d) + "</li>"; });
+      dh += "</ul></div>";
+    });
+    document.getElementById("zoneDetailCard").innerHTML = dh;
+  }
+
+  document.querySelectorAll(".hotspot").forEach(function (g) {
+    g.addEventListener("click", function () {
+      state.activeZone = g.getAttribute("data-zone");
+      saveState();
+      renderCellMap();
+    });
+  });
+
+  /* ==========================================================================
+     7. TAB 4: RADAR, TRAPS (WITH STAR) & GOLDEN COMPARISONS
+     ========================================================================== */
+  function syncT4ModeUI() {
+    document.querySelectorAll("[data-t4mode]").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-t4mode") === state.t4Mode);
+    });
+    document.getElementById("t4RadarView").style.display = state.t4Mode === "radar" ? "block" : "none";
+    document.getElementById("t4TrapsView").style.display = state.t4Mode === "traps" ? "block" : "none";
+    document.getElementById("t4CompsView").style.display = state.t4Mode === "comps" ? "block" : "none";
+  }
+
+  document.querySelectorAll("[data-t4mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.t4Mode = btn.getAttribute("data-t4mode");
+      saveState();
+      syncT4ModeUI();
+    });
+  });
+
+  function renderRadar() {
+    document.querySelectorAll("[data-rf]").forEach(function (x) {
+      x.classList.toggle("active", x.getAttribute("data-rf") === state.radarFilter);
+    });
+    const items = SPORICIDAL_RADAR.filter(function (x) { return state.radarFilter === "all" || x.status === state.radarFilter; });
+    let h = "";
+    items.forEach(function (x) {
+      h += '<div class="radar-card r-' + x.status + '">'
+        + '<div class="radar-top"><div class="radar-name">' + esc(x.agent) + "</div>"
+        + '<span class="r-pill r-pill-' + x.status + '">' + esc(x.label) + "</span></div>"
+        + '<div class="radar-detail">' + esc(x.detail) + "</div>"
+        + "</div>";
+    });
+    document.getElementById("radarGrid").innerHTML = h;
+  }
+
+  document.querySelectorAll("[data-rf]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.radarFilter = b.getAttribute("data-rf");
+      saveState();
+      renderRadar();
+    });
+  });
+
+  function renderTraps() {
+    const q = (document.getElementById("trapSearch").value || "").trim().toLowerCase();
+    const list = EXAM_TRAPS.filter(function (t) {
+      if (!q) return true;
+      return (t.title + " " + t.body + " " + t.tag).toLowerCase().indexOf(q) !== -1;
+    });
+    let h = "";
+    if (list.length === 0) {
+      h = '<div class="card" style="text-align:center;color:var(--muted);">لا توجد مطبّات مطابقة لكلمة البحث.</div>';
+    } else {
+      list.forEach(function (t) {
+        const isStar = state.starred.indexOf(t.id) !== -1;
+        h += '<div class="trap-card">'
+          + '<div class="trap-top">'
+          + '<span class="trap-tag">' + esc(t.tag) + "</span>"
+          + '<button class="star-btn' + (isStar ? " starred" : "") + '" data-star="' + t.id + '" type="button" title="تعليم المطب للمراجعة">' + (isStar ? "⭐" : "☆") + "</button>"
+          + "</div>"
+          + '<div class="trap-title">' + esc(t.title) + "</div>"
+          + '<div class="trap-body">' + esc(t.body) + "</div>"
+          + "</div>";
+      });
+    }
+    const grid = document.getElementById("trapGrid");
+    grid.innerHTML = h;
+    grid.querySelectorAll("[data-star]").forEach(function (btn) {
+      btn.addEventListener("click", function () { toggleStar(btn.getAttribute("data-star")); });
+    });
+  }
+  document.getElementById("trapSearch").addEventListener("input", renderTraps);
+
+  function renderComps() {
+    let h = "";
+    GOLDEN_COMPS.forEach(function (c) {
+      h += '<div class="comp-card"><h3>' + esc(c.title) + '</h3><div class="bio-table-wrap"><table class="clean-table"><thead><tr>';
+      c.headers.forEach(function (hd) { h += "<th>" + esc(hd) + "</th>"; });
+      h += "</tr></thead><tbody>";
+      c.rows.forEach(function (r) {
+        h += "<tr>";
+        r.forEach(function (cell, i) {
+          h += '<td style="' + (i === 0 ? "font-weight:800;color:#0f172a;" : "") + 'white-space:pre-line;">' + esc(cell) + "</td>";
+        });
+        h += "</tr>";
+      });
+      h += "</tbody></table></div></div>";
+    });
+    document.getElementById("compsWrap").innerHTML = h;
+  }
+
+  /* ==========================================================================
+     8. DYNAMIC TAB 5 (STARRED) & TAB 6 (MISTAKE BANK)
+     ========================================================================== */
+  function renderStarredPanel() {
+    const root = document.getElementById("tabStarred");
+    const ids = state.starred;
+    let h = '<div class="section-head" style="border-right-color:var(--amber);">'
+      + '<div><h2>المعلّمة للمراجعة ⭐ (' + ids.length + ')</h2><p>تضم جميع حالات التعقيم، كروت الأرقام، ومطبّات الامتحان التي علّمتها بنجمة.</p></div>'
+      + '<button class="btn btn-amber" id="exportStarredPdfBtn" type="button">تحميل المعلّمة PDF</button>'
+      + "</div>";
+
+    ids.forEach(function (id) {
+      if (id.startsWith("sc")) {
+        const c = STERILIZATION_CASES.find(function (x) { return x.id === id; });
+        if (!c) return;
+        h += '<div class="card">'
+          + '<div class="case-meta"><span class="case-tag">Sterilization Case • ' + esc(c.category) + '</span>'
+          + '<button class="star-btn starred" data-unstar="' + id + '" type="button" title="إزالة النجمة">⭐</button></div>'
+          + '<div class="case-item">' + esc(c.item) + "</div>"
+          + '<div class="feedback-box" style="margin-top:0;">'
+          + '<div style="font-weight:900;color:var(--green);margin-bottom:4px;">Correct Method: ' + esc(c.options[c.answer]) + "</div>"
+          + '<div style="margin-bottom:4px;"><strong>Why it works:</strong> ' + esc(c.whyRight) + "</div>"
+          + "<div><strong>Exam trap:</strong> " + esc(c.whyWrong) + "</div>"
+          + "</div></div>";
+      } else if (id.startsWith("nf")) {
+        const fc = NUMBER_FLASHCARDS.find(function (x) { return x.id === id; });
+        if (!fc) return;
+        h += '<div class="card">'
+          + '<div class="case-meta"><span class="case-tag">Number Flashcard • ' + esc(fc.cat) + '</span>'
+          + '<button class="star-btn starred" data-unstar="' + id + '" type="button" title="إزالة النجمة">⭐</button></div>'
+          + '<div class="ltr" style="font-size:15.5px;font-weight:800;color:var(--emerald-900);margin-bottom:8px;">' + esc(fc.front) + "</div>"
+          + '<div class="feedback-box" style="margin-top:0;white-space:pre-line;font-weight:700;color:#0f172a;">' + esc(fc.back) + "</div>"
+          + "</div>";
+      } else if (id.startsWith("trap_")) {
+        const t = EXAM_TRAPS.find(function (x) { return x.id === id; });
+        if (!t) return;
+        h += '<div class="trap-card" style="margin-bottom:12px;">'
+          + '<div class="trap-top"><span class="trap-tag">Exam Trap • ' + esc(t.tag) + '</span>'
+          + '<button class="star-btn starred" data-unstar="' + id + '" type="button" title="إزالة النجمة">⭐</button></div>'
+          + '<div class="trap-title">' + esc(t.title) + "</div>"
+          + '<div class="trap-body">' + esc(t.body) + "</div>"
+          + "</div>";
+      }
+    });
+
+    root.innerHTML = h;
+    const pdfBtn = document.getElementById("exportStarredPdfBtn");
+    if (pdfBtn) pdfBtn.addEventListener("click", function () { triggerPdfExport("starred"); });
+    root.querySelectorAll("[data-unstar]").forEach(function (b) {
+      b.addEventListener("click", function () { toggleStar(b.getAttribute("data-unstar")); });
+    });
+  }
+
+  function renderMistakesPanel() {
+    const root = document.getElementById("tabMistakes");
+    const ids = Object.keys(state.mistakes);
+    let h = '<div class="section-head" style="border-right-color:var(--red);">'
+      + '<div><h2 style="color:var(--red);">بنك أخطائي ❌ (' + ids.length + ')</h2><p>أعد حل حالات التعقيم التي أخطأت فيها؛ وعند الحل الصحيح اضغط "تم الإتقان — إزالة ✓".</p></div>'
+      + '<button class="btn btn-red" id="exportMistakesPdfBtn" type="button">تحميل أخطائي PDF</button>'
+      + "</div>";
+
+    ids.forEach(function (id) {
+      const c = STERILIZATION_CASES.find(function (x) { return x.id === id; });
+      if (!c) return;
+      const retry = state.mistakeRetries[id];
+      const mastered = retry !== undefined && retry === c.answer;
+      const isStar = state.starred.indexOf(id) !== -1;
+
+      h += '<div class="card" style="border-color:' + (mastered ? "var(--green)" : "#fca5a5") + ';">'
+        + '<div class="case-meta">'
+        + '<span class="case-tag">' + esc(c.category) + "</span>"
+        + '<div style="display:flex;gap:6px;align-items:center;">'
+        + (mastered ? '<button class="btn btn-emerald btn-sm" data-rmmis="' + id + '" type="button">تم الإتقان — إزالة ✓</button>' : "")
+        + '<button class="star-btn' + (isStar ? " starred" : "") + '" data-mstar="' + id + '" type="button">' + (isStar ? "⭐" : "☆") + "</button>"
+        + "</div></div>"
+        + '<div class="case-item">' + esc(c.item) + "</div>"
+        + '<div class="case-options">';
+
+      c.options.forEach(function (opt, idx) {
+        let cls = "case-opt";
+        if (retry !== undefined) {
+          if (idx === c.answer) cls += " correct";
+          else if (idx === retry) cls += " wrong";
+        }
+        h += '<button class="' + cls + '" data-mretry="' + id + '" data-mopt="' + idx + '" type="button">' + String.fromCharCode(65 + idx) + ") " + esc(opt) + "</button>";
+      });
+      h += "</div>";
+
+      if (retry !== undefined) {
+        h += '<div class="feedback-box">'
+          + '<div style="font-weight:900;color:' + (mastered ? "var(--green)" : "var(--red)") + ';margin-bottom:4px;">'
+          + (mastered ? "✓ ممتاز! إجابة صحيحة" : "✗ الإجابة الصحيحة: " + esc(c.options[c.answer])) + "</div>"
+          + "<div><strong>Why it works:</strong> " + esc(c.whyRight) + "</div>"
+          + "</div>";
+      }
+      h += "</div>";
+    });
+
+    root.innerHTML = h;
+    const pdfBtn = document.getElementById("exportMistakesPdfBtn");
+    if (pdfBtn) pdfBtn.addEventListener("click", function () { triggerPdfExport("mistakes"); });
+    root.querySelectorAll("[data-mretry]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.mistakeRetries[b.getAttribute("data-mretry")] = Number(b.getAttribute("data-mopt"));
+        saveState();
+        renderMistakesPanel();
+      });
+    });
+    root.querySelectorAll("[data-rmmis]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const mid = b.getAttribute("data-rmmis");
+        delete state.mistakes[mid];
+        delete state.mistakeRetries[mid];
+        saveState();
+        updateDashboardAndTabs();
+        if (state.activeTab === "tabMistakes") renderMistakesPanel();
+        showToast("تمت إزالة الحالة من بنك أخطائك ✓");
+      });
+    });
+    root.querySelectorAll("[data-mstar]").forEach(function (b) {
+      b.addEventListener("click", function () { toggleStar(b.getAttribute("data-mstar")); });
+    });
+  }
+
+  /* ==========================================================================
+     9. MODALS: TRANSFER PROGRESS & RESET
+     ========================================================================== */
+  function openModal(id) { document.getElementById(id).classList.add("open"); }
+  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+  document.querySelectorAll("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
+  });
+  document.querySelectorAll(".modal-overlay").forEach(function (ov) {
+    ov.addEventListener("click", function (e) { if (e.target === ov) ov.classList.remove("open"); });
+  });
+
+  // Transfer Progress
+  document.getElementById("openTransferBtn").addEventListener("click", function () {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+    document.getElementById("exportCodeBox").value = code;
+    document.getElementById("importMsg").textContent = "";
+    switchTransferTab("export");
+    openModal("modalTransfer");
+  });
+
+  function switchTransferTab(which) {
+    const isExp = which === "export";
+    document.getElementById("trPanelExport").style.display = isExp ? "block" : "none";
+    document.getElementById("trPanelImport").style.display = isExp ? "none" : "block";
+    document.getElementById("trTabExport").className = isExp ? "btn btn-emerald btn-sm" : "btn btn-outline btn-sm";
+    document.getElementById("trTabImport").className = !isExp ? "btn btn-emerald btn-sm" : "btn btn-outline btn-sm";
+  }
+
+  document.getElementById("trTabExport").addEventListener("click", function () { switchTransferTab("export"); });
+  document.getElementById("trTabImport").addEventListener("click", function () { switchTransferTab("import"); });
+
+  document.getElementById("copyCodeBtn").addEventListener("click", function () {
+    copyTextFallback(document.getElementById("exportCodeBox").value);
+    showToast("تم نسخ كود الحفظ بنجاح ✓");
+  });
+
+  document.getElementById("applyImportBtn").addEventListener("click", function () {
+    const code = (document.getElementById("importCodeBox").value || "").trim();
+    const msg = document.getElementById("importMsg");
+    if (!code) {
+      msg.style.color = "var(--red)";
+      msg.textContent = "الرجاء لصق كود الحفظ أولاً.";
+      return;
+    }
+    try {
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+      if (!parsed || typeof parsed !== "object" || !parsed.caseAnswers) throw new Error("Invalid");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      loadState();
+      renderAll();
+      closeModal("modalTransfer");
+      showToast("تمت استعادة تقدمك بنجاح ✓");
+    } catch (e) {
+      msg.style.color = "var(--red)";
+      msg.textContent = "كود الحفظ غير صالح أو غير مكتمل. تأكد من نسخه بالكامل.";
+    }
+  });
+
+  // Reset Modal
+  document.getElementById("openResetBtn").addEventListener("click", function () { openModal("modalReset"); });
+
+  document.getElementById("resetKeepBestBtn").addEventListener("click", function () {
+    const keepBest = state.bestCaseScore;
+    state.caseAnswers = {};
+    state.fcKnown = {};
+    state.caseIdx = 0;
+    state.fcIdx = 0;
+    state.bestCaseScore = keepBest;
+    saveState();
+    renderAll();
+    closeModal("modalReset");
+    showToast("تمت إعادة ضبط الحالات والكروت مع الاحتفاظ بأعلى درجة");
+  });
+
+  document.getElementById("wipeAllBtn").addEventListener("click", function () {
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    saveState();
+    renderAll();
+    closeModal("modalReset");
+    showToast("تم مسح جميع البيانات المحفوظة");
+  });
+
+  /* ==========================================================================
+     10. PURE-JS A4 CANVAS PDF EXPORTER (1240 × 1754 px, ZERO DEPENDENCIES)
+     ========================================================================== */
+  document.getElementById("openPdfBtn").addEventListener("click", function () {
+    document.getElementById("pdfStatus").textContent = "";
+    document.getElementById("pdfDirectLink").style.display = "none";
+    openModal("modalPdf");
+  });
+  document.getElementById("printFallbackBtn").addEventListener("click", function () { window.print(); });
+  document.getElementById("generatePdfBtn").addEventListener("click", function () {
+    const scope = document.querySelector('input[name="pdfScope"]:checked')?.value || "cases";
+    triggerPdfExport(scope);
+  });
+
+  function wrapLines(ctx, text, maxW) {
+    const paras = String(text || "").split("\n");
+    const out = [];
+    paras.forEach(function (p) {
+      const words = p.split(/\s+/);
+      let ln = "";
+      words.forEach(function (w) {
+        const test = ln ? ln + " " + w : w;
+        if (ctx.measureText(test).width > maxW && ln) { out.push(ln); ln = w; }
+        else ln = test;
+      });
+      if (ln) out.push(ln);
+    });
+    return out.length ? out : [""];
+  }
+
+  function dataUrlToUint8(url) {
+    const bin = atob(url.split(",")[1]);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return u8;
+  }
+
+  function buildPdfBlob(jpegs) {
+    const chunks = [];
+    const offsets = [0];
+    let byteLen = 0;
+    const pushStr = function (s) {
+      const arr = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) arr[i] = s.charCodeAt(i) & 0xff;
+      chunks.push(arr); byteLen += arr.length;
+    };
+    const pushBytes = function (u8) { chunks.push(u8); byteLen += u8.length; };
+    const mark = function () { offsets.push(byteLen); };
+
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    mark(); pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    const kids = jpegs.map(function (_, i) { return (3 + i * 3) + " 0 R"; });
+    mark(); pushStr("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + jpegs.length + " >>\nendobj\n");
+
+    jpegs.forEach(function (jpg, i) {
+      const pId = 3 + i * 3, imgId = pId + 1, cId = pId + 2;
+      mark();
+      pushStr(pId + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 " + imgId + " 0 R >> >> /Contents " + cId + " 0 R >>\nendobj\n");
+      mark();
+      pushStr(imgId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+      pushBytes(jpg);
+      pushStr("\nendstream\nendobj\n");
+      const st = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+      mark();
+      pushStr(cId + " 0 obj\n<< /Length " + st.length + " >>\nstream\n" + st + "endstream\nendobj\n");
+    });
+
+    const xref = byteLen;
+    pushStr("xref\n0 " + offsets.length + "\n0000000000 65535 f \n");
+    for (let i = 1; i < offsets.length; i++) pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+    pushStr("trailer\n<< /Size " + offsets.length + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  function triggerPdfExport(scope) {
+    const status = document.getElementById("pdfStatus");
+    const direct = document.getElementById("pdfDirectLink");
+    const entries = [];
+    let title = "PM502 Interactive Revision Hub";
+    let sub = "Pharmaceutical Microbiology — High-Yield Study Sheet";
+    let fname = "PM502_Revision_Hub.pdf";
+
+    if (scope === "cases") {
+      title = "PM502 — Sterilization Cases (14 Cases)";
+      fname = "PM502_Sterilization_Cases.pdf";
+      STERILIZATION_CASES.forEach(function (c, i) {
+        entries.push({ tag: "Case " + (i + 1) + " • " + c.category, head: c.item, body: "Correct Method: " + c.options[c.answer] + "\nWhy it works: " + c.whyRight + "\nExam trap: " + c.whyWrong });
+      });
+    } else if (scope === "highyield") {
+      title = "PM502 — Numbers (21) & Exam Traps (17)";
+      fname = "PM502_High_Yield_Sheet.pdf";
+      NUMBER_FLASHCARDS.forEach(function (f, i) {
+        entries.push({ tag: "Number Card " + (i + 1) + " • " + f.cat, head: f.front, body: f.back });
+      });
+      EXAM_TRAPS.forEach(function (t, i) {
+        entries.push({ tag: "Exam Trap " + (i + 1) + " • " + t.tag, head: t.title, body: t.body });
+      });
+    } else if (scope === "starred") {
+      title = "PM502 — Starred Review Collection";
+      fname = "PM502_Starred_Review.pdf";
+      state.starred.forEach(function (id) {
+        if (id.startsWith("sc")) {
+          const c = STERILIZATION_CASES.find(function (x) { return x.id === id; });
+          if (c) entries.push({ tag: "Starred Case • " + c.category, head: c.item, body: "Correct: " + c.options[c.answer] + "\n" + c.whyRight });
+        } else if (id.startsWith("nf")) {
+          const f = NUMBER_FLASHCARDS.find(function (x) { return x.id === id; });
+          if (f) entries.push({ tag: "Starred Card • " + f.cat, head: f.front, body: f.back });
+        } else if (id.startsWith("trap_")) {
+          const t = EXAM_TRAPS.find(function (x) { return x.id === id; });
+          if (t) entries.push({ tag: "Starred Trap • " + t.tag, head: t.title, body: t.body });
+        }
+      });
+    } else if (scope === "mistakes") {
+      title = "PM502 — Personal Mistake Bank";
+      fname = "PM502_Mistake_Bank.pdf";
+      Object.keys(state.mistakes).forEach(function (id) {
+        const c = STERILIZATION_CASES.find(function (x) { return x.id === id; });
+        if (c) entries.push({ tag: "Mistake Case • " + c.category, head: c.item, body: "Correct Method: " + c.options[c.answer] + "\nWhy it works: " + c.whyRight });
+      });
+    }
+
+    if (entries.length === 0) {
+      if (status) status.textContent = "لا توجد عناصر في هذا القسم للتصدير حاليًا.";
+      showToast("لا توجد عناصر للتصدير في هذا القسم");
+      return;
+    }
+
+    if (status) status.textContent = "جاري تجهيز صفحات الـ PDF بدقة A4...";
+    showToast("جاري تجهيز ملف الـ PDF...");
+
+    setTimeout(function () {
+      const W = 1240, H = 1754, M = 60, CW = W - M * 2, BOTTOM = 1665;
+      const pages = [];
+      let canvas, ctx, y;
+
+      const newPage = function () {
+        canvas = document.createElement("canvas");
+        canvas.width = W; canvas.height = H;
+        ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#065f46";
+        ctx.fillRect(0, 0, W, 108);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 26px system-ui, Segoe UI, Arial, sans-serif";
+        ctx.fillText(title, M, 48, CW);
+        ctx.fillStyle = "#d1fae5";
+        ctx.font = "600 17px system-ui, Segoe UI, Arial, sans-serif";
+        ctx.fillText(sub, M, 82, CW);
+        pages.push({ canvas: canvas, ctx: ctx });
+        y = 140;
+      };
+
+      newPage();
+
+      entries.forEach(function (e) {
+        ctx.font = "bold 19px system-ui, Segoe UI, Arial, sans-serif";
+        const hLines = wrapLines(ctx, e.head, CW - 28);
+        ctx.font = "16px system-ui, Segoe UI, Arial, sans-serif";
+        const bLines = wrapLines(ctx, e.body, CW - 28);
+        const boxH = 34 + hLines.length * 25 + bLines.length * 22 + 22;
+
+        if (y + boxH > BOTTOM) newPage();
+
+        ctx.fillStyle = "#f0fdf4";
+        ctx.beginPath();
+        ctx.roundRect(M, y, CW, boxH, 10);
+        ctx.fill();
+        ctx.fillStyle = "#059669";
+        ctx.fillRect(M, y, 6, boxH);
+
+        let cy = y + 24;
+        ctx.fillStyle = "#047857";
+        ctx.font = "bold 14px system-ui, Arial, sans-serif";
+        ctx.fillText(e.tag, M + 18, cy);
+        cy += 26;
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 19px system-ui, Segoe UI, Arial, sans-serif";
+        hLines.forEach(function (ln) { ctx.fillText(ln, M + 18, cy); cy += 25; });
+
+        ctx.fillStyle = "#334155";
+        ctx.font = "16px system-ui, Segoe UI, Arial, sans-serif";
+        bLines.forEach(function (ln) { ctx.fillText(ln, M + 18, cy); cy += 22; });
+
+        y += boxH + 14;
+      });
+
+      const jpegs = pages.map(function (p, i) {
+        p.ctx.fillStyle = "#64748b";
+        p.ctx.font = "600 15px system-ui, Arial, sans-serif";
+        p.ctx.textAlign = "center";
+        p.ctx.fillText("Page " + (i + 1) + " / " + pages.length, W / 2, 1715);
+        return dataUrlToUint8(p.canvas.toDataURL("image/jpeg", 0.92));
+      });
+
+      const blob = buildPdfBlob(jpegs);
+      if (lastPdfUrl) URL.revokeObjectURL(lastPdfUrl);
+      lastPdfUrl = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = lastPdfUrl; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+
+      if (status) status.textContent = "تم توليد الملف بنجاح (" + pages.length + " صفحة A4).";
+      if (direct) { direct.href = lastPdfUrl; direct.download = fname; direct.style.display = "inline-flex"; }
+      showToast("تم تحميل الملف بنجاح (" + pages.length + " صفحة A4) ✓");
+    }, 40);
+  }
+
+  /* ==========================================================================
+     11. SMART AUTO-HIDING HOME BUTTON & INITIALIZATION
+     ========================================================================== */
+  function detectUnifiedPwaHost() {
+    try {
+      fetch("./courses.js", { cache: "no-store" })
+        .then(function (res) {
+          if (res && res.ok) {
+            const btn = document.getElementById("homeBackBtn");
+            if (btn) btn.style.display = "inline-flex";
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  function renderAll() {
+    updateDashboardAndTabs();
+    syncT1ModeUI();
+    syncT4ModeUI();
+    renderCase();
+    renderFcCats();
+    renderFlashcard();
+    renderVisualIndicators();
+    renderBioTable();
+    renderCellMap();
+    renderRadar();
+    renderTraps();
+    renderComps();
+    if (state.activeTab === "tabStarred") renderStarredPanel();
+    if (state.activeTab === "tabMistakes") renderMistakesPanel();
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const restored = loadState();
+    renderAll();
+    detectUnifiedPwaHost();
+    if (restored) {
+      setTimeout(function () { showToast("تم استرجاع تقدمك المحفوظ تلقائيًا"); }, 300);
+    }
+  });
+})();
+</script>
+</body>
+</html>

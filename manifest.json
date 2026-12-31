@@ -1,0 +1,27 @@
+{
+  "name": "Pharmacy Platform — SGU",
+  "short_name": "Pharmacy App",
+  "description": "Learn it • Practice it • Ace it — المنصة التعليمية التفاعلية لكلية الصيدلة جامعة الصالحية الجديدة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1d33",
+  "theme_color": "#064e3b",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

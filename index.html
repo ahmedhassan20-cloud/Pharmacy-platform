@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#064e3b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Pharmacy Platform" />
+<title>Pharmacy Platform — كلية الصيدلة، جامعة الصالحية الجديدة</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<style>
+  :root {
+    --navy-deep: #071526;
+    --navy: #0b1d33;
+    --navy-2: #132c4a;
+    --gold: #e5b84b;
+    --gold-soft: #fef3c7;
+    --gold-dark: #b45309;
+    --green-deep: #064e3b;
+    --teal: #0f766e;
+    --emerald: #059669;
+    --emerald-light: #10b981;
+    --mint-soft: #ecfdf5;
+    --mint-border: #a7f3d0;
+    --bg: #f0f5f3;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #dbe5e0;
+    --radius: 16px;
+    --shadow: 0 6px 22px rgba(11, 29, 51, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 56px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== TOP NAVIGATION BAR ===== */
+  .navbar {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #0d3b38 100%);
+    color: #fff;
+    border-bottom: 2.5px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 6px 20px rgba(7, 21, 38, 0.28);
+  }
+  .navbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--gold);
+    object-fit: contain;
+    padding: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(229, 184, 75, 0.35);
+  }
+  .brand-name {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .brand-slogan {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--gold);
+    background: rgba(229, 184, 75, 0.14);
+    border: 1px solid rgba(229, 184, 75, 0.38);
+    padding: 2px 8px;
+    border-radius: 999px;
+    direction: ltr;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+
+  .nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .net-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .net-pill.offline {
+    background: rgba(245, 158, 11, 0.22);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 11px;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.16s ease;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold {
+    background: linear-gradient(135deg, #f3cc65 0%, #d49b27 100%);
+    color: #0b1d33;
+    box-shadow: 0 4px 14px rgba(229, 184, 75, 0.35);
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+  .btn-glass {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .btn-glass:hover { background: rgba(255, 255, 255, 0.22); }
+  .btn-emerald {
+    background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+  }
+  .btn-emerald:hover { filter: brightness(1.06); }
+  .btn-outline {
+    background: #fff;
+    color: var(--navy);
+    border-color: #cbd5e1;
+  }
+  .btn-outline:hover { background: var(--mint-soft); border-color: var(--emerald); }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  /* ===== HERO BANNER CARD ===== */
+  .hero-card {
+    background: var(--navy-deep);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(229, 184, 75, 0.45);
+    box-shadow: 0 14px 36px rgba(7, 21, 38, 0.2);
+    margin-bottom: 18px;
+  }
+  .hero-banner-wrap {
+    width: 100%;
+    background: var(--navy-deep);
+    position: relative;
+  }
+  .hero-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: center;
+  }
+  .hero-footer-strip {
+    background: linear-gradient(135deg, #0b1d33 0%, #064e3b 100%);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .h-stat {
+    background: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 13px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+  .h-stat strong { color: #fde68a; margin-right: 4px; }
+
+  /* ===== SEARCH & COURSE FILTER BAR ===== */
+  .controls-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: #f8fafc;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--emerald);
+    background: #fff;
+  }
+  .course-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .c-pill {
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .c-pill:hover { border-color: var(--emerald); color: var(--green-deep); }
+  .c-pill.active {
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    color: #fff;
+    border-color: #064e3b;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
+  }
+
+  /* ===== COURSE SECTIONS & PLATFORM CARDS ===== */
+  .course-section {
+    margin-bottom: 24px;
+  }
+  .course-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-right: 6px solid var(--emerald);
+    box-shadow: var(--shadow);
+  }
+  .course-head-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .course-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--mint-soft);
+    border: 1px solid var(--mint-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .course-en {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--navy);
+    direction: ltr;
+    text-align: right;
+  }
+  .course-ar {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .course-code-pill {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--gold);
+    direction: ltr;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .item-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .item-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--emerald);
+    box-shadow: 0 10px 26px rgba(5, 150, 105, 0.14);
+  }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .item-badge {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--mint-soft);
+    color: var(--green-deep);
+    border: 1px solid var(--mint-border);
+    white-space: nowrap;
+  }
+  .item-progress {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+  .item-title {
+    font-size: 1.02rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .item-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #eef2f0;
+  }
+  .item-file-tag {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    font-family: monospace;
+    direction: ltr;
+  }
+
+  .coming-soon-card {
+    background: #f8fbfa;
+    border: 2px dashed #cbd5e1;
+    border-radius: var(--radius);
+    padding: 24px 18px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .coming-soon-card strong {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .site-footer strong { color: var(--navy); }
+
+  /* ===== MODAL (IOS / MANUAL INSTALL GUIDE) ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 21, 38, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+  }
+  .modal-head {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--green-deep) 100%);
+    color: #fff;
+    padding: 15px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-head h3 { font-size: 1rem; }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .modal-body {
+    padding: 18px;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .install-step {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .install-step strong { color: var(--green-deep); display: block; margin-bottom: 3px; }
+
+  /* ===== BOTTOM TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(24px);
+    background: var(--navy-deep);
+    color: #fff;
+    border: 1px solid var(--gold);
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(7, 21, 38, 0.38);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 2000;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 680px) {
+    .container { padding: 12px; }
+    .brand-name { font-size: 1.02rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .toast { max-width: 92vw; white-space: normal; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <img src="./icon-192.png" alt="Faculty of Pharmacy SGU" class="brand-logo" />
+      <div>
+        <div class="brand-name">
+          <span>Pharmacy Platform</span>
+          <span class="brand-slogan">LEARN IT • PRACTICE IT • ACE IT</span>
+        </div>
+        <div class="brand-sub">كلية الصيدلة — جامعة الصالحية الجديدة (SGU)</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <span id="netStatusPill" class="net-pill">🟢 متصل بالإنترنت</span>
+      <button id="cacheOfflineBtn" class="btn btn-glass" type="button">✈️ حفظ للأوفلاين</button>
+      <button id="installAppBtn" class="btn btn-gold" type="button">📲 تثبيت التطبيق</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO BANNER -->
+  <section class="hero-card">
+    <div class="hero-banner-wrap">
+      <img src="./banner.jpg" alt="Pharmacy Platform Banner" class="hero-banner-img" />
+    </div>
+    <div class="hero-footer-strip">
+      <div class="hero-stats" id="heroStats"></div>
+      <div style="font-size:0.82rem;color:#d1fae5;font-weight:700;" id="appVersionBadge">الإصدار v1.0 • يعمل بدون إنترنت</div>
+    </div>
+  </section>
+
+  <!-- SEARCH & COURSE FILTER -->
+  <section class="controls-bar">
+    <div class="search-wrap">
+      <input id="searchInput" class="search-input" type="text" placeholder="ابحث عن مادة، امتحان، مراجعة، أو أداة مذاكرة (مثلاً: Micro, 11 امتحان, High-Yield, Phyto)..." />
+    </div>
+    <div id="coursePills" class="course-pills"></div>
+  </section>
+
+  <!-- DYNAMIC COURSE SECTIONS -->
+  <div id="coursesContainer"></div>
+
+  <footer class="site-footer">
+    <strong>Pharmacy Platform</strong> — كلية الصيدلة، جامعة الصالحية الجديدة • <em>Learn it, Practice it, Ace it</em><br />
+    تُحفظ جميع إجاباتك ودرجاتك وأخطائك تلقائيًا على جهازك وتعمل بدون إنترنت بعد التثبيت.
+  </footer>
+</main>
+
+<!-- INSTALL GUIDE MODAL (FOR IOS SAFARI OR MANUAL INSTALL) -->
+<div class="modal-overlay" id="installModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تثبيت تطبيق Pharmacy Platform على جهازك</h3>
+      <button class="modal-close" id="closeInstallModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="install-step">
+        <strong>على الأندرويد (Chrome):</strong>
+        اضغط على الـ 3 نقط (⋮) في أعلى المتصفح ← ثم اختر <strong>تثبيت التطبيق (Install app)</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.
+      </div>
+      <div class="install-step">
+        <strong>على الآيفون والآيباد (Safari):</strong>
+        اضغط على زر المشاركة (⬆️) في أسفل الشاشة ← ثم اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ← ثم <strong>إضافة (Add)</strong>.
+      </div>
+      <div class="install-step" style="background:var(--mint-soft);border-color:var(--mint-border);">
+        <strong>ميزة العمل بدون إنترنت ✈️:</strong>
+        بعد التثبيت أو الضغط على «حفظ للأوفلاين»، ستفتح جميع الامتحانات والمنصات وتحفظ إجاباتك وأخطاءك حتى مع إغلاق الواي فاي تمامًا.
+      </div>
+      <div style="text-align:left;margin-top:12px;">
+        <button class="btn btn-emerald" id="okInstallModal" type="button">فهمت، تمام ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="./courses.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const COURSES = Array.isArray(window.PHARMACY_COURSES) ? window.PHARMACY_COURSES : [];
+  const VERSION = window.PHARMACY_APP_VERSION || "v1.0";
+  let activeCourseId = "all";
+  let deferredPrompt = null;
+  let toastTimer = null;
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2600);
+  }
+
+  // Read live saved progress from each platform's localStorage
+  function getItemProgressLabel(item) {
+    if (!item || !item.storageKey) return "";
+    try {
+      const raw = localStorage.getItem(item.storageKey);
+      if (!raw) return "";
+      const data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return "";
+
+      if (item.storageType === "exams3" && data.exams) {
+        const ids = ["exam1", "exam2", "exam3"];
+        let done = 0, answeredAny = false;
+        ids.forEach(function (id) {
+          const e = data.exams[id];
+          if (!e) return;
+          if (e.submitted || e.bestScore !== null) done++;
+          if (e.answers && Object.keys(e.answers).length > 0) answeredAny = true;
+        });
+        if (done > 0) return "مكتمل " + done + " / 3 ✅";
+        if (answeredAny) return "قيد الحل ⏳";
+      } else if (item.storageType === "exams11" && data.lecState) {
+        let done = 0, started = 0;
+        for (let i = 1; i <= 11; i++) {
+          const ls = data.lecState[String(i)];
+          if (!ls) continue;
+          if (ls.submitted || ls.bestPct !== null) done++;
+          else if (ls.answers && Object.keys(ls.answers).length > 0) started++;
+        }
+        if (done > 0) return "مكتمل " + done + " / 11 ✅";
+        if (started > 0) return "قيد الحل (" + started + " محاضرة)";
+      } else if (item.storageType === "hub") {
+        const cases = data.caseAnswers ? Object.keys(data.caseAnswers).length : 0;
+        const known = data.fcKnown ? Object.keys(data.fcKnown).filter(function (k) { return data.fcKnown[k]; }).length : 0;
+        if (cases > 0 || known > 0) return "حالات: " + cases + "/14 • كروت: " + known + "/21";
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function renderHeaderStats() {
+    let totalItems = 0;
+    COURSES.forEach(function (c) { totalItems += (c.items ? c.items.length : 0); });
+    document.getElementById("heroStats").innerHTML =
+      '<div class="h-stat">المواد: <strong>' + COURSES.length + '</strong></div>' +
+      '<div class="h-stat">المنصات الجاهزة: <strong>' + totalItems + '</strong></div>' +
+      '<div class="h-stat">حفظ التقدم: <strong>تلقائي على جهازك</strong></div>';
+    document.getElementById("appVersionBadge").textContent = "الإصدار " + VERSION + " • جاهز للعمل بدون إنترنت";
+  }
+
+  function renderCoursePills() {
+    const wrap = document.getElementById("coursePills");
+    let html = '<button class="c-pill' + (activeCourseId === "all" ? " active" : "") + '" data-cid="all" type="button">الكل (' + COURSES.length + ' مواد)</button>';
+    COURSES.forEach(function (c) {
+      const cnt = c.items ? c.items.length : 0;
+      html += '<button class="c-pill' + (activeCourseId === c.id ? " active" : "") + '" data-cid="' + esc(c.id) + '" type="button">'
+        + esc(c.icon || "📚") + " " + esc(c.title) + (cnt > 0 ? " (" + cnt + ")" : "") + '</button>';
+    });
+    wrap.innerHTML = html;
+    wrap.querySelectorAll(".c-pill").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activeCourseId = b.getAttribute("data-cid");
+        renderCoursePills();
+        renderCourses();
+      });
+    });
+  }
+
+  function renderCourses() {
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const root = document.getElementById("coursesContainer");
+    let html = "";
+    let visibleSections = 0;
+
+    COURSES.forEach(function (course) {
+      if (activeCourseId !== "all" && course.id !== activeCourseId) return;
+      const allItems = Array.isArray(course.items) ? course.items : [];
+      const courseMatches = !q || (course.title + " " + course.arabicTitle + " " + course.code).toLowerCase().indexOf(q) !== -1;
+      const filteredItems = courseMatches
+        ? allItems
+        : allItems.filter(function (it) {
+            return (it.name + " " + it.desc + " " + (it.badge || "") + " " + it.file).toLowerCase().indexOf(q) !== -1;
+          });
+
+      if (q && !courseMatches && filteredItems.length === 0) return;
+      visibleSections++;
+
+      html += '<section class="course-section">'
+        + '<div class="course-head" style="border-right-color:' + esc(course.accent || "#059669") + ';">'
+        + '<div class="course-head-left">'
+        + '<div class="course-icon">' + esc(course.icon || "📚") + '</div>'
+        + '<div>'
+        + '<div class="course-en">' + esc(course.title) + '</div>'
+        + '<div class="course-ar">' + esc(course.arabicTitle) + '</div>'
+        + '</div></div>'
+        + '<span class="course-code-pill">' + esc(course.code || "") + '</span>'
+        + '</div>';
+
+      if (filteredItems.length === 0) {
+        html += '<div class="coming-soon-card">'
+          + '<strong>قريبًا — جاري إضافة منصات ' + esc(course.title) + '</strong>'
+          + '<span>سيتم رفع الامتحانات التفاعلية وأدوات المراجعة هنا تلقائيًا في التحديث القادم.</span>'
+          + '</div>';
+      } else {
+        html += '<div class="cards-grid">';
+        filteredItems.forEach(function (it) {
+          const prog = getItemProgressLabel(it);
+          const href = "./" + it.file.replace(/^\.\//, "");
+          html += '<article class="item-card">'
+            + '<div>'
+            + '<div class="item-top">'
+            + '<span class="item-badge">' + esc(it.badge || "منصة تفاعلية") + '</span>'
+            + (prog ? '<span class="item-progress">' + esc(prog) + '</span>' : '')
+            + '</div>'
+            + '<h3 class="item-title">' + esc(it.name) + '</h3>'
+            + '<p class="item-desc">' + esc(it.desc || "") + '</p>'
+            + '</div>'
+            + '<div class="item-footer">'
+            + '<a href="' + esc(href) + '" class="btn btn-emerald">فتح المنصة ←</a>'
+            + '<span class="item-file-tag">' + esc(it.file) + '</span>'
+            + '</div>'
+            + '</article>';
+        });
+        html += '</div>';
+      }
+      html += '</section>';
+    });
+
+    if (visibleSections === 0) {
+      html = '<div class="coming-soon-card"><strong>لا توجد نتائج مطابقة للبحث</strong><span>جرّب كلمة بحث أخرى أو اضغط على «الكل».</span></div>';
+    }
+    root.innerHTML = html;
+  }
+
+  // ===== ONLINE / OFFLINE STATUS =====
+  function updateNetworkUI() {
+    const pill = document.getElementById("netStatusPill");
+    if (navigator.onLine) {
+      pill.classList.remove("offline");
+      pill.textContent = "🟢 متصل بالإنترنت";
+    } else {
+      pill.classList.add("offline");
+      pill.textContent = "✈️ يعمل أوفلاين";
+    }
+  }
+  window.addEventListener("online", function () { updateNetworkUI(); showToast("تم استعادة الاتصال بالإنترنت 🟢"); });
+  window.addEventListener("offline", function () { updateNetworkUI(); showToast("أنت الآن في الوضع الأوفلاين ✈️ — المنصة شغالة طبيعي"); });
+
+  // ===== PWA INSTALL PROMPT =====
+  const installBtn = document.getElementById("installAppBtn");
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    installBtn.textContent = "✓ مثبّت كتطبيق";
+    installBtn.style.opacity = "0.85";
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.textContent = "📲 تثبيت التطبيق الآن";
+  });
+
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    installBtn.textContent = "✓ تم التثبيت بنجاح";
+    showToast("تم تثبيت تطبيق Pharmacy Platform على جهازك ✓");
+  });
+
+  installBtn.addEventListener("click", function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice.outcome === "accepted") {
+          showToast("جاري تثبيت التطبيق...");
+        }
+        deferredPrompt = null;
+      });
+    } else {
+      document.getElementById("installModal").classList.add("open");
+    }
+  });
+
+  document.getElementById("closeInstallModal").addEventListener("click", function () {
+    document.getElementById("installModal").classList.remove("open");
+  });
+  document.getElementById("okInstallModal").addEventListener("click", function () {
+    document.getElementById("installModal").classList.remove("open");
+  });
+  document.getElementById("installModal").addEventListener("click", function (e) {
+    if (e.target.id === "installModal") e.target.classList.remove("open");
+  });
+
+  // ===== SERVICE WORKER REGISTRATION & OFFLINE PRECACHE BUTTON =====
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").then(function (reg) {
+        reg.addEventListener("updatefound", function () {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", function () {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              showToast("تم تحديث المنصة تلقائيًا بأحدث الامتحانات ✨");
+            }
+          });
+        });
+      }).catch(function () {});
+    });
+
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "CACHE_ALL_DONE") {
+        const st = event.data.stats || {};
+        showToast("تم حفظ " + (st.cachedCount || 0) + " ملف للعمل بدون إنترنت ✈️✓");
+      }
+    });
+  }
+
+  document.getElementById("cacheOfflineBtn").addEventListener("click", function () {
+    if (!("serviceWorker" in navigator)) {
+      showToast("المتصفح لا يدعم التخزين الأوفلاين التلقائي");
+      return;
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      const target = reg.active || navigator.serviceWorker.controller;
+      if (target) {
+        showToast("جاري حفظ جميع المنصات للأوفلاين...");
+        target.postMessage({ type: "CACHE_ALL_NOW" });
+      } else {
+        showToast("أعد تحميل الصفحة مرة واحدة لتفعيل الحفظ الأوفلاين");
+      }
+    });
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderCourses);
+
+  // Refresh progress badges when returning from an exam via back button
+  window.addEventListener("pageshow", function () {
+    renderCourses();
+  });
+
+  updateNetworkUI();
+  renderHeaderStats();
+  renderCoursePills();
+  renderCourses();
+})();
+</script>
+</body>
+</html>
