@@ -21,29 +21,29 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
 .brand-badge{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:22px;border:1px solid rgba(255,255,255,.28)}
 .brand h1{font-size:1.15rem;font-weight:800}
 .brand p{font-size:.78rem;opacity:.9}
-.tbtn{background:rgba(255,255,255,.18);color:#fff;padding:8px 14px;border-radius:10px;font-size:.84rem;font-weight:700;border:1px solid rgba(255,255,255,.25)}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{background:rgba(255,255,255,.18);color:#fff;padding:8px 13px;border-radius:10px;font-size:.83rem;font-weight:700;border:1px solid rgba(255,255,255,.25)}
 .tbtn:hover{background:rgba(255,255,255,.3)}
+.tbtn.solid{background:#fff;color:var(--primary-dark)}
 
 .container{max-width:1100px;margin:18px auto 50px;padding:0 16px}
-
-/* Mode Switcher */
-.main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.mtab{background:var(--surface);border:2px solid var(--border-2);border-radius:14px;padding:14px 16px;font-size:.98rem;font-weight:800;color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px}
+.main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mtab{background:var(--surface);border:2px solid var(--border-2);border-radius:14px;padding:14px 16px;font-size:.96rem;font-weight:800;color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px}
 .mtab.active{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;border-color:#064e3b}
 
-/* Stats Bar */
 .stats-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{background:#f8fafc;border:1px solid var(--border-2);padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
 .pill span{color:var(--primary)}
 .fbtn{padding:7px 12px;border-radius:9px;border:1.5px solid var(--border-2);background:#fff;font-size:.82rem;font-weight:700;color:var(--text)}
 .fbtn.active-err{background:#fee2e2;border-color:#ef4444;color:#991b1b}
-.fbtn.active-ok{background:#dcfce7;border-color:#10b981;color:#065f46}
+.fbtn.active-star{background:#fef3c7;border-color:#f59e0b;color:#92400e}
 
-/* Clinical Cases */
 .case-card{background:var(--surface);border:1px solid var(--border-2);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
 .case-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
 .c-badge{background:#e0f2fe;color:#0369a1;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:999px;direction:ltr}
+.star-btn{background:transparent;font-size:1.35rem;color:#cbd5e1;padding:2px 6px;border-radius:8px}
+.star-btn.on{color:#f59e0b}
 .vignette{direction:ltr;text-align:left;background:#f8fafc;border-left:4px solid var(--primary);padding:13px 15px;border-radius:10px;font-size:.96rem;color:#1e293b;margin-bottom:12px}
 .c-q{direction:ltr;text-align:left;font-size:1.02rem;font-weight:800;margin-bottom:12px;color:var(--text)}
 .opts{display:flex;flex-direction:column;gap:8px;direction:ltr;text-align:left}
@@ -57,7 +57,6 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
 .exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eff6ff;border-left:4px solid var(--info);direction:ltr;text-align:left;font-size:.9rem;display:none}
 .exp.show{display:block}
 
-/* Flashcards */
 .fc-wrap{max-width:680px;margin:0 auto}
 .fc-stage{perspective:1200px;margin:14px 0}
 .fc-card{position:relative;width:100%;min-height:270px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:pointer}
@@ -65,6 +64,7 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
 .fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:26px 24px;box-shadow:0 12px 30px rgba(6,78,59,.12);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .fc-back{transform:rotateY(180deg);background:linear-gradient(180deg,#ecfdf5 0%,#ffffff 100%);border-color:var(--primary-light)}
 .fc-tag{position:absolute;top:14px;left:16px;font-size:.75rem;font-weight:800;background:#e0f2fe;color:#0369a1;padding:3px 10px;border-radius:999px;direction:ltr}
+.fc-star{position:absolute;top:10px;right:14px;z-index:5}
 .fc-hint{position:absolute;bottom:12px;font-size:.76rem;color:var(--muted);font-weight:700}
 .fc-text{direction:ltr;font-size:1.15rem;font-weight:800;color:var(--text);line-height:1.55}
 .fc-back .fc-text{color:var(--primary-dark);font-size:1.05rem}
@@ -76,6 +76,15 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
 .prog-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
 .prog-fill{height:100%;background:linear-gradient(90deg,#0f766e,#10b981);transition:width .3s}
 
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:540px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal-head{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.close-x{background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:8px;font-weight:800}
+.modal-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.btn-sm{padding:11px 14px;border-radius:10px;font-size:.85rem;font-weight:800}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:700;z-index:300;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .empty{text-align:center;padding:36px;background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;color:var(--muted);font-weight:700}
 @media(max-width:600px){.main-tabs{grid-template-columns:1fr} .fc-text{font-size:1.02rem}}
 </style>
@@ -91,7 +100,11 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
         <p>محاكي الحالات الإكلينيكية (24 حالة) + بنك الفلاش كاردز الذكي (40 كارت) • حفظ تلقائي</p>
       </div>
     </div>
-    <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
+    <div class="top-actions">
+      <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
+      <button class="tbtn" onclick="openTransfer()">🔄 نقل التقدم</button>
+      <button class="tbtn solid" onclick="openPdfModal()">📄 حفظ PDF</button>
+    </div>
   </div>
 </header>
 
@@ -106,11 +119,12 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
     <div class="stats-bar">
       <div class="pills">
         <div class="pill">تم حلها: <span id="cSolved">0 / 24</span></div>
-        <div class="pill">الإجابات الصحيحة: <span id="cCorrect">0</span></div>
-        <div class="pill">أخطاء الحالات: <span id="cWrong">0</span></div>
+        <div class="pill">صحيحة: <span id="cCorrect">0</span></div>
+        <div class="pill">أخطاء: <span id="cWrong">0</span></div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="fbtn" id="btnCaseErr" onclick="toggleCaseErr()">❌ عرض الأخطاء فقط</button>
+        <button class="fbtn" id="btnCaseStar" onclick="toggleCaseFilter('star')">المميزة ⭐ (<span id="cStarCnt">0</span>)</button>
+        <button class="fbtn" id="btnCaseErr" onclick="toggleCaseFilter('err')">بنك أخطائي ❌</button>
         <button class="fbtn" style="color:var(--danger)" onclick="resetCases()">↺ إعادة المحاولة</button>
       </div>
     </div>
@@ -126,8 +140,9 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
         <div class="pill">محتاج مراجعة ↻: <span id="fcRev">0</span></div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="fbtn" id="btnFcRevOnly" onclick="toggleFcRevOnly()">↻ كروت المراجعة فقط</button>
-        <button class="fbtn" onclick="shuffleCards()">🔀 خلط الكروت</button>
+        <button class="fbtn" id="btnFcStar" onclick="toggleFcFilter('star')">المميزة ⭐ (<span id="fcStarCnt">0</span>)</button>
+        <button class="fbtn" id="btnFcRevOnly" onclick="toggleFcFilter('rev')">↻ كروت المراجعة</button>
+        <button class="fbtn" onclick="shuffleCards()">🔀 خلط</button>
         <button class="fbtn" style="color:var(--danger)" onclick="resetCards()">↺ تصفير</button>
       </div>
     </div>
@@ -138,6 +153,39 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
   </section>
 </main>
 
+<!-- PDF Modal -->
+<div class="modal-bg" id="pdfModal">
+  <div class="modal">
+    <div class="modal-head"><h3>📄 تصدير كملف A4 PDF</h3><button class="close-x" onclick="closeM('pdfModal')">×</button></div>
+    <div class="modal-body">
+      <p style="font-size:.84rem;color:var(--muted)">اختر النسخة المطلوبة (تصدير مباشر بجودة A4 بدون إنترنت):</p>
+      <button class="btn-sm" style="background:var(--primary);color:#fff" onclick="exportCCPdf('current_q')">📝 الواجهة الحالية — أسئلة فقط للحل</button>
+      <button class="btn-sm" style="background:#15803d;color:#fff" onclick="exportCCPdf('current_a')">✅ الواجهة الحالية — بالإجابات والشرح</button>
+      <button class="btn-sm" style="background:#0f172a;color:#fff" onclick="exportCCPdf('all')">📚 المنصة بالكامل (الـ 24 حالة + الـ 40 كارت)</button>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:2px 0">
+      <button class="btn-sm" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b" onclick="exportCCPdf('starred')">⭐ كل الأسئلة والكروت المميزة (بالإجابات)</button>
+      <button class="btn-sm" style="background:#fee2e2;color:#991b1b;border:1.5px solid #ef4444" onclick="exportCCPdf('mistakes')">❌ بنك الأخطاء وكروت المراجعة (بالإجابات)</button>
+      <div id="pdfStatus" style="font-size:.82rem;text-align:center;font-weight:700;color:var(--primary-dark);min-height:18px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Modal -->
+<div class="modal-bg" id="trModal">
+  <div class="modal">
+    <div class="modal-head"><h3>🔄 نقل التقدم بين الموبايل واللاب</h3><button class="close-x" onclick="closeM('trModal')">×</button></div>
+    <div class="modal-body">
+      <textarea id="trCode" style="width:100%;height:95px;padding:9px;border:1.5px solid #cbd5e1;border-radius:9px;direction:ltr;font-size:.78rem"></textarea>
+      <div style="display:flex;gap:8px">
+        <button class="btn-sm" style="background:var(--primary);color:#fff" onclick="copyTr()">📋 نسخ الكود</button>
+        <button class="btn-sm" style="background:#15803d;color:#fff" onclick="importTr()">📥 استعادة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
 const STORAGE_KEY = 'pharma2_clinical_cards_v1';
 const CASES = [{"id": "C1", "lec": "L1 • HTN & CKD", "vignette": "A 62-year-old postmenopausal woman with essential hypertension (155/95 mmHg), osteoporosis, and a history of recurrent renal calcium oxalate stones needs a first-line antihypertensive.", "q": "Which drug is the MOST appropriate choice for this patient?", "opts": ["Furosemide", "Hydrochlorothiazide", "Spironolactone", "Acetazolamide"], "ans": 1, "exp": "Thiazides stimulate PTH-mediated Ca2+ reabsorption in the distal tubule, reducing hypercalciuria (preventing Ca2+ stones) and preserving bone density in osteoporosis."}, {"id": "C2", "lec": "L1 • RAAS & Renal", "vignette": "A 59-year-old hypertensive male with chronic kidney disease has a serum creatinine (SCr) of 3.8 mg/dL. He is currently taking an ACE inhibitor, and his renal function is rapidly deteriorating.", "q": "What is the most appropriate pharmacological action?", "opts": ["Switch to an ARB (Losartan)", "Add an NSAID for inflammation", "Stop the ACE inhibitor and switch to a Calcium Channel Blocker (CCB)", "Add Spironolactone"], "ans": 2, "exp": "When SCr > 3 mg/dL, blocking RAAS (ACEIs or ARBs) is contraindicated because efferent vasodilation sharply drops GFR and aggravates acute renal failure. CCBs are the DOC when SCr > 3 mg/dL."}, {"id": "C3", "lec": "L1 • Diuretics", "vignette": "A patient with severe renal failure (anuria) and elevated intracranial pressure is brought to the ER. A junior resident suggests IV Mannitol.", "q": "Why is IV Mannitol strictly CONTRAINDICATED in this patient?", "opts": ["It causes severe hypokalemia", "It is not filtered, stays in the blood, increases preload, and precipitates Heart Failure", "It causes metabolic alkalosis", "It causes severe hypoglycemia"], "ans": 1, "exp": "In renal failure, mannitol cannot be filtered by the glomerulus; it remains in the vascular compartment drawing fluid in, raising preload and causing heart failure."}, {"id": "C4", "lec": "L2 • Pregnancy HTN", "vignette": "A 29-year-old pregnant woman in her second trimester presents with sustained hypertension (150/95 mmHg).", "q": "Which drug is the FIRST-LINE drug of choice?", "opts": ["Enalapril", "Losartan", "Alpha-Methyldopa", "Hydralazine"], "ans": 2, "exp": "Order of choice in pregnancy HTN: 1) α-Methyldopa > 2) Nifedipine > 3) Labetalol (β-blocker) > 4) Hydralazine. ACEIs/ARBs are teratogenic."}, {"id": "C5", "lec": "L2 • HTN Emergency", "vignette": "A 65-year-old man arrives at the ER with BP 220/130 mmHg and hypertensive encephalopathy. IV Sodium Nitroprusside infusion is initiated.", "q": "Which precaution AND antidote combination is required for Sodium Nitroprusside?", "opts": ["Protect from light with opaque foil; minimize cyanide toxicity with Sodium Thiosulfate + Hydroxocobalamin (B12)", "Give orally with food; antidote is Atropine", "Combine with Sildenafil; antidote is Naloxone", "Expose to sunlight to activate; antidote is Vitamin B6"], "ans": 0, "exp": "Nitroprusside is photosensitive (must be fresh and covered with opaque foil) and can release cyanide/thiocyanate, minimized by sodium thiosulfate + hydroxocobalamin."}, {"id": "C6", "lec": "L2 • Heart Failure + AF", "vignette": "A 70-year-old man presents with chronic congestive heart failure (LVEF 32%) accompanied by Atrial Fibrillation (AF) with a rapid ventricular rate.", "q": "Which drug is uniquely indicated as STARTING therapy in this specific combination?", "opts": ["Verapamil", "Digoxin", "High-dose Propranolol", "Nifedipine"], "ans": 1, "exp": "Digoxin is the only drug that simultaneously increases ventricular contractility (+ve inotropy) and decreases AV conduction velocity (rate control in AF)."}, {"id": "C7", "lec": "L1 + L2 • Digitalis Toxicity", "vignette": "A CHF patient taking Digoxin and Furosemide develops anorexia, vomiting, yellow vision, serum K+ of 2.8 mEq/L, and ventricular arrhythmia WITH heart block.", "q": "After stopping Digoxin and correcting K+, which antiarrhythmic is specifically indicated for ventricular arrhythmia WITH heart block?", "opts": ["Verapamil", "Propranolol", "Phenytoin", "Quinidine"], "ans": 2, "exp": "Furosemide-induced hypokalemia precipitated digoxin toxicity. Phenytoin is specifically used for digitalis-induced ventricular arrhythmia WITH heart block (Atropine for bradycardia/block; Lidocaine for ventricular arrhythmia; Digibind for severe toxicity)."}, {"id": "C8", "lec": "L2 + L3 • Angina", "vignette": "A 52-year-old man experiences severe chest pain at 3:00 AM while resting in bed. Coronary angiography confirms coronary vasospasm (Prinzmetal/variant angina).", "q": "Which drug is FIRST-LINE for prophylaxis, and which class is CONTRAINDICATED?", "opts": ["First-line: Propranolol; CI: Nitrates", "First-line: Long-acting DHP CCB (e.g., Amlodipine/Nifedipine); CI: Beta-blockers", "First-line: Digoxin; CI: Aspirin", "First-line: Pindolol; CI: CCBs"], "ans": 1, "exp": "Vaso-selective CCBs relax coronary spasm (1st line). Beta-blockers are contraindicated in Prinzmetal angina because blocking coronary β2 (VD) leaves unopposed α1 vasoconstriction."}, {"id": "C9", "lec": "L2 + L3 • Fatal Interaction", "vignette": "A 60-year-old man taking Isosorbide Mononitrate (or Nicorandil) for chronic angina takes Sildenafil for erectile dysfunction and collapses with BP 65/40 mmHg.", "q": "What is the mechanism of this life-threatening interaction?", "opts": ["Synergistic elevation of cGMP causing profound vasodilation and severe hypotension", "Severe coronary vasospasm", "Complete AV heart block", "Methemoglobinemia"], "ans": 0, "exp": "Nitrates and nicorandil increase cGMP synthesis while sildenafil (PDE-5 inhibitor) blocks cGMP breakdown, causing catastrophic hypotension."}, {"id": "C10", "lec": "L3 • Acute MI", "vignette": "A 64-year-old man has crushing retrosternal chest pain lasting 35 minutes unrelieved by 3 sublingual nitroglycerin tablets. ECG shows ST elevation and elevated Troponin I. He develops cardiogenic shock.", "q": "Which IV infusion is indicated specifically for his cardiogenic shock?", "opts": ["IV Lidocaine", "IV Dobutamine", "IV Propranolol", "IV Verapamil"], "ans": 1, "exp": "In Acute MI, IV Dobutamine treats cardiogenic shock, whereas IV Lidocaine treats MI-induced arrhythmias."}, {"id": "C11", "lec": "L4 • Arrhythmia Emergency", "vignette": "A 38-year-old woman presents to the ER with acute supraventricular tachycardia (SVT, HR 190 bpm). The physician administers a rapid IV bolus of the drug of choice, which restores normal rhythm within 15 seconds.", "q": "What drug was given, and what is its antidote if toxicity occurs?", "opts": ["Verapamil; Atropine", "Amiodarone; Digibind", "Adenosine; Theophylline", "Lidocaine; Phenytoin"], "ans": 2, "exp": "IV Adenosine (15 sec duration) is the DOC for abolishing acute SVT; Theophylline is its antidote."}, {"id": "C12", "lec": "L4 • Antiarrhythmic Toxicity", "vignette": "A 68-year-old man on long-term antiarrhythmic therapy develops progressive dyspnea (interstitial pulmonary fibrosis), corneal deposits, hypothyroidism, and bluish skin discoloration.", "q": "Which drug is responsible for this toxicity profile?", "opts": ["Quinidine", "Procainamide", "Sotalol", "Amiodarone"], "ans": 3, "exp": "Amiodarone (Class III, iodine-containing, t½ 25-60 days) causes pulmonary fibrosis, thyroid dysfunction, corneal opacities, and blue skin discoloration."}, {"id": "C13", "lec": "L4 • Hyperlipidemia", "vignette": "A 55-year-old diabetic man has very high plasma triglycerides (680 mg/dL), low HDL, and is at high risk for acute pancreatitis.", "q": "Which drug class is FIRST-LINE therapy for this patient?", "opts": ["Fibrates (e.g., Fenofibrate / Gemfibrozil)", "Bile acid sequestering resins", "Ezetimibe", "Probucol"], "ans": 0, "exp": "Fibrates activate lipoprotein lipase, causing a marked (~30%) reduction in TGs and preventing pancreatitis in patients with very high TGs."}, {"id": "C14", "lec": "L3 + L5 • GI Interaction", "vignette": "A patient with coronary artery disease taking Clopidogrel and low-dose Aspirin is prescribed Omeprazole for a gastric ulcer.", "q": "What is the main clinical concern with this combination?", "opts": ["Omeprazole neutralizes aspirin chemically", "PPIs can decrease the metabolic activation of Clopidogrel, reducing its antiplatelet effect", "Clopidogrel causes severe hyperkalemia with PPIs", "Omeprazole causes immediate GI bleeding"], "ans": 1, "exp": "PPIs can reduce clopidogrel activation (and omeprazole also interferes with hepatic oxidation of warfarin, phenytoin, and diazepam)."}, {"id": "C15", "lec": "L5 • Peptic Ulcer", "vignette": "A 32-year-old pregnant woman taking NSAIDs for rheumatoid arthritis asks for Misoprostol to prevent gastric ulcers.", "q": "Why must Misoprostol be REFUSED in this patient?", "opts": ["It causes severe constipation", "It causes blackening of the stool", "It stimulates uterine contractions and can cause abortion", "It causes hypophosphatemia"], "ans": 2, "exp": "Misoprostol (PGE1 analog) stimulates uterine contractions and is strictly contraindicated in pregnancy."}, {"id": "C16", "lec": "L6 • CNS Stimulants", "vignette": "On a hot summer day, a 25-year-old man is brought to the ER with agitation, BP 195/115 mmHg, tachycardia, body temperature 41°C, dilated pupils, and generalized tonic-clonic seizures. He has a perforated nasal septum.", "q": "What substance did he abuse, and what IV drug controls his seizures?", "opts": ["Heroin; Naloxone", "LSD; Atropine", "Nicotine; Bupropion", "Cocaine; IV Diazepam"], "ans": 3, "exp": "Cocaine uniquely causes nasal septum necrosis (vasoconstriction) and fatal hyperthermia (impairs sweating/cutaneous VD). IV Diazepam controls cocaine-induced seizures."}, {"id": "C17", "lec": "L6 + L8 • Stimulant Overdose", "vignette": "A 22-year-old college student abusing high-dose amphetamines presents with paranoia, auditory hallucinations resembling schizophrenia, and severe hypertension.", "q": "Which drug relieves BOTH his psychotic symptoms and his hypertension?", "opts": ["Haloperidol or Chlorpromazine", "Naloxone", "Atropine", "Propranolol alone"], "ans": 0, "exp": "Chlorpromazine or haloperidol block D2 receptors (relieving amphetamine psychosis) AND block α-receptors (relieving hypertension)."}, {"id": "C18", "lec": "L7 • Opioid Overdose", "vignette": "A 30-year-old man is found unconscious with a respiratory rate of 5 breaths/min and pin-point pupils.", "q": "What is the immediate life-saving IV antidote?", "opts": ["Flumazenil", "IV Naloxone", "Atropine", "Pentazocine"], "ans": 1, "exp": "Pin-point pupils + marked respiratory depression + coma = classic opioid overdose triad, reversed by IV Naloxone (competitive opioid antagonist)."}, {"id": "C19", "lec": "L7 • Tramadol Interaction", "vignette": "A patient taking Fluoxetine (SSRI) for depression is prescribed Tramadol for severe back pain and develops CNS excitation and seizures.", "q": "Why did this occur, and why does Naloxone only PARTIALLY reverse Tramadol?", "opts": ["Tramadol blocks GABA receptors directly", "Tramadol inhibits MAO irreversibly", "Tramadol weakly inhibits NE and serotonin reuptake in addition to μ-opioid binding", "Tramadol is an NMDA antagonist"], "ans": 2, "exp": "Tramadol's non-opioid NE/5-HT reuptake inhibition interacts with SSRIs/TCAs/MAOIs causing CNS excitation/seizures and is unaffected by naloxone."}, {"id": "C20", "lec": "L8 • Parkinson's Disease", "vignette": "A 69-year-old man with Parkinson's disease treated with Levodopa/Carbidopa starts taking an OTC multivitamin containing high-dose Vitamin B6 (pyridoxine) and notices his rigidity and bradykinesia suddenly worsen.", "q": "What caused this loss of therapeutic effect?", "opts": ["Vitamin B6 blocks dopamine receptors in the striatum", "Vitamin B6 inhibits COMT", "Vitamin B6 causes hepatic necrosis", "Vitamin B6 increases peripheral breakdown of Levodopa, diminishing its effectiveness"], "ans": 3, "exp": "Pyridoxine (Vitamin B6) accelerates peripheral decarboxylation/breakdown of L-dopa, reducing CNS delivery."}, {"id": "C21", "lec": "L8 • Antipsychotic Emergency", "vignette": "A 40-year-old schizophrenic patient started on Haloperidol develops extreme lead-pipe muscle rigidity, fever of 40.5°C, stupor, unstable blood pressure, and myoglobinemia.", "q": "What is the diagnosis and specific drug treatment after stopping Haloperidol?", "opts": ["Neuroleptic Malignant Syndrome (NMS); treat with Dantrolene or Bromocriptine", "Tardive dyskinesia; treat with Benztropine", "Serotonin syndrome; treat with Diazepam", "Cinchonism; treat with Lidocaine"], "ans": 0, "exp": "NMS is a fatal reaction to antipsychotics treated by stopping the drug, supportive care, and giving dantrolene or bromocriptine."}, {"id": "C22", "lec": "L2 + L9 • MAOI Crisis", "vignette": "A 50-year-old woman taking Phenelzine (MAOI) for depression eats aged cheese and smoked herring at a dinner party. She develops an occipital headache, stiff neck, tachycardia, and BP 215/125 mmHg.", "q": "What is this reaction, and which drugs help manage the hypertension?", "opts": ["Serotonin syndrome; Naloxone", "Tyramine-induced Hypertensive Crisis; Phentolamine or Prazosin", "Anaphylaxis; Epinephrine", "Lithium toxicity; Haloperidol"], "ans": 1, "exp": "MAOIs block gut MAO breakdown of tyramine, triggering massive catecholamine release. Alpha-blockers (phentolamine or prazosin) manage the crisis."}, {"id": "C23", "lec": "L9 • Antidepressant Washout", "vignette": "A psychiatrist plans to switch a depressed patient from Fluoxetine to Phenelzine (MAOI).", "q": "How long must the washout period be after stopping Fluoxetine before initiating the MAOI?", "opts": ["24 hours", "1 week", "At least 6 weeks (compared to 2 weeks for other SSRIs)", "No washout is needed"], "ans": 2, "exp": "To prevent fatal Serotonin Syndrome, at least 2 weeks washout is needed between SSRIs and MAOIs—EXCEPT Fluoxetine, which requires at least 6 weeks."}, {"id": "C24", "lec": "L9 • Epilepsy Contraindication", "vignette": "A 9-year-old child is diagnosed with Petit Mal (absence) epilepsy. A resident suggests starting Phenytoin.", "q": "Why is Phenytoin an INCORRECT choice here?", "opts": ["Phenytoin is only effective in status epilepticus", "Phenytoin causes severe hyperkalemia", "Phenytoin is only given IV", "Phenytoin is strictly contraindicated in Petit Mal epilepsy (effective in partial, tonic-clonic, and status epilepticus)"], "ans": 3, "exp": "Phenytoin is effective in partial seizures, generalized tonic-clonic seizures, and status epilepticus, but is contraindicated in petit mal epilepsy and pregnancy."}];
@@ -145,17 +193,24 @@ const CARDS = [{"cat": "L1 • Diuretics", "f": "Why is there NO diuretic acting
 
 let state = {
   view: 'cases',
-  caseAns: {},     // id -> idx
-  fcStatus: {},    // cardIdx -> 'known' | 'review'
+  caseAns: {},
+  caseStar: {},
+  fcStatus: {},
+  fcStar: {},
   fcOrder: CARDS.map((_,i)=>i),
   fcPos: 0
 };
-let caseErrOnly = false;
-let fcRevOnly = false;
+let caseFilter = null; // 'err' | 'star' | null
+let fcFilter = null;   // 'rev' | 'star' | null
 
 try{ const raw = localStorage.getItem(STORAGE_KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
+if(!state.caseStar) state.caseStar = {};
+if(!state.fcStar) state.fcStar = {};
 function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove('show'),2200); }
 function goHome(){ if(document.referrer && document.referrer.includes(location.host)) history.back(); else location.href='index.html'; }
+function openM(id){ document.getElementById(id).classList.add('show'); }
+function closeM(id){ document.getElementById(id).classList.remove('show'); }
 
 function switchView(v){
   state.view = v; save();
@@ -167,19 +222,23 @@ function switchView(v){
 }
 
 /* ===== Clinical Cases ===== */
-function toggleCaseErr(){
-  caseErrOnly = !caseErrOnly;
-  document.getElementById('btnCaseErr').classList.toggle('active-err', caseErrOnly);
+function toggleCaseFilter(f){
+  caseFilter = (caseFilter === f) ? null : f;
+  document.getElementById('btnCaseErr').classList.toggle('active-err', caseFilter==='err');
+  document.getElementById('btnCaseStar').classList.toggle('active-star', caseFilter==='star');
   renderCases();
 }
-function selectCaseOpt(id, oi){
-  state.caseAns[id] = oi;
+function toggleCaseStar(id){
+  if(state.caseStar[id]) delete state.caseStar[id]; else state.caseStar[id] = true;
   save(); renderCases();
 }
+function selectCaseOpt(id, oi){
+  state.caseAns[id] = oi; save(); renderCases();
+}
 function resetCases(){
-  state.caseAns = {};
-  caseErrOnly = false;
+  state.caseAns = {}; caseFilter = null;
   document.getElementById('btnCaseErr').classList.remove('active-err');
+  document.getElementById('btnCaseStar').classList.remove('active-star');
   save(); renderCases();
 }
 function renderCases(){
@@ -193,18 +252,26 @@ function renderCases(){
   document.getElementById('cSolved').textContent = `${solved} / ${CASES.length}`;
   document.getElementById('cCorrect').textContent = corr;
   document.getElementById('cWrong').textContent = wrong;
+  document.getElementById('cStarCnt').textContent = Object.keys(state.caseStar).length;
 
-  const list = caseErrOnly ? CASES.filter(c=> state.caseAns[c.id]!==undefined && state.caseAns[c.id]!==c.ans) : CASES;
+  let list = CASES;
+  if(caseFilter==='err') list = CASES.filter(c => state.caseAns[c.id]!==undefined && state.caseAns[c.id]!==c.ans);
+  else if(caseFilter==='star') list = CASES.filter(c => state.caseStar[c.id]);
+
   const el = document.getElementById('casesList');
-  if(!list.length){ el.innerHTML = '<div class="empty">ممتاز! لا توجد حالات خاطئة حالياً.</div>'; return; }
+  if(!list.length){ el.innerHTML = '<div class="empty">لا توجد حالات مطابقة للفلتر الحالي.</div>'; return; }
   const lets = ['A','B','C','D'];
   el.innerHTML = list.map((c, idx)=>{
     const ch = state.caseAns[c.id];
     const done = ch !== undefined;
+    const isStar = !!state.caseStar[c.id];
     return `<article class="case-card">
       <div class="case-meta">
         <span class="c-badge">${c.lec}</span>
-        <strong style="font-size:.84rem;color:var(--primary-dark)">Case #${idx+1}</strong>
+        <div style="display:flex;align-items:center;gap:8px">
+          <strong style="font-size:.84rem;color:var(--primary-dark)">Case #${idx+1}</strong>
+          <button class="star-btn ${isStar?'on':''}" onclick="toggleCaseStar('${c.id}')" title="إضافة للمميزة">${isStar?'⭐':'☆'}</button>
+        </div>
       </div>
       <div class="vignette">${c.vignette}</div>
       <div class="c-q">${c.q}</div>
@@ -221,13 +288,21 @@ function renderCases(){
 /* ===== Smart Flashcards ===== */
 function getActiveDeck(){
   const ord = state.fcOrder || CARDS.map((_,i)=>i);
-  return fcRevOnly ? ord.filter(i => state.fcStatus[i]==='review') : ord;
+  if(fcFilter==='rev') return ord.filter(i => state.fcStatus[i]==='review');
+  if(fcFilter==='star') return ord.filter(i => state.fcStar[i]);
+  return ord;
 }
-function toggleFcRevOnly(){
-  fcRevOnly = !fcRevOnly;
+function toggleFcFilter(f){
+  fcFilter = (fcFilter === f) ? null : f;
   state.fcPos = 0;
-  document.getElementById('btnFcRevOnly').classList.toggle('active-err', fcRevOnly);
+  document.getElementById('btnFcRevOnly').classList.toggle('active-err', fcFilter==='rev');
+  document.getElementById('btnFcStar').classList.toggle('active-star', fcFilter==='star');
   renderCard();
+}
+function toggleFcStar(e, realIdx){
+  e.stopPropagation();
+  if(state.fcStar[realIdx]) delete state.fcStar[realIdx]; else state.fcStar[realIdx] = true;
+  save(); renderCard();
 }
 function shuffleCards(){
   const arr = CARDS.map((_,i)=>i);
@@ -235,8 +310,9 @@ function shuffleCards(){
   state.fcOrder = arr; state.fcPos = 0; save(); renderCard();
 }
 function resetCards(){
-  state.fcStatus = {}; state.fcPos = 0; fcRevOnly = false;
+  state.fcStatus = {}; state.fcPos = 0; fcFilter = null;
   document.getElementById('btnFcRevOnly').classList.remove('active-err');
+  document.getElementById('btnFcStar').classList.remove('active-star');
   save(); renderCard();
 }
 function markCard(st){
@@ -258,23 +334,27 @@ function renderCard(){
   const rev = Object.values(state.fcStatus).filter(x=>x==='review').length;
   document.getElementById('fcKnown').textContent = known;
   document.getElementById('fcRev').textContent = rev;
+  document.getElementById('fcStarCnt').textContent = Object.keys(state.fcStar).length;
   document.getElementById('fcProg').style.width = Math.round((known/CARDS.length)*100) + '%';
 
   const deck = getActiveDeck();
   const wrap = document.getElementById('fcStageWrap');
   if(!deck.length){
     document.getElementById('fcPos').textContent = '0 / 0';
-    wrap.innerHTML = '<div class="empty">لا توجد كروت في قائمة المراجعة حالياً.</div>';
+    wrap.innerHTML = '<div class="empty">لا توجد كروت مطابقة للفلتر الحالي.</div>';
     return;
   }
   if(state.fcPos >= deck.length) state.fcPos = 0;
   document.getElementById('fcPos').textContent = `${state.fcPos+1} / ${deck.length}`;
-  const c = CARDS[deck[state.fcPos]];
+  const realIdx = deck[state.fcPos];
+  const c = CARDS[realIdx];
+  const isStar = !!state.fcStar[realIdx];
   wrap.innerHTML = `
     <div class="fc-stage">
       <div class="fc-card" id="fcCard" onclick="this.classList.toggle('flipped')">
         <div class="fc-face">
           <span class="fc-tag">${c.cat}</span>
+          <button class="star-btn fc-star ${isStar?'on':''}" onclick="toggleFcStar(event, ${realIdx})" title="إضافة للمميزة">${isStar?'⭐':'☆'}</button>
           <div class="fc-text">${c.f}</div>
           <span class="fc-hint">👆 اضغط على الكارت لقلبه ومعرفة الإجابة</span>
         </div>
@@ -291,6 +371,163 @@ function renderCard(){
       <button class="fc-btn btn-know" onclick="markCard('known')">✓ حفظته</button>
       <button class="fc-btn btn-nav" onclick="moveCard(1)">التالي ▶</button>
     </div>`;
+}
+
+function openTransfer(){
+  document.getElementById('trCode').value = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  openM('trModal');
+}
+function copyTr(){ const el=document.getElementById('trCode'); el.select(); navigator.clipboard?.writeText(el.value); toast('📋 تم نسخ كود الحفظ'); }
+function importTr(){
+  try{ state = Object.assign(state, JSON.parse(decodeURIComponent(escape(atob(document.getElementById('trCode').value.trim()))))); save(); closeM('trModal'); switchView(state.view); toast('✅ تم استعادة التقدم'); }
+  catch(e){ toast('⚠️ كود غير صالح'); }
+}
+
+/* ===== Pure-JS A4 Canvas PDF Exporter ===== */
+function openPdfModal(){ document.getElementById('pdfStatus').textContent=''; openM('pdfModal'); }
+
+function wrapPdfText(ctx, txt, maxW){
+  const words = String(txt || '').replace(/\r?\n/g, ' ').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for(const w of words){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function buildPdfFromJpegs(jpegs){
+  const objs = ['', ''];
+  const kids = [];
+  const add = s => { objs.push(s); return objs.length; };
+  jpegs.forEach((d, i) => {
+    const bin = atob(d.split(',')[1]);
+    const im = add('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream');
+    const cs = 'q 595.28 0 0 841.89 0 0 cm /Im' + i + ' Do Q';
+    const ct = add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    const pg = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im' + i + ' ' + im + ' 0 R >> >> /Contents ' + ct + ' 0 R >>');
+    kids.push(pg + ' 0 R');
+  });
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+  let pdf = '%PDF-1.4\n';
+  const off = [0];
+  objs.forEach((o, i) => {
+    off.push(pdf.length);
+    pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n';
+  });
+  const xp = pdf.length;
+  pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  for(let i = 1; i <= objs.length; i++){
+    pdf += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xp + '\n%%EOF';
+  const arr = new Uint8Array(pdf.length);
+  for(let i = 0; i < pdf.length; i++) arr[i] = pdf.charCodeAt(i) & 0xff;
+  return new Blob([arr], {type: 'application/pdf'});
+}
+
+
+function exportCCPdf(scope){
+  const st = document.getElementById('pdfStatus');
+  let casesToPrint = [], cardsToPrint = [], withAns = true, subTitle = '';
+  if(scope === 'current_q'){
+    withAns = false;
+    if(state.view==='cases'){ casesToPrint = CASES; subTitle = 'Clinical Case Simulator — Questions Only'; }
+    else { cardsToPrint = CARDS; subTitle = 'Smart Flashcards — Questions Only'; }
+  } else if(scope === 'current_a'){
+    if(state.view==='cases'){ casesToPrint = CASES; subTitle = 'Clinical Case Simulator — With Answers & Explanations'; }
+    else { cardsToPrint = CARDS; subTitle = 'Smart Flashcards — With Answers'; }
+  } else if(scope === 'all'){
+    casesToPrint = CASES; cardsToPrint = CARDS; subTitle = 'Complete Clinical Cases (24) & Flashcards (40)';
+  } else if(scope === 'starred'){
+    casesToPrint = CASES.filter(c => state.caseStar[c.id]);
+    cardsToPrint = CARDS.filter((_,i) => state.fcStar[i]);
+    subTitle = 'Starred Clinical Cases & Flashcards';
+  } else {
+    casesToPrint = CASES.filter(c => state.caseAns[c.id]!==undefined && state.caseAns[c.id]!==c.ans);
+    cardsToPrint = CARDS.filter((_,i) => state.fcStatus[i]==='review');
+    subTitle = 'Mistake Bank & Review Flashcards';
+  }
+  if(!casesToPrint.length && !cardsToPrint.length){ st.textContent = 'لا توجد عناصر لتصديرها في هذا القسم حالياً.'; return; }
+  st.textContent = '⏳ جاري تجهيز صفحات الـ A4 PDF...';
+
+  setTimeout(()=>{
+    const W=1240, H=1754, M=60, CW=W-M*2, pages=[]; let cv, ctx, y=0;
+    const np=()=>{
+      cv=document.createElement('canvas'); cv.width=W; cv.height=H; ctx=cv.getContext('2d');
+      ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,108);
+      ctx.fillStyle='#ffffff'; ctx.font='bold 26px Arial'; ctx.textAlign='left'; ctx.fillText('Pharmacology II — Clinical Cases & Flashcards', M, 48);
+      ctx.fillStyle='#cbd5e1'; ctx.font='17px Arial'; ctx.fillText(subTitle, M, 80);
+      ctx.fillStyle='#34d399'; ctx.font='bold 18px Arial'; ctx.textAlign='right'; ctx.fillText(withAns?'With Answers':'Questions Only', W-M, 62);
+      ctx.textAlign='left'; y=136; pages.push(cv);
+    };
+    const chk=h=>{ if(y+h>H-85) np(); };
+    np();
+
+    if(casesToPrint.length){
+      chk(65);
+      ctx.fillStyle='#e5f4f1'; ctx.fillRect(M,y,CW,44); ctx.fillStyle='#0f766e'; ctx.fillRect(M,y,6,44);
+      ctx.fillStyle='#064e3b'; ctx.font='bold 21px Arial'; ctx.fillText('Clinical Cases ('+casesToPrint.length+')', M+18, y+29);
+      y+=58;
+      const lets=['A','B','C','D'];
+      casesToPrint.forEach((c, idx)=>{
+        ctx.font='17px Arial'; const vLines=wrapPdfText(ctx, c.vignette, CW-24);
+        ctx.font='bold 19px Arial'; const qLines=wrapPdfText(ctx, 'Case '+(idx+1)+': '+c.q, CW);
+        chk(30 + vLines.length*23 + qLines.length*25 + 140 + (withAns?85:0));
+        ctx.fillStyle='#64748b'; ctx.font='bold 14px Arial'; ctx.fillText('['+c.lec+']', M, y); y+=20;
+        ctx.fillStyle='#f8fafc'; ctx.fillRect(M, y-12, CW, vLines.length*23+16);
+        ctx.fillStyle='#0f766e'; ctx.fillRect(M, y-12, 4, vLines.length*23+16);
+        ctx.fillStyle='#1e293b'; ctx.font='17px Arial'; vLines.forEach(l=>{ctx.fillText(l,M+14,y+6); y+=23;}); y+=14;
+        ctx.fillStyle='#0f172a'; ctx.font='bold 19px Arial'; qLines.forEach(l=>{ctx.fillText(l,M,y); y+=25;}); y+=4;
+        c.opts.forEach((op, oi)=>{
+          const ok = withAns && oi===c.ans;
+          ctx.beginPath(); ctx.arc(M+14, y-6, 11, 0, Math.PI*2);
+          if(ok){ctx.fillStyle='#15803d';ctx.fill();} else {ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.stroke();}
+          ctx.fillStyle=ok?'#fff':'#334155'; ctx.font='bold 14px Arial'; ctx.textAlign='center'; ctx.fillText(lets[oi],M+14,y-1);
+          ctx.textAlign='left'; ctx.fillStyle=ok?'#15803d':'#1e293b'; ctx.font=(ok?'bold ':'')+'17px Arial';
+          const ol=wrapPdfText(ctx,op,CW-40); ol.forEach((l,li)=>ctx.fillText(l,M+36,y+li*23)); y+=Math.max(28,ol.length*23+5);
+        });
+        if(withAns){
+          ctx.font='16px Arial'; const el=wrapPdfText(ctx,'Explanation: '+c.exp,CW-30); const bh=el.length*22+20; chk(bh+12);
+          ctx.fillStyle='#eff6ff'; ctx.fillRect(M,y,CW,bh); ctx.fillStyle='#1d4ed8'; ctx.fillRect(M,y,5,bh);
+          ctx.fillStyle='#1e293b'; el.forEach((l,li)=>ctx.fillText(l,M+15,y+22+li*22)); y+=bh+14;
+        } else y+=14;
+      });
+    }
+
+    if(cardsToPrint.length){
+      chk(70);
+      ctx.fillStyle='#e5f4f1'; ctx.fillRect(M,y,CW,44); ctx.fillStyle='#0f766e'; ctx.fillRect(M,y,6,44);
+      ctx.fillStyle='#064e3b'; ctx.font='bold 21px Arial'; ctx.fillText('Smart Flashcards ('+cardsToPrint.length+')', M+18, y+29);
+      y+=58;
+      cardsToPrint.forEach((c, idx)=>{
+        ctx.font='bold 18px Arial'; const fLines=wrapPdfText(ctx, (idx+1)+'. ['+c.cat+'] '+c.f, CW-30);
+        ctx.font='17px Arial'; const bLines=withAns ? wrapPdfText(ctx, 'Answer: '+c.b, CW-36) : [];
+        const bh = 22 + fLines.length*24 + (withAns ? bLines.length*23+18 : 34);
+        chk(bh+10);
+        ctx.fillStyle='#f8fafc'; ctx.fillRect(M,y,CW,bh); ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1.5; ctx.strokeRect(M,y,CW,bh);
+        ctx.fillStyle='#0f766e'; ctx.fillRect(M,y,6,bh);
+        let cy=y+26;
+        ctx.fillStyle='#0f172a'; ctx.font='bold 18px Arial'; fLines.forEach(l=>{ctx.fillText(l,M+16,cy); cy+=24;});
+        if(withAns){
+          ctx.fillStyle='#ecfdf5'; ctx.fillRect(M+14, cy-14, CW-28, bLines.length*23+10);
+          ctx.fillStyle='#064e3b'; ctx.font='17px Arial'; bLines.forEach(l=>{ctx.fillText(l,M+22,cy+4); cy+=23;});
+        } else {
+          ctx.strokeStyle='#cbd5e1'; ctx.beginPath(); ctx.moveTo(M+16, cy+10); ctx.lineTo(W-M-16, cy+10); ctx.stroke();
+        }
+        y += bh + 12;
+      });
+    }
+
+    pages.forEach((c,i)=>{ const x=c.getContext('2d'); x.fillStyle='#64748b'; x.font='15px Arial'; x.textAlign='center'; x.fillText('Page '+(i+1)+' / '+pages.length+' • Pharmacy Platform Ultimate', W/2, H-30); });
+    const blob=buildPdfFromJpegs(pages.map(c=>c.toDataURL('image/jpeg',0.90)));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Pharmacology2_ClinicalCards_'+scope+'.pdf'; a.click();
+    st.textContent='✅ تم تحميل ملف الـ PDF ('+pages.length+' صفحة) بنجاح!';
+  }, 50);
 }
 
 switchView(state.view);

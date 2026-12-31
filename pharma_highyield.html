@@ -56,12 +56,17 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none;transition:.1
 .c-ans.amber{color:#92400e;background:#fffbeb;border-left-color:#f59e0b}
 .c-note{direction:ltr;text-align:left;font-size:.84rem;color:var(--muted)}
 
-/* Active Recall Blur Mode */
 body.quiz-mode .c-ans:not(.revealed){filter:blur(7px);user-select:none;cursor:pointer}
 body.quiz-mode .c-ans:not(.revealed):hover{filter:blur(4px)}
 
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.modal-head{background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.close-x{background:rgba(255,255,255,.2);color:#fff;width:30px;height:30px;border-radius:8px;font-weight:800}
+.modal-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.btn-sm{padding:11px 14px;border-radius:10px;font-size:.86rem;font-weight:800}
 .empty{grid-column:1/-1;text-align:center;padding:40px;background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;color:var(--muted);font-weight:700}
-@media print{.topbar,.toolbar,.tabs,.star{display:none!important} body.quiz-mode .c-ans{filter:none!important} .grid{display:block} .card{break-inside:avoid;margin-bottom:10px;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -77,7 +82,7 @@ body.quiz-mode .c-ans:not(.revealed):hover{filter:blur(4px)}
     </div>
     <div class="top-actions">
       <button class="tbtn" onclick="goHome()">🏠 الرئيسية</button>
-      <button class="tbtn solid" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="tbtn solid" onclick="openPdfModal()">📄 حفظ PDF</button>
     </div>
   </div>
 </header>
@@ -93,17 +98,34 @@ body.quiz-mode .c-ans:not(.revealed):hover{filter:blur(4px)}
   <section class="grid" id="grid"></section>
 </main>
 
+<!-- PDF Modal -->
+<div class="modal-bg" id="pdfModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📄 حفظ High-Yield كملف A4 PDF</h3>
+      <button class="close-x" onclick="closePdfModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.84rem;color:var(--muted)">تصدير مباشر بجودة A4 وتنسيق كروت منظّم بدون قصّ أو فراغات:</p>
+      <button class="btn-sm" style="background:var(--primary);color:#fff" onclick="exportHyPDF('current')">📄 حفظ الواجهة / التبويب الحالي PDF</button>
+      <button class="btn-sm" style="background:#15803d;color:#fff" onclick="exportHyPDF('all')">📚 حفظ المنصة بالكامل (الـ 6 تبويبات) PDF</button>
+      <button class="btn-sm" style="background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b" onclick="exportHyPDF('starred')">⭐ حفظ النقاط المميزة للمراجعة فقط PDF</button>
+      <div id="pdfStatus" style="font-size:.82rem;text-align:center;font-weight:700;color:var(--primary-dark);min-height:18px"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 const STORAGE_KEY = 'pharma2_highyield_v1';
 const DATA = {"doc": [{"cat": "Hypertension", "title": "Uncomplicated Essential HTN (< 55 yrs)", "ans": "ACE Inhibitors", "note": "If > 55 years old → Calcium Channel Blockers (CCBs). If inadequate → add Thiazide or Beta-blocker."}, {"cat": "Hypertension", "title": "HTN in Pregnancy (Order of Choice)", "ans": "1. α-Methyldopa > 2. Nifedipine > 3. Labetalol (β-blocker) > 4. Hydralazine", "note": "ACEIs and ARBs are strictly contraindicated (teratogenic)."}, {"cat": "Hypertension", "title": "HTN + Diabetes Mellitus", "ans": "ACE Inhibitors", "note": "Slows progression of diabetic nephropathy and reduces albuminuria."}, {"cat": "Hypertension", "title": "HTN + Chronic Kidney Disease (CKD)", "ans": "SCr ≤ 3 mg/dL → ACEIs / ARBs (with monitoring) | SCr > 3 mg/dL → CCBs", "note": "Blocking RAAS when SCr > 3 mg/dL aggravates acute renal failure."}, {"cat": "Hypertension", "title": "HTN + Postmenopausal / Osteoporosis / Ca2+ Stones", "ans": "Thiazide Diuretics (Hydrochlorothiazide)", "note": "Stimulates PTH-mediated Ca2+ reabsorption, reducing hypercalciuria."}, {"cat": "Hypertension", "title": "HTN + Bronchial Asthma", "ans": "CCBs or ARBs", "note": "Avoid ACEIs (bradykinin bronchospasm) and non-selective β-blockers."}, {"cat": "Hypertension", "title": "Hypertensive Emergency", "ans": "IV Sodium Nitroprusside (DOC) | IV Furosemide / Labetalol / Diazoxide", "note": "Nitroprusside is fastest and most effective (slow IV infusion, light-protected)."}, {"cat": "Hypertension", "title": "Primary Pulmonary Hypertension", "ans": "Endothelin Receptor Antagonists (Bosentan, Ambrisentan) or Sildenafil", "note": "Bosentan blocks ETa/ETb; Ambrisentan is selective ETa blocker."}, {"cat": "Hypertension", "title": "HTN in Pheochromocytoma / BPH / Opioid Withdrawal", "ans": "Pheochromocytoma: Phenoxybenzamine | BPH: Tamsulosin (α1A) | Opioid/Alcohol Withdrawal: Clonidine", "note": "Prazosin (α1) is used in resistant HTN and HF."}, {"cat": "Heart Failure", "title": "Chronic Heart Failure (1st Line vs. HF + AF)", "ans": "Chronic HF: Diuretics (Furosemide) + ACEIs (1st line) | HF + Atrial Fibrillation: Digoxin (starting therapy)", "note": "Never start uncomplicated HF with digoxin. If ACEI-intolerant → ARBs or Hydralazine + Nitrates."}, {"cat": "Heart Failure", "title": "Acute Heart Failure (4-Drug Emergency Regimen)", "ans": "1. IV Morphine  2. IV Furosemide  3. IV Nitroglycerin  4. IV Dobutamine + Dopamine / Milrinone", "note": "Beta-blockers are NOT used in Acute HF."}, {"cat": "Heart Failure", "title": "Beta-Blockers in Chronic HF (Small Doses Only)", "ans": "Bisoprolol, Metoprolol, Carvedilol", "note": "Reduce sympathetic overactivity, renin release, and cardiac remodeling."}, {"cat": "IHD & Angina", "title": "Chronic Stable Angina vs. Prinzmetal (Variant) Angina", "ans": "Stable: β-Blockers (1st line), Verapamil (2nd) | Prinzmetal: Long-acting DHP CCBs (1st line)", "note": "Amlodipine is the safest CCB for angina/HTN in Chronic HF. Nitrates treat all types."}, {"cat": "IHD & Angina", "title": "Acute Anginal Attack & Acute MI Complications", "ans": "Acute Angina: Sublingual Nitroglycerin + Aspirin 300 mg | MI Shock: IV Dobutamine | MI Arrhythmia: IV Lidocaine", "note": "Pain relief in MI: IV Morphine (or Meperidine if intolerant) + O2 + Diazepam + t-PA/Streptokinase."}, {"cat": "Arrhythmia", "title": "Acute Supraventricular Tachycardia (SVT)", "ans": "IV Adenosine (DOC, 15 sec duration)", "note": "Verapamil/Diltiazem for reentrant SVT & rate control in AF/flutter. Esmolol IV for surgical/emergency arrhythmias."}, {"cat": "Arrhythmia", "title": "Digitalis-Induced Arrhythmias", "ans": "Phenytoin (DOC, esp. with heart block) | Lidocaine (ventricular) | Atropine (bradycardia/block)", "note": "Add Magnesium if hypomagnesemia is present."}, {"cat": "Hyperlipidemia", "title": "Hypercholesterolemia vs. Very High TGs (Pancreatitis Risk)", "ans": "High LDL/Cholesterol: Statins (at night) | Very High TGs / Low HDL (T2DM): Fibrates", "note": "Biliary obstruction pruritus → Bile acid resins (Cholestyramine)."}, {"cat": "GI / Ulcer", "title": "Peptic Ulcer & H. pylori Eradication", "ans": "PPIs (4w duodenal, 8w gastric) | Triple Therapy (14d): PPI + Clarithromycin + Amoxicillin/Metronidazole", "note": "Quadruple: Bismuth + Metronidazole + Tetracycline + PPI/H2RA (2w). NSAID ulcer prevention → Misoprostol."}, {"cat": "CNS", "title": "ADHD & Narcolepsy", "ans": "Methylphenidate (Schedule II, ages 6-16) or Dextroamphetamine", "note": "AIDS appetite & chemo emesis → Dronabinol (Δ9-THC). Smoking cessation → Bupropion / Nicotine patch."}, {"cat": "CNS", "title": "Parkinson's Disease (1st Line & L-Dopa Nausea)", "ans": "1st Line: Levodopa / Carbidopa | L-Dopa Nausea: Domperidone", "note": "On-off effect → Sustained-release L-dopa or COMT inhibitors (Entacapone)."}, {"cat": "CNS", "title": "Depression, Bulimia, Pain & Bed-Wetting", "ans": "Depression: SSRIs (DOC) | Bulimia: Fluoxetine | Chronic Pain: SNRIs / Amitriptyline | Bed-wetting (>6y): Imipramine", "note": "Bipolar/Mania → Lithium (mood stabilizer), Carbamazepine, Valproic acid, Lamotrigine."}], "signature": [{"cat": "Cardiovascular", "drug": "Hydralazine & Procainamide", "sign": "SLE-Like Syndrome (Systemic Lupus Erythematosus)", "note": "Arthritis, skin rash, renal impairment (especially in slow acetylators); reversible on stopping. Procainamide also causes fatal agranulocytosis."}, {"cat": "Cardiovascular", "drug": "Quinidine (Class IA)", "sign": "Cinchonism & Torsades de Pointes", "note": "Headache, blurred vision, tinnitus, deafness, nausea, vomiting, diarrhea. Small doses cause paradoxical tachycardia (vagolytic)."}, {"cat": "Cardiovascular", "drug": "Amiodarone (Class III)", "sign": "Blue Skin Discoloration, Fatal Pulmonary Fibrosis, Corneal Opacities & Thyroid Dysfunction", "note": "Contains iodine and resembles thyroxine; very long t½ (25-60 days)."}, {"cat": "Cardiovascular", "drug": "Digoxin", "sign": "Yellow Vision (Xanthopsia) + GIT upset (most common) + Gynecomastia", "note": "Optimum plasma level 1-2 ng/mL; arrhythmias occur > 2 ng/mL."}, {"cat": "Cardiovascular", "drug": "Nifedipine / Amlodipine & Phenytoin", "sign": "Gum (Gingival) Hyperplasia", "note": "Nifedipine/Amlodipine also cause ankle edema (most common) and reflex tachycardia."}, {"cat": "Cardiovascular", "drug": "Spironolactone & Cimetidine", "sign": "Gynecomastia (Anti-androgenic effect)", "note": "Spironolactone has a steroid structure; cimetidine is an H2-blocker."}, {"cat": "Cardiovascular", "drug": "ACE Inhibitors (Captopril)", "sign": "Persistent Dry Cough & Angioedema", "note": "Due to bradykinin accumulation (ACE = kininase). Switch to ARBs (Losartan)."}, {"cat": "Cardiovascular", "drug": "Minoxidil", "sign": "Hypertrichosis (Stimulates Hair Growth)", "note": "Converted to active metabolite minoxidil sulfate; used topically for male pattern baldness."}, {"cat": "Cardiovascular", "drug": "Organic Nitrates", "sign": "Throbbing Headache, Facial Flushing & Nitrate Tolerance", "note": "Headache from meningeal artery VD; tolerance prevented by 10-12 h daily nitrate-free interval."}, {"cat": "Hyperlipidemia", "drug": "Statins & Fibrates", "sign": "Myopathy & Rhabdomyolysis (+ Cataract with Statins)", "note": "H-M-G-CO-A-R mnemonic for statins. Niacin causes marked Flushing."}, {"cat": "GI / Ulcer", "drug": "Bismuth Compounds", "sign": "Harmless Blackening of Stool (+ Encephalopathy in prolonged use)", "note": "High-dose bismuth subsalicylate causes salicylate toxicity."}, {"cat": "CNS Stimulants", "drug": "Cocaine", "sign": "Nasal Septum Necrosis/Perforation & Fatal Hyperthermia (worse in hot weather)", "note": "Only local anesthetic causing vasoconstriction; impairs sweating & cutaneous VD."}, {"cat": "CNS Stimulants", "drug": "Phencyclidine (PCP)", "sign": "Hypersalivation (despite anticholinergic activity) & Coma with Eyes Open", "note": "Dissociative anesthesia; CNS effects persist up to 1 week."}, {"cat": "Opioids", "drug": "Morphine Overdose", "sign": "Classic Triad: Pin-Point Pupil (Miosis) + Marked Respiratory Depression + Coma", "note": "No tolerance ever develops to miosis or constipation."}, {"cat": "Antipsychotics", "drug": "1st-Gen Antipsychotics (Haloperidol)", "sign": "EPS (Tardive Dyskinesia: 'Fly-Catching' Tongue) + Neuroleptic Malignant Syndrome + Poikilothermia", "note": "NMS: muscle rigidity, fever, stupor, unstable BP, myoglobinemia. Also ↑Prolactin."}, {"cat": "Antipsychotics", "drug": "Clozapine (2nd-Gen)", "sign": "Increased Salivation (Sialorrhea) — Exception to Dry Mouth!", "note": "Other antipsychotics (chlorpromazine, thioridazine, olanzapine) cause dry mouth."}, {"cat": "CNS", "drug": "Lithium Toxicity", "sign": "Coarse Tremors, Ataxia, Slurred Speech, Confusion & Convulsions", "note": "Therapeutic levels cause fine hand tremor, polyuria, polydipsia, GI distress."}, {"cat": "CNS", "drug": "SSRIs + MAOIs", "sign": "Serotonin Syndrome", "note": "Hyperthermia, muscle rigidity, sweating, myoclonus, altered mental status."}], "interactions": [{"pair": "Nitrates or Nicorandil + Sildenafil (PDE5i)", "effect": "Severe, life-threatening hypotension", "mech": "Synergistic elevation of cGMP causing profound vasodilation. Strictly contraindicated."}, {"pair": "ACE Inhibitors + NSAIDs", "effect": "Acute drop in GFR / Renal Failure", "mech": "NSAIDs cause afferent vasoconstriction while ACEIs cause efferent vasodilation."}, {"pair": "ACE Inhibitors + K+-Sparing Diuretics (Spironolactone)", "effect": "Severe Hyperkalemia", "mech": "Both inhibit aldosterone-mediated K+ excretion. Avoid combination."}, {"pair": "Verapamil / Diltiazem + β-Blockers or Digoxin", "effect": "Severe Bradycardia & Heart Block", "mech": "Additive depression of SA node and AV node conduction. (β-blockers ARE preferred with Nifedipine)."}, {"pair": "Loop / Thiazide Diuretics + Digoxin", "effect": "Digitalis Toxicity & Arrhythmias", "mech": "Diuretic-induced hypokalemia increases digoxin binding to Na+/K+ ATPase."}, {"pair": "Aliskiren + P-gp Inhibitors (Ketoconazole, Verapamil, Clarithromycin, Amiodarone)", "effect": "Aliskiren accumulation & toxicity", "mech": "Aliskiren is excreted via renal apical P-gp; inhibiting P-gp blocks its clearance."}, {"pair": "Statins + Fibrates or CYP Enzyme Inhibitors", "effect": "Increased risk of Myopathy & Rhabdomyolysis", "mech": "Enzyme inhibitors raise statin plasma levels; fibrates add muscle toxicity."}, {"pair": "Bile Acid Resins (Cholestyramine) + Digoxin / Warfarin / Fat-Soluble Vitamins", "effect": "Impaired absorption of co-administered drugs", "mech": "Resins bind drugs & ADEK vitamins in gut. Separate by 1-2 h before or 4-6 h after."}, {"pair": "PPIs + Clopidogrel / Digoxin / Ketoconazole", "effect": "Decreased Clopidogrel activation; altered Digoxin/Azole bioavailability", "mech": "PPIs interfere with clopidogrel metabolic activation and raise gastric pH."}, {"pair": "Omeprazole + Warfarin / Phenytoin / Diazepam", "effect": "Potentiation / toxicity of these drugs", "mech": "Omeprazole interferes with hepatic oxidation of warfarin, phenytoin, and diazepam."}, {"pair": "Cimetidine + Warfarin / Diazepam / Phenytoin / Quinidine / Pramipexole", "effect": "Increased plasma levels & toxicity", "mech": "Cimetidine inhibits CYP450 enzymes and inhibits renal tubular secretion of pramipexole."}, {"pair": "Sucralfate + PPIs / H2RAs / Antacids OR Quinolones / Phenytoin / Warfarin", "effect": "Loss of Sucralfate activity; reduced absorption of bound drugs", "mech": "Sucralfate needs acidic pH to activate and physically binds other drugs in the gut."}, {"pair": "Levodopa + Vitamin B6 (Pyridoxine)", "effect": "Diminished L-Dopa effectiveness", "mech": "Vitamin B6 increases peripheral breakdown of Levodopa."}, {"pair": "Levodopa / Amphetamine / Tyramine Foods + MAOIs", "effect": "Life-Threatening Hypertensive Crisis", "mech": "Massive release/buildup of catecholamines (aged cheese, smoked fish, red wine)."}, {"pair": "SSRIs + MAOIs (or Tramadol + SSRIs/TCAs/MAOIs)", "effect": "Fatal Serotonin Syndrome / CNS Excitation & Seizures", "mech": "Excessive synaptic serotonin/NE. Requires ≥2-week washout (6 weeks for Fluoxetine)."}, {"pair": "MAOIs + Bupropion", "effect": "Seizures", "mech": "Contraindicated combination; bupropion lowers seizure threshold."}, {"pair": "Morphine + Phenothiazines/MAOIs/TCAs vs. Amphetamine", "effect": "Phenothiazines/MAOIs/TCAs ↑ depression; Amphetamine ↓ depression", "mech": "Synergistic CNS depression vs. functional CNS antagonism."}], "antidotes": [{"toxin": "Digitalis (Digoxin) Toxicity", "antidote": "Digibind (Specific Fab antibodies) + K+ (oral/IV)", "extra": "Arrhythmias: Atropine (bradycardia/heart block), Lidocaine (ventricular), Phenytoin (ventricular + heart block), Mg2+ (if hypomagnesemic)."}, {"toxin": "Cyanide Toxicity / Sodium Nitroprusside Toxicity", "antidote": "IV Sodium Nitrite (300 mg) → IV Sodium Thiosulfate (25 mg) + Hydroxocobalamin (B12)", "extra": "Nitrite forms MetHb to trap CN- as cyan-metHb; thiosulfate converts it to soluble non-toxic thiocyanate."}, {"toxin": "Adenosine Overdose / Toxicity", "antidote": "Theophylline", "extra": "Adenosine has a 15-second duration of action; theophylline blocks adenosine receptors."}, {"toxin": "Opioid (Morphine / Heroin) Overdose", "antidote": "Naloxone (IV) or Naltrexone (oral, more potent & longer)", "extra": "Competitive opioid receptor antagonists; precipitate withdrawal in addicts. Only partially reverses Tramadol."}, {"toxin": "Cocaine-Induced Seizures & Withdrawal Agitation", "antidote": "IV Diazepam (Benzodiazepines)", "extra": "Controls seizures and withdrawal agitation."}, {"toxin": "Amphetamine Overdose & LSD Hallucinations", "antidote": "Haloperidol or Chlorpromazine (Neuroleptics)", "extra": "Block D2 (psychosis/hallucinations) and α-receptors (amphetamine hypertension)."}, {"toxin": "Local Anesthetic Convulsions & Central Excitement", "antidote": "Diazepam (Benzodiazepines), Thiopental, or Suxamethonium", "extra": "Benzodiazepines counteract LA central excitement."}, {"toxin": "Neuroleptic (Antipsychotic) Malignant Syndrome (NMS)", "antidote": "Stop Drug + Dantrolene or Bromocriptine", "extra": "Plus supportive therapy for fever, rigidity, and myoglobinemia."}, {"toxin": "MAOI + Tyramine Hypertensive Crisis", "antidote": "Phentolamine or Prazosin", "extra": "Alpha-adrenergic blockers reverse catecholamine-mediated vasoconstriction."}], "ci": [{"drug": "Thiazide Diuretics", "ci": "Renal failure with GFR < 30–40 mL/min (except Metolazone) & Sulfonamide allergy", "why": "Ineffective at low GFR; sulfur-containing benzothiadiazide structure."}, {"drug": "Mannitol (Osmotic Diuretic)", "ci": "Renal Failure", "why": "Not filtered → stays in blood → draws fluid in → increases preload → Heart Failure."}, {"drug": "K+-Sparing Diuretics (Spironolactone)", "ci": "Chronic Renal Failure, Hyperkalemia, and with ACE Inhibitors", "why": "High risk of fatal hyperkalemia."}, {"drug": "ACE Inhibitors & ARBs", "ci": "SCr > 3 mg/dL, Bilateral Renal Artery Stenosis, Pregnancy/Lactation, Hyperkalemia (+ Asthma & Bone marrow depletion for ACEIs)", "why": "Drops GFR in severe CKD; teratogenic (inhibits fetal AT2 lung development); bradykinin bronchospasm."}, {"drug": "Verapamil & Diltiazem", "ci": "Congestive Heart Failure (CHF), Bradycardia/Heart Block, and with β-Blockers or Digoxin", "why": "Negative inotropic effect worsens CHF; additive AV block."}, {"drug": "Beta-Blockers", "ci": "Prinzmetal (Variant) Angina, Acute Heart Failure, Bronchial Asthma/COPD (non-selective), Sudden Cessation", "why": "Unopposed α1 coronary spasm in Prinzmetal; bronchospasm; rebound HTN/tachycardia; masks hypoglycemia in diabetics."}, {"drug": "Organic Nitrates", "ci": "Favism (G6PD deficiency) & Concurrent Sildenafil", "why": "High-dose NO oxidizes Hb to MetHb; severe hypotension with sildenafil."}, {"drug": "Digoxin", "ci": "Acute MI, Heart Block, Sick Sinus Syndrome/Bradycardia, Ventricular Arrhythmia, Acute Rheumatic Carditis", "why": "Increases infarct size and aggravates arrhythmias/AV block."}, {"drug": "Statins", "ci": "Pregnancy & with CYP Enzyme Inhibitors", "why": "Teratogenic; enzyme inhibitors raise myopathy/rhabdomyolysis risk."}, {"drug": "Misoprostol (PGE1 Analog)", "ci": "Pregnancy", "why": "Stimulates uterine contractions and causes abortion."}, {"drug": "Carbenoxolone & Sodium Bicarbonate (NaHCO3)", "ci": "Heart Failure, Hypertension, and Hypokalemic states", "why": "Na+/water retention (both) and K+ loss (Carbenoxolone)."}, {"drug": "Amphetamine & Methylphenidate", "ci": "Amphetamine: HTN, CVD, Hyperthyroidism, Glaucoma, MAOIs | Methylphenidate: Glaucoma & Epilepsy", "why": "Sympathetic overstimulation; methylphenidate increases seizure frequency."}, {"drug": "Morphine", "ci": "Bronchial Asthma, Head Injury, During Labor, Liver Disease, Post Bowel/Chest Surgery", "why": "Histamine bronchospasm, ↑ICP, prolongs labor, constipation & respiratory/cough depression."}, {"drug": "Typical Antipsychotics", "ci": "Parkinson's Disease", "why": "Block D2 receptors and worsen parkinsonism (low-dose atypicals may treat L-dopa psychosis)."}, {"drug": "Bupropion", "ci": "Patients at risk for Seizures or Eating Disorders (Bulimia) & with MAOIs", "why": "High doses markedly increase seizure risk."}, {"drug": "Phenytoin", "ci": "Petit Mal (Absence) Epilepsy & Pregnancy", "why": "Ineffective/worsens petit mal; teratogenic."}], "traps": [{"title": "Metolazone vs. Other Thiazides", "desc": "Metolazone is the ONLY thiazide-like diuretic effective in Chronic Kidney Disease (GFR < 30–40 mL/min)."}, {"title": "Furosemide in Acute Renal Failure", "desc": "Loop diuretics are the ONLY diuretic class useful in Acute Renal Failure to maintain adequate GFR (via renal PG vasodilation)."}, {"title": "Captopril vs. Lisinopril", "desc": "Captopril is the ONLY -SH containing ACEI (short duration, immune S/E). Lisinopril is NOT a prodrug and is NOT metabolized by the liver."}, {"title": "Why ARBs > ACEIs in Potency", "desc": "Non-ACE enzymes (Chymase, Cathepsin G/A) still convert Ang I → Ang II during ACEI therapy; ARBs block AT1 directly for complete inhibition."}, {"title": "Isosorbide Mononitrate Bioavailability", "desc": "Organic nitrates have ~10% oral bioavailability due to extensive first-pass metabolism—EXCEPT Isosorbide Mononitrate (no hepatic metabolism, 10 h duration)."}, {"title": "Pindolol in Angina", "desc": "All β-blockers are effective in classic stable angina EXCEPT ISA β-blockers (e.g., Pindolol)."}, {"title": "Amlodipine in Chronic HF", "desc": "Verapamil and Diltiazem are CI in CHF, whereas Amlodipine is the BEST CCB choice for angina/HTN in Chronic HF."}, {"title": "Trimetazidine Hemodynamics", "desc": "pFox inhibitor (metabolic modifier) that prevents necrosis WITHOUT affecting HR, BP, or coronary blood flow."}, {"title": "Fish Oil & Ezetimibe Traps", "desc": "Fish oil reduces plasma TGs but INCREASES cholesterol. Ezetimibe has NO clinically meaningful effect on fat-soluble vitamins A, D, and E."}, {"title": "Bismuth & Acid Neutralization", "desc": "Bismuth salts do NOT neutralize gastric acid; they have direct anti-H. pylori action, inhibit pepsin, and stimulate mucus/HCO3-/PGE2."}, {"title": "Smoking & Drug Metabolism", "desc": "Cigarette smoking INCREASES the rate of hepatic metabolism of many drugs, DECREASING their plasma levels and effects."}, {"title": "Morphine Tolerance Trap", "desc": "Tolerance develops to analgesia and euphoria, but NO tolerance ever develops to Miosis and Constipation."}, {"title": "Tramadol & Naloxone Trap", "desc": "Naloxone only PARTIALLY reverses tramadol analgesia because tramadol also weakly inhibits NE and 5-HT reuptake."}, {"title": "L-Dopa & Parkinson's Symptoms", "desc": "Dysphagia and cognitive decline are NOT improved by L-Dopa. Reducing L-Dopa relieves dyskinesia BUT rigidity returns."}, {"title": "Clozapine & PCP Salivation Traps", "desc": "Clozapine (antipsychotic) and PCP (hallucinogen) both have anticholinergic properties yet surprisingly INCREASE salivation!"}, {"title": "Aripiprazole & Antiemetic Trap", "desc": "Most 1st-gen antipsychotics are antiemetics (CTZ D2 block), EXCEPT Aripiprazole; 2nd-gen antipsychotics are NOT used as antiemetics."}, {"title": "Fluoxetine Unique Rules", "desc": "Fluoxetine is the ONLY SSRI approved for bulimia nervosa, and requires a 6-WEEK washout (not 2 weeks) before starting an MAOI."}, {"title": "Gabapentin Mechanism Trap", "desc": "Despite its name, Gabapentin does NOT act at GABA receptors, does NOT enhance GABA action, and is NOT converted to GABA (mechanism unknown)."}]};
 
 const TABS = [
-  {id:'doc', label:'🎯 Drug of Choice', count:DATA.doc.length},
-  {id:'signature', label:'✨ الأعراض المميزة (Signature S/E)', count:DATA.signature.length},
-  {id:'interactions', label:'⚡ التداخلات الدوائية', count:DATA.interactions.length},
-  {id:'antidotes', label:'🧪 السمّيات والـ Antidotes', count:DATA.antidotes.length},
-  {id:'ci', label:'🚫 موانع الاستخدام (CI)', count:DATA.ci.length},
-  {id:'traps', label:'⚠️ الاستثناءات وفخاخ الامتحان', count:DATA.traps.length}
+  {id:'doc', label:'🎯 Drug of Choice', en:'Drug of Choice (DOC)', count:DATA.doc.length},
+  {id:'signature', label:'✨ الأعراض المميزة (Signature S/E)', en:'Signature Adverse Effects', count:DATA.signature.length},
+  {id:'interactions', label:'⚡ التداخلات الدوائية', en:'Critical Drug Interactions', count:DATA.interactions.length},
+  {id:'antidotes', label:'🧪 السمّيات والـ Antidotes', en:'Toxicities & Antidotes', count:DATA.antidotes.length},
+  {id:'ci', label:'🚫 موانع الاستخدام (CI)', en:'Major Contraindications', count:DATA.ci.length},
+  {id:'traps', label:'⚠️ الاستثناءات وفخاخ الامتحان', en:'Exceptions & Exam Traps', count:DATA.traps.length}
 ];
 
 let activeTab = 'doc';
@@ -114,6 +136,8 @@ let starred = {};
 try{ const s = localStorage.getItem(STORAGE_KEY); if(s) starred = JSON.parse(s); }catch(e){}
 function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(starred)); }catch(e){} }
 function goHome(){ if(document.referrer && document.referrer.includes(location.host)) history.back(); else location.href='index.html'; }
+function openPdfModal(){ document.getElementById('pdfStatus').textContent=''; document.getElementById('pdfModal').classList.add('show'); }
+function closePdfModal(){ document.getElementById('pdfModal').classList.remove('show'); }
 
 function toggleQuiz(){
   quizMode = !quizMode;
@@ -140,34 +164,13 @@ function renderTabs(){
   ).join('');
 }
 
-function buildCard(item, tabId, idx){
-  const id = tabId + '_' + idx;
-  const isStar = !!starred[id];
-  let badge = '', title = '', ans = '', note = '', cardCls = '', ansCls = '';
-
-  if(tabId === 'doc'){
-    badge = item.cat; title = item.title; ans = 'DOC: ' + item.ans; note = item.note;
-  } else if(tabId === 'signature'){
-    badge = item.cat; title = item.drug; ans = item.sign; note = item.note; cardCls = 'warn'; ansCls = 'amber';
-  } else if(tabId === 'interactions'){
-    badge = 'Drug Interaction'; title = item.pair; ans = item.effect; note = item.mech; cardCls = 'danger'; ansCls = 'red';
-  } else if(tabId === 'antidotes'){
-    badge = 'Toxicity & Antidote'; title = item.toxin; ans = 'Antidote: ' + item.antidote; note = item.extra; cardCls = 'info';
-  } else if(tabId === 'ci'){
-    badge = 'Contraindication'; title = item.drug; ans = 'CI: ' + item.ci; note = 'Why: ' + item.why; cardCls = 'danger'; ansCls = 'red';
-  } else {
-    badge = 'Exam Trap / Exception'; title = item.title; ans = item.desc; note = ''; cardCls = 'warn'; ansCls = 'amber';
-  }
-
-  return `<article class="card ${cardCls}">
-    <div class="card-head">
-      <span class="badge ${cardCls==='danger'?'badge-red':(cardCls==='warn'?'badge-amber':'')}">${badge}</span>
-      <button class="star ${isStar?'on':''}" onclick="toggleStar('${id}')" title="تعليم للمراجعة">${isStar?'⭐':'☆'}</button>
-    </div>
-    <div class="c-title">${title}</div>
-    <div class="c-ans ${ansCls}" onclick="this.classList.toggle('revealed')" title="اضغط للإظهار في وضع الاختبار">${ans}</div>
-    ${note ? `<div class="c-note">${note}</div>` : ''}
-  </article>`;
+function extractItemFields(item, tabId){
+  if(tabId === 'doc') return {badge: item.cat, title: item.title, ans: 'DOC: ' + item.ans, note: item.note, cls:'', ansCls:''};
+  if(tabId === 'signature') return {badge: item.cat, title: item.drug, ans: item.sign, note: item.note, cls:'warn', ansCls:'amber'};
+  if(tabId === 'interactions') return {badge: 'Drug Interaction', title: item.pair, ans: item.effect, note: item.mech, cls:'danger', ansCls:'red'};
+  if(tabId === 'antidotes') return {badge: 'Toxicity & Antidote', title: item.toxin, ans: 'Antidote: ' + item.antidote, note: item.extra, cls:'info', ansCls:''};
+  if(tabId === 'ci') return {badge: 'Contraindication', title: item.drug, ans: 'CI: ' + item.ci, note: 'Why: ' + item.why, cls:'danger', ansCls:'red'};
+  return {badge: 'Exam Trap / Exception', title: item.title, ans: item.desc, note: '', cls:'warn', ansCls:'amber'};
 }
 
 function render(){
@@ -182,11 +185,144 @@ function render(){
       const id = tid + '_' + idx;
       if(starOnly && !starred[id]) return;
       if(q && !JSON.stringify(item).toLowerCase().includes(q)) return;
-      html += buildCard(item, tid, idx);
+      const f = extractItemFields(item, tid);
+      const isStar = !!starred[id];
+      html += `<article class="card ${f.cls}">
+        <div class="card-head">
+          <span class="badge ${f.cls==='danger'?'badge-red':(f.cls==='warn'?'badge-amber':'')}">${f.badge}</span>
+          <button class="star ${isStar?'on':''}" onclick="toggleStar('${id}')" title="تعليم للمراجعة">${isStar?'⭐':'☆'}</button>
+        </div>
+        <div class="c-title">${f.title}</div>
+        <div class="c-ans ${f.ansCls}" onclick="this.classList.toggle('revealed')">${f.ans}</div>
+        ${f.note ? `<div class="c-note">${f.note}</div>` : ''}
+      </article>`;
     });
   });
 
   grid.innerHTML = html || '<div class="empty">لا توجد نتائج مطابقة للبحث أو الفلتر الحالي.</div>';
+}
+
+
+function wrapPdfText(ctx, txt, maxW){
+  const words = String(txt || '').replace(/\r?\n/g, ' ').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for(const w of words){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function buildPdfFromJpegs(jpegs){
+  const objs = ['', ''];
+  const kids = [];
+  const add = s => { objs.push(s); return objs.length; };
+  jpegs.forEach((d, i) => {
+    const bin = atob(d.split(',')[1]);
+    const im = add('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream');
+    const cs = 'q 595.28 0 0 841.89 0 0 cm /Im' + i + ' Do Q';
+    const ct = add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    const pg = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im' + i + ' ' + im + ' 0 R >> >> /Contents ' + ct + ' 0 R >>');
+    kids.push(pg + ' 0 R');
+  });
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+  let pdf = '%PDF-1.4\n';
+  const off = [0];
+  objs.forEach((o, i) => {
+    off.push(pdf.length);
+    pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n';
+  });
+  const xp = pdf.length;
+  pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  for(let i = 1; i <= objs.length; i++){
+    pdf += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xp + '\n%%EOF';
+  const arr = new Uint8Array(pdf.length);
+  for(let i = 0; i < pdf.length; i++) arr[i] = pdf.charCodeAt(i) & 0xff;
+  return new Blob([arr], {type: 'application/pdf'});
+}
+
+
+function exportHyPDF(scope){
+  const st = document.getElementById('pdfStatus');
+  const sections = [];
+  const tabsToUse = (scope === 'current') ? [TABS.find(t=>t.id===activeTab)] : TABS;
+  tabsToUse.forEach(t => {
+    const items = [];
+    DATA[t.id].forEach((item, idx) => {
+      const id = t.id + '_' + idx;
+      if(scope === 'starred' && !starred[id]) return;
+      items.push(extractItemFields(item, t.id));
+    });
+    if(items.length) sections.push({name: t.en, items});
+  });
+  if(!sections.length){ st.textContent = 'لا توجد عناصر لتصديرها في هذا القسم حالياً.'; return; }
+  st.textContent = '⏳ جاري تجهيز صفحات الـ A4 PDF...';
+
+  setTimeout(()=>{
+    const W=1240, H=1754, M=60, CW=W-M*2, pages=[]; let cv, ctx, y=0;
+    const subTitle = scope==='current' ? sections[0].name : (scope==='starred' ? 'Starred High-Yield Points' : 'Complete High-Yield & Exceptions Sheet (All 6 Sections)');
+    const np=()=>{
+      cv=document.createElement('canvas'); cv.width=W; cv.height=H; ctx=cv.getContext('2d');
+      ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,108);
+      ctx.fillStyle='#ffffff'; ctx.font='bold 27px Arial'; ctx.textAlign='left'; ctx.fillText('Pharmacology II — High-Yield Sheet', M, 48);
+      ctx.fillStyle='#cbd5e1'; ctx.font='18px Arial'; ctx.fillText(subTitle, M, 80);
+      ctx.fillStyle='#34d399'; ctx.font='bold 18px Arial'; ctx.textAlign='right'; ctx.fillText('Pharmacy Platform Ultimate', W-M, 62);
+      ctx.textAlign='left'; y=136; pages.push(cv);
+    };
+    const chk=h=>{ if(y+h>H-85) np(); };
+    np();
+
+    sections.forEach(sec => {
+      chk(75);
+      ctx.fillStyle='#e5f4f1'; ctx.fillRect(M, y, CW, 44);
+      ctx.fillStyle='#0f766e'; ctx.fillRect(M, y, 6, 44);
+      ctx.fillStyle='#064e3b'; ctx.font='bold 21px Arial'; ctx.fillText(sec.name + ' (' + sec.items.length + ')', M+18, y+29);
+      y += 58;
+
+      sec.items.forEach((f, idx) => {
+        ctx.font='bold 18px Arial'; const tLines = wrapPdfText(ctx, (idx+1)+'. '+f.title, CW-32);
+        ctx.font='bold 17px Arial'; const aLines = wrapPdfText(ctx, f.ans, CW-40);
+        ctx.font='15px Arial'; const nLines = f.note ? wrapPdfText(ctx, f.note, CW-32) : [];
+        const boxH = 22 + tLines.length*24 + aLines.length*23 + 18 + (nLines.length ? nLines.length*20 + 8 : 0) + 12;
+        chk(boxH + 10);
+
+        // Card container
+        ctx.fillStyle='#f8fafc'; ctx.fillRect(M, y, CW, boxH);
+        ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1.5; ctx.strokeRect(M, y, CW, boxH);
+        const accent = f.cls==='danger' ? '#dc2626' : (f.cls==='warn' ? '#d97706' : '#0f766e');
+        ctx.fillStyle=accent; ctx.fillRect(M, y, 6, boxH);
+
+        let cy = y + 26;
+        ctx.fillStyle='#0f172a'; ctx.font='bold 18px Arial';
+        tLines.forEach(l => { ctx.fillText(l, M+18, cy); cy += 24; });
+
+        cy += 2;
+        const ansBg = f.cls==='danger' ? '#fef2f2' : (f.cls==='warn' ? '#fffbeb' : '#ecfdf5');
+        const ansFg = f.cls==='danger' ? '#991b1b' : (f.cls==='warn' ? '#92400e' : '#064e3b');
+        ctx.fillStyle=ansBg; ctx.fillRect(M+16, cy-16, CW-32, aLines.length*23 + 12);
+        ctx.fillStyle=ansFg; ctx.font='bold 17px Arial';
+        aLines.forEach(l => { ctx.fillText(l, M+24, cy+2); cy += 23; });
+
+        if(nLines.length){
+          cy += 10;
+          ctx.fillStyle='#475569'; ctx.font='15px Arial';
+          nLines.forEach(l => { ctx.fillText(l, M+18, cy); cy += 20; });
+        }
+        y += boxH + 12;
+      });
+    });
+
+    pages.forEach((c,i)=>{ const x=c.getContext('2d'); x.fillStyle='#64748b'; x.font='15px Arial'; x.textAlign='center'; x.fillText('Page '+(i+1)+' / '+pages.length+' • Pharmacy Platform Ultimate', W/2, H-30); });
+    const blob = buildPdfFromJpegs(pages.map(c=>c.toDataURL('image/jpeg',0.90)));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Pharmacology2_HighYield_' + scope + '.pdf'; a.click();
+    st.textContent = '✅ تم تحميل ملف الـ PDF (' + pages.length + ' صفحة) بنجاح!';
+  }, 50);
 }
 
 render();

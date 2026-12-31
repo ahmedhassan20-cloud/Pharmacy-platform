@@ -13,7 +13,7 @@
    ============================================================================ */
 
 (function (global) {
-  global.PHARMACY_APP_VERSION = "v1.2";
+  global.PHARMACY_APP_VERSION = "v1.3";
 
   global.PHARMACY_COURSES = [
     {

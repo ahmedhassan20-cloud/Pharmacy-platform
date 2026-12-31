@@ -176,8 +176,11 @@ input,textarea,select{font-family:inherit}
   <div class="modal">
     <div class="modal-head"><h3>📄 تصدير الامتحان A4 PDF</h3><button class="close-x" onclick="closeM('pdfModal')">×</button></div>
     <div class="modal-body">
-      <button class="btn-sm btn-primary" style="padding:12px" onclick="exportPDF(false)">📝 نسخة الأسئلة فقط للحل (50 درجة)</button>
-      <button class="btn-sm btn-primary" style="padding:12px;background:#15803d" onclick="exportPDF(true)">✅ نسخة الإجابات والشرح (50 درجة)</button>
+      <button class="btn-sm btn-primary" style="padding:12px" onclick="exportPDF('current', false)">📝 نسخة الأسئلة فقط للحل (الامتحان الحالي — 50 درجة)</button>
+      <button class="btn-sm btn-primary" style="padding:12px;background:#15803d" onclick="exportPDF('current', true)">✅ نسخة الإجابات والشرح (الامتحان الحالي — 50 درجة)</button>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:4px 0">
+      <button class="btn-sm" style="padding:11px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b" onclick="exportPDF('starred', true)">⭐ تصدير كل الأسئلة المميزة (سؤال + إجابة + شرح)</button>
+      <button class="btn-sm" style="padding:11px;background:#fee2e2;color:#991b1b;border:1px solid #ef4444" onclick="exportPDF('mistakes', true)">❌ تصدير بنك أخطائي بالكامل (سؤال + إجابة + شرح)</button>
       <div id="pdfStatus" style="font-size:.82rem;text-align:center;font-weight:700;color:var(--primary-dark)"></div>
     </div>
   </div>
@@ -419,77 +422,91 @@ function importTr(){
 
 /* Pure-JS A4 PDF Exporter */
 function openPdf(){ document.getElementById('pdfStatus').textContent=''; openM('pdfModal'); }
-function wrap(ctx, txt, maxW){
-  const words=String(txt||'').split(/\s+/), lines=[]; let l='';
-  for(const w of words){ const t=l?l+' '+w:w; if(ctx.measureText(t).width>maxW && l){lines.push(l);l=w;} else l=t; }
-  if(l) lines.push(l); return lines;
+
+function wrapPdfText(ctx, txt, maxW){
+  const words = String(txt || '').replace(/\r?\n/g, ' ').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for(const w of words){
+    const test = line ? line + ' ' + w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
 }
-function makePdf(jpegs){
-  const objs=['',''], kids=[];
-  const add=s=>{objs.push(s);return objs.length;};
-  jpegs.forEach((d,i)=>{
-    const bin=atob(d.split(',')[1]);
-    const im=add(`<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>
-stream
-${bin}
-endstream`);
-    const cs=`q 595.28 0 0 841.89 0 0 cm /Im${i} Do Q`;
-    const ct=add(`<< /Length ${cs.length} >>
-stream
-${cs}
-endstream`);
-    const pg=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
-    kids.push(`${pg} 0 R`);
+function buildPdfFromJpegs(jpegs){
+  const objs = ['', ''];
+  const kids = [];
+  const add = s => { objs.push(s); return objs.length; };
+  jpegs.forEach((d, i) => {
+    const bin = atob(d.split(',')[1]);
+    const im = add('<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bin.length + ' >>\nstream\n' + bin + '\nendstream');
+    const cs = 'q 595.28 0 0 841.89 0 0 cm /Im' + i + ' Do Q';
+    const ct = add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream');
+    const pg = add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im' + i + ' ' + im + ' 0 R >> >> /Contents ' + ct + ' 0 R >>');
+    kids.push(pg + ' 0 R');
   });
-  objs[0]=`<< /Type /Catalog /Pages 2 0 R >>`;
-  objs[1]=`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${kids.length} >>`;
-  let pdf='%PDF-1.4
-', off=[0];
-  objs.forEach((o,i)=>{ off.push(pdf.length); pdf+=`${i+1} 0 obj
-${o}
-endobj
-`; });
-  const xp=pdf.length; pdf+=`xref
-0 ${objs.length+1}
-0000000000 65535 f 
-`;
-  for(let i=1;i<=objs.length;i++) pdf+=String(off[i]).padStart(10,'0')+' 00000 n 
-';
-  pdf+=`trailer
-<< /Size ${objs.length+1} /Root 1 0 R >>
-startxref
-${xp}
-%%EOF`;
-  const arr=new Uint8Array(pdf.length); for(let i=0;i<pdf.length;i++) arr[i]=pdf.charCodeAt(i)&0xff;
-  return new Blob([arr],{type:'application/pdf'});
+  objs[0] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+  let pdf = '%PDF-1.4\n';
+  const off = [0];
+  objs.forEach((o, i) => {
+    off.push(pdf.length);
+    pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n';
+  });
+  const xp = pdf.length;
+  pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  for(let i = 1; i <= objs.length; i++){
+    pdf += String(off[i]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xp + '\n%%EOF';
+  const arr = new Uint8Array(pdf.length);
+  for(let i = 0; i < pdf.length; i++) arr[i] = pdf.charCodeAt(i) & 0xff;
+  return new Blob([arr], {type: 'application/pdf'});
 }
-function exportPDF(withAns){
-  const st=document.getElementById('pdfStatus'); st.textContent='⏳ جاري تجهيز الـ PDF...';
-  const ex=curEx();
+
+function exportPDF(scope, withAns){
+  const st = document.getElementById('pdfStatus');
+  let title = '', sub = '', qs = [];
+  if(scope === 'current'){
+    const ex = curEx();
+    title = ex.title; sub = ex.sub; qs = ex.questions;
+  } else if(scope === 'starred'){
+    title = 'Pharmacology II Finals — Featured Questions';
+    sub = 'All Starred Questions across the 3 Final Exams';
+    qs = allQs().filter(q => state.starred[q.id]);
+  } else {
+    title = 'Pharmacology II Finals — Mistake Bank';
+    sub = 'All Missed Questions across the 3 Final Exams';
+    qs = allQs().filter(q => state.mistakes[q.id]);
+  }
+  if(!qs.length){ st.textContent = 'لا توجد أسئلة لتصديرها في هذا القسم حالياً.'; return; }
+  st.textContent = '⏳ جاري تجهيز صفحات الـ A4 PDF...';
   setTimeout(()=>{
     const W=1240, H=1754, M=60, CW=W-M*2, pages=[]; let cv, ctx, y=0;
     const np=()=>{
       cv=document.createElement('canvas'); cv.width=W; cv.height=H; ctx=cv.getContext('2d');
-      ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
       ctx.fillStyle='#0f172a'; ctx.fillRect(0,0,W,108);
-      ctx.fillStyle='#fff'; ctx.font='bold 26px Arial'; ctx.textAlign='left'; ctx.fillText(ex.title, M, 48);
-      ctx.fillStyle='#cbd5e1'; ctx.font='17px Arial'; ctx.fillText(ex.sub, M, 80);
+      ctx.fillStyle='#ffffff'; ctx.font='bold 26px Arial'; ctx.textAlign='left'; ctx.fillText(title, M, 48);
+      ctx.fillStyle='#cbd5e1'; ctx.font='17px Arial'; ctx.fillText(sub, M, 80);
       ctx.fillStyle='#34d399'; ctx.font='bold 19px Arial'; ctx.textAlign='right';
-      ctx.fillText(withAns?'With Answers & Explanations':'Questions Only (50 Marks)', W-M, 62);
+      ctx.fillText(withAns ? 'With Answers & Explanations' : 'Questions Only (50 Marks)', W-M, 62);
       ctx.textAlign='left'; y=136; pages.push(cv);
     };
     const chk=h=>{ if(y+h>H-90) np(); };
     np(); let lastS=''; const lets=['A','B','C','D'];
-    ex.questions.forEach((q,i)=>{
+    qs.forEach((q,i)=>{
       if(q.section!==lastS){
         lastS=q.section; chk(66);
         ctx.fillStyle='#e5f4f1'; ctx.fillRect(M,y,CW,42);
         ctx.fillStyle='#0f766e'; ctx.fillRect(M,y,6,42);
         ctx.fillStyle='#064e3b'; ctx.font='bold 20px Arial'; ctx.fillText(q.section, M+16, y+28); y+=56;
       }
-      ctx.font='bold 19px Arial'; const sl=wrap(ctx, `Q${i+1}. ${q.q}`, CW);
+      ctx.font='bold 19px Arial'; const sl=wrapPdfText(ctx, 'Q'+(i+1)+'. '+q.q, CW);
       chk(26+sl.length*26+(q.type==='mcq'?135:(q.type==='tf'?70:125))+(withAns?90:0));
-      ctx.fillStyle='#64748b'; ctx.font='bold 14px Arial'; ctx.fillText(`[${q.marks} Mark(s)] [${q.difficulty}]`, M, y); y+=22;
+      ctx.fillStyle='#64748b'; ctx.font='bold 14px Arial'; ctx.fillText('['+q.marks+' Mark(s)] ['+q.difficulty+']', M, y); y+=22;
       ctx.fillStyle='#0f172a'; ctx.font='bold 19px Arial'; sl.forEach(l=>{ctx.fillText(l,M,y);y+=26;}); y+=4;
       if(q.type==='mcq'||q.type==='tf'){
         const opts=q.type==='tf'?['True','False']:q.options, lbls=q.type==='tf'?['T','F']:lets;
@@ -497,9 +514,9 @@ function exportPDF(withAns){
           const ok=withAns && oi===q.ans;
           ctx.beginPath(); ctx.arc(M+14,y-6,11,0,Math.PI*2);
           if(ok){ctx.fillStyle='#15803d';ctx.fill();} else {ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.stroke();}
-          ctx.fillStyle=ok?'#fff':'#334155'; ctx.font='bold 14px Arial'; ctx.textAlign='center'; ctx.fillText(lbls[oi],M+14,y-1);
+          ctx.fillStyle=ok?'#ffffff':'#334155'; ctx.font='bold 14px Arial'; ctx.textAlign='center'; ctx.fillText(lbls[oi],M+14,y-1);
           ctx.textAlign='left'; ctx.fillStyle=ok?'#15803d':'#1e293b'; ctx.font=(ok?'bold ':'')+'18px Arial';
-          const ol=wrap(ctx,op,CW-40); ol.forEach((l,li)=>ctx.fillText(l,M+36,y+li*24)); y+=Math.max(29,ol.length*24+5);
+          const ol=wrapPdfText(ctx,op,CW-40); ol.forEach((l,li)=>ctx.fillText(l,M+36,y+li*24)); y+=Math.max(29,ol.length*24+5);
         });
       } else if(!withAns){
         ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=1.5;
@@ -507,15 +524,15 @@ function exportPDF(withAns){
       }
       if(withAns){
         const txt=(q.type==='mcq'||q.type==='tf')?('Explanation: '+q.exp):('Model Answer: '+q.modelAnswer);
-        ctx.font='16px Arial'; const el=wrap(ctx,txt,CW-30); const bh=el.length*22+20; chk(bh+12);
+        ctx.font='16px Arial'; const el=wrapPdfText(ctx,txt,CW-30); const bh=el.length*22+20; chk(bh+12);
         ctx.fillStyle='#eff6ff'; ctx.fillRect(M,y,CW,bh); ctx.fillStyle='#1d4ed8'; ctx.fillRect(M,y,5,bh);
         ctx.fillStyle='#1e293b'; el.forEach((l,li)=>ctx.fillText(l,M+15,y+22+li*22)); y+=bh+12;
       } else y+=10;
     });
-    pages.forEach((c,i)=>{ const x=c.getContext('2d'); x.fillStyle='#64748b'; x.font='15px Arial'; x.textAlign='center'; x.fillText(`Page ${i+1} / ${pages.length} • Pharmacy Platform Ultimate`, W/2, H-30); });
-    const blob=makePdf(pages.map(c=>c.toDataURL('image/jpeg',0.90)));
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`Pharmacology2_${state.activeExam}_${withAns?'Answers':'Questions'}.pdf`; a.click();
-    st.textContent=`✅ تم تحميل الـ PDF (${pages.length} صفحة)`;
+    pages.forEach((c,i)=>{ const x=c.getContext('2d'); x.fillStyle='#64748b'; x.font='15px Arial'; x.textAlign='center'; x.fillText('Page '+(i+1)+' / '+pages.length+' • Pharmacy Platform Ultimate', W/2, H-30); });
+    const blob=buildPdfFromJpegs(pages.map(c=>c.toDataURL('image/jpeg',0.90)));
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Pharmacology2_Final_'+scope+'_'+(withAns?'Answers':'Questions')+'.pdf'; a.click();
+    st.textContent='✅ تم تحميل ملف الـ PDF ('+pages.length+' صفحة) بنجاح!';
   }, 50);
 }
 
