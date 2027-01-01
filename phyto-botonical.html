@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الأصول النباتية والاستخدامات والتصنيف — Phyto Origins & Uses</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --emerald: #065f46;
+      --emerald-mid: #047857;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --rose-text: #9f1239;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --emerald: #10b981;
+      --emerald-mid: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6ee7b7;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
+      --rose: #fb7185;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --rose-text: #fda4af;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(99, 102, 241, 0.18);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Arabic UI Display", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 64px;
+    }
+
+    .en {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .latin {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--emerald-mid);
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    .hero-bar {
+      background: linear-gradient(135deg, #065f46 0%, #047857 52%, #0f172a 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .hero-title p {
+      font-size: 0.84rem;
+      color: #d1fae5;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-pdf-cur { background: #d97706; border-color: #f59e0b; color: #ffffff; }
+    .btn-pdf-cur:hover { background: #b45309; }
+    .btn-pdf-all { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    .btn-pdf-all:hover { background: #0369a1; }
+    .btn-quiz.active { background: #4f46e5; border-color: #818cf8; }
+
+    .btn-surface {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-surface:hover { border-color: var(--emerald); color: var(--emerald); background: var(--surface); }
+    .btn-surface.active { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+    .btn-rev.active { background: var(--amber); color: #ffffff; border-color: var(--amber); }
+
+    /* Sub-bar: Stats + Tabs */
+    .sub-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .stat-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .stat-chip strong { color: var(--emerald); }
+    .stat-chip.amber strong { color: var(--amber); }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--emerald); }
+    .tab-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(6, 95, 70, 0.25);
+    }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 18px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Quiz Mode Banner & Mask */
+    .quiz-banner {
+      display: none;
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo);
+      color: var(--indigo);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.quiz-mode .quiz-banner { display: flex; }
+
+    .quiz-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .mask {
+      position: relative;
+      display: inline;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    body.quiz-mode .mask:not(.revealed) {
+      color: transparent !important;
+      background: rgba(79, 70, 229, 0.16);
+      border: 1px dashed var(--indigo);
+      padding: 1px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.quiz-mode .mask:not(.revealed) * {
+      color: transparent !important;
+    }
+    body.quiz-mode .mask:not(.revealed)::after {
+      content: "اضغط لإظهار الإجابة";
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--indigo);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    body.quiz-mode .mask.revealed {
+      background: var(--emerald-soft);
+      padding: 1px 5px;
+    }
+
+    /* Filter Bar (Tab 1) */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input, .select-input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-input { flex: 1 1 240px; }
+    .select-input { flex: 0 1 215px; cursor: pointer; }
+    .search-input:focus, .select-input:focus { border-color: var(--emerald); background: var(--surface); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.rev-card { border-top: 4px solid var(--amber); }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .card-title-wrap { display: flex; align-items: flex-start; gap: 8px; flex: 1; }
+    .card-title { font-size: 0.99rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+
+    .badge-rev {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge-group {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .meta-row {
+      font-size: 0.87rem;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .meta-label { font-weight: 800; color: var(--text-muted); white-space: nowrap; }
+
+    .uses-box {
+      background: var(--surface-alt);
+      border-right: 3px solid var(--emerald);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 0.86rem;
+    }
+
+    /* Compact Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .sec-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 18px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Tab 2 Family Cards */
+    .fam-card-big {
+      background: var(--surface);
+      border: 1.5px solid var(--emerald);
+      border-top: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .fam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fam-name { font-size: 1.12rem; font-weight: 800; color: var(--emerald); }
+    .fam-count {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .fam-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.87rem; }
+    .fam-list li {
+      background: var(--surface-alt);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border-right: 3px solid var(--emerald-mid);
+    }
+
+    .fam-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+    }
+    .fam-mini-title { font-weight: 800; color: var(--emerald); margin-bottom: 4px; font-size: 0.93rem; }
+
+    /* Tab 4 Pharmacology Chips */
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .use-chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .use-chip:hover { border-color: var(--emerald); }
+    .use-chip.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 3px 9px rgba(6, 95, 70, 0.25);
+    }
+
+    .use-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .use-card.toxic { border-right-color: var(--rose); }
+    .use-card h3 { font-size: 1.02rem; font-weight: 800; color: var(--emerald); margin-bottom: 8px; }
+    .use-card.toxic h3 { color: var(--rose); }
+    .use-card ul { padding-right: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+
+    /* PDF Progress Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--emerald);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-msg {
+      text-align: center;
+      padding: 34px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero-title h1 { font-size: 1.08rem; }
+      .btn { font-size: 0.76rem; padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="sticky-header">
+    <div class="hero-bar">
+      <div class="hero-inner">
+        <div class="hero-title">
+          <h1>🌿 منصة الأصول النباتية والاستخدامات والتصنيف — <span class="en">Phyto Origins &amp; Uses</span></h1>
+          <p>دليل مرجعي شامل لمنهج الـ <span class="en">Alkaloids</span> بالكامل (35 مدخلاً نباتياً • العائلات • السلائف • الاستخدامات والسمّية)</p>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-pdf-cur" onclick="exportToPDF('current')">
+            <span>📑</span><span>حفظ القسم الحالي كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-pdf-all" onclick="exportToPDF('all')">
+            <span>📚</span><span>حفظ المنصة كاملة كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-quiz" id="quizBtn" onclick="toggleQuiz()">
+            <span>🧠</span><span id="quizLbl">وضع الاختبار الذاتي</span>
+          </button>
+          <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span><span id="themeLbl">ليلي</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="stats-strip">
+        <span class="stat-chip">🌱 إجمالي المداخل: <strong id="statTotal">35</strong></span>
+        <span class="stat-chip">🏡 إجمالي العائلات: <strong>24</strong></span>
+        <span class="stat-chip amber">⭐ مركبات Revision: <strong id="statRev">0</strong></span>
+        <span class="stat-chip">🔍 المعروض حالياً: <strong id="statShown">35</strong></span>
+      </div>
+
+      <nav class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1')">🌿 1. الأصول النباتية والاستخدامات (35)</button>
+        <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2')">🏡 2. العائلات المشتركة والمنفردة</button>
+        <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3')">🧬 3. التصنيف والسلائف والتسمية</button>
+        <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4')">💊 4. كشّاف الاستخدامات والسمّية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quiz Banner -->
+    <div class="quiz-banner">
+      <span>🧠 وضع الاختبار الذاتي مُفعّل: اضغط على أي خانة مخفية لإظهار الإجابة ومراجعة حفظك!</span>
+      <div class="quiz-btns">
+        <button type="button" class="btn btn-surface" onclick="setAllMasks(true)">إظهار الكل</button>
+        <button type="button" class="btn btn-surface" onclick="setAllMasks(false)">إخفاء الكل</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: MASTER DIRECTORY (35 ENTRIES) ==================== -->
+    <section class="tab-panel active" id="tab-1">
+      <div class="filter-card">
+        <div class="filter-row">
+          <input type="text" id="t1Search" class="search-input" placeholder="🔍 ابحث باسم الألكالويد، النبات، العائلة، المجموعة، أو الاستخدام..." oninput="renderTab1()" />
+          <select id="famFilter" class="select-input" onchange="renderTab1()">
+            <option value="all">كل العائلات (All Families)</option>
+          </select>
+          <select id="grpFilter" class="select-input" onchange="renderTab1()">
+            <option value="all">كل المجموعات الكيميائية</option>
+          </select>
+          <button type="button" class="btn btn-surface btn-rev" id="revOnlyBtn" onclick="toggleRevOnly()">⭐ Revision فقط</button>
+          <button type="button" class="btn btn-surface" id="viewSwitchBtn" onclick="toggleViewMode()">📋 الجدول المضغوط</button>
+        </div>
+      </div>
+
+      <div id="tab1Root"></div>
+    </section>
+
+    <!-- ==================== TAB 2: SHARED & UNIQUE FAMILIES ==================== -->
+    <section class="tab-panel" id="tab-2">
+      <h2 class="sec-heading">🔥 العائلات المشتركة (<span class="en">Shared Plant Families</span> — لعدم اللخبطة في الـ MCQ)</h2>
+      <div id="sharedFamRoot" class="grid-2"></div>
+
+      <h2 class="sec-heading">🌱 العائلات المنفردة (<span class="en">Unique Single-Entry Families</span>)</h2>
+      <div id="singleFamRoot" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: CLASSIFICATION, PRECURSORS & NOMENCLATURE ==================== -->
+    <section class="tab-panel" id="tab-3">
+      <h2 class="sec-heading">1️⃣ جدول السلائف الحيوية (<span class="en">Amino Acid Precursors — Slide 15</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الحمض الأميني (<span class="en">Precursor</span>)</th><th>الهيكل والألكالويدات الناتجة (<span class="en">Alkaloid Skeleton</span>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong class="en">Ornithine</strong></td><td><span class="mask en">Pyrrolidine &amp; Tropane alkaloids (Atropine, Cocaine) + Proline ring in Nicotine</span></td></tr>
+            <tr><td><strong class="en">Lysine</strong></td><td><span class="mask en">Piperidine, Quinolizidine &amp; Indolizidine alkaloids</span></td></tr>
+            <tr><td><strong class="en">Nicotinic acid</strong></td><td><span class="mask en">Pyridine alkaloids (Trigonelline, Tobacco)</span></td></tr>
+            <tr><td><strong class="en">Tyrosine / Phenylalanine</strong></td><td><span class="mask en">Phenylethylamines &amp; simple tetrahydroisoquinoline (Opium, Curare, Ipecacuanha)</span></td></tr>
+            <tr><td><strong class="en">Tryptophan</strong></td><td><span class="mask en">Simple indole, β-carboline, terpenoid indole, quinoline (Cinchona), pyrroloindole (Eserine), ergot alkaloids</span></td></tr>
+            <tr><td><strong class="en">Anthranilic acid</strong></td><td><span class="mask en">Quinazoline, quinoline &amp; acridine alkaloids</span></td></tr>
+            <tr><td><strong class="en">Histidine</strong></td><td><span class="mask en">Imidazole derivatives (Pilocarpine, Isopilocarpine, Pilosine)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec-heading">2️⃣ تصنيف هيجناور (<span class="en">Hegnauer's Classification — Slide 16</span>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>النوع (<span class="en">Type</span>)</th><th>الأصل (<span class="en">Precursor</span>)</th><th>نوع النيتروجين (<span class="en">Type of N</span>)</th><th>الأمثلة (<span class="en">Examples</span>)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="en">True Alkaloids</strong></td>
+              <td><span class="mask en">Amino acids ✓</span></td>
+              <td><span class="mask en">Heterocyclic ring ✓</span></td>
+              <td><span class="mask en">Atropine, Morphine, Quinine, Strychnine, Pilocarpine</span></td>
+            </tr>
+            <tr>
+              <td><strong class="en">Proto-alkaloids</strong></td>
+              <td><span class="mask en">Amino acids ✓</span></td>
+              <td><span class="mask en">Non-heterocyclic (Exocyclic N) ✗</span></td>
+              <td><span class="mask en">Ephedrine, Mescaline, Colchicine</span></td>
+            </tr>
+            <tr>
+              <td><strong class="en">Pseudo-alkaloids</strong></td>
+              <td><span class="mask en">Non-amino acids ✗</span></td>
+              <td><span class="mask en">Heterocyclic ring ✓</span></td>
+              <td><span class="mask en">Steroidal alkaloids (Solanine), Purine alkaloids (Caffeine, Theophylline, Theobromine)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec-heading">3️⃣ التسمية والبادئات واللاحقات وصور التواجد في النبات (<span class="en">Slides 7–9 &amp; Lec 2 Slide 12</span>)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-head"><div class="card-title">🏷️ أصول التسمية (<span class="en">Nomenclature</span>)</div></div>
+          <ul class="fam-list">
+            <li><strong class="en">Genus:</strong> <span class="mask en">Atropine ← Atropa</span></li>
+            <li><strong class="en">Species:</strong> <span class="mask en">Cocaine ← Coca</span></li>
+            <li><strong class="en">Common name:</strong> <span class="mask en">Ergotamine ← Ergot</span></li>
+            <li><strong class="en">Physiological activity:</strong> <span class="mask en">Emetine ← emetic</span></li>
+            <li><strong class="en">Discoverer:</strong> <span class="mask en">Pelletierine ← Pelletier</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">🔤 البادئات واللاحقات (<span class="en">Prefixes &amp; Suffixes</span>)</div></div>
+          <ul class="fam-list">
+            <li><strong class="en">Nor-:</strong> <span class="mask">N-demethylation (<span class="en">Norpseudoephedrine, Nornicotine</span>)</span></li>
+            <li><strong class="en">Apo-:</strong> <span class="mask">Dehydration (<span class="en">Apomorphine, Apoatropine</span>)</span></li>
+            <li><strong class="en">Iso-/Pseudo-/Neo-/Epi-:</strong> <span class="mask">Isomers</span></li>
+            <li><strong class="en">-dine:</strong> <span class="mask">Optical isomers in <span class="en">Cinchona (Quinidine, Cinchonidine)</span></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">🌿 صور التواجد في النبات (<span class="en">Forms in Plants</span>)</div></div>
+          <ul class="fam-list">
+            <li><span class="mask en">Free bases</span></li>
+            <li><span class="mask en">Organic acid salts (oxalic, acetic)</span></li>
+            <li><span class="mask en">Inorganic acid salts (HCl, H₂SO₄)</span></li>
+            <li><strong>Special acids:</strong> <span class="mask en">Meconic acid (Opium), Quinic acid (Cinchona)</span></li>
+            <li><strong>Glycosidal form:</strong> <span class="mask en">Solanine (in Solanum)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: USES & TOXICITY REVERSE LOOKUP ==================== -->
+    <section class="tab-panel" id="tab-4">
+      <h2 class="sec-heading">💊 كشّاف الاستخدامات الدوائية والسمّية (<span class="en">14 Categories</span>)</h2>
+      <div class="chips-wrap" id="useChips"></div>
+      <div id="tab4Root" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- PDF Progress Modal -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom:6px; color:var(--emerald);">جاري تجهيز ملف الـ PDF...</h3>
+      <p id="pdfStatusText" style="font-size:0.9rem; color:var(--text-muted);">جاري تجهيز صفحة 1...</p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== MASTER DATA: ALL 35 ENTRIES (EXACT CURRICULUM ORDER) ====================
+    const ENTRIES = [
+      { id: 1, name: "Ephedrine (Pseudoephedrine, Norephedrine)", rev: true, origin: "Ephedra sinica", part: "Aerial parts", family: "Ephedraceae", famKey: "Ephedraceae", group: "Non-Heterocyclic (Protoalkaloid / Phenylalkylamine)", grpKey: "Non-Heterocyclic", precursor: "Phenylalanine / Tyrosine", uses: "Indirectly acting sympathomimetic; bronchodilator (asthma, hay fever); potent nasal decongestant (vasoconstrictor); orally active; CNS stimulant; weight loss (increases metabolic rate of adipose tissue — does NOT suppress appetite); increases BP/HR & causes sleeping disorder." },
+      { id: 2, name: "Cathine & (-)-Cathinone (Khat / Abyssinian tea)", rev: false, origin: "Catha edulis", part: "Fresh leaves (young fresh = (-)-cathinone; dried = up to 1% cathine)", family: "Celastraceae", famKey: "Celastraceae", group: "Non-Heterocyclic (Protoalkaloid / Phenylalkylamine)", grpKey: "Non-Heterocyclic", precursor: "Phenylalanine", uses: "CNS stimulant (cathinone resembles (+)-amphetamine; induces release of catecholamines)." },
+      { id: 3, name: "Mescaline (Peyote)", rev: false, origin: "Cactus lophophora", part: "Dried tops", family: "Cactaceae", famKey: "Cactaceae", group: "Non-Heterocyclic (Protoalkaloid — 3,4,5-trimethoxyphenylethylamine)", grpKey: "Non-Heterocyclic", precursor: "Phenylalanine", uses: "Hallucinogen / psychomimetic (400-700 mg injection); NOT narcotic (no habituation or addiction)." },
+      { id: 4, name: "Capsaicin (Chilli peppers)", rev: true, origin: "Capsicum annuum (C. annum)", part: "Fruits", family: "Solanaceae", famKey: "Solanaceae", group: "Non-Heterocyclic (Phenolic amide — vanillyl amide of isodecenoic acid)", grpKey: "Non-Heterocyclic", precursor: "L-Phenylalanine (aromatic part) + L-Valine / Polyketide (acyl chain)", uses: "Counter-irritant in medicated plasters (rheumatism & lumbago); creams for herpes neuralgia; topical analgesic; aids hair growth (increases blood supply to hair follicles)." },
+      { id: 5, name: "Colchicine", rev: true, origin: "Colchicum autumnale", part: "Seeds", family: "Liliaceae", famKey: "Liliaceae", group: "Non-Heterocyclic (Protoalkaloid / Tropolone skeleton — amide)", grpKey: "Non-Heterocyclic", precursor: "Phenylalanine / Tyrosine", uses: "Gout (acts primarily as anti-inflammatory; does NOT affect uric acid metabolism); potential anticancer (binds tubulin in mitotic spindle like vincristine)." },
+      { id: 6, name: "Trigonelline (Fenugreek)", rev: true, origin: "Trigonella foenum-graecum (Foenugreek)", part: "Seeds", family: "Leguminosae", famKey: "Leguminosae", group: "Heterocyclic — Pyridine nucleus only", grpKey: "Pyridine & Piperidine", precursor: "Nicotinic acid (from L-Tryptophan)", uses: "Hypoglycemic in diabetic patients, lactagogue, laxative." },
+      { id: 7, name: "Tobacco Alkaloids (Nicotine, Nor-nicotine, Anabasine, Nicoteine, Nicotelline)", rev: true, origin: "Nicotiana tabacum", part: "Cured & dried leaves", family: "Solanaceae", famKey: "Solanaceae", group: "Heterocyclic — Pyridine + another N-ring", grpKey: "Pyridine & Piperidine", precursor: "Nicotinic acid + Proline (from L-Ornithine)", uses: "Small dose stimulates respiration; large dose inhibits sympathetic & parasympathetic ganglia (death from respiratory paralysis); Nicotine & Anabasine sulfates as natural insecticides; commercial oxidation of nicotine → Nicotinic acid / Niacin (Vit B3) to prevent Pellagra (4 Ds)." },
+      { id: 8, name: "Areca nut / Betel nut (Arecoline, Arecaidine, Guvacine, Guvacoline)", rev: false, origin: "Areca catechu", part: "Seeds", family: "Palmae (Arecaceae)", famKey: "Palmae (Arecaceae)", group: "Heterocyclic — Tetrahydropyridine", grpKey: "Pyridine & Piperidine", precursor: "Nicotinic acid", uses: "Anthelmintic in veterinary medicine (Arecoline is the most physiologically active)." },
+      { id: 9, name: "Piperine (Black Pepper)", rev: false, origin: "Piper nigrum", part: "Fruits", family: "Piperaceae", famKey: "Piperaceae", group: "Heterocyclic — Piperidine", grpKey: "Pyridine & Piperidine", precursor: "L-Lysine", uses: "Condiment, tonic, rubefacient; traditional medicine: stimulant, carminative & tonic." },
+      { id: 10, name: "Coniine & γ-Coniceine (Hemlock / Conium)", rev: false, origin: "Conium maculatum", part: "Fruits", family: "Umbelliferae", famKey: "Umbelliferae", group: "Heterocyclic — Piperidine (non-oxygenated, volatile liquid)", grpKey: "Pyridine & Piperidine", precursor: "L-Lysine", uses: "Local analgesic (mostly external preparations due to high toxicity); ointment for hemorrhoids & anal fissures. Very poisonous (lethal dose 120-300 mg; Socrates poison)." },
+      { id: 11, name: "Lobelia Alkaloids ((-)-Lobeline, Lobelanine, Lobelanidine)", rev: true, origin: "Lobelia inflata", part: "Dried aerial parts", family: "Campanulaceae", famKey: "Campanulaceae", group: "Heterocyclic — Piperidine", grpKey: "Pyridine & Piperidine", precursor: "L-Lysine (ring) + Phenylalanine via cinnamic acid (C6-C2 side chains)", uses: "Respiratory stimulant, expectorant, relieve asthma; lobeline sulfate formerly used as smoking deterrent." },
+      { id: 12, name: "Pomegranate Alkaloids (Pelletierine, Isopelletierine, N-methylpelletierine, Pseudopelletierine)", rev: false, origin: "Punica granatum", part: "Fruit rind, root & stem barks", family: "Punicaceae", famKey: "Punicaceae", group: "Heterocyclic — Piperidine", grpKey: "Pyridine & Piperidine", precursor: "L-Lysine", uses: "Highly toxic to tapeworms; anthelmintic against pork tapeworms & Ascaris; taenifuge." },
+      { id: 13, name: "Ricinine (Castor)", rev: false, origin: "Ricinus communis L.", part: "Seeds", family: "Euphorbiaceae", famKey: "Euphorbiaceae", group: "Heterocyclic — Pyridone", grpKey: "Pyridine & Piperidine", precursor: "Nicotinic acid", uses: "Toxic (vomiting, hemorrhagic gastroenteritis, hepatic & renal damage, convulsions, coma, hypotension, respiratory depression, death). Neutral/slightly acidic." },
+      { id: 14, name: "Solanaceous Alkaloids — Atropine & (-)-Hyoscyamine", rev: true, origin: "Atropa belladonna, Datura stramonium, Hyoscyamus niger, Hyoscyamus muticus", part: "Leaves / Aerial parts", family: "Solanaceae", famKey: "Solanaceae", group: "Heterocyclic — Tropane (Ester alkaloids)", grpKey: "Tropane", precursor: "L-Ornithine", uses: "Anticholinergic (parasympatholytic), mydriatic, antispasmodic (intestinal & bronchial smooth muscle), pre-anesthetic (stops secretions), CNS stimulant, antidote to organophosphorus insecticides." },
+      { id: 15, name: "Solanaceous Alkaloids — (-)-Hyoscine (Scopolamine)", rev: true, origin: "Atropa belladonna, Datura stramonium, Hyoscyamus niger, H. muticus", part: "Leaves / Aerial parts", family: "Solanaceae", famKey: "Solanaceae", group: "Heterocyclic — Tropane (Scopine + l-tropic acid)", grpKey: "Tropane", precursor: "L-Ornithine", uses: "Sedative and CNS depressant (Hyoscine HBr) — NO CNS stimulation unlike Atropine & Hyoscyamine." },
+      { id: 16, name: "Coca Alkaloids — Cocaine, Cinnamyl cocaine, α- & β-Truxillines, Hygrine, Cuscohygrine", rev: true, origin: "Erythroxylum coca (Bolivian) & Erythroxylum truxillense (Peruvian)", part: "Dried leaves", family: "Erythroxylaceae", famKey: "Erythroxylaceae", group: "Heterocyclic — Tropane (Ecgonine diesters) & Pyrrolidine (Hygrine/Cuscohygrine)", grpKey: "Tropane", precursor: "L-Ornithine", uses: "Topical local anesthetic (paralyzes peripheral sensory nerve endings); constituent of Brompton's cocktail (cocaine + heroin in sweetened alcohol) for terminal cancer pain. Toxicity: Addictive narcotic; CNS stimulant then hypnotic; 50 mg → euphoria & hallucination; large doses → cerebral cramps, hyperirritability, paralysis." },
+      { id: 17, name: "Cinchona Alkaloids ((-)-Quinine, (+)-Quinidine, (+)-Cinchonine, (-)-Cinchonidine)", rev: true, origin: "Cinchona succirubra (Red), C. ledgeriana, C. calisaya (Yellow), C. officinalis (Pale)", part: "Dried stem & root barks", family: "Rubiaceae", famKey: "Rubiaceae", group: "Heterocyclic — Quinoline (Ruban-9-ol skeleton)", grpKey: "Quinoline", precursor: "L-Tryptophan", uses: "Bitter stomachic, tonic, astringent; Quinine: anti-malarial (contraindicated in pregnancy — causes abortion); Quinidine: cardiac depressant / anti-arrhythmic (inhibits auricular fibrillation); Cinchonine & Cinchonidine: anti-rheumatic." },
+      { id: 18, name: "Ipecacuanha Alkaloids (Emetine, Cephaeline, Psychotrine)", rev: true, origin: "Cephaelis ipecacuanha or C. acuminata", part: "Dried rhizome & roots", family: "Rubiaceae", famKey: "Rubiaceae", group: "Heterocyclic — Terpenoid Tetrahydroisoquinoline", grpKey: "Isoquinoline", precursor: "Tyrosine (Dopamine) + Secologanin", uses: "Expectorant & emetic (Emetine = more expectorant, less emetic than Cephaeline); amoebic dysentery; anti-tumor properties." },
+      { id: 19, name: "Curare Alkaloids ((+)-Tubocurarine, (-)-Curine)", rev: true, origin: "Chondrodendron tomentosum", part: "Dried crude extract", family: "Menispermaceae", famKey: "Menispermaceae", group: "Heterocyclic — Dimeric Bis-benzyltetrahydroisoquinoline", grpKey: "Isoquinoline", precursor: "Tyrosine", uses: "Skeletal muscle relaxant (IM or IV), especially in abdominal surgical operations to relax tense muscles." },
+      { id: 20, name: "Opium — Papaverine & Narcotine (Noscapine)", rev: true, origin: "Papaver somniferum", part: "Air-dried milky exudate (latex) from unripe capsules", family: "Papaveraceae", famKey: "Papaveraceae", group: "Heterocyclic — Benzylisoquinoline", grpKey: "Isoquinoline", precursor: "Tyrosine", uses: "Papaverine: spasmolytic & vasodilator (GIT spasms, bronchial asthma), direct injection for male impotence (little/no analgesic or hypnotic action). Narcotine (Noscapine): anti-tussive comparable to codeine, NO analgesic or narcotic action." },
+      { id: 21, name: "Opium — Narceine", rev: true, origin: "Papaver somniferum", part: "Latex of unripe capsules", family: "Papaveraceae", famKey: "Papaveraceae", group: "Opium — Phenylethylamine group", grpKey: "Isoquinoline", precursor: "Tyrosine", uses: "NOT used medicinally." },
+      { id: 22, name: "Opium — Morphine, Codeine & Thebaine", rev: true, origin: "Papaver somniferum", part: "Latex of unripe capsules", family: "Papaveraceae", famKey: "Papaveraceae", group: "Heterocyclic — Phenanthrene (Morphine/Codeine: hexahydro; Thebaine: tetrahydro)", grpKey: "Isoquinoline", precursor: "Tyrosine", uses: "Morphine: powerful analgesic & narcotic (euphoria, constipation, tolerance, addiction). Codeine: safe non-addictive medium oral analgesic (partial liver demethylation to morphine) & valuable anti-tussive. Thebaine: almost devoid of analgesic activity; substrate for semi-synthesis of other drugs." },
+      { id: 23, name: "Serotonin (5-Hydroxytryptamine)", rev: false, origin: "Mucuna pruriens (plant) + banana/tomatoes/avocado/pineapple + mammalian neurohormone", part: "Plant / mammalian tissues", family: "Leguminosae", famKey: "Leguminosae", group: "Heterocyclic — Simple Indole", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Skin irritant (promotes histamine release); high 5-OH indole acetic acid (metabolite) diagnoses certain intestinal tumors." },
+      { id: 24, name: "Psilocin & Psilocybin", rev: true, origin: "Psilocybe mexicana (Red sacred mushroom of Mexico)", part: "Mushroom", family: "Fungi (Mushroom)", famKey: "Fungi (Mushroom)", group: "Heterocyclic — Simple Indole (Psilocybin = only natural indole with phosphate radical)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Hallucinogenic and narcotic." },
+      { id: 25, name: "Physostigmine (Eserine)", rev: true, origin: "Physostigma venenosum (Calabar bean)", part: "Seeds", family: "Leguminosae", famKey: "Leguminosae", group: "Heterocyclic — Pyrroloindole (carbamate ester)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Myotic drug, cholinergic effect, stimulates gland secretion (c.f. Atropine)." },
+      { id: 26, name: "Nux vomica (Strychnine & Brucine)", rev: true, origin: "Strychnos nux-vomica", part: "Dried ripe seeds", family: "Loganiaceae", famKey: "Loganiaceae", group: "Heterocyclic — Terpenoid Indole (dihydroindole & quinolone)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Strychnine: formerly bitter stomachic & stimulant; main principle of rodenticides (rat poison); large doses → violent convulsions & death by asphyxia. Brucine: less toxic, sometimes CNS stimulant." },
+      { id: 27, name: "Ergot Alkaloids (Ergometrine, Ergotamine, Ergotoxine)", rev: true, origin: "Claviceps purpurea (fungus on rye Secale cereale — Gramineae/Poaceae)", part: "Dried sclerotium", family: "Clavicipitaceae", famKey: "Clavicipitaceae", group: "Heterocyclic — Ergot Indole (lysergic acid amides)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Ergometrine (orally active): oxytocic/ecbolic (uterine contraction to aid delivery & prevent postpartum hemorrhage; vasoconstrictor; after Caesarean). Ergotamine: acute attacks of migraine (oral or aerosol; may combine with caffeine)." },
+      { id: 28, name: "Vinca / Catharanthus (Vincristine & Vinblastine)", rev: true, origin: "Catharanthus roseus", part: "Dried whole plant", family: "Apocynaceae", famKey: "Apocynaceae", group: "Heterocyclic — Dimeric Indole (Indole + Dihydroindole)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Vincristine (N-formyl): Leukemia in children. Vinblastine (N-methyl): Hodgkin's disease." },
+      { id: 29, name: "Peganum harmala (Harmine & Harmaline)", rev: false, origin: "Peganum harmala", part: "Seeds", family: "Zygophyllaceae", famKey: "Zygophyllaceae", group: "Heterocyclic — β-Carboline (Indole)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Small dose: tranquilizer. Large dose: CNS stimulant & hallucinogenic." },
+      { id: 30, name: "Yohimbine (Aphrodine)", rev: false, origin: "Pausinystalia yohimbe (= Corynanthe yohimba)", part: "Barks", family: "Rubiaceae", famKey: "Rubiaceae", group: "Heterocyclic — β-Carboline (Indole)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Aphrodisiac drug (dilates blood vessels)." },
+      { id: 31, name: "Rauwolfia / Snake root (Reserpine, Deserpidine, Rescinnamine)", rev: false, origin: "Rauwolfia serpentina", part: "Dried rhizome & roots", family: "Apocynaceae", famKey: "Apocynaceae", group: "Heterocyclic — β-Carboline (Carbocyclic E-ring)", grpKey: "Indole & β-Carboline", precursor: "L-Tryptophan", uses: "Excellent antihypertensive & tranquilizer; historically snake-bite antidote, white eye spots, fever, headache." },
+      { id: 32, name: "Pilocarpine, Isopilocarpine & Pilosine (Jaborandi)", rev: true, origin: "Pilocarpus microphyllus & P. jaborandi", part: "Leaves", family: "Rutaceae", famKey: "Rutaceae", group: "Heterocyclic — Imidazole (with lactone ring)", grpKey: "Imidazole & Purine", precursor: "L-Histidine", uses: "Ophthalmic eye drops as miotics & for glaucoma (muscarinic agonist; enhances aqueous humour outflow; antagonistic to Atropine); relieves dry mouth after radiotherapy for mouth/throat cancers; investigated for Alzheimer's disease." },
+      { id: 33, name: "Purine Alkaloids (Caffeine, Theophylline, Theobromine)", rev: true, origin: "Tea (Camellia sinensis, Theaceae); Coffee (Coffea arabica, Rubiaceae); Cocoa (Theobroma cacao, Sterculiaceae); Cola (Cola nitida & C. acuminata, Sterculiaceae)", part: "Leaves & buds / Ripe seeds / Roasted seeds / Dried cotyledons", family: "Theaceae / Rubiaceae / Sterculiaceae", famKey: "Theaceae / Rubiaceae / Sterculiaceae", group: "Heterocyclic — Purine / Xanthine (Pseudo-alkaloids)", grpKey: "Imidazole & Purine", precursor: "Non-amino acid", uses: "Caffeine: CNS stimulant, headache analgesic, weak diuretic. Theobromine: little stimulant, more diuretic than caffeine, little smooth muscle relaxant. Theophylline: low stimulant, effective diuretic, smooth muscle relaxant for bronchospasm (respiratory stimulant)." },
+      { id: 34, name: "Steroidal Alkaloids (α-Solanine, Solasonine, Tomatine)", rev: false, origin: "Solanum tuberosum (Potatoes) & Solanum nigrum", part: "Plant / Tubers", family: "Solanaceae", famKey: "Solanaceae", group: "Heterocyclic — Steroidal (Pseudo-alkaloids, C27 cholestane, glycosidal form)", grpKey: "Steroidal & Diterpene", precursor: "Cholesterol (Non-amino acid)", uses: "Aglycone (Solanidine / Solasodine) used as starting material for synthesis of sexual hormones and corticosteroids." },
+      { id: 35, name: "Taxol", rev: true, origin: "Taxus brevifolia (Yew tree)", part: "Barks", family: "Taxaceae", famKey: "Taxaceae", group: "Diterpene / Exocyclic-N Alkaloid", grpKey: "Steroidal & Diterpene", precursor: "Diterpene (Non-amino acid)", uses: "Ovarian, breast, lung, and head & neck cancers." }
+    ];
+
+    // ==================== TAB 2 DATA: SHARED & UNIQUE FAMILIES ====================
+    const SHARED_FAMILIES = [
+      {
+        fam: "Solanaceae", count: "5 مجموعات/نباتات",
+        items: [
+          "<span class='latin'>Capsicum annuum</span> → Capsaicin",
+          "<span class='latin'>Nicotiana tabacum</span> → Tobacco (Nicotine, Nor-nicotine, Anabasine, Nicoteine, Nicotelline)",
+          "<span class='latin'>Atropa belladonna, Datura stramonium, Hyoscyamus niger &amp; H. muticus</span> → Atropine, Hyoscyamine &amp; Hyoscine",
+          "<span class='latin'>Solanum tuberosum &amp; S. nigrum</span> → Steroidal Alkaloids (α-Solanine, Solasonine, Tomatine)"
+        ]
+      },
+      {
+        fam: "Rubiaceae", count: "4 مجموعات/نباتات",
+        items: [
+          "<span class='latin'>Cinchona</span> spp. → Quinine, Quinidine, Cinchonine, Cinchonidine",
+          "<span class='latin'>Cephaelis ipecacuanha / C. acuminata</span> → Emetine, Cephaeline, Psychotrine",
+          "<span class='latin'>Pausinystalia yohimbe</span> → Yohimbine",
+          "<span class='latin'>Coffea arabica</span> → Coffee (Caffeine)"
+        ]
+      },
+      {
+        fam: "Leguminosae", count: "3 مجموعات/نباتات",
+        items: [
+          "<span class='latin'>Trigonella foenum-graecum</span> (Fenugreek) → Trigonelline",
+          "<span class='latin'>Mucuna pruriens</span> → Serotonin",
+          "<span class='latin'>Physostigma venenosum</span> (Calabar bean) → Physostigmine (Eserine)"
+        ]
+      },
+      {
+        fam: "Apocynaceae", count: "2 نبات",
+        items: [
+          "<span class='latin'>Catharanthus roseus</span> (Vinca) → Vincristine &amp; Vinblastine",
+          "<span class='latin'>Rauwolfia serpentina</span> → Reserpine, Deserpidine, Rescinnamine"
+        ]
+      },
+      {
+        fam: "Sterculiaceae", count: "2 نبات",
+        items: [
+          "<span class='latin'>Theobroma cacao</span> (Cocoa) → Purines (Theobromine / Caffeine)",
+          "<span class='latin'>Cola nitida &amp; C. acuminata</span> (Cola) → Purines (Caffeine)"
+        ]
+      }
+    ];
+
+    const SINGLE_FAMILIES = [
+      { fam: "Ephedraceae", plant: "Ephedra sinica", alk: "Ephedrine" },
+      { fam: "Celastraceae", plant: "Catha edulis", alk: "Cathine, Cathinone" },
+      { fam: "Cactaceae", plant: "Cactus lophophora", alk: "Mescaline" },
+      { fam: "Liliaceae", plant: "Colchicum autumnale", alk: "Colchicine" },
+      { fam: "Palmae (Arecaceae)", plant: "Areca catechu", alk: "Arecoline" },
+      { fam: "Piperaceae", plant: "Piper nigrum", alk: "Piperine" },
+      { fam: "Umbelliferae", plant: "Conium maculatum", alk: "Coniine, γ-Coniceine" },
+      { fam: "Campanulaceae", plant: "Lobelia inflata", alk: "Lobeline" },
+      { fam: "Punicaceae", plant: "Punica granatum", alk: "Pelletierine" },
+      { fam: "Euphorbiaceae", plant: "Ricinus communis", alk: "Ricinine" },
+      { fam: "Erythroxylaceae", plant: "Erythroxylum coca / truxillense", alk: "Cocaine, Hygrine" },
+      { fam: "Menispermaceae", plant: "Chondrodendron tomentosum", alk: "Tubocurarine, Curine" },
+      { fam: "Papaveraceae", plant: "Papaver somniferum", alk: "Opium Alkaloids" },
+      { fam: "Loganiaceae", plant: "Strychnos nux-vomica", alk: "Strychnine, Brucine" },
+      { fam: "Clavicipitaceae", plant: "Claviceps purpurea (on Rye)", alk: "Ergometrine, Ergotamine" },
+      { fam: "Zygophyllaceae", plant: "Peganum harmala", alk: "Harmine, Harmaline" },
+      { fam: "Rutaceae", plant: "Pilocarpus microphyllus / jaborandi", alk: "Pilocarpine" },
+      { fam: "Theaceae", plant: "Camellia sinensis", alk: "Tea Purines" },
+      { fam: "Taxaceae", plant: "Taxus brevifolia", alk: "Taxol" },
+      { fam: "Fungi (Mushroom)", plant: "Psilocybe mexicana", alk: "Psilocin, Psilocybin" }
+    ];
+
+    // ==================== TAB 4 DATA: 14 PHARMACOLOGICAL USES & TOXICITY CATEGORIES ====================
+    const USE_CATEGORIES = [
+      { id: "analgesics", label: "مسكنات (Analgesics)", toxic: false, items: [
+        "<strong class='en'>Morphine:</strong> Powerful analgesic &amp; narcotic.",
+        "<strong class='en'>Codeine:</strong> Safe non-addictive medium oral analgesic.",
+        "<strong class='en'>Caffeine:</strong> Analgesic to relieve headache.",
+        "<strong class='en'>Capsaicin &amp; Coniine:</strong> Topical / local analgesics (Capsaicin: rheumatism/herpes; Coniine: hemorrhoids ointment)."
+      ]},
+      { id: "stimulants", label: "منبهات CNS", toxic: false, items: [
+        "<strong class='en'>Caffeine, Strychnine, Brucine:</strong> CNS stimulants.",
+        "<strong class='en'>Cocaine, Ephedrine, Atropine:</strong> CNS stimulants.",
+        "<strong class='en'>Cathine / (-)-Cathinone (Khat):</strong> CNS stimulant (resembles (+)-amphetamine).",
+        "<strong class='en'>Lobeline:</strong> Respiratory stimulant.",
+        "<strong class='en'>Harmine / Harmaline:</strong> High dose = CNS stimulant &amp; hallucinogenic."
+      ]},
+      { id: "hallucinogens", label: "مهلوسات (Hallucinogens)", toxic: false, items: [
+        "<strong class='en'>Mescaline:</strong> First hallucinogen (NOT narcotic — no addiction).",
+        "<strong class='en'>Psilocin &amp; Psilocybin:</strong> Hallucinogenic &amp; narcotic.",
+        "<strong class='en'>Tropane alkaloids &amp; Ergot (LSD):</strong> Hallucinogens.",
+        "<strong class='en'>Harmine / Harmaline:</strong> High dose."
+      ]},
+      { id: "depressants", label: "مثبطات ومهدئات CNS", toxic: false, items: [
+        "<strong class='en'>Morphine, Codeine, Heroin:</strong> CNS depressants.",
+        "<strong class='en'>Hyoscine (Scopolamine):</strong> Sedative &amp; CNS depressant (NO CNS stimulation).",
+        "<strong class='en'>Reserpine:</strong> Excellent tranquilizer.",
+        "<strong class='en'>Harmine / Harmaline:</strong> Small dose = tranquilizer."
+      ]},
+      { id: "anticancer", label: "مضادات السرطان", toxic: false, items: [
+        "<strong class='en'>Vincristine:</strong> Leukemia in children.",
+        "<strong class='en'>Vinblastine:</strong> Hodgkin's disease.",
+        "<strong class='en'>Taxol:</strong> Ovarian, breast, lung, head &amp; neck cancers.",
+        "<strong class='en'>Colchicine:</strong> Potential anticancer (binds tubulin in mitotic spindle like vincristine).",
+        "<strong class='en'>Ipecacuanha alkaloids:</strong> Anti-tumor properties."
+      ]},
+      { id: "eye", label: "العين (Mydriatic vs Myotic)", toxic: false, items: [
+        "<strong class='en'>Mydriatic (توسيع الحدقة):</strong> <span class='en'>Atropine</span>.",
+        "<strong class='en'>Myotic &amp; Glaucoma (تضييق الحدقة):</strong> <span class='en'>Eserine (Physostigmine)</span> &amp; <span class='en'>Pilocarpine</span> (antagonistic to Atropine)."
+      ]},
+      { id: "respiratory", label: "الربو والجهاز التنفسي", toxic: false, items: [
+        "<strong class='en'>Anti-asthmatic / Bronchodilator:</strong> <span class='en'>Ephedrine, Lobeline, Theophylline, Papaverine, Atropine</span>."
+      ]},
+      { id: "antitussive", label: "مضادات الكحة (Anti-tussive)", toxic: false, items: [
+        "<strong class='en'>Codeine:</strong> Valuable anti-tussive.",
+        "<strong class='en'>Narcotine (Noscapine):</strong> Anti-tussive comparable to codeine, NO analgesic or narcotic action."
+      ]},
+      { id: "expectorant", label: "طارد بلغم ومقيء", toxic: false, items: [
+        "<strong class='en'>Lobeline:</strong> Expectorant.",
+        "<strong class='en'>Emetine:</strong> More expectorant, less emetic than Cephaeline.",
+        "<strong class='en'>Cephaeline:</strong> More emetic."
+      ]},
+      { id: "muscles", label: "باسطات العضلات", toxic: false, items: [
+        "<strong class='en'>Smooth muscle relaxants:</strong> <span class='en'>Atropine, Papaverine, Theophylline, Theobromine</span>.",
+        "<strong class='en'>Skeletal muscle relaxant:</strong> <span class='en'>(+)-Tubocurarine (Curare)</span> in abdominal surgery."
+      ]},
+      { id: "cardio", label: "الضغط والقلب", toxic: false, items: [
+        "<strong class='en'>Antihypertensive:</strong> <span class='en'>Reserpine</span>.",
+        "<strong class='en'>Anti-arrhythmic / Cardiac depressant:</strong> <span class='en'>Quinidine</span> (inhibits auricular fibrillation)."
+      ]},
+      { id: "parasites", label: "الديدان والطفيليات", toxic: false, items: [
+        "<strong class='en'>Anthelmintic (ديدان):</strong> <span class='en'>Pelletierine</span> (tapeworms &amp; Ascaris / taenifuge) &amp; <span class='en'>Arecoline</span> (veterinary).",
+        "<strong class='en'>Antiparasitic (طفيليات):</strong> <span class='en'>Quinine</span> (malaria) &amp; <span class='en'>Emetine</span> (amoebic dysentery)."
+      ]},
+      { id: "special", label: "استخدامات خاصة ومميزة", toxic: false, items: [
+        "<strong class='en'>Gout:</strong> <span class='en'>Colchicine</span> (anti-inflammatory only).",
+        "<strong class='en'>Migraine:</strong> <span class='en'>Ergotamine</span> (may combine with caffeine).",
+        "<strong class='en'>Oxytocic / Postpartum hemorrhage:</strong> <span class='en'>Ergometrine</span>.",
+        "<strong class='en'>Local anesthetic:</strong> <span class='en'>Cocaine</span> (+ Brompton's cocktail).",
+        "<strong class='en'>Aphrodisiac:</strong> <span class='en'>Yohimbine</span>.",
+        "<strong class='en'>Hypoglycemic / Lactagogue / Laxative:</strong> <span class='en'>Trigonelline</span>.",
+        "<strong class='en'>Natural insecticide:</strong> <span class='en'>Nicotine &amp; Anabasine</span> sulfates | <strong class='en'>Rodenticide:</strong> <span class='en'>Strychnine</span>.",
+        "<strong class='en'>Vit B3 / Pellagra:</strong> Oxidation of <span class='en'>Nicotine</span> → Niacin.",
+        "<strong class='en'>Sex hormones / Corticosteroids precursor:</strong> <span class='en'>Solanidine / Solasodine</span> aglycones."
+      ]},
+      { id: "toxicity", label: "☠️ السمّية والموانع", toxic: true, items: [
+        "<strong class='en'>Coniine:</strong> Lethal dose <strong>120-300 mg</strong> (Socrates poison).",
+        "<strong class='en'>Ricinine:</strong> Vomiting, hemorrhagic gastroenteritis, hepatic/renal damage, convulsions, coma, death.",
+        "<strong class='en'>Strychnine:</strong> Violent convulsions &amp; death by <strong>asphyxia</strong>.",
+        "<strong class='en'>Nicotine:</strong> Large doses → death from <strong>respiratory paralysis</strong>.",
+        "<strong class='en'>Cocaine:</strong> Addictive; <strong>50 mg</strong> → euphoria &amp; hallucination; larger doses → cerebral cramps &amp; paralysis.",
+        "<strong class='en'>Quinine:</strong> <strong>Contraindicated in pregnancy</strong> (causes abortion)."
+      ]}
+    ];
+
+    // ==================== STATE ====================
+    let activeTab = "tab-1";
+    let revOnly = false;
+    let tableView = false;
+    let activeUseCat = "all";
+
+    function init() {
+      try {
+        if (localStorage.getItem("alk_bot_theme_v2") === "dark") {
+          document.body.classList.add("dark");
+          updateThemeUI();
+        }
+      } catch (e) {}
+
+      const fams = [...new Set(ENTRIES.map(e => e.famKey))].sort();
+      const famSel = document.getElementById("famFilter");
+      fams.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        famSel.appendChild(opt);
+      });
+
+      const grps = [...new Set(ENTRIES.map(e => e.grpKey))];
+      const grpSel = document.getElementById("grpFilter");
+      grps.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        grpSel.appendChild(opt);
+      });
+
+      document.getElementById("statTotal").textContent = ENTRIES.length;
+      document.getElementById("statRev").textContent = ENTRIES.filter(e => e.rev).length;
+
+      renderTab1();
+      renderTab2();
+      buildUseChips();
+      renderTab4();
+
+      document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("quiz-mode")) {
+          const m = e.target.closest(".mask");
+          if (m) m.classList.toggle("revealed");
+        }
+      });
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuiz() {
+      const on = document.body.classList.toggle("quiz-mode");
+      document.getElementById("quizBtn").classList.toggle("active", on);
+      document.getElementById("quizLbl").textContent = on ? "إيقاف الاختبار" : "وضع الاختبار الذاتي";
+      if (!on) setAllMasks(false);
+    }
+
+    function setAllMasks(show) {
+      document.querySelectorAll(".mask").forEach(el => el.classList.toggle("revealed", show));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      try { localStorage.setItem("alk_bot_theme_v2", document.body.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const d = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = d ? "☀️" : "🌙";
+      document.getElementById("themeLbl").textContent = d ? "نهاري" : "ليلي";
+    }
+
+    function toggleRevOnly() {
+      revOnly = !revOnly;
+      document.getElementById("revOnlyBtn").classList.toggle("active", revOnly);
+      renderTab1();
+    }
+
+    function toggleViewMode() {
+      tableView = !tableView;
+      const btn = document.getElementById("viewSwitchBtn");
+      btn.classList.toggle("active", tableView);
+      btn.textContent = tableView ? "🗂️ عرض الكروت" : "📋 الجدول المضغوط";
+      renderTab1();
+    }
+
+    function getFilteredEntries() {
+      const q = (document.getElementById("t1Search").value || "").trim().toLowerCase();
+      const fam = document.getElementById("famFilter").value;
+      const grp = document.getElementById("grpFilter").value;
+
+      return ENTRIES.filter(e => {
+        if (revOnly && !e.rev) return false;
+        if (fam !== "all" && e.famKey !== fam) return false;
+        if (grp !== "all" && e.grpKey !== grp) return false;
+        if (!q) return true;
+        return `${e.name} ${e.origin} ${e.part} ${e.family} ${e.group} ${e.precursor} ${e.uses}`.toLowerCase().includes(q);
+      });
+    }
+
+    function renderTab1() {
+      const list = getFilteredEntries();
+      document.getElementById("statShown").textContent = list.length;
+      const root = document.getElementById("tab1Root");
+
+      if (!list.length) {
+        root.innerHTML = '<div class="empty-msg">لا توجد مركبات مطابقة لخيارات البحث أو الفلترة الحالية.</div>';
+        return;
+      }
+
+      if (tableView) {
+        root.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الألكالويد (<span class="en">Alkaloid</span>)</th>
+                  <th>الأصل النباتي والجزء</th>
+                  <th>العائلة</th>
+                  <th>المجموعة والسلائف</th>
+                  <th>الاستخدامات (<span class="en">Uses</span>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(e => `
+                  <tr>
+                    <td><strong>${e.id}</strong></td>
+                    <td><span class="en">${e.name}</span> ${e.rev ? '<br><span class="badge-rev">⭐ Revision</span>' : ''}</td>
+                    <td><span class="mask"><span class="latin">${e.origin}</span><br><small>(${e.part})</small></span></td>
+                    <td><span class="mask en">${e.family}</span></td>
+                    <td><span class="badge-group en">${e.group}</span><br><small><strong>Precursor:</strong> <span class="mask en">${e.precursor}</span></small></td>
+                    <td><span class="mask en" style="font-weight:500;">${e.uses}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        root.innerHTML = `<div class="grid-2">` + list.map(e => `
+          <article class="card ${e.rev ? "rev-card" : ""}">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-num">${e.id}</span>
+                <div class="card-title en">${e.name}</div>
+              </div>
+              ${e.rev ? '<span class="badge-rev">⭐ Revision</span>' : ''}
+            </div>
+            <div class="meta-row"><span class="meta-label">🌿 الأصل النباتي:</span> <span class="mask"><span class="latin">${e.origin}</span> — <span class="en" style="font-weight:500;">(${e.part})</span></span></div>
+            <div class="meta-row"><span class="meta-label">🏡 العائلة:</span> <span class="mask en">${e.family}</span></div>
+            <div class="meta-row"><span class="meta-label">🧪 المجموعة:</span> <span class="badge-group en">${e.group}</span></div>
+            <div class="meta-row"><span class="meta-label">🧬 السلائف:</span> <span class="mask en">${e.precursor}</span></div>
+            <div class="uses-box"><strong>💊 الاستخدامات:</strong> <span class="mask en" style="font-weight:500;">${e.uses}</span></div>
+          </article>
+        `).join("") + `</div>`;
+      }
+    }
+
+    function renderTab2() {
+      document.getElementById("sharedFamRoot").innerHTML = SHARED_FAMILIES.map(f => `
+        <article class="fam-card-big">
+          <div class="fam-header">
+            <div class="fam-name en">${f.fam}</div>
+            <span class="fam-count">${f.count}</span>
+          </div>
+          <ul class="fam-list">
+            ${f.items.map(it => `<li><span class="mask">${it}</span></li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+
+      document.getElementById("singleFamRoot").innerHTML = SINGLE_FAMILIES.map(f => `
+        <div class="fam-mini">
+          <div class="fam-mini-title en">${f.fam}</div>
+          <div><span class="mask"><span class="latin">${f.plant}</span> ← <span class="en">${f.alk}</span></span></div>
+        </div>
+      `).join("");
+    }
+
+    function buildUseChips() {
+      const wrap = document.getElementById("useChips");
+      wrap.innerHTML = `<button type="button" class="use-chip active" data-u="all" onclick="setUseCat('all')">الكل (${USE_CATEGORIES.length} فئة)</button>` +
+        USE_CATEGORIES.map(c => `<button type="button" class="use-chip" data-u="${c.id}" onclick="setUseCat('${c.id}')">${c.label}</button>`).join("");
+    }
+
+    function setUseCat(cid) {
+      activeUseCat = cid;
+      document.querySelectorAll(".use-chip").forEach(b => b.classList.toggle("active", b.dataset.u === cid));
+      renderTab4();
+    }
+
+    function renderTab4() {
+      const list = activeUseCat === "all" ? USE_CATEGORIES : USE_CATEGORIES.filter(c => c.id === activeUseCat);
+      document.getElementById("tab4Root").innerHTML = list.map(c => `
+        <article class="use-card ${c.toxic ? "toxic" : ""}">
+          <h3>${c.label}</h3>
+          <ul>
+            ${c.items.map(it => `<li><span class="mask">${it}</span></li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+    }
+
+    // ==================== BULLETPROOF PURE-JS A4 CANVAS-TO-PDF ENGINE ====================
+    function stripHtml(html) {
+      const d = document.createElement("div");
+      d.innerHTML = html;
+      return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function wrapText(ctx, text, maxWidth) {
+      const words = String(text).split(" ");
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        let word = words[i];
+        // Break overly long single token if it exceeds maxWidth
+        if (ctx.measureText(word).width > maxWidth) {
+          if (cur) { lines.push(cur); cur = ""; }
+          let part = "";
+          for (let k = 0; k < word.length; k++) {
+            const next = part + word[k];
+            if (ctx.measureText(next).width > maxWidth && part) {
+              lines.push(part);
+              part = word[k];
+            } else {
+              part = next;
+            }
+          }
+          cur = part;
+          continue;
+        }
+        const test = cur ? cur + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = word;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function buildPdfBlocks(scope) {
+      const blocks = [];
+      const tabs = scope === "all" ? ["tab-1", "tab-2", "tab-3", "tab-4"] : [activeTab];
+
+      if (tabs.includes("tab-1")) {
+        const list = scope === "all" ? ENTRIES : getFilteredEntries();
+        blocks.push({ type: "section", title: `1. الأصول النباتية والاستخدامات (${list.length} مدخل)` });
+        list.forEach(e => {
+          blocks.push({
+            type: "card",
+            accent: e.rev ? "#d97706" : "#065f46",
+            title: `${e.id}. ${e.name}${e.rev ? "  [Revision]" : ""}`,
+            lines: [
+              `الأصل النباتي: ${e.origin} (${e.part})`,
+              `العائلة: ${e.family}  |  المجموعة: ${e.group}`,
+              `السلائف الحيوية: ${e.precursor}`,
+              `الاستخدامات: ${e.uses}`
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-2")) {
+        blocks.push({ type: "section", title: "2. العائلات النباتية المشتركة والمنفردة (Plant Families)" });
+        SHARED_FAMILIES.forEach(f => {
+          blocks.push({
+            type: "card",
+            accent: "#047857",
+            title: `${f.fam} (${f.count})`,
+            lines: f.items.map(it => "• " + stripHtml(it))
+          });
+        });
+        blocks.push({
+          type: "card",
+          accent: "#475569",
+          title: "العائلات المنفردة (Unique Single-Entry Families)",
+          lines: SINGLE_FAMILIES.map(f => `• ${f.fam}: ${f.plant} ← ${f.alk}`)
+        });
+      }
+
+      if (tabs.includes("tab-3")) {
+        blocks.push({ type: "section", title: "3. التصنيف والسلائف الحيوية والتسمية" });
+        blocks.push({
+          type: "card",
+          accent: "#065f46",
+          title: "السلائف الحيوية (Amino Acid Precursors — Slide 15)",
+          lines: [
+            "• Ornithine: Pyrrolidine & Tropane alkaloids (Atropine, Cocaine) + Proline ring in Nicotine.",
+            "• Lysine: Piperidine, Quinolizidine & Indolizidine alkaloids.",
+            "• Nicotinic acid: Pyridine alkaloids (Trigonelline, Tobacco).",
+            "• Tyrosine / Phenylalanine: Phenylethylamines & simple tetrahydroisoquinoline (Opium, Curare, Ipecac).",
+            "• Tryptophan: Simple indole, β-carboline, terpenoid indole, quinoline (Cinchona), pyrroloindole (Eserine), ergot.",
+            "• Anthranilic acid: Quinazoline, quinoline & acridine alkaloids.",
+            "• Histidine: Imidazole derivatives (Pilocarpine, Isopilocarpine, Pilosine)."
+          ]
+        });
+        blocks.push({
+          type: "card",
+          accent: "#047857",
+          title: "تصنيف هيجناور (Hegnauer's Classification — Slide 16)",
+          lines: [
+            "• True Alkaloids: Amino acids + Heterocyclic N (Atropine, Morphine, Quinine, Strychnine, Pilocarpine).",
+            "• Proto-alkaloids: Amino acids + Non-heterocyclic/exocyclic N (Ephedrine, Mescaline, Colchicine).",
+            "• Pseudo-alkaloids: Non-amino acids + Heterocyclic N (Steroidal: Solanine; Purines: Caffeine, Theophylline, Theobromine)."
+          ]
+        });
+        blocks.push({
+          type: "card",
+          accent: "#d97706",
+          title: "التسمية والبادئات واللاحقات وصور التواجد في النبات",
+          lines: [
+            "• أصول التسمية: Genus (Atropine/Atropa), Species (Cocaine/Coca), Common (Ergotamine/Ergot), Activity (Emetine/emetic), Discoverer (Pelletierine/Pelletier).",
+            "• البادئات واللاحقات: Nor- (N-demethylation), Apo- (Dehydration), Iso-/Pseudo-/Neo-/Epi- (Isomers), -dine (Optical isomers in Cinchona).",
+            "• صور التواجد في النبات: Free bases; Organic acid salts; Inorganic acid salts; Special acids (Meconic acid in Opium, Quinic acid in Cinchona); Glycosidal form (Solanine)."
+          ]
+        });
+      }
+
+      if (tabs.includes("tab-4")) {
+        const list = (scope === "all" || activeUseCat === "all") ? USE_CATEGORIES : USE_CATEGORIES.filter(c => c.id === activeUseCat);
+        blocks.push({ type: "section", title: "4. كشّاف الاستخدامات الدوائية والسمّية" });
+        list.forEach(c => {
+          blocks.push({
+            type: "card",
+            accent: c.toxic ? "#e11d48" : "#065f46",
+            title: c.label,
+            lines: c.items.map(it => "• " + stripHtml(it))
+          });
+        });
+      }
+
+      return blocks;
+    }
+
+    function assemblePdfBinary(jpegBytesList) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushAscii(str) {
+        const u8 = enc.encode(str);
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+
+      const n = jpegBytesList.length;
+      pushAscii("%PDF-1.4\n");
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = byteLen;
+      pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      const kids = [];
+      for (let i = 0; i < n; i++) kids.push(`${5 + i * 3} 0 R`);
+      offsets[2] = byteLen;
+      pushAscii(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>\nendobj\n`);
+
+      for (let i = 0; i < n; i++) {
+        const imgObj = 3 + i * 3;
+        const contObj = 4 + i * 3;
+        const pageObj = 5 + i * 3;
+        const imgBytes = jpegBytesList[i];
+
+        offsets[imgObj] = byteLen;
+        pushAscii(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushAscii("\nendstream\nendobj\n");
+
+        const streamStr = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+        offsets[contObj] = byteLen;
+        pushAscii(`${contObj} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+
+        offsets[pageObj] = byteLen;
+        pushAscii(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+      }
+
+      const xrefStart = byteLen;
+      const totalObjs = 3 + n * 3;
+      pushAscii(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) {
+        pushAscii(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushAscii(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    async function exportToPDF(scope) {
+      const modal = document.getElementById("pdfModal");
+      const status = document.getElementById("pdfStatusText");
+      modal.classList.add("open");
+      status.textContent = "جاري تجهيز صفحة 1...";
+      await new Promise(r => setTimeout(r, 25));
+
+      try {
+        const blocks = buildPdfBlocks(scope);
+        const PAGE_W = 1240;
+        const PAGE_H = 1754;
+        const MARGIN_X = 64;
+        const MARGIN_TOP = 64;
+        const MARGIN_BOTTOM = 74;
+        const CONTENT_W = PAGE_W - MARGIN_X * 2;
+        const MAX_Y = PAGE_H - MARGIN_BOTTOM;
+        const FONT = "'Segoe UI', Tahoma, Arial, sans-serif";
+
+        const pages = [];
+        let c, ctx, cursorY;
+
+        async function startNewPage(isFirst) {
+          c = document.createElement("canvas");
+          c.width = PAGE_W;
+          c.height = PAGE_H;
+          ctx = c.getContext("2d");
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+          pages.push(c);
+
+          status.textContent = `جاري تجهيز صفحة ${pages.length}...`;
+          await new Promise(r => setTimeout(r, 15));
+
+          if (isFirst) {
+            const grad = ctx.createLinearGradient(MARGIN_X, MARGIN_TOP, PAGE_W - MARGIN_X, 210);
+            grad.addColorStop(0, "#065f46");
+            grad.addColorStop(1, "#0f172a");
+            ctx.fillStyle = grad;
+            ctx.fillRect(MARGIN_X, MARGIN_TOP, CONTENT_W, 146);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 32px ${FONT}`;
+            ctx.fillText("منصة الأصول النباتية والاستخدامات والتصنيف", PAGE_W - MARGIN_X - 24, MARGIN_TOP + 24);
+            ctx.fillStyle = "#d1fae5";
+            ctx.font = `bold 20px ${FONT}`;
+            ctx.fillText("Phyto Origins & Uses — Alkaloids Complete Reference", PAGE_W - MARGIN_X - 24, MARGIN_TOP + 76);
+            ctx.font = `16px ${FONT}`;
+            ctx.fillText("الأصل النباتي • العائلات المشتركة • السلائف الحيوية • الاستخدامات والسمّية", PAGE_W - MARGIN_X - 24, MARGIN_TOP + 110);
+            cursorY = 230;
+          } else {
+            ctx.fillStyle = "#065f46";
+            ctx.font = `bold 16px ${FONT}`;
+            ctx.fillText("منصة الأصول النباتية والاستخدامات والتصنيف — Phyto Origins & Uses", PAGE_W - MARGIN_X, 44);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(MARGIN_X, 95);
+            ctx.lineTo(PAGE_W - MARGIN_X, 95);
+            ctx.stroke();
+            cursorY = 120;
+          }
+        }
+
+        async function ensureSpace(blockHeight) {
+          if (cursorY + blockHeight > MAX_Y) {
+            await startNewPage(false);
+          }
+        }
+
+        await startNewPage(true);
+
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+
+          if (b.type === "section") {
+            const secH = 52;
+            await ensureSpace(secH + 14);
+            ctx.fillStyle = "#065f46";
+            ctx.fillRect(MARGIN_X, cursorY, CONTENT_W, secH);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 22px ${FONT}`;
+            ctx.fillText(b.title, PAGE_W - MARGIN_X - 18, cursorY + 13);
+            cursorY += secH + 16;
+          } else if (b.type === "card") {
+            ctx.font = `bold 20px ${FONT}`;
+            const titleLines = wrapText(ctx, b.title, CONTENT_W - 38);
+            ctx.font = `17px ${FONT}`;
+            const bodyWrapped = b.lines.map(ln => wrapText(ctx, ln, CONTENT_W - 38));
+            const titleH = titleLines.length * 28;
+            const bodyH = bodyWrapped.reduce((acc, arr) => acc + arr.length * 24 + 5, 0);
+            const cardH = 14 + titleH + 8 + bodyH + 12;
+
+            if (cardH <= MAX_Y - 120) {
+              await ensureSpace(cardH + 12);
+              ctx.fillStyle = "#f8fafc";
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(MARGIN_X, cursorY, CONTENT_W, cardH);
+              ctx.strokeRect(MARGIN_X, cursorY, CONTENT_W, cardH);
+
+              ctx.fillStyle = b.accent || "#065f46";
+              ctx.fillRect(PAGE_W - MARGIN_X - 6, cursorY, 6, cardH);
+
+              let ly = cursorY + 14;
+              ctx.fillStyle = b.accent || "#065f46";
+              ctx.font = `bold 20px ${FONT}`;
+              titleLines.forEach(tl => {
+                ctx.fillText(tl, PAGE_W - MARGIN_X - 18, ly);
+                ly += 28;
+              });
+
+              ly += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `17px ${FONT}`;
+              bodyWrapped.forEach(arr => {
+                arr.forEach(ln => {
+                  ctx.fillText(ln, PAGE_W - MARGIN_X - 18, ly);
+                  ly += 24;
+                });
+                ly += 5;
+              });
+
+              cursorY += cardH + 12;
+            } else {
+              // Very tall card: split cleanly line-by-line across pages
+              await ensureSpace(titleH + 34);
+              ctx.fillStyle = b.accent || "#065f46";
+              ctx.font = `bold 20px ${FONT}`;
+              titleLines.forEach(tl => {
+                ctx.fillText(tl, PAGE_W - MARGIN_X - 10, cursorY);
+                cursorY += 28;
+              });
+              cursorY += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `17px ${FONT}`;
+              for (let j = 0; j < bodyWrapped.length; j++) {
+                for (let k = 0; k < bodyWrapped[j].length; k++) {
+                  await ensureSpace(28);
+                  ctx.fillText(bodyWrapped[j][k], PAGE_W - MARGIN_X - 14, cursorY);
+                  cursorY += 24;
+                }
+                cursorY += 5;
+              }
+              cursorY += 10;
+            }
+          }
+        }
+
+        const total = pages.length;
+        status.textContent = `جاري تجميع ملف الـ PDF (${total} صفحات)...`;
+        await new Promise(r => setTimeout(r, 15));
+
+        const jpegBytesList = pages.map((pg, idx) => {
+          const pc = pg.getContext("2d");
+          pc.setTransform(1, 0, 0, 1, 0, 0);
+          pc.strokeStyle = "#e2e8f0";
+          pc.lineWidth = 1.5;
+          pc.beginPath();
+          pc.moveTo(MARGIN_X, PAGE_H - 54);
+          pc.lineTo(PAGE_W - MARGIN_X, PAGE_H - 54);
+          pc.stroke();
+
+          pc.fillStyle = "#64748b";
+          pc.font = `15px ${FONT}`;
+          pc.direction = "ltr";
+          pc.textAlign = "center";
+          pc.textBaseline = "top";
+          pc.fillText(`Page ${idx + 1} / ${total}`, PAGE_W / 2, PAGE_H - 36);
+
+          const b64 = pg.toDataURL("image/jpeg", 0.92).split(",")[1];
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let m = 0; m < bin.length; m++) u8[m] = bin.charCodeAt(m);
+          return u8;
+        });
+
+        const blob = assemblePdfBinary(jpegBytesList);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = scope === "all" ? "Phyto_Origins_Uses_Full.pdf" : `Phyto_Origins_${activeTab}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        modal.classList.remove("open");
+      } catch (err) {
+        status.textContent = "حدث خطأ أثناء إنشاء الـ PDF، حاول مرة أخرى.";
+        setTimeout(() => modal.classList.remove("open"), 2200);
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
