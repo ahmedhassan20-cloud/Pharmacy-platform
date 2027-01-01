@@ -1,11 +1,12 @@
 /* ============================================================================
-   ملف قائمة المواد والمنصات — Pharmacy Platform (الإصدار v1.1)
+   ملف قائمة المواد والمنصات — Pharmacy Platform (الإصدار v1.4)
    ============================================================================
-   • كل مرة نضيف ملف جديد، نرفع رقم الإصدار (v1.1 -> v1.2 ...) ليتحدث الأوفلاين تلقائياً.
+   • يجمع كل منصات Microbiology (شاملة كويزات الدكتور) + كل منصات Pharmacology 2.
+   • الإصدار مرفوع إلى v1.4 لتحديث الكاش الأوفلاين تلقائياً فوق v1.3.
    ============================================================================ */
 
 (function (global) {
-  global.PHARMACY_APP_VERSION = "v1.1";
+  global.PHARMACY_APP_VERSION = "v1.4";
 
   global.PHARMACY_COURSES = [
     {
@@ -51,21 +52,54 @@
       ]
     },
     {
-      id: "phytochemistry",
-      title: "Phytochemistry 2",
-      arabicTitle: "كيمياء العقاقير 2",
-      code: "PHYTO 2",
-      accent: "#0f766e",
-      icon: "🌿",
-      items: []
-    },
-    {
       id: "pharmacology",
       title: "Pharmacology 2",
       arabicTitle: "علم الأدوية 2",
       code: "PHARMA 2",
       accent: "#0284c7",
       icon: "💊",
+      items: [
+        {
+          name: "امتحانات المحاضرات (9 محاضرات — Pharmacology 2)",
+          desc: "امتحان مستقل لكل محاضرة من الـ 9 محاضرات بأسئلة عمق وحالات إكلينيكية + بنك الأخطاء والأسئلة المميزة والجدول المرجعي + PDF",
+          file: "pharmacology2.html",
+          badge: "9 محاضرات",
+          storageKey: "pharma_platform_v2_pharmacology2_full",
+          storageType: "pharma9"
+        },
+        {
+          name: "الامتحانات الشاملة (3 امتحانات × 50 درجة)",
+          desc: "امتحانات شاملة على أجزاء المنهج والامتحان النهائي بنظام التدريب الفوري والبابل شيت + تصدير PDF",
+          file: "pharma-final.html",
+          badge: "3 امتحانات شاملة",
+          storageKey: "pharma_final_v1",
+          storageType: "exams3"
+        },
+        {
+          name: "منصة الزتونة والاستثناءات (High-Yield Hub)",
+          desc: "تجميعات التداخلات الدوائية، السمّية، موانع الاستخدام، المقارنات الذهبية، وأهم الاستثناءات ومطبّات الامتحان",
+          file: "pharma_highyield.html",
+          badge: "High-Yield ⭐",
+          storageKey: "pharma2_highyield_v1",
+          storageType: "pharma_hy"
+        },
+        {
+          name: "محاكي الحالات الإكلينيكية والفلاش كاردز",
+          desc: "حالات إكلينيكية تفاعلية + بنك فلاش كاردز للميكانيزمات والآثار الجانبية وموانع الاستخدام مع تتبع الأخطاء",
+          file: "pharma_clinical_cards.html",
+          badge: "حالات + كروت",
+          storageKey: "pharma2_clinical_cards_v1",
+          storageType: "pharma_cards"
+        }
+      ]
+    },
+    {
+      id: "phytochemistry",
+      title: "Phytochemistry 2",
+      arabicTitle: "كيمياء العقاقير 2",
+      code: "PHYTO 2",
+      accent: "#0f766e",
+      icon: "🌿",
       items: []
     }
   ];
