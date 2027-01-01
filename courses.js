@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.16",
-  "updatedAt": "2027-01-01T20:13:12.215Z",
+  "version": "v2.17",
+  "updatedAt": "2027-01-01T20:13:58.243Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798834392215",
+    "id": "gupd-1798834438243",
     "text": "تم تحديث قسم Phytochemistry 2 (كيمياء العقاقير 2) بإضافة محتوى جديد.",
     "courseId": "phytochemistry2",
     "courseName": "Phytochemistry 2",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T20:13:12.215Z"
+    "timestamp": "2027-01-01T20:13:58.243Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -403,8 +403,14 @@
       "hidden": false,
       "order": 3,
       "updates": {
-        "id": "cupd-1798834392215",
+        "id": "cupd-1798834438243",
         "entries": [
+          {
+            "type": "html",
+            "title": "Phyto tests",
+            "period": "exams",
+            "timestamp": "2027-01-01T20:13:58.243Z"
+          },
           {
             "type": "html",
             "title": "Phyto botanical",
@@ -470,6 +476,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": "cupd-1798834392215"
+        },
+        {
+          "id": "phyto-tests-mydfkvoj",
+          "category": "html",
+          "period": "exams",
+          "title": "Phyto tests",
+          "description": "",
+          "badge": "",
+          "url": "phyto-tests.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798834438243"
         }
       ]
     }
