@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pharmacy Platform — Doctor's Quizzes (PM502)</title>
+<style>
+  :root {
+    --green-deep: #064e3b;
+    --green-dark: #065f46;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --emerald: #059669;
+    --emerald-light: #10b981;
+    --mint-soft: #ecfdf5;
+    --mint-border: #a7f3d0;
+    --navy: #0f172a;
+    --bg: #f0f7f4;
+    --card: #ffffff;
+    --border: #cbd5e1;
+    --border-soft: #dce8e2;
+    --text: #0f172a;
+    --muted: #475569;
+    --green-ok: #15803d;
+    --green-ok-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(6, 78, 59, 0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.58;
+    min-height: 100vh;
+    padding-bottom: 84px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .ltr {
+    direction: ltr;
+    text-align: left;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 14px; }
+
+  /* TIP BAR */
+  .tip-bar {
+    background: #064e3b;
+    color: #ecfdf5;
+    border: 1px solid #047857;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .tip-close {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* GREEN GRADIENT HEADER */
+  .top-header {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #10b981 100%);
+    color: #fff;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 28px rgba(6, 78, 59, 0.22);
+  }
+  .header-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .brand-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .course-badge {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .brand-title { font-size: 1.38rem; font-weight: 900; }
+  .brand-sub { font-size: 0.86rem; color: #d1fae5; margin-top: 3px; }
+  .action-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-decoration: none;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-header { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.32); }
+  .btn-header:hover { background: rgba(255,255,255,0.26); }
+  .btn-home { background: #fef3c7; color: #78350f; border-color: #fde68a; }
+  .btn-home:hover { background: #fde68a; }
+  .btn-primary { background: var(--emerald); color: #fff; }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: #cbd5e1; }
+  .btn-outline:hover { background: var(--mint-soft); border-color: var(--emerald); }
+  .btn-green { background: var(--green-ok); color: #fff; }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 0.8rem; min-height: 33px; border-radius: 8px; }
+
+  .progress-panel {
+    background: rgba(6, 78, 59, 0.36);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 11px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 11px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a7f3d0 0%, #34d399 60%, #fde047 100%);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+    width: 0%;
+  }
+  .dash-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dash-chip {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 9px;
+    padding: 5px 11px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ecfdf5;
+  }
+  .dash-chip strong { color: #fef08a; margin-right: 3px; }
+
+  /* MODE BAR */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .mode-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mode-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    min-height: 42px;
+    transition: all 0.16s ease;
+  }
+  .mode-btn:hover { border-color: var(--emerald); color: var(--green-dark); }
+  .mode-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+    color: #fff;
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+  }
+  .mode-summary { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+
+  /* TABS BAR */
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .qtab-btn {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-soft);
+    background: #fff;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow);
+  }
+  .qtab-btn:hover { border-color: var(--emerald); background: var(--mint-soft); }
+  .qtab-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #0f766e 100%);
+    color: #fff;
+    border-color: #059669;
+  }
+  .tab-pill {
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: rgba(15,23,42,0.08);
+    padding: 2px 7px;
+    border-radius: 999px;
+    direction: ltr;
+  }
+  .qtab-btn.active .tab-pill { background: rgba(255,255,255,0.22); }
+  .qtab-star { background: #fffbeb; color: #b45309; border-color: #f59e0b; }
+  .qtab-star.active { background: #d97706; color: #fff; border-color: #d97706; }
+  .qtab-mistake { background: #fef2f2; color: #b91c1c; border-color: #f87171; }
+  .qtab-mistake.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+  /* HERO & FILTERS */
+  .quiz-hero {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-right: 5px solid var(--emerald);
+    border-radius: var(--radius);
+    padding: 15px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .quiz-hero h1 { font-size: 1.12rem; color: var(--green-deep); margin-bottom: 3px; }
+  .quiz-hero-en { font-size: 0.82rem; color: var(--muted); direction: ltr; text-align: right; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat-chip {
+    background: var(--mint-soft);
+    border: 1px solid var(--mint-border);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+  .stat-chip span { color: var(--teal); margin-right: 3px; }
+
+  .filters-card {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sec-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    background: #f1f5f9;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pill.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+  .filter-selects { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-selects select {
+    padding: 7px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.82rem;
+    background: #fff;
+    color: var(--navy);
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  /* NAVIGATOR */
+  .nav-card {
+    background: var(--card);
+    border: 1.5px solid var(--emerald);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .nav-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .nav-title { font-size: 0.88rem; font-weight: 800; color: var(--green-deep); }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 6px;
+    direction: ltr;
+  }
+  .nav-item {
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--navy);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-item.answered { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .nav-item.correct { background: var(--green-ok); color: #fff; border-color: var(--green-ok); }
+  .nav-item.wrong { background: var(--red); color: #fff; border-color: var(--red); }
+  .nav-item.starred::after { content: "★"; position: absolute; top: -6px; right: -3px; font-size: 11px; color: #f59e0b; }
+
+  /* ANALYTICS */
+  .analytics-card {
+    background: var(--card);
+    border: 2px solid var(--emerald);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.12);
+  }
+  .analytics-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 14px;
+  }
+  .score-ring { display: flex; align-items: center; gap: 14px; }
+  .score-pct {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    border: 4px solid var(--emerald);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--green-deep);
+    direction: ltr;
+  }
+  .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .breakdown-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .breakdown-box h4 { margin-bottom: 9px; font-size: 0.85rem; color: var(--navy); }
+  .bar-row { margin-bottom: 8px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; }
+  .bar-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--emerald); border-radius: 999px; }
+
+  /* SECTION BANNER & CARDS */
+  .sec-banner {
+    background: linear-gradient(90deg, #e6f4f1 0%, #ecfdf5 100%);
+    border-right: 5px solid var(--emerald);
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sec-banner-title { font-size: 0.96rem; font-weight: 800; color: var(--green-deep); direction: ltr; }
+  .sec-banner-count {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    background: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--mint-border);
+  }
+
+  .q-card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 13px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 24px;
+  }
+  .q-card.graded-correct { border-color: #4ade80; }
+  .q-card.graded-wrong { border-color: #f87171; }
+  .q-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .q-num {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #fff;
+    background: var(--green-dark);
+    padding: 3px 10px;
+    border-radius: 8px;
+    direction: ltr;
+  }
+  .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; direction: ltr; }
+  .tag-src { background: #e0e7ff; color: #3730a3; direction: rtl; }
+  .tag-Easy { background: #dcfce7; color: #166534; }
+  .tag-Medium { background: #fef3c7; color: #92400e; }
+  .tag-Hard { background: #fee2e2; color: #991b1b; }
+  .tag-reason { background: #f1f5f9; color: #334155; }
+  .tag-sub { background: var(--mint-soft); color: var(--green-dark); border: 1px solid var(--mint-border); }
+
+  .star-btn {
+    background: #fff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    flex-shrink: 0;
+  }
+  .star-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+  .star-btn.starred { background: #fffbeb; border-color: #f59e0b; color: #f59e0b; }
+
+  .q-stem {
+    direction: ltr;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 8px; direction: ltr; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border-soft);
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--navy);
+    font-family: inherit;
+    width: 100%;
+    min-height: 44px;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover { border-color: var(--emerald); background: var(--mint-soft); }
+  .opt-bubble {
+    flex: 0 0 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #334155;
+    background: #fff;
+  }
+  .opt-btn.selected { border-color: var(--emerald); background: var(--mint-soft); }
+  .opt-btn.selected .opt-bubble { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .opt-btn.correct { border-color: var(--green-ok); background: var(--green-ok-soft); color: #14532d; font-weight: 700; }
+  .opt-btn.correct .opt-bubble { background: var(--green-ok); border-color: var(--green-ok); color: #fff; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+  .opt-btn.wrong .opt-bubble { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .written-wrap { direction: ltr; text-align: left; }
+  .written-input {
+    width: 100%;
+    min-height: 92px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    resize: vertical;
+    margin-bottom: 10px;
+    direction: ltr;
+    color: var(--navy);
+  }
+  .written-input:focus { outline: none; border-color: var(--emerald); }
+  .written-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; direction: rtl; }
+  .self-eval-status { font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+  .self-eval-status.ok { background: var(--green-ok-soft); color: var(--green-ok); }
+  .self-eval-status.no { background: var(--red-soft); color: var(--red); }
+
+  .exp-box {
+    margin-top: 12px;
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 14px;
+    direction: ltr;
+    text-align: left;
+    font-size: 0.89rem;
+    color: #1e293b;
+  }
+  .exp-label { font-weight: 800; color: var(--green-ok); margin-bottom: 5px; white-space: pre-line; }
+  .exp-text { white-space: pre-line; }
+
+  .collection-header {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .submit-bar {
+    background: var(--card);
+    border: 1.5px solid var(--emerald);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  /* MODALS */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 920px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-sm { max-width: 560px; }
+  .modal-head {
+    background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-head h3 { font-size: 1rem; }
+  .modal-close {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+  .ref-notice {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ref-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ref-search {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    font-family: inherit;
+  }
+  .ref-table-wrap { overflow-x: auto; direction: ltr; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 620px; }
+  .ref-table th { background: var(--teal); color: #fff; padding: 8px 10px; text-align: left; }
+  .ref-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-soft); vertical-align: top; text-align: left; }
+  .ref-table tr:nth-child(even) { background: #f8fafc; }
+
+  .pdf-scope-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pdf-radio {
+    flex: 1;
+    min-width: 170px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .pdf-radio:has(input:checked) { border-color: var(--emerald); background: var(--mint-soft); color: var(--green-deep); }
+  .pdf-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .pdf-opt-card {
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 14px;
+    background: #f8fafc;
+    cursor: pointer;
+    text-align: right;
+    font-family: inherit;
+  }
+  .pdf-opt-card:hover { border-color: var(--emerald); background: var(--mint-soft); }
+  .pdf-opt-title { font-size: 0.9rem; font-weight: 800; color: var(--green-deep); margin-bottom: 4px; }
+  .pdf-opt-desc { font-size: 0.78rem; color: var(--muted); }
+  .pdf-status {
+    background: var(--mint-soft);
+    border: 1px solid var(--mint-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+    display: none;
+  }
+  .pdf-fallbacks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+  .code-area {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-family: monospace;
+    font-size: 0.8rem;
+    direction: ltr;
+    text-align: left;
+    word-break: break-all;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(24px);
+    background: #064e3b;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(6, 78, 59, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.24s ease;
+    z-index: 2000;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 700px) {
+    .container { padding: 10px; }
+    .brand-title { font-size: 1.15rem; }
+    .pdf-options { grid-template-columns: 1fr; }
+    .toast { max-width: 92vw; white-space: normal; text-align: center; }
+  }
+  @media print {
+    .tip-bar, .top-header, .mode-bar, .tabs-bar, .filters-card, .nav-card, .submit-bar, .star-btn, .toast, .modal-backdrop, .collection-header .btn {
+      display: none !important;
+    }
+    body { background: #fff; padding: 0; }
+    .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="tip-bar" id="tipBar">
+    <span>لضمان حفظ تقدمك وأخطائك تلقائيًا، افتح الرابط دائمًا من نفس المتصفح (Chrome أو Safari) وتجنب التصفح الخفي.</span>
+    <button class="tip-close" id="tipCloseBtn" type="button" title="إغلاق">✕</button>
+  </div>
+
+  <header class="top-header">
+    <div class="header-top-row">
+      <div>
+        <div class="brand-row">
+          <span class="course-badge">PM502</span>
+          <span class="brand-title">Doctor's Quizzes — كويزات الدكتور الرسمية (الميكروبيولوجي)</span>
+        </div>
+        <div class="brand-sub">Prof. Abdel-Nasser El-Moghazy • كويز الأونلاين + سؤال المقارنة + كويزات المحاضرات (نموذج A و B)</div>
+      </div>
+      <div class="action-bar">
+        <a id="homeBackBtn" href="./index.html" class="btn btn-home" style="display:none;">🏠 الرجوع للرئيسية</a>
+        <button id="refOpenBtn" class="btn btn-header" type="button">الجدول المرجعي</button>
+        <button id="transferOpenBtn" class="btn btn-header" type="button">نقل التقدم</button>
+        <button id="resetOpenBtn" class="btn btn-header" type="button">إعادة المحاولة</button>
+        <button id="pdfOpenBtn" class="btn btn-header" type="button">حفظ PDF</button>
+      </div>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-head">
+        <span id="overallCountLabel">0 / 3 كويزات مكتملة</span>
+        <span id="overallPctLabel">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallProgressFill"></div>
+      </div>
+      <div class="dash-chips" id="dashChips"></div>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <div class="mode-group">
+      <button class="mode-btn" id="btnModePractice" type="button">وضع التدريب الفوري</button>
+      <button class="mode-btn" id="btnModeExam" type="button">وضع البابل شيت</button>
+    </div>
+    <div class="mode-summary" id="activeSummary">إجمالي أسئلة الدكتور: 24 سؤال (3 كويزات)</div>
+  </div>
+
+  <nav class="tabs-bar" id="tabsBar"></nav>
+
+  <main id="mainArea">
+    <section id="quizHero" class="quiz-hero"></section>
+    <section id="filtersCard" class="filters-card">
+      <div id="sectionPills" class="sec-pills"></div>
+      <div class="filter-selects">
+        <select id="diffFilter" aria-label="فلترة الصعوبة">
+          <option value="ALL">كل مستويات الصعوبة</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+        </select>
+        <button id="quickResetBtn" class="btn btn-outline btn-sm" type="button">إعادة محاولة الكويز</button>
+      </div>
+    </section>
+    <section id="navigatorWrap" class="nav-card" style="display:none;"></section>
+    <section id="analyticsWrap" class="analytics-card" style="display:none;"></section>
+    <section id="questionsWrap"></section>
+    <div id="examSubmitBar" class="submit-bar" style="display:none;">
+      <button id="submitExamBtn" class="btn btn-primary" type="button">تسليم الكويز وعرض النتيجة وتحليل الأداء</button>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- REFERENCE MODAL -->
+<div id="refModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>الجدول المرجعي السريع — Doctor's Quizzes (PM502)</h3>
+      <button class="modal-close" data-close="refModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="refExamNotice" class="ref-notice" style="display:none;">
+        تنبيه: أنت حاليًا في وضع البابل شيت — يمكنك الاطلاع على الجدول المرجعي للمراجعة مع الحفاظ على إجاباتك.
+      </div>
+      <div id="refTabs" class="ref-tabs"></div>
+      <input id="refSearchInput" class="ref-search" type="text" placeholder="ابحث بأي مصطلح (مثل: LAL, RPT, Tyndallization, Autoclave, Gamma, Synthetic)..." />
+      <div id="refTableContainer" class="ref-table-wrap"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF MODAL -->
+<div id="pdfModal" class="modal-backdrop">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>حفظ كويزات الدكتور كـ PDF (A4)</h3>
+      <button class="modal-close" data-close="pdfModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pdf-scope-row">
+        <label class="pdf-radio">
+          <input type="radio" name="pdfScope" value="all" checked />
+          <span>جميع كويزات الدكتور (24 سؤال)</span>
+        </label>
+        <label class="pdf-radio">
+          <input type="radio" name="pdfScope" value="current" />
+          <span>الكويز المفتوح فقط</span>
+        </label>
+      </div>
+      <div class="pdf-options">
+        <button id="exportQuestionsOnlyBtn" class="pdf-opt-card" type="button">
+          <div class="pdf-opt-title">نسخة الأسئلة فقط للحل</div>
+          <div class="pdf-opt-desc">ورقة A4 بدوائر بابل شيت فارغة وسطور مسطّرة للأسئلة المقالية بدون إجابات.</div>
+        </button>
+        <button id="exportWithAnswersBtn" class="pdf-opt-card" type="button">
+          <div class="pdf-opt-title">نسخة الإجابات والشرح</div>
+          <div class="pdf-opt-desc">كل سؤال متبوع بالإجابة الصحيحة بالأخضر والإجابة النموذجية والشرح الكامل.</div>
+        </button>
+      </div>
+      <div id="pdfStatus" class="pdf-status"></div>
+      <div class="pdf-fallbacks">
+        <a id="pdfRedownloadLink" class="btn btn-primary btn-sm" style="display:none;" download>إعادة تحميل PDF</a>
+        <button id="pdfPrintFallbackBtn" class="btn btn-outline btn-sm" type="button">معاينة الطباعة (A4)</button>
+        <button id="pdfCopyTextBtn" class="btn btn-outline btn-sm" type="button">نسخ النص</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFER MODAL -->
+<div id="transferModal" class="modal-backdrop">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>نقل التقدم بين الموبايل واللابتوب</h3>
+      <button class="modal-close" data-close="transferModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-primary btn-sm" id="trTabExport" type="button">نسخ كود الحفظ</button>
+        <button class="btn btn-outline btn-sm" id="trTabImport" type="button">استعادة بكود الحفظ</button>
+      </div>
+      <div id="trPanelExport">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">انسخ الكود التالي وأرسله لنفسك لاستعادة تقدمك وأخطائك والأسئلة المميزة على جهاز آخر:</p>
+        <textarea class="code-area" id="exportCodeBox" readonly></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn btn-green" id="copyCodeBtn" type="button">نسخ كود الحفظ</button>
+          <button class="btn btn-outline" data-close="transferModal" type="button">إغلاق</button>
+        </div>
+      </div>
+      <div id="trPanelImport" style="display:none;">
+        <p style="font-size:0.84rem;color:var(--muted);margin-bottom:8px;">الصق كود الحفظ هنا ثم اضغط استعادة:</p>
+        <textarea class="code-area" id="importCodeBox" placeholder="Paste saved code here..."></textarea>
+        <div id="importMsg" style="font-size:0.82rem;font-weight:700;margin-top:8px;min-height:20px;"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button class="btn btn-primary" id="applyImportBtn" type="button">استعادة التقدم</button>
+          <button class="btn btn-outline" data-close="transferModal" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESET MODAL -->
+<div id="resetModal" class="modal-backdrop">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>إعادة المحاولة / إدارة البيانات</h3>
+      <button class="modal-close" data-close="resetModal" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.88rem;margin-bottom:14px;">اختر الإجراء المطلوب (<strong id="resetQuizName"></strong>):</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary" id="confirmResetQuizBtn" type="button">إعادة محاولة الكويز الحالي (مع الاحتفاظ بأعلى درجة)</button>
+        <button class="btn btn-danger" id="confirmWipeAllBtn" type="button">مسح جميع البيانات المحفوظة بالكامل</button>
+        <button class="btn btn-outline" data-close="resetModal" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const QUIZZES = {"online": {"id": "online", "tabTitle": "كويز الأونلاين + المقارنة", "arabicTitle": "كويز الأونلاين + سؤال المقارنة (التعقيم — Lectures 1–4)", "enTitle": "Doctor's Online Quiz & Dry vs. Moist Heat Comparison", "subtitle": "14 Official MCQs + 3 Written Questions + Dry Heat vs. Moist Heat Comparison (18 Questions)", "sections": ["MCQ", "Written & Comparison"], "questions": [{"id": "DQ-ON-1", "num": 1, "origNum": "Q2", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Temperature required for pasteurization is:", "options": ["Above 150°C", "Below 100°C", "110°C", "None of these"], "answer": 1, "explanation": "Pasteurization uses mild moist heat BELOW 100°C (Holding method: 62°C for 30 min then cool to 7°C; Flash method: 72°C for 15 sec then rapid cool to 4°C) to reduce microbes and prevent spoilage."}, {"id": "DQ-ON-2", "num": 2, "origNum": "Q3", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Which of the following is ionizing radiation?", "options": ["U.V rays", "IR", "Gamma-rays", "None of these"], "answer": 2, "explanation": "Gamma-rays (e.g., from Cobalt-60, standard dose 25 kGy) are ionizing radiation with high energy capable of expelling electrons; UV is non-ionizing and IR is thermal dry heat."}, {"id": "DQ-ON-3", "num": 3, "origNum": "Q4", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Which of the following induces dimerisation of thymine?", "options": ["X-rays", "U.V. rays", "γ-rays", "None of these"], "answer": 1, "explanation": "Ultraviolet (U.V.) rays directly cause covalent bonding between two adjacent thymine bases (thymine dimers) in microbial DNA, blocking DNA replication."}, {"id": "DQ-ON-4", "num": 4, "origNum": "Q5", "section": "MCQ", "type": "mcq", "difficulty": "Medium", "reasoning": "Direct Recall", "question": "Thermal death time is:", "options": ["Time required to kill all cells at a given temperature", "Temperature that kills all cells in a given time", "Time and temperature needed to kill all cells", "All of the above"], "answer": 0, "explanation": "Thermal Death Time (TDT) is the minimum TIME required to kill all bacteria in a liquid culture at a specified temperature (whereas Thermal Death Point [TDP] is the lowest TEMPERATURE that kills all cells in 10 minutes)."}, {"id": "DQ-ON-5", "num": 5, "origNum": "Q6", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Autoclaving is carried at:", "options": ["Dry heat", "Atmospheric pressure", "121°C", "All of these"], "answer": 2, "explanation": "Autoclaving uses saturated steam under pressure (above atmospheric pressure) at 121°C (U.S.P.) or 115–116°C (B.P.)."}, {"id": "DQ-ON-6", "num": 6, "origNum": "Q7", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "The condition required for autoclave:", "options": ["121°C temp. for 15 min.", "120°C temp. for 30 min", "150°C temp. for 1 hr", "130°C temp for 2 hr."], "answer": 0, "explanation": "The official U.S.P. standard autoclaving cycle is 121°C for 15 minutes (B.P. is 115–116°C for 30 minutes)."}, {"id": "DQ-ON-7", "num": 7, "origNum": "Q8", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Infrared radiation is a method of sterilization by:", "options": ["Dry heat", "Moist heat", "Chemical method", "Mechanical method"], "answer": 0, "explanation": "Infrared (IR) radiation is absorbed and converted into thermal heat energy inside an IR conveyor tunnel (~180°C for ~17 min), making it a dry heat sterilization method."}, {"id": "DQ-ON-8", "num": 8, "origNum": "Q9", "section": "MCQ", "type": "mcq", "difficulty": "Medium", "reasoning": "Application & Analysis", "question": "While ethylene oxide is highly effective for moisture- and heat-sensitive medical devices, its main limitation regarding efficiency is:", "options": ["Short shelf life of sterilized items", "High risk of melting plastic items", "Slow cycle turnaround due to 1 to 4 hours of gas exposure time", "Inability to kill bacterial spores"], "answer": 2, "explanation": "Ethylene oxide is a cold sporicidal gas safe for plastics, but a key operational disadvantage is its relatively slow action requiring 1 to 4 hours of exposure time."}, {"id": "DQ-ON-9", "num": 9, "origNum": "Q10", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Temperature used for hot air oven is:", "options": ["100°C for 1 hour", "120°C for 1 hour", "160°C for 2 hour", "60°C for 1 hour"], "answer": 2, "explanation": "Standard Hot Air Oven dry-heat cycles are 160°C for 2 hours (120 min), 170°C for 1 hour, and 180°C for 30 minutes."}, {"id": "DQ-ON-10", "num": 10, "origNum": "Q11", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "The process by which medium is placed at 100°C in flowing steam for 30 minutes each on 3 successive days is:", "options": ["Steam Under Pressure", "Autoclave", "Tyndallization", "Inspissation"], "answer": 2, "explanation": "Tyndallization (fractional sterilization) uses flowing steam at 100°C for 30 minutes on 3 successive days with 37°C incubation between cycles so surviving spores germinate and are killed."}, {"id": "DQ-ON-11", "num": 11, "origNum": "Q12", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Best method to sterilise catheters?", "options": ["Fumigation", "Hot Air Sterilization", "By gamma rays", "Boiling"], "answer": 2, "explanation": "Prepacked disposable plastic catheters and cannulas are heat-sensitive and best sterilized inside their sealed packaging by ionizing gamma rays (25 kGy)."}, {"id": "DQ-ON-12", "num": 12, "origNum": "Q13", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "To sterilize disposable syringes, the method of sterilization used is?", "options": ["Ethyloxide Autoclavation", "Infra Red Radiation", "Ultraviolet Radiation", "Gamma Radiation"], "answer": 3, "explanation": "Disposable plastic syringes are heat-sensitive and industrially sterilized inside their final sealed packaging using Gamma Radiation (Cobalt-60, 25 kGy)."}, {"id": "DQ-ON-13", "num": 13, "origNum": "Q14", "section": "MCQ", "type": "mcq", "difficulty": "Easy", "reasoning": "Direct Recall", "question": "Glassware are sterilized by:", "options": ["Autoclaving", "Hot air oven", "Incineration", "None of these"], "answer": 1, "explanation": "Dry laboratory glassware (flasks, beakers, test tubes, pipettes, Petri dishes) is washed, dried at 65°C, and sterilized in a Hot Air Oven."}, {"id": "DQ-ON-14", "num": 14, "origNum": "Q15", "section": "MCQ", "type": "mcq", "difficulty": "Medium", "reasoning": "Direct Recall", "question": "Which of the following is considered a primary operational disadvantage of Ethylene Oxide (EtO) sterilization?", "options": ["It cannot sterilize heat-sensitive materials.", "It has a relatively slow action, requiring an exposure time of 1 to 4 hours.", "It corrodes sharp surgical instruments.", "It uses low penetration power, failing to reach lumens."], "answer": 1, "explanation": "Ethylene oxide penetrates plastics, paper, fabrics, and rubber powerfully and is safe for heat-sensitive items, but its slow action (1–4 hours exposure) plus toxicity and flammability (>3% in air) are primary disadvantages."}, {"id": "DQ-ON-15", "num": 15, "origNum": "Q16", "section": "Written & Comparison", "type": "written", "subType": "Short Note", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 4, "question": "What is the tyndallization method?", "modelAnswer": "Tyndallization (fractional / intermittent sterilization) is a moist-heat sterilization method performed with live steam ONLY: heating the material at 100°C in free-flowing steam for 30 minutes on 3 successive days, with incubation at 37°C in between.\n• Day 1: Kills vegetative cells; surviving spores germinate during 37°C incubation.\n• Days 2 & 3: Kill the newly germinated vegetative cells, rendering the medium sterile.", "explanation": "Key points from Doctor's answer key & Lecture 2: fractional sterilization, 100°C free-flowing steam for 30 min × 3 successive days, 37°C incubation in between for spore germination."}, {"id": "DQ-ON-16", "num": 16, "origNum": "Q17", "section": "Written & Comparison", "type": "written", "subType": "Enumerate / Uses", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 4, "question": "What are the uses of hot air oven?", "modelAnswer": "Hot air oven (dry heat, e.g., 160°C for 2 hours) is used for sterilizing moisture-sensitive or thermostable items that steam cannot penetrate:\n1. Dry glassware (Petri dishes, pipettes, flasks, beakers, test tubes — dried at 65°C first).\n2. Stainless steel metal instruments and porcelain (scissors, mortars, ointment tubes).\n3. Oils, greases, and anhydrous ointment bases (paraffin, wool fat, beeswax, glycerol, fixed oils).\n4. Dusting powders (talc, kaolin) and paraffin dressings.\n5. Pharmaceutical manufacturing glass vials, ampoules, and raw materials (with depyrogenation capability).", "explanation": "Directly covers the Doctor's answer key (dry glassware, metal instruments, powders, oils & greases at 160°C/2h) plus full Lecture 1 uses."}, {"id": "DQ-ON-17", "num": 17, "origNum": "Q18", "section": "Written & Comparison", "type": "written", "subType": "Short Answer", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 3, "question": "Name an organism used as biological indicator of autoclave and radiation sterilization.", "modelAnswer": "• Autoclave (Moist heat): Geobacillus (Bacillus) stearothermophilus spores (ATCC 7953).\n• Radiation sterilization (Ionizing / Gamma rays): Bacillus pumilus spores (also Micrococcus radiodurans).", "explanation": "High-yield biological indicators directly from the Doctor's quiz key and Lecture 4."}, {"id": "DQ-ON-18", "num": 18, "origNum": "Extra Q", "section": "Written & Comparison", "type": "written", "subType": "Comparison", "difficulty": "Medium", "reasoning": "Application & Analysis", "lines": 6, "question": "Compare between Dry Heat Sterilization and Moist Heat Sterilization.", "modelAnswer": "1. Mechanism of Killing:\n   • Dry Heat: Oxidation of microbial proteins.\n   • Moist Heat: Coagulation and denaturation of microbial proteins (releasing free -SH groups).\n2. Temperature & Exposure Time:\n   • Dry Heat: Higher temperatures & longer cycles (Hot air oven: 160°C/2h, 170°C/1h, 180°C/30 min).\n   • Moist Heat: Lower temperatures & faster cycles (Autoclave: 121°C/15 min U.S.P. or 115–116°C/30 min B.P.).\n3. Penetrating Power & Thermal Conductivity:\n   • Dry Heat: Low thermal conductivity and poor penetrating power (heats slowly layer by layer).\n   • Moist Heat: High penetration capacity into cloth packs, hollow lumens, and wrapped loads.\n4. Material Suitability:\n   • Dry Heat: Ideal for oils, waxes, anhydrous ointment bases, powders (talc, kaolin), glassware, assembled all-glass syringes, paraffin dressings (melts plastics, fabrics & non-silicone rubber).\n   • Moist Heat: Ideal for aqueous culture media, surgical gowns/dressings, surgical/dental tools, biohazardous waste (unsuitable for oils, powders, heat-sensitive plastics).\n5. Depyrogenation & Corrosion:\n   • Dry Heat: Achieves depyrogenation (destroys endotoxins) and causes no moisture corrosion.\n   • Moist Heat: Standard cycles do not depyrogenate like high dry heat; moisture can corrode sensitive metals.\n6. Biological Indicator:\n   • Dry Heat: Bacillus subtilis var. niger.\n   • Moist Heat (Autoclave): Geobacillus (Bacillus) stearothermophilus (ATCC 7953).", "explanation": "Complete 6-point exam comparison covering every contrast between Lecture 1 (Dry Heat) and Lecture 2 (Moist Heat)."}]}, "groupA": {"id": "groupA", "tabTitle": "كويز المحاضرة — نموذج A", "arabicTitle": "كويز المحاضرة (نموذج A — Pyrogens, LAL, RPT & Antimicrobial Sources)", "enTitle": "Doctor's Lecture Quiz — Group A (Answer the Following)", "subtitle": "3 Official Written Questions from Lecture Slide (LAL Source, RPT Principle, Classification by Source)", "sections": ["Written Questions"], "questions": [{"id": "DQ-GA-1", "num": 1, "origNum": "Q1", "section": "Written Questions", "type": "written", "subType": "Short Answer", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 3, "question": "Where do LAL reagents come from originally?", "modelAnswer": "Limulus Amebocyte Lysate (LAL) reagent is an aqueous extract originally derived from the blood cells (amebocytes) of the Atlantic horseshoe crab, Limulus polyphemus.\n(Note: A similar endotoxin-detecting lysate called TAL is extracted from Asian horseshoe crabs of the genus Tachypleus.)", "explanation": "Remember both the exact cell type (amebocytes / blood cells) and the exact scientific organism name: Atlantic horseshoe crab (Limulus polyphemus)."}, {"id": "DQ-GA-2", "num": 2, "origNum": "Q2", "section": "Written Questions", "type": "written", "subType": "Short Note", "difficulty": "Medium", "reasoning": "Application & Analysis", "lines": 5, "question": "What is the physiological principle of the Rabbit Pyrogen Test?", "modelAnswer": "• Principle: The Rabbit Pyrogen Test (RPT) is an in vivo mammalian assay that detects pyrogens by measuring the febrile (fever) response—specifically the maximum rise in body temperature above each rabbit's baseline control temperature—after intravenous injection of the sterile test preparation into the rabbit's ear vein.\n• Physiological Mechanism: If pyrogens are present, they elevate circulating inflammatory cytokines in the mammal, triggering a dose-dependent rise in body temperature (fever).\n• Preparation & Scope: Rabbits undergo preliminary sham conditioning (handling and baseline temperature recording with NO injection) before the main test. Unlike endotoxin-specific LAL, RPT responds to both bacterial endotoxins (LPS) and some non-endotoxin pyrogens.", "explanation": "Covers IV ear-vein injection, fever/maximum temperature rise above control, cytokine-mediated febrile response, sham conditioning, and broad detection of endotoxin + non-endotoxin pyrogens."}, {"id": "DQ-GA-3", "num": 3, "origNum": "Q3", "section": "Written Questions", "type": "written", "subType": "Classification", "difficulty": "Medium", "reasoning": "Direct Recall", "lines": 5, "question": "How are antimicrobial agents classified by source?", "modelAnswer": "Antimicrobial agents are classified by source/origin as follows:\n\n1. According to Method of Production:\n• Natural antibiotics: Produced directly by living microorganisms (fungi or bacteria) and purified — e.g., Penicillin G, Streptomycin.\n• Synthetic antibiotics: Fully produced via chemical synthesis in a laboratory — e.g., Sulfonamides, Fluoroquinolones (Ciprofloxacin).\n• Semi-synthetic antibiotics: Natural antibiotic molecules chemically modified in the lab by altering functional groups — e.g., Amoxicillin, Methicillin, Clarithromycin.\n\n2. According to Biological Source (for Natural Antibiotics):\n• From Fungi: Penicillins (Penicillium notatum / P. rubens), Cephalosporins (Acremonium chrysogenum), Griseofulvin (Penicillium griseofulvum / Aspergillus lanosus).\n• From Bacteria (mainly Streptomyces & Bacillus): Streptomycin, Gentamicin, Kanamycin, Tetracycline, Bacitracin, Polymyxin, Nystatin, Amphotericin.", "explanation": "Includes both the 3-way production classification (Natural / Synthetic / Semi-synthetic) and the microbial producer split (Fungi vs. Bacteria) from Lecture 7."}]}, "groupB": {"id": "groupB", "tabTitle": "كويز المحاضرة — نموذج B", "arabicTitle": "كويز المحاضرة (نموذج B — LAL Reactions & Antimicrobial Classifications)", "enTitle": "Doctor's Lecture Quiz — Group B (Answer the Following)", "subtitle": "3 Official Written Questions from Lecture Slide (LAL Positive vs. Negative, Target Organism, Natural/Semi-synthetic/Synthetic)", "sections": ["Written Questions"], "questions": [{"id": "DQ-GB-1", "num": 1, "origNum": "Q1", "section": "Written Questions", "type": "written", "subType": "Comparison / Principle", "difficulty": "Medium", "reasoning": "Application & Analysis", "lines": 5, "question": "How is a positive reaction distinguished from a negative reaction in LAL test?", "modelAnswer": "1. Gel-Clot LAL Method (qualitative/semi-quantitative — incubated at 37°C for 60 minutes, then tube is inverted):\n• Positive reaction (Endotoxin present): Endotoxin activates the LAL proenzyme → active clotting enzyme → cleaves coagulogen into coagulin, forming a FIRM GEL CLOT that remains intact at the top when the tube is inverted.\n• Negative reaction (No endotoxin): No clot forms; the mixture remains FLUID/LIQUID and flows down the glass wall upon tube inversion.\n\n2. Quantitative LAL Methods:\n• Chromogenic LAL: Positive reaction produces a YELLOW color (via Factor C → Factor B → clotting enzyme → chromogenic substrate) whose intensity is directly proportional to endotoxin concentration; no yellow color = negative.\n• Turbidimetric LAL: Positive reaction produces measurable turbidity proportional to endotoxin quantity.", "explanation": "Highlight the visual gel-clot tube inversion test (firm gel clot vs. flowing fluid after 37°C/60 min) plus the chromogenic yellow-color readout."}, {"id": "DQ-GB-2", "num": 2, "origNum": "Q2", "section": "Written Questions", "type": "written", "subType": "Classification", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 4, "question": "How are antimicrobials classified according to the type of microorganism they target?", "modelAnswer": "According to the type of targeted microorganism, antimicrobials are classified into four classes:\n1. Antibacterial agents: Target bacteria — e.g., Penicillins (Amoxicillin, Ampicillin), Cephalosporins, Carbapenems, Aminoglycosides.\n2. Antifungal agents: Target fungi (molds and yeasts) — e.g., Azoles (Miconazole, Ketoconazole, Fluconazole), Polyenes (Amphotericin B, Nystatin), Griseofulvin.\n3. Antiviral agents: Target viruses — e.g., Acyclovir, Zidovudine, Ribavirin, Interferons.\n4. Antiprotozoal agents: Target protozoa — e.g., Metronidazole.", "explanation": "Exact 4-class target-organism classification with prototype drugs from Lecture 7."}, {"id": "DQ-GB-3", "num": 3, "origNum": "Q3", "section": "Written Questions", "type": "written", "subType": "Compare & Give Examples", "difficulty": "Easy", "reasoning": "Direct Recall", "lines": 5, "question": "Differentiate between synthetic, semi-synthetic, and natural antibiotics and give examples.", "modelAnswer": "1. Natural Antibiotics:\n• Definition: Produced directly by living microorganisms (fungi such as Penicillium/Acremonium or bacteria such as Streptomyces/Bacillus) and purified without chemical modification.\n• Examples: Penicillin G, Streptomycin, Gentamicin, Bacitracin.\n\n2. Semi-Synthetic Antibiotics:\n• Definition: Natural antibiotic molecules produced by microbes and then chemically modified in the laboratory by altering functional groups (to enhance acid stability, β-lactamase resistance, or spectrum).\n• Examples: Amoxicillin, Ampicillin, Methicillin/Oxacillin, Clarithromycin.\n\n3. Synthetic Antibiotics:\n• Definition: Produced completely via chemical synthesis in a laboratory with no biological/microbial fermentation source.\n• Examples: Sulfonamides (Sulfamethoxazole), Fluoroquinolones (Ciprofloxacin, Levofloxacin), Trimethoprim.", "explanation": "State clear definition + at least two concrete lecture examples for each of the three categories."}]}};
+  const QUIZ_ORDER = ["online", "groupA", "groupB"];
+  const REF_TABLES = {"sterilization": {"title": "ملخص التعقيم والمقارنة والمؤشرات", "columns": ["Method / Topic", "Conditions / Key Specs", "Mechanism / Principle", "Biological Indicator & Key Uses"], "rows": [["Dry Heat (Hot Air Oven)", "160°C/2h • 170°C/1h • 180°C/30 min", "Oxidation of microbial proteins; low conductivity; depyrogenates; no corrosion", "B. subtilis var. niger | Dry glassware (dried 65°C), metal tools, oils, greases, powders (talc/kaolin), paraffin dressing"], ["Infrared (IR) Oven", "~180°C for ~17 min (conveyor tunnel)", "IR absorbed & converted into heat (Dry Heat method)", "Glassware and metal instruments on trays"], ["Pasteurization (<100°C)", "Holding: 62°C/30m→7°C | Flash: 72°C/15s→4°C", "Mild moist heat reducing microbial count (NOT true sterilization)", "Milk and food spoilage prevention"], ["Tyndallization (100°C)", "100°C flowing steam 30 min × 3 successive days + 37°C incubation", "Day 1 kills vegetative cells; 37°C germinates spores; Days 2–3 kill germinated cells", "Fractional sterilization using live steam ONLY"], ["Autoclave (Moist Heat >100°C)", "U.S.P.: 121°C/15 min | B.P.: 115–116°C/30 min", "Pressurized saturated steam coagulates/denatures proteins (-SH release); deep penetration", "Geobacillus stearothermophilus (ATCC 7953) | Media, dressings, surgical tools, waste (NOT oils/powders)"], ["Gamma Rays (Ionizing)", "Cobalt-60 (⁶⁰Co); standard dose 25 kGy", "Ionization: direct DNA damage + indirect free radicals & H₂O₂; cold process", "Bacillus pumilus (and M. radiodurans) | Disposable syringes, catheters, sutures, gloves"], ["UV Rays (Non-Ionizing)", "Surface/air/hood decontamination", "Excitation: covalent thymine dimers in DNA + indirect H₂O₂ & O₃", "Poor penetration; harms eyes/skin; spores resistant"], ["Ethylene Oxide (EtO)", "Cold gas; 1–4 h exposure; mixed w/ CO₂ (>3% explosive)", "Alkylation of protein (-SH, -NH₂, -OH, -COOH) & nucleic acid imino groups", "B. subtilis var. niger (ATCC 9372) | Slow action (1–4h); plastics/rubber (NOT crystals)"], ["TDT vs TDP", "TDT = Minimum TIME at fixed temp | TDP = Lowest TEMP in 10 min", "Thermal death kinetics in liquid suspension", "High-yield MCQ distinction"]]}, "pyrogens_abx": {"title": "البيروجينات (LAL / RPT) وتصنيفات المضادات", "columns": ["Topic / Class", "Source / Principle", "Positive vs Negative / Subclasses", "Examples & Key Notes"], "rows": [["LAL & TAL Reagents", "LAL: amebocytes of Atlantic horseshoe crab (Limulus polyphemus) | TAL: Asian Tachypleus", "In vitro clotting enzyme cascade triggered by Gram-negative LPS (Lipid A)", "Discovered by Frederick Bang (1950s); regulated by FDA, USP, EP"], ["LAL Assay Readouts", "Gel-clot: 37°C/60 min, invert tube | Chromogenic: Factor C→B→clotting enzyme", "Gel-clot: Firm gel clot (+ve) vs flowing liquid (-ve) | Chromogenic: Yellow color intensity ∝ endotoxin", "Turbidimetric: turbidity ∝ endotoxin; susceptible to sample interference"], ["Rabbit Pyrogen Test (RPT)", "In vivo IV injection via rabbit ear vein after sham conditioning", "Measures maximum temperature rise above control (cytokine-induced fever)", "Detects BOTH bacterial endotoxins AND some non-endotoxin pyrogens"], ["By Target Organism", "4 primary antimicrobial groups", "Antibacterial • Antifungal • Antiviral • Antiprotozoal", "Penicillins • Azoles/Polyenes • Acyclovir/Zidovudine • Metronidazole"], ["By Production Source", "3 production categories", "Natural (microbial) • Semi-synthetic (chemically modified natural) • Synthetic (100% lab chemical)", "Natural: Pen G, Streptomycin | Semi-synthetic: Amoxicillin, Methicillin | Synthetic: Sulfonamides, Ciprofloxacin"], ["By Biological Producer", "Natural microbial producers", "Fungi (Penicillium, Acremonium, Aspergillus) vs Bacteria (Streptomyces, Bacillus)", "Fungi: Penicillin, Cephalosporin, Griseofulvin | Bacteria: Streptomycin, Gentamicin, Bacitracin, Polymyxin, Nystatin"]]}};
+  const STORAGE_KEY = "pm502_doctors_quiz_v1";
+
+  // Smart Home Button Detection: shows ONLY inside unified PWA repo
+  (function detectUnifiedHost() {
+    try {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch("./courses.js", { method: "HEAD", cache: "no-store" })
+          .then(function (res) {
+            if (res && res.ok) {
+              var btn = document.getElementById("homeBackBtn");
+              if (btn) btn.style.display = "inline-flex";
+            }
+          }).catch(function () {});
+      }
+    } catch (e) {}
+  })();
+
+  function createDefaultState() {
+    return {
+      view: "online",      // "online" | "groupA" | "groupB" | "starred" | "mistakes"
+      mode: "practice",    // "practice" | "exam"
+      tipDismissed: false,
+      sectionFilter: "ALL",
+      diffFilter: "ALL",
+      starred: [],
+      mistakes: {},
+      mistakeRetries: {},
+      quizState: {}        // qzId -> { answers, writtenRevealed, selfEval, submitted, bestPct }
+    };
+  }
+
+  let state = createDefaultState();
+  let refTab = "sterilization";
+  let lastPdfBlobUrl = null;
+  let toastTimer = null;
+
+  const Q_INDEX = {};
+  QUIZ_ORDER.forEach(function (qzId) {
+    QUIZZES[qzId].questions.forEach(function (q) {
+      Q_INDEX[q.id] = { qzId: qzId, quiz: QUIZZES[qzId], q: q };
+    });
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return false;
+      const def = createDefaultState();
+      state = {
+        ...def,
+        ...p,
+        starred: Array.isArray(p.starred) ? p.starred : [],
+        mistakes: p.mistakes && typeof p.mistakes === "object" ? p.mistakes : {},
+        mistakeRetries: p.mistakeRetries && typeof p.mistakeRetries === "object" ? p.mistakeRetries : {},
+        quizState: p.quizState && typeof p.quizState === "object" ? p.quizState : {}
+      };
+      if (state.view === "starred" && state.starred.length === 0) state.view = "online";
+      if (state.view === "mistakes" && Object.keys(state.mistakes).length === 0) state.view = "online";
+      if (!QUIZZES[state.view] && state.view !== "starred" && state.view !== "mistakes") state.view = "online";
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
+  }
+
+  function getQzState(qzId) {
+    if (!state.quizState[qzId]) {
+      state.quizState[qzId] = { answers: {}, writtenRevealed: {}, selfEval: {}, submitted: false, bestPct: null };
+    }
+    return state.quizState[qzId];
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function isAnswered(q, qs) {
+    if (q.type === "mcq") return qs.answers[q.id] !== undefined;
+    return qs.selfEval[q.id] !== undefined || (qs.answers[q.id] && qs.answers[q.id].trim().length > 0);
+  }
+
+  function isCorrect(q, qs) {
+    if (q.type === "mcq") return qs.answers[q.id] === q.answer;
+    return qs.selfEval[q.id] === true;
+  }
+
+  function isGraded(q, qs) {
+    if (state.mode === "exam") return !!qs.submitted;
+    if (q.type === "mcq") return qs.answers[q.id] !== undefined;
+    return qs.selfEval[q.id] !== undefined;
+  }
+
+  function recordMistake(qid, qzId) {
+    state.mistakes[qid] = { qzId: qzId, ts: Date.now() };
+  }
+
+  function removeMistake(qid) {
+    delete state.mistakes[qid];
+    delete state.mistakeRetries[qid];
+    if (state.view === "mistakes" && Object.keys(state.mistakes).length === 0) state.view = "online";
+    saveState();
+    renderAll();
+    showToast("تمت إزالة السؤال من بنك أخطائك ✓");
+  }
+
+  function toggleStar(qid) {
+    const idx = state.starred.indexOf(qid);
+    if (idx >= 0) {
+      state.starred.splice(idx, 1);
+      showToast("تمت إزالة النجمة من السؤال");
+    } else {
+      state.starred.push(qid);
+      showToast("تم حفظ السؤال في الأسئلة المميزة ⭐");
+    }
+    if (state.view === "starred" && state.starred.length === 0) state.view = "online";
+    saveState();
+    renderAll();
+  }
+
+  function updateQuizBest(qzId) {
+    const quiz = QUIZZES[qzId];
+    const qs = getQzState(qzId);
+    let c = 0;
+    quiz.questions.forEach(function (q) { if (isCorrect(q, qs)) c++; });
+    const pct = quiz.questions.length ? Math.round((c / quiz.questions.length) * 100) : 0;
+    if (qs.bestPct === null || pct > qs.bestPct) qs.bestPct = pct;
+  }
+
+  function renderTopUI() {
+    document.getElementById("tipBar").style.display = state.tipDismissed ? "none" : "flex";
+
+    const btnP = document.getElementById("btnModePractice");
+    const btnE = document.getElementById("btnModeExam");
+    if (state.mode === "practice") {
+      btnP.classList.add("active"); btnP.textContent = "✓ وضع التدريب الفوري";
+      btnE.classList.remove("active"); btnE.textContent = "وضع البابل شيت";
+    } else {
+      btnE.classList.add("active"); btnE.textContent = "✓ وضع البابل شيت";
+      btnP.classList.remove("active"); btnP.textContent = "وضع التدريب الفوري";
+    }
+
+    let completed = 0, totalQ = 0, totalAns = 0;
+    QUIZ_ORDER.forEach(function (qzId) {
+      const qz = QUIZZES[qzId];
+      const qs = getQzState(qzId);
+      totalQ += qz.questions.length;
+      let a = 0;
+      qz.questions.forEach(function (q) { if (isAnswered(q, qs)) a++; });
+      totalAns += a;
+      if (qs.submitted || qs.bestPct !== null || a === qz.questions.length) completed++;
+    });
+
+    const pct = Math.round((completed / QUIZ_ORDER.length) * 100);
+    document.getElementById("overallCountLabel").textContent = completed + " / " + QUIZ_ORDER.length + " كويزات مكتملة";
+    document.getElementById("overallPctLabel").textContent = pct + "%";
+    document.getElementById("overallProgressFill").style.width = pct + "%";
+
+    const starCount = state.starred.length;
+    const misCount = Object.keys(state.mistakes).length;
+    document.getElementById("dashChips").innerHTML =
+      '<div class="dash-chip">إجمالي أسئلة الدكتور: <strong>' + totalQ + '</strong></div>' +
+      '<div class="dash-chip">المُجاب كليًا: <strong>' + totalAns + ' / ' + totalQ + '</strong></div>' +
+      '<div class="dash-chip">المميزة ⭐: <strong>' + starCount + '</strong></div>' +
+      '<div class="dash-chip">أخطائي ❌: <strong>' + misCount + '</strong></div>';
+
+    // Tabs bar
+    const tabsBar = document.getElementById("tabsBar");
+    let tHtml = "";
+    QUIZ_ORDER.forEach(function (qzId) {
+      const qz = QUIZZES[qzId];
+      const qs = getQzState(qzId);
+      const done = qs.submitted || qs.bestPct !== null;
+      tHtml += '<button class="qtab-btn' + (state.view === qzId ? " active" : "") + '" data-tab="' + qzId + '" type="button">'
+        + esc(qz.tabTitle) + (done ? " ✅" : "")
+        + '<span class="tab-pill">' + (qs.bestPct !== null ? (qs.bestPct + "%") : (qz.questions.length + " س")) + '</span>'
+        + '</button>';
+    });
+    if (starCount > 0) {
+      tHtml += '<button class="qtab-btn qtab-star' + (state.view === "starred" ? " active" : "") + '" data-tab="starred" type="button">'
+        + 'الأسئلة المميزة ⭐ (' + starCount + ')</button>';
+    }
+    if (misCount > 0) {
+      tHtml += '<button class="qtab-btn qtab-mistake' + (state.view === "mistakes" ? " active" : "") + '" data-tab="mistakes" type="button">'
+        + 'بنك أخطائي ❌ (' + misCount + ')</button>';
+    }
+    tabsBar.innerHTML = tHtml;
+    tabsBar.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.view = b.getAttribute("data-tab");
+        state.sectionFilter = "ALL";
+        state.diffFilter = "ALL";
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const sumEl = document.getElementById("activeSummary");
+    if (state.view === "starred") sumEl.textContent = "الأسئلة المميزة للمراجعة: " + starCount + " سؤال";
+    else if (state.view === "mistakes") sumEl.textContent = "بنك أخطائي: " + misCount + " سؤال";
+    else {
+      const qz = QUIZZES[state.view];
+      const qs = getQzState(state.view);
+      let a = 0;
+      qz.questions.forEach(function (q) { if (isAnswered(q, qs)) a++; });
+      sumEl.textContent = qz.tabTitle + ": مُجاب " + a + " من " + qz.questions.length + " سؤال";
+    }
+  }
+
+  function renderHeroAndFilters() {
+    const hero = document.getElementById("quizHero");
+    const filt = document.getElementById("filtersCard");
+    if (!QUIZZES[state.view]) {
+      hero.style.display = "none";
+      filt.style.display = "none";
+      return;
+    }
+    hero.style.display = "flex";
+    filt.style.display = "flex";
+
+    const qz = QUIZZES[state.view];
+    const qs = getQzState(state.view);
+    const total = qz.questions.length;
+    let ans = 0, corr = 0;
+    qz.questions.forEach(function (q) {
+      if (isAnswered(q, qs)) ans++;
+      if (isGraded(q, qs) && isCorrect(q, qs)) corr++;
+    });
+
+    hero.innerHTML = '<div>'
+      + '<h1>' + esc(qz.arabicTitle) + '</h1>'
+      + '<div class="quiz-hero-en">' + esc(qz.enTitle + " • " + qz.subtitle) + '</div>'
+      + '</div><div class="hero-stats">'
+      + '<div class="stat-chip">الإجمالي: <span>' + total + ' سؤال</span></div>'
+      + '<div class="stat-chip">المُجاب: <span>' + ans + ' / ' + total + '</span></div>'
+      + (state.mode === "practice" || qs.submitted ? '<div class="stat-chip">الصحيح: <span>' + corr + ' / ' + total + '</span></div>' : '')
+      + (qs.bestPct !== null ? '<div class="stat-chip">أعلى درجة: <span class="ltr">' + qs.bestPct + '%</span></div>' : '')
+      + '</div>';
+
+    const counts = {};
+    qz.questions.forEach(function (q) { counts[q.section] = (counts[q.section] || 0) + 1; });
+    const pillsEl = document.getElementById("sectionPills");
+    let pHtml = '<button class="pill' + (state.sectionFilter === "ALL" ? " active" : "") + '" data-sec="ALL" type="button">الكل (' + total + ')</button>';
+    qz.sections.forEach(function (sec) {
+      pHtml += '<button class="pill' + (state.sectionFilter === sec ? " active" : "") + '" data-sec="' + esc(sec) + '" type="button">'
+        + esc(sec) + ' (' + (counts[sec] || 0) + ')</button>';
+    });
+    pillsEl.innerHTML = pHtml;
+    pillsEl.querySelectorAll("[data-sec]").forEach(function (p) {
+      p.addEventListener("click", function () {
+        state.sectionFilter = p.getAttribute("data-sec");
+        saveState();
+        renderHeroAndFilters();
+        renderQuestions();
+      });
+    });
+    document.getElementById("diffFilter").value = state.diffFilter;
+  }
+
+  function renderNavigatorAndAnalytics() {
+    const nav = document.getElementById("navigatorWrap");
+    const ana = document.getElementById("analyticsWrap");
+    const subBar = document.getElementById("examSubmitBar");
+
+    if (!QUIZZES[state.view]) {
+      nav.style.display = "none";
+      ana.style.display = "none";
+      subBar.style.display = "none";
+      return;
+    }
+
+    const qz = QUIZZES[state.view];
+    const qs = getQzState(state.view);
+    subBar.style.display = "flex";
+    document.getElementById("submitExamBtn").textContent = qs.submitted
+      ? "تحديث النتيجة وحفظ أعلى درجة"
+      : "تسليم الكويز وعرض النتيجة وتحليل الأداء";
+
+    if (state.mode === "exam") {
+      nav.style.display = "block";
+      let ans = 0;
+      qz.questions.forEach(function (q) { if (isAnswered(q, qs)) ans++; });
+      let html = '<div class="nav-header"><div class="nav-title">شبكة البابل شيت — مُجاب: ' + ans + ' / ' + qz.questions.length + '</div></div><div class="nav-grid">';
+      qz.questions.forEach(function (q) {
+        let cls = "nav-item";
+        if (qs.submitted) cls += isCorrect(q, qs) ? " correct" : " wrong";
+        else if (isAnswered(q, qs)) cls += " answered";
+        if (state.starred.indexOf(q.id) >= 0) cls += " starred";
+        html += '<button class="' + cls + '" data-jump="' + esc(q.id) + '" type="button">' + q.num + '</button>';
+      });
+      nav.innerHTML = html + '</div>';
+      nav.querySelectorAll("[data-jump]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const el = document.getElementById("card-" + b.getAttribute("data-jump"));
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    } else {
+      nav.style.display = "none";
+    }
+
+    if (!qs.submitted) {
+      ana.style.display = "none";
+      return;
+    }
+    ana.style.display = "block";
+
+    const total = qz.questions.length;
+    let corr = 0;
+    const bySec = {}, byDiff = {};
+    qz.questions.forEach(function (q) {
+      const ok = isCorrect(q, qs);
+      if (ok) corr++;
+      if (!bySec[q.section]) bySec[q.section] = { c: 0, t: 0 };
+      bySec[q.section].t++; if (ok) bySec[q.section].c++;
+      if (!byDiff[q.difficulty]) byDiff[q.difficulty] = { c: 0, t: 0 };
+      byDiff[q.difficulty].t++; if (ok) byDiff[q.difficulty].c++;
+    });
+    const pct = total ? Math.round((corr / total) * 100) : 0;
+
+    function bars(title, map) {
+      let h = '<div class="breakdown-box"><h4>' + title + '</h4>';
+      Object.keys(map).forEach(function (k) {
+        const it = map[k];
+        const p = it.t ? Math.round((it.c / it.t) * 100) : 0;
+        h += '<div class="bar-row"><div class="bar-meta"><span class="ltr">' + esc(k) + '</span><span class="ltr">' + it.c + '/' + it.t + ' (' + p + '%)</span></div>'
+          + '<div class="bar-track"><div class="bar-fill" style="width:' + p + '%;"></div></div></div>';
+      });
+      return h + '</div>';
+    }
+
+    ana.innerHTML = '<div class="analytics-top"><div class="score-ring"><div class="score-pct">' + pct + '%</div>'
+      + '<div><div style="font-size:1.05rem;font-weight:900;color:var(--green-deep);">نتيجة ' + esc(qz.tabTitle) + '</div>'
+      + '<div style="font-size:0.84rem;color:var(--muted);font-weight:700;">الصحيح: ' + corr + ' من ' + total + '</div>'
+      + (qs.bestPct !== null ? '<div style="font-size:0.82rem;color:var(--green-ok);font-weight:800;">أعلى درجة محفوظة: ' + qs.bestPct + '%</div>' : '')
+      + '</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;">'
+      + (Object.keys(state.mistakes).length > 0 ? '<button id="anaMistakesBtn" class="btn btn-danger btn-sm" type="button">فتح بنك أخطائي ❌</button>' : '')
+      + '<button id="anaResetBtn" class="btn btn-navy btn-sm" type="button">إعادة المحاولة</button>'
+      + '</div></div><div class="analytics-grid">'
+      + bars("الدقة حسب القسم", bySec)
+      + bars("الدقة حسب الصعوبة", byDiff)
+      + '</div>';
+
+    const am = document.getElementById("anaMistakesBtn");
+    if (am) am.addEventListener("click", function () { state.view = "mistakes"; saveState(); renderAll(); });
+    document.getElementById("anaResetBtn").addEventListener("click", openResetModal);
+  }
+
+  function buildCardHtml(qzId, q, srcBadge) {
+    const qs = getQzState(qzId);
+    const graded = isGraded(q, qs);
+    const ok = graded && isCorrect(q, qs);
+    const isStar = state.starred.indexOf(q.id) >= 0;
+    const cardCls = "q-card" + (graded ? (ok ? " graded-correct" : " graded-wrong") : "");
+
+    let html = '<article class="' + cardCls + '" id="card-' + esc(q.id) + '">'
+      + '<div class="q-top"><div class="q-badges">'
+      + '<span class="q-num">Q' + q.num + '</span>'
+      + (srcBadge ? '<span class="tag tag-src">' + esc(srcBadge) + '</span>' : '')
+      + '<span class="tag tag-' + esc(q.difficulty) + '">' + esc(q.difficulty) + '</span>'
+      + '<span class="tag tag-reason">' + esc(q.reasoning) + '</span>'
+      + (q.subType ? '<span class="tag tag-sub">' + esc(q.subType) + '</span>' : '')
+      + '</div><button class="star-btn' + (isStar ? " starred" : "") + '" data-star="' + esc(q.id) + '" type="button" title="إضافة للأسئلة المميزة">'
+      + (isStar ? "⭐" : "☆") + '</button></div>'
+      + '<div class="q-stem">' + esc(q.question) + '</div>';
+
+    if (q.type === "mcq") {
+      const letters = ["A", "B", "C", "D"];
+      const chosen = qs.answers[q.id];
+      html += '<div class="options-list">';
+      q.options.forEach(function (opt, idx) {
+        let cls = "opt-btn";
+        if (graded) {
+          if (idx === q.answer) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        } else if (idx === chosen) {
+          cls += " selected";
+        }
+        html += '<button class="' + cls + '" data-qz="' + qzId + '" data-qid="' + esc(q.id) + '" data-opt="' + idx + '" type="button">'
+          + '<span class="opt-bubble">' + letters[idx] + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      html += '</div>';
+      if (graded) {
+        html += '<div class="exp-box"><div class="exp-label">Correct Answer: ' + letters[q.answer] + ') ' + esc(q.options[q.answer]) + '</div>'
+          + '<div class="exp-text"><strong>Explanation:</strong> ' + esc(q.explanation) + '</div></div>';
+      }
+    } else {
+      const val = qs.answers[q.id] || "";
+      const revealed = !!qs.writtenRevealed[q.id] || (state.mode === "exam" && qs.submitted);
+      const ev = qs.selfEval[q.id];
+      html += '<div class="written-wrap">'
+        + '<textarea class="written-input" data-wqz="' + qzId + '" data-wqid="' + esc(q.id) + '" placeholder="Write your answer here (or use phone voice typing)...">' + esc(val) + '</textarea>'
+        + '<div class="written-controls">';
+      if (state.mode === "practice" || qs.submitted) {
+        html += '<button class="btn btn-outline btn-sm" data-rqz="' + qzId + '" data-reveal="' + esc(q.id) + '" type="button">'
+          + (revealed ? "إخفاء الإجابة النموذجية" : "إظهار الإجابة النموذجية") + '</button>';
+        if (revealed) {
+          html += '<button class="btn btn-sm ' + (ev === true ? "btn-green" : "btn-outline") + '" data-eqz="' + qzId + '" data-eval="' + esc(q.id) + '" data-val="true" type="button">إجابتي صحيحة ✓</button>'
+            + '<button class="btn btn-sm ' + (ev === false ? "btn-danger" : "btn-outline") + '" data-eqz="' + qzId + '" data-eval="' + esc(q.id) + '" data-val="false" type="button">إجابة ناقصة / خاطئة ✗</button>';
+          if (ev !== undefined) {
+            html += '<span class="self-eval-status ' + (ev ? "ok" : "no") + '">' + (ev ? "مُحتسبة صحيحة" : "مُضافة لبنك الأخطاء") + '</span>';
+          }
+        }
+      } else {
+        html += '<span style="font-size:0.78rem;color:var(--muted);font-weight:700;">اكتب إجابتك، وبعد تسليم الكويز قارنها بالإجابة النموذجية وقيّم نفسك.</span>';
+      }
+      html += '</div>';
+      if (revealed) {
+        html += '<div class="exp-box"><div class="exp-label">Model Answer:\n' + esc(q.modelAnswer) + '</div>'
+          + '<div class="exp-text"><strong>Key Points / Notes:</strong> ' + esc(q.explanation) + '</div></div>';
+      }
+      html += '</div>';
+    }
+    return html + '</article>';
+  }
+
+  function renderQuestions() {
+    const wrap = document.getElementById("questionsWrap");
+    if (state.view === "starred") {
+      const items = state.starred.map(function (id) { return Q_INDEX[id]; }).filter(Boolean);
+      let html = '<div class="collection-header"><div><h2 style="font-size:1.1rem;color:var(--green-deep);">الأسئلة المميزة ⭐ (' + items.length + ')</h2>'
+        + '<div style="font-size:0.82rem;color:var(--muted);">مجمّعة من جميع كويزات الدكتور مع إمكانية تحميلها PDF.</div></div>'
+        + '<button class="btn btn-primary" id="exportStarPdfBtn" type="button">تحميل الأسئلة المميزة PDF</button></div>';
+      items.forEach(function (it) { html += buildCardHtml(it.qzId, it.q, it.quiz.tabTitle); });
+      wrap.innerHTML = html;
+      const b = document.getElementById("exportStarPdfBtn");
+      if (b) b.addEventListener("click", function () { exportCollectionPdf("starred"); });
+      bindEvents();
+      return;
+    }
+
+    if (state.view === "mistakes") {
+      const items = Object.keys(state.mistakes).map(function (id) { return Q_INDEX[id]; }).filter(Boolean);
+      const letters = ["A", "B", "C", "D"];
+      let html = '<div class="collection-header"><div><h2 style="font-size:1.1rem;color:var(--red);">بنك أخطائي ❌ (' + items.length + ')</h2>'
+        + '<div style="font-size:0.82rem;color:var(--muted);">أعد حل أخطاءك؛ وعند إتقانها اضغط إزالة.</div></div>'
+        + '<button class="btn btn-danger" id="exportMistakesPdfBtn" type="button">تحميل أخطائي PDF</button></div>';
+      items.forEach(function (it) {
+        const q = it.q;
+        const retry = state.mistakeRetries[q.id];
+        const isStar = state.starred.indexOf(q.id) >= 0;
+        let body = "", mastered = false;
+        if (q.type === "mcq") {
+          mastered = retry !== undefined && Number(retry) === q.answer;
+          body = '<div class="options-list">' + q.options.map(function (opt, idx) {
+            let cls = "opt-btn";
+            if (retry !== undefined) {
+              if (idx === q.answer) cls += " correct";
+              else if (Number(retry) === idx) cls += " wrong";
+            }
+            return '<button class="' + cls + '" data-mretry="' + esc(q.id) + '" data-mval="' + idx + '" type="button">'
+              + '<span class="opt-bubble">' + letters[idx] + '</span><span>' + esc(opt) + '</span></button>';
+          }).join("") + '</div>';
+        } else {
+          mastered = true;
+          body = '<div class="exp-box"><div class="exp-label">Model Answer:\n' + esc(q.modelAnswer) + '</div></div>';
+        }
+        html += '<article class="q-card' + (mastered ? " graded-correct" : "") + '"><div class="q-top"><div class="q-badges">'
+          + '<span class="tag tag-src">' + esc(it.quiz.tabTitle) + '</span><span class="q-num">Q' + q.num + '</span></div>'
+          + '<div style="display:flex;gap:6px;align-items:center;">'
+          + (mastered ? '<button class="btn btn-green btn-sm" data-mastered="' + esc(q.id) + '" type="button">تم الإتقان — إزالة ✓</button>' : '')
+          + '<button class="star-btn' + (isStar ? " starred" : "") + '" data-star="' + esc(q.id) + '" type="button">' + (isStar ? "⭐" : "☆") + '</button>'
+          + '</div></div><div class="q-stem">' + esc(q.question) + '</div>' + body
+          + ((retry !== undefined || q.type === "written") ? '<div class="exp-box"><div class="exp-text"><strong>Explanation:</strong> ' + esc(q.explanation) + '</div></div>' : '')
+          + '</article>';
+      });
+      wrap.innerHTML = html;
+      const b = document.getElementById("exportMistakesPdfBtn");
+      if (b) b.addEventListener("click", function () { exportCollectionPdf("mistakes"); });
+      wrap.querySelectorAll("[data-mretry]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.mistakeRetries[btn.getAttribute("data-mretry")] = Number(btn.getAttribute("data-mval"));
+          saveState();
+          renderQuestions();
+        });
+      });
+      wrap.querySelectorAll("[data-mastered]").forEach(function (btn) {
+        btn.addEventListener("click", function () { removeMistake(btn.getAttribute("data-mastered")); });
+      });
+      wrap.querySelectorAll("[data-star]").forEach(function (btn) {
+        btn.addEventListener("click", function () { toggleStar(btn.getAttribute("data-star")); });
+      });
+      return;
+    }
+
+    const qz = QUIZZES[state.view];
+    const list = qz.questions.filter(function (q) {
+      if (state.sectionFilter !== "ALL" && q.section !== state.sectionFilter) return false;
+      if (state.diffFilter !== "ALL" && q.difficulty !== state.diffFilter) return false;
+      return true;
+    });
+    if (list.length === 0) {
+      wrap.innerHTML = '<div class="q-card" style="text-align:center;color:var(--muted);padding:28px;font-weight:700;">لا توجد أسئلة مطابقة للفلاتر المختارة.</div>';
+      return;
+    }
+
+    const grouped = [], seen = {};
+    list.forEach(function (q) {
+      if (!seen[q.section]) { seen[q.section] = { section: q.section, items: [] }; grouped.push(seen[q.section]); }
+      seen[q.section].items.push(q);
+    });
+
+    let html = "";
+    grouped.forEach(function (g) {
+      html += '<div class="sec-banner"><span class="sec-banner-title">' + esc(g.section) + '</span>'
+        + '<span class="sec-banner-count">' + g.items.length + ' سؤال</span></div>';
+      g.items.forEach(function (q) { html += buildCardHtml(state.view, q, null); });
+    });
+    wrap.innerHTML = html;
+    bindEvents();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-star]").forEach(function (b) {
+      b.addEventListener("click", function () { toggleStar(b.getAttribute("data-star")); });
+    });
+    document.querySelectorAll("[data-opt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const qzId = b.getAttribute("data-qz");
+        const qid = b.getAttribute("data-qid");
+        const qs = getQzState(qzId);
+        if (state.mode === "exam" && qs.submitted) return;
+        const val = Number(b.getAttribute("data-opt"));
+        qs.answers[qid] = val;
+        if (state.mode === "practice") {
+          const info = Q_INDEX[qid];
+          if (info && val !== info.q.answer) recordMistake(qid, qzId);
+        }
+        saveState();
+        renderAll();
+      });
+    });
+    document.querySelectorAll("[data-wqid]").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        getQzState(ta.getAttribute("data-wqz")).answers[ta.getAttribute("data-wqid")] = ta.value;
+        saveState();
+        renderTopUI();
+        renderHeroAndFilters();
+        renderNavigatorAndAnalytics();
+      });
+    });
+    document.querySelectorAll("[data-reveal]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const qs = getQzState(b.getAttribute("data-rqz"));
+        const qid = b.getAttribute("data-reveal");
+        qs.writtenRevealed[qid] = !qs.writtenRevealed[qid];
+        saveState();
+        renderQuestions();
+      });
+    });
+    document.querySelectorAll("[data-eval]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const qzId = b.getAttribute("data-eqz");
+        const qid = b.getAttribute("data-eval");
+        const val = b.getAttribute("data-val") === "true";
+        const qs = getQzState(qzId);
+        qs.selfEval[qid] = val;
+        if (!val) recordMistake(qid, qzId);
+        if (qs.submitted) updateQuizBest(qzId);
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function renderAll() {
+    renderTopUI();
+    renderHeroAndFilters();
+    renderNavigatorAndAnalytics();
+    renderQuestions();
+  }
+
+  // ===== REFERENCE, TRANSFER, RESET =====
+  function renderReferenceTable() {
+    const tabsEl = document.getElementById("refTabs");
+    tabsEl.innerHTML = Object.keys(REF_TABLES).map(function (k) {
+      return '<button class="pill' + (refTab === k ? " active" : "") + '" data-reftab="' + k + '" type="button">' + esc(REF_TABLES[k].title) + '</button>';
+    }).join("");
+    tabsEl.querySelectorAll("[data-reftab]").forEach(function (b) {
+      b.addEventListener("click", function () { refTab = b.getAttribute("data-reftab"); renderReferenceTable(); });
+    });
+    const q = (document.getElementById("refSearchInput").value || "").trim().toLowerCase();
+    const tbl = REF_TABLES[refTab];
+    const rows = tbl.rows.filter(function (r) { return !q || r.some(function (c) { return c.toLowerCase().indexOf(q) !== -1; }); });
+    let html = '<table class="ref-table"><thead><tr>' + tbl.columns.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    if (!rows.length) html += '<tr><td colspan="' + tbl.columns.length + '" style="text-align:center;padding:16px;">No matching entries found.</td></tr>';
+    else rows.forEach(function (r) {
+      html += '<tr>' + r.map(function (c, i) { return '<td' + (i === 0 ? ' style="font-weight:700;"' : '') + '>' + esc(c) + '</td>'; }).join("") + '</tr>';
+    });
+    document.getElementById("refTableContainer").innerHTML = html + '</tbody></table>';
+  }
+
+  function copyFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  function encodeB64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function decodeB64(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function openTransferModal() {
+    document.getElementById("exportCodeBox").value = encodeB64(JSON.stringify(state));
+    document.getElementById("importMsg").textContent = "";
+    switchTransferTab("export");
+    document.getElementById("transferModal").classList.add("open");
+  }
+  function switchTransferTab(w) {
+    const e = w === "export";
+    document.getElementById("trPanelExport").style.display = e ? "block" : "none";
+    document.getElementById("trPanelImport").style.display = e ? "none" : "block";
+    document.getElementById("trTabExport").className = e ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+    document.getElementById("trTabImport").className = !e ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+  }
+  function openResetModal() {
+    const qz = QUIZZES[state.view] || QUIZZES.online;
+    document.getElementById("resetQuizName").textContent = qz.tabTitle;
+    document.getElementById("resetModal").classList.add("open");
+  }
+
+  // ===== PURE-JS A4 CANVAS PDF EXPORTER (1240 x 1754) =====
+  function buildPdfBinary(jpegDataUrls) {
+    const enc = new TextEncoder();
+    const chunks = [], offsets = [0];
+    let byteLen = 0;
+    function pushStr(s) { const b = enc.encode(s); chunks.push(b); byteLen += b.length; }
+    function pushBytes(b) { chunks.push(b); byteLen += b.length; }
+    function toBytes(url) {
+      const bin = atob(url.split(",")[1]);
+      const u = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return u;
+    }
+    const n = jpegDataUrls.length;
+    pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+    offsets.push(byteLen); pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    const kids = []; for (let i = 0; i < n; i++) kids.push((5 + i * 3) + " 0 R");
+    offsets.push(byteLen); pushStr("2 0 obj\n<< /Type /Pages /Kids [ " + kids.join(" ") + " ] /Count " + n + " >>\nendobj\n");
+    for (let i = 0; i < n; i++) {
+      const img = toBytes(jpegDataUrls[i]);
+      const iObj = 3 + i * 3, cObj = 4 + i * 3, pObj = 5 + i * 3;
+      offsets.push(byteLen);
+      pushStr(iObj + " 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + img.length + " >>\nstream\n");
+      pushBytes(img); pushStr("\nendstream\nendobj\n");
+      const st = "q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n";
+      offsets.push(byteLen); pushStr(cObj + " 0 obj\n<< /Length " + st.length + " >>\nstream\n" + st + "endstream\nendobj\n");
+      offsets.push(byteLen); pushStr(pObj + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 " + iObj + " 0 R >> >> /Contents " + cObj + " 0 R >>\nendobj\n");
+    }
+    const xref = byteLen, tot = 2 + n * 3;
+    pushStr("xref\n0 " + (tot + 1) + "\n0000000000 65535 f \n");
+    for (let i = 1; i <= tot; i++) pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+    pushStr("trailer\n<< /Size " + (tot + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  function wrapLines(ctx, text, maxW) {
+    const out = [];
+    String(text || "").split("\n").forEach(function (para) {
+      if (!para.trim()) { out.push(""); return; }
+      const words = para.split(/\s+/);
+      let line = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? (line + " " + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = words[i]; }
+        else line = test;
+      }
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  function drawRounded(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+
+  function renderToPdf(titleLine, subLine, groups, withAnswers, fname) {
+    const W = 1240, H = 1754, M = 60, CW = 1120, HH = 108, FY = 1715, MAXY = 1665;
+    const modeAr = withAnswers ? "نسخة الإجابات والشرح" : "نسخة الأسئلة فقط للحل";
+    const pages = [];
+    let canvas, ctx, y;
+
+    function startPage() {
+      canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, W, HH);
+      ctx.fillStyle = "#10b981"; ctx.fillRect(0, HH - 4, W, 4);
+      ctx.textAlign = "left"; ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px Arial, sans-serif";
+      ctx.fillText(titleLine, M, 46, CW - 260);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "18px Arial, sans-serif";
+      ctx.fillText(subLine, M, 80, CW - 260);
+      ctx.textAlign = "right"; ctx.fillStyle = withAnswers ? "#86efac" : "#fde68a";
+      ctx.font = "bold 22px Tahoma, Arial, sans-serif";
+      ctx.fillText(modeAr, W - M, 62);
+      ctx.textAlign = "left";
+      pages.push(canvas);
+      y = HH + 34;
+    }
+
+    function drawBanner(t, cnt) {
+      if (y + 110 > MAXY) startPage();
+      ctx.fillStyle = "#e5f4f1"; ctx.fillRect(M, y, CW, 46);
+      ctx.fillStyle = "#0f766e"; ctx.fillRect(M, y, 6, 46);
+      ctx.fillStyle = "#115e59"; ctx.font = "bold 21px Arial, sans-serif";
+      ctx.fillText(t + " (" + cnt + ")", M + 20, y + 30);
+      y += 62;
+    }
+
+    function drawBubble(cx, cy, letter, green) {
+      ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      if (green) { ctx.fillStyle = "#15803d"; ctx.fill(); ctx.fillStyle = "#ffffff"; }
+      else { ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#475569"; ctx.stroke(); ctx.fillStyle = "#1e293b"; }
+      ctx.font = "bold 14px Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(letter, cx, cy + 0.5);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    }
+
+    function measure(q) {
+      let h = 26;
+      ctx.font = "bold 20px Arial, sans-serif";
+      h += wrapLines(ctx, "Q" + q.num + ". " + q.question, CW).length * 28 + 10;
+      if (q.type === "mcq") {
+        ctx.font = "19px Arial, sans-serif";
+        q.options.forEach(function (o) { h += Math.max(32, wrapLines(ctx, o, CW - 46).length * 26 + 8); });
+      } else if (!withAnswers) {
+        h += (q.lines || 4) * 32 + 12;
+      }
+      if (withAnswers) {
+        ctx.font = "18px Arial, sans-serif";
+        const aStr = q.type === "mcq"
+          ? ("Correct Answer: " + ["A","B","C","D"][q.answer] + ") " + q.options[q.answer])
+          : ("Model Answer:\n" + q.modelAnswer);
+        h += 18 + (wrapLines(ctx, aStr, CW - 36).length + wrapLines(ctx, "Explanation: " + q.explanation, CW - 36).length) * 24 + 26;
+      }
+      return h + 22;
+    }
+
+    startPage();
+    groups.forEach(function (g) {
+      drawBanner(g.title, g.items.length);
+      g.items.forEach(function (q) {
+        const mh = measure(q);
+        if (y + mh > MAXY && y > HH + 60) startPage();
+        ctx.fillStyle = "#64748b"; ctx.font = "bold 15px Arial, sans-serif";
+        ctx.fillText("[" + q.difficulty + "]  [" + q.reasoning + "]" + (q.subType ? "  [" + q.subType + "]" : ""), M, y + 16);
+        y += 26;
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 20px Arial, sans-serif";
+        wrapLines(ctx, "Q" + q.num + ". " + q.question, CW).forEach(function (ln) { ctx.fillText(ln, M, y + 20); y += 28; });
+        y += 8;
+
+        if (q.type === "mcq") {
+          const letters = ["A", "B", "C", "D"];
+          q.options.forEach(function (opt, idx) {
+            const isC = withAnswers && idx === q.answer;
+            ctx.font = isC ? "bold 19px Arial, sans-serif" : "19px Arial, sans-serif";
+            const ol = wrapLines(ctx, opt, CW - 46);
+            drawBubble(M + 15, y + 13, letters[idx], isC);
+            ctx.fillStyle = isC ? "#15803d" : "#1e293b";
+            ol.forEach(function (ln, li) { ctx.fillText(ln, M + 38, y + 19 + li * 26); });
+            y += Math.max(32, ol.length * 26 + 8);
+          });
+        } else if (!withAnswers) {
+          ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.5;
+          for (let li = 0; li < (q.lines || 4); li++) {
+            y += 30; ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
+          }
+          y += 10;
+        }
+
+        if (withAnswers) {
+          const aStr = q.type === "mcq"
+            ? ("Correct Answer: " + ["A","B","C","D"][q.answer] + ") " + q.options[q.answer])
+            : ("Model Answer:\n" + q.modelAnswer);
+          ctx.font = "bold 18px Arial, sans-serif";
+          const aL = wrapLines(ctx, aStr, CW - 36);
+          ctx.font = "18px Arial, sans-serif";
+          const eL = wrapLines(ctx, "Explanation: " + q.explanation, CW - 36);
+          const boxH = (aL.length + eL.length) * 24 + 26;
+          if (y + boxH > MAXY) startPage();
+          drawRounded(ctx, M, y + 4, CW, boxH, 10);
+          ctx.fillStyle = "#eff6ff"; ctx.fill();
+          ctx.strokeStyle = "#bfdbfe"; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = "#1d4ed8"; ctx.fillRect(M, y + 4, 5, boxH);
+          let by = y + 26;
+          ctx.fillStyle = "#15803d"; ctx.font = "bold 18px Arial, sans-serif";
+          aL.forEach(function (ln) { ctx.fillText(ln, M + 18, by); by += 24; });
+          ctx.fillStyle = "#1e293b"; ctx.font = "18px Arial, sans-serif";
+          eL.forEach(function (ln) { ctx.fillText(ln, M + 18, by); by += 24; });
+          y += boxH + 14;
+        }
+
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(M, y + 6); ctx.lineTo(W - M, y + 6); ctx.stroke();
+        y += 20;
+      });
+    });
+
+    const totP = pages.length;
+    const jpegs = pages.map(function (pg, idx) {
+      const c = pg.getContext("2d");
+      c.fillStyle = "#64748b"; c.font = "bold 18px Arial, sans-serif"; c.textAlign = "center";
+      c.fillText("Page " + (idx + 1) + "/" + totP, W / 2, FY);
+      return pg.toDataURL("image/jpeg", 0.92);
+    });
+
+    const blob = buildPdfBinary(jpegs);
+    if (lastPdfBlobUrl) URL.revokeObjectURL(lastPdfBlobUrl);
+    lastPdfBlobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = lastPdfBlobUrl; a.download = fname;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    return { url: lastPdfBlobUrl, pages: totP, fname: fname };
+  }
+
+  function exportMainPdf(withAns) {
+    const scope = document.querySelector('input[name="pdfScope"]:checked').value;
+    const st = document.getElementById("pdfStatus");
+    const dl = document.getElementById("pdfRedownloadLink");
+    st.style.display = "block"; st.textContent = "جاري تجهيز ملف الـ PDF بدقة A4...";
+    dl.style.display = "none";
+
+    setTimeout(function () {
+      const ids = scope === "all" ? QUIZ_ORDER : [QUIZZES[state.view] ? state.view : "online"];
+      const groups = ids.map(function (id) {
+        return { title: QUIZZES[id].enTitle, items: QUIZZES[id].questions };
+      });
+      const fname = "PM502_Doctors_Quizzes_" + scope + (withAns ? "_With_Answers" : "_Questions_Only") + ".pdf";
+      const res = renderToPdf(
+        "PM502 — Doctor's Official Quizzes",
+        "Pharmaceutical Microbiology • Prof. Abdel-Nasser El-Moghazy",
+        groups, withAns, fname
+      );
+      dl.href = res.url; dl.download = res.fname; dl.style.display = "inline-flex";
+      st.textContent = "تم إنشاء وتحميل الملف بنجاح (" + res.pages + " صفحة A4): " + res.fname;
+    }, 50);
+  }
+
+  function exportCollectionPdf(kind) {
+    const isStar = kind === "starred";
+    const ids = isStar ? state.starred : Object.keys(state.mistakes);
+    const items = ids.map(function (id) { return Q_INDEX[id] ? Q_INDEX[id].q : null; }).filter(Boolean);
+    if (!items.length) return;
+    showToast("جاري تجهيز ملف الـ PDF...");
+    setTimeout(function () {
+      const res = renderToPdf(
+        isStar ? "PM502 Doctor's Quizzes — Starred Questions" : "PM502 Doctor's Quizzes — Mistake Bank",
+        "Pharmaceutical Microbiology • Questions + Answers + Explanations",
+        [{ title: isStar ? "Featured Questions Collection" : "Personal Mistake Bank", items: items }],
+        true,
+        isStar ? "PM502_DoctorsQuiz_Featured.pdf" : "PM502_DoctorsQuiz_Mistakes.pdf"
+      );
+      showToast("تم التحميل بنجاح (" + res.pages + " صفحة A4) ✓");
+    }, 50);
+  }
+
+  function buildPlainText() {
+    const lines = ["PM502 — Doctor's Official Quizzes", "===================================", ""];
+    QUIZ_ORDER.forEach(function (id) {
+      const qz = QUIZZES[id];
+      lines.push("## " + qz.enTitle);
+      qz.questions.forEach(function (q) {
+        lines.push("Q" + q.num + ". " + q.question);
+        if (q.type === "mcq") {
+          ["A","B","C","D"].forEach(function (L, i) { lines.push("   " + L + ") " + q.options[i]); });
+          lines.push("   Answer: " + ["A","B","C","D"][q.answer]);
+        } else {
+          lines.push("   Model Answer: " + q.modelAnswer);
+        }
+        lines.push("   Explanation: " + q.explanation, "");
+      });
+    });
+    return lines.join("\n");
+  }
+
+  // ===== GLOBAL EVENTS =====
+  document.getElementById("tipCloseBtn").addEventListener("click", function () {
+    state.tipDismissed = true; saveState(); document.getElementById("tipBar").style.display = "none";
+  });
+  document.getElementById("btnModePractice").addEventListener("click", function () {
+    state.mode = "practice"; saveState(); renderAll(); showToast("أنت الآن في وضع التدريب الفوري");
+  });
+  document.getElementById("btnModeExam").addEventListener("click", function () {
+    state.mode = "exam"; saveState(); renderAll(); showToast("أنت الآن في وضع البابل شيت");
+  });
+  document.getElementById("diffFilter").addEventListener("change", function (e) {
+    state.diffFilter = e.target.value; saveState(); renderQuestions();
+  });
+  document.getElementById("quickResetBtn").addEventListener("click", openResetModal);
+  document.getElementById("resetOpenBtn").addEventListener("click", openResetModal);
+
+  document.getElementById("confirmResetQuizBtn").addEventListener("click", function () {
+    const qzId = QUIZZES[state.view] ? state.view : "online";
+    const prev = getQzState(qzId).bestPct;
+    state.quizState[qzId] = { answers: {}, writtenRevealed: {}, selfEval: {}, submitted: false, bestPct: prev };
+    saveState(); document.getElementById("resetModal").classList.remove("open"); renderAll();
+    showToast("تمت إعادة ضبط الكويز مع الاحتفاظ بأعلى درجة ✓");
+  });
+  document.getElementById("confirmWipeAllBtn").addEventListener("click", function () {
+    localStorage.removeItem(STORAGE_KEY);
+    state = createDefaultState(); saveState();
+    document.getElementById("resetModal").classList.remove("open"); renderAll();
+    showToast("تم مسح جميع البيانات المحفوظة بالكامل");
+  });
+
+  document.getElementById("submitExamBtn").addEventListener("click", function () {
+    const qzId = QUIZZES[state.view] ? state.view : "online";
+    const qz = QUIZZES[qzId];
+    const qs = getQzState(qzId);
+    qs.submitted = true;
+    qz.questions.forEach(function (q) {
+      if (q.type === "written") {
+        qs.writtenRevealed[q.id] = true;
+        if (qs.selfEval[q.id] === false) recordMistake(q.id, qzId);
+      } else if (!isCorrect(q, qs)) {
+        recordMistake(q.id, qzId);
+      }
+    });
+    updateQuizBest(qzId);
+    saveState(); renderAll();
+    showToast("تم تسليم الكويز وحفظ النتيجة ✓");
+    const an = document.getElementById("analyticsWrap");
+    if (an) an.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("refOpenBtn").addEventListener("click", function () {
+    document.getElementById("refExamNotice").style.display = state.mode === "exam" ? "block" : "none";
+    document.getElementById("refModal").classList.add("open");
+    renderReferenceTable();
+  });
+  document.getElementById("refSearchInput").addEventListener("input", renderReferenceTable);
+
+  document.getElementById("transferOpenBtn").addEventListener("click", openTransferModal);
+  document.getElementById("trTabExport").addEventListener("click", function () { switchTransferTab("export"); });
+  document.getElementById("trTabImport").addEventListener("click", function () { switchTransferTab("import"); });
+  document.getElementById("copyCodeBtn").addEventListener("click", function () {
+    copyFallback(document.getElementById("exportCodeBox").value);
+    showToast("تم نسخ كود الحفظ بنجاح ✓");
+  });
+  document.getElementById("applyImportBtn").addEventListener("click", function () {
+    const code = (document.getElementById("importCodeBox").value || "").trim();
+    const msg = document.getElementById("importMsg");
+    if (!code) { msg.style.color = "var(--red)"; msg.textContent = "الرجاء لصق كود الحفظ أولاً."; return; }
+    try {
+      const parsed = JSON.parse(decodeB64(code));
+      if (!parsed || typeof parsed !== "object" || !parsed.quizState) throw new Error("Invalid");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      loadState();
+      document.getElementById("transferModal").classList.remove("open");
+      renderAll(); showToast("تمت استعادة تقدمك بنجاح ✓");
+    } catch (e) {
+      msg.style.color = "var(--red)"; msg.textContent = "كود الحفظ غير صالح أو غير مكتمل.";
+    }
+  });
+
+  document.getElementById("pdfOpenBtn").addEventListener("click", function () {
+    document.getElementById("pdfStatus").style.display = "none";
+    document.getElementById("pdfRedownloadLink").style.display = "none";
+    document.getElementById("pdfModal").classList.add("open");
+  });
+  document.getElementById("exportQuestionsOnlyBtn").addEventListener("click", function () { exportMainPdf(false); });
+  document.getElementById("exportWithAnswersBtn").addEventListener("click", function () { exportMainPdf(true); });
+  document.getElementById("pdfPrintFallbackBtn").addEventListener("click", function () { window.print(); });
+  document.getElementById("pdfCopyTextBtn").addEventListener("click", function () {
+    copyFallback(buildPlainText());
+    const st = document.getElementById("pdfStatus");
+    st.style.display = "block"; st.textContent = "تم نسخ جميع كويزات الدكتور كنص ✓";
+  });
+
+  document.querySelectorAll("[data-close]").forEach(function (b) {
+    b.addEventListener("click", function () { document.getElementById(b.getAttribute("data-close")).classList.remove("open"); });
+  });
+  document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+    bd.addEventListener("click", function (e) { if (e.target === bd) bd.classList.remove("open"); });
+  });
+
+  const restored = loadState();
+  renderAll();
+  if (restored) setTimeout(function () { showToast("تم استرجاع تقدمك المحفوظ تلقائيًا"); }, 300);
+})();
+</script>
+</body>
+</html>

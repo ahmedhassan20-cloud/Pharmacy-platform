@@ -200,6 +200,9 @@
     width: 100%;
     height: auto;
     display: block;
+    max-height: 460px;
+    object-fit: cover;
+    object-position: center;
   }
   .hero-footer-strip {
     background: linear-gradient(135deg, #0b1d33 0%, #064e3b 100%);
@@ -554,14 +557,14 @@
     </div>
     <div class="hero-footer-strip">
       <div class="hero-stats" id="heroStats"></div>
-      <div style="font-size:0.82rem;color:#d1fae5;font-weight:700;" id="appVersionBadge">الإصدار v1.1 • يعمل بدون إنترنت</div>
+      <div style="font-size:0.82rem;color:#d1fae5;font-weight:700;" id="appVersionBadge">الإصدار v1.0 • يعمل بدون إنترنت</div>
     </div>
   </section>
 
   <!-- SEARCH & COURSE FILTER -->
   <section class="controls-bar">
     <div class="search-wrap">
-      <input id="searchInput" class="search-input" type="text" placeholder="ابحث عن مادة، امتحان، مراجعة، أو أداة مذاكرة (مثلاً: Micro, Pharma, High-Yield, حالات)..." />
+      <input id="searchInput" class="search-input" type="text" placeholder="ابحث عن مادة، امتحان، مراجعة، أو أداة مذاكرة (مثلاً: Micro, 11 امتحان, High-Yield, Phyto)..." />
     </div>
     <div id="coursePills" class="course-pills"></div>
   </section>
@@ -611,7 +614,7 @@
   "use strict";
 
   const COURSES = Array.isArray(window.PHARMACY_COURSES) ? window.PHARMACY_COURSES : [];
-  const VERSION = window.PHARMACY_APP_VERSION || "v1.1";
+  const VERSION = window.PHARMACY_APP_VERSION || "v1.0";
   let activeCourseId = "all";
   let deferredPrompt = null;
   let toastTimer = null;
@@ -663,22 +666,21 @@
         }
         if (done > 0) return "مكتمل " + done + " / 11 ✅";
         if (started > 0) return "قيد الحل (" + started + " محاضرة)";
+      } else if (item.storageType === "docquiz" && data.quizState) {
+        const ids = ["online", "groupA", "groupB"];
+        let done = 0, started = 0;
+        ids.forEach(function (id) {
+          const qs = data.quizState[id];
+          if (!qs) return;
+          if (qs.submitted || qs.bestPct !== null) done++;
+          else if (qs.answers && Object.keys(qs.answers).length > 0) started++;
+        });
+        if (done > 0) return "مكتمل " + done + " / 3 ✅";
+        if (started > 0) return "قيد الحل ⏳";
       } else if (item.storageType === "hub") {
         const cases = data.caseAnswers ? Object.keys(data.caseAnswers).length : 0;
         const known = data.fcKnown ? Object.keys(data.fcKnown).filter(function (k) { return data.fcKnown[k]; }).length : 0;
         if (cases > 0 || known > 0) return "حالات: " + cases + "/14 • كروت: " + known + "/21";
-      } else if (item.storageType === "pharma9") {
-        const comp = data.completed ? Object.values(data.completed).filter(Boolean).length : 0;
-        const ansCnt = data.answers ? Object.keys(data.answers).length : 0;
-        if (comp > 0) return "مكتمل " + comp + " / 9 ✅";
-        if (ansCnt > 0) return "قيد الحل (" + ansCnt + " سؤال)";
-      } else if (item.storageType === "pharmaHY") {
-        const stars = Object.keys(data).length;
-        if (stars > 0) return "مميزة للمراجعة: " + stars + " ⭐";
-      } else if (item.storageType === "pharmaCases") {
-        const cases = data.caseAns ? Object.keys(data.caseAns).length : 0;
-        const known = data.fcStatus ? Object.values(data.fcStatus).filter(function (v) { return v === "known"; }).length : 0;
-        if (cases > 0 || known > 0) return "حالات: " + cases + "/24 • كروت: " + known + "/40";
       }
     } catch (e) {}
     return "";
