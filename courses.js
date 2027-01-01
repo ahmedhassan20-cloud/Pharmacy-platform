@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.18",
-  "updatedAt": "2027-01-01T20:15:09.658Z",
+  "version": "v2.19",
+  "updatedAt": "2027-01-01T20:16:02.101Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798834509658",
+    "id": "gupd-1798834562100",
     "text": "تم تحديث قسم Phytochemistry 2 (كيمياء العقاقير 2) بإضافة محتوى جديد.",
     "courseId": "phytochemistry2",
     "courseName": "Phytochemistry 2",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T20:15:09.658Z"
+    "timestamp": "2027-01-01T20:16:02.100Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -403,8 +403,14 @@
       "hidden": false,
       "order": 3,
       "updates": {
-        "id": "cupd-1798834509658",
+        "id": "cupd-1798834562100",
         "entries": [
+          {
+            "type": "html",
+            "title": "Phyto give reason",
+            "period": "exams",
+            "timestamp": "2027-01-01T20:16:02.100Z"
+          },
           {
             "type": "html",
             "title": "Phyto exceptions",
@@ -512,6 +518,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": "cupd-1798834509658"
+        },
+        {
+          "id": "phyto-give-reason-mydfnj90",
+          "category": "html",
+          "period": "exams",
+          "title": "Phyto give reason",
+          "description": "",
+          "badge": "",
+          "url": "phyto-give-reason.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798834562100"
         }
       ]
     }
