@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.5",
-  "updatedAt": "2027-01-01T19:07:52.863Z",
+  "version": "v2.6",
+  "updatedAt": "2027-01-01T19:10:41.882Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798830472860",
+    "id": "gupd-1798830641882",
     "text": "تم تحديث قسم Pharmaceutical Microbiology (الميكروبيولوجيا الصيدلانية) بإضافة محتوى جديد.",
     "courseId": "microbiology",
     "courseName": "Pharmaceutical Microbiology",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T19:07:52.860Z"
+    "timestamp": "2027-01-01T19:10:41.882Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -138,8 +138,14 @@
       "hidden": false,
       "order": 1,
       "updates": {
-        "id": "cupd-1798830472860",
+        "id": "cupd-1798830641882",
         "entries": [
+          {
+            "type": "pdf",
+            "title": "مقالي الميكرو",
+            "period": "exams",
+            "timestamp": "2027-01-01T19:10:41.882Z"
+          },
           {
             "type": "pdf",
             "title": "أدوية المحاضرة العاشرة",
@@ -286,6 +292,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": "cupd-1798830472860"
+        },
+        {
+          "id": "item-1798830641882-myddbie2",
+          "category": "file",
+          "period": "exams",
+          "title": "مقالي الميكرو",
+          "description": "",
+          "badge": "",
+          "url": "https://drive.google.com/file/d/1ESFhIXA3qBVjsa7Yc5YNKYe3PDUndf0O/view?usp=drivesdk",
+          "isExternal": true,
+          "fileType": "pdf",
+          "contributor": "د/حبيبة اسماعيل",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798830641882"
         }
       ]
     },
