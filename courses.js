@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.13",
-  "updatedAt": "2027-01-01T19:26:16.755Z",
+  "version": "v2.14",
+  "updatedAt": "2027-01-01T20:10:50.462Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798830641882",
-    "text": "تم تحديث قسم Pharmaceutical Microbiology (الميكروبيولوجيا الصيدلانية) بإضافة محتوى جديد.",
-    "courseId": "microbiology",
-    "courseName": "Pharmaceutical Microbiology",
+    "id": "gupd-1798834250459",
+    "text": "تم تحديث قسم Phytochemistry 2 (كيمياء العقاقير 2) بإضافة محتوى جديد.",
+    "courseId": "phytochemistry2",
+    "courseName": "Phytochemistry 2",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T19:10:41.882Z"
+    "timestamp": "2027-01-01T20:10:50.459Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -403,10 +403,33 @@
       "hidden": false,
       "order": 3,
       "updates": {
-        "id": "",
-        "entries": []
+        "id": "cupd-1798834250459",
+        "entries": [
+          {
+            "type": "html",
+            "title": "Phyto structures",
+            "period": "exams",
+            "timestamp": "2027-01-01T20:10:50.459Z"
+          }
+        ]
       },
-      "items": []
+      "items": [
+        {
+          "id": "phyto-structures-mydfgusb",
+          "category": "html",
+          "period": "exams",
+          "title": "Phyto structures",
+          "description": "",
+          "badge": "",
+          "url": "phyto-structure.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798834250459"
+        }
+      ]
     }
   ]
 }/*DATA_END*/;
