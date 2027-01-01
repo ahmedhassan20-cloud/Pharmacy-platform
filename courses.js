@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.0",
-  "updatedAt": "2027-01-01T20:15:00Z",
+  "version": "v2.1",
+  "updatedAt": "2027-01-01T18:58:46.379Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "upd-v2-launch",
-    "text": "تم تحديث المنصة إلى الإصدار الجديد v2.0 بتقسيمة المستويات والترمات وفترة الدراسة والامتحانات، مع دعم الوضع الليلي والبحث الشامل.",
-    "courseId": "",
-    "courseName": "",
+    "id": "gupd-1798829926368",
+    "text": "تم تحديث قسم Pharmaceutical Microbiology (الميكروبيولوجيا الصيدلانية) بإضافة محتوى جديد.",
+    "courseId": "microbiology",
+    "courseName": "Pharmaceutical Microbiology",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T20:15:00Z"
+    "timestamp": "2027-01-01T18:58:46.368Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -138,8 +138,15 @@
       "hidden": false,
       "order": 1,
       "updates": {
-        "id": "",
-        "entries": []
+        "id": "cupd-1798829926368",
+        "entries": [
+          {
+            "type": "pdf",
+            "title": "جدول مهم",
+            "period": "exams",
+            "timestamp": "2027-01-01T18:58:46.368Z"
+          }
+        ]
       },
       "items": [
         {
@@ -201,6 +208,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": ""
+        },
+        {
+          "id": "item-1798829926368-mydcw6ao",
+          "category": "file",
+          "period": "exams",
+          "title": "جدول مهم",
+          "description": "",
+          "badge": "",
+          "url": "https://drive.google.com/file/d/1ESFhIXA3qBVjsa7Yc5YNKYe3PDUndf0O/view?usp=drivesdk",
+          "isExternal": true,
+          "fileType": "pdf",
+          "contributor": "د/حبيبة اسماعيل",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798829926368"
         }
       ]
     },
