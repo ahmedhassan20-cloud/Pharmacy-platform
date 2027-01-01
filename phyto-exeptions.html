@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل الاستثناءات الشامل — منهج الـ Alkaloids (Alkaloids Exceptions Guide)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --indigo: #1e3a8a;
+      --indigo-soft: #dbeafe;
+      --crimson: #be123c;
+      --crimson-soft: #ffe4e6;
+      --crimson-text: #9f1239;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --indigo: #60a5fa;
+      --indigo-soft: rgba(59, 130, 246, 0.16);
+      --crimson: #fb7185;
+      --crimson-soft: rgba(225, 29, 72, 0.16);
+      --crimson-text: #fda4af;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6ee7b7;
+      --purple: #a78bfa;
+      --purple-soft: rgba(124, 58, 237, 0.18);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 64px;
+    }
+
+    .en {
+      font-family: 'Segoe UI', Arial, system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 16px 18px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ccfbf1;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .hero p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      max-width: 850px;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .stat-pill strong { color: #fde68a; }
+
+    /* Sticky Control Bar */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      padding: 10px 14px;
+    }
+    .sticky-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 230px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); background: var(--surface); }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-pdf-cur { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    .btn-pdf-cur:hover { background: #115e59; color: #ffffff; }
+    .btn-pdf-all { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+    .btn-pdf-all:hover { background: #1e40af; color: #ffffff; }
+    .btn-rev.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+    .btn-quiz.active { background: var(--purple); border-color: var(--purple); color: #ffffff; }
+
+    /* Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+    .tab-btn.tab-rev-lookup.active {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+    }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 18px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Quiz Banner & Reveal Mask */
+    .quiz-banner {
+      display: none;
+      background: var(--purple-soft);
+      border: 1.5px solid var(--purple);
+      color: var(--purple);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.quiz-mode .quiz-banner { display: flex; }
+
+    .ans {
+      position: relative;
+      display: inline;
+      border-radius: 6px;
+      font-weight: 800;
+      color: var(--crimson-text);
+      transition: all 0.2s ease;
+    }
+    body.quiz-mode .ans:not(.revealed) {
+      color: transparent !important;
+      background: rgba(109, 40, 217, 0.16);
+      border: 1px dashed var(--purple);
+      padding: 1px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    body.quiz-mode .ans:not(.revealed)::after {
+      content: "اضغط لإظهار الإجابة";
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--purple);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    body.quiz-mode .ans.revealed {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      padding: 1px 5px;
+    }
+
+    /* Exception Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card.has-rev { border-top-color: var(--amber); }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .badge-rev {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber);
+    }
+    .badge-cat {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .rule-box {
+      background: var(--emerald-soft);
+      border-right: 4px solid var(--emerald);
+      color: var(--emerald-text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.91rem;
+    }
+
+    .ex-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ex-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--crimson);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.91rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ex-item-text { flex: 1; }
+
+    /* Reverse Lookup (Tab 8) */
+    .rev-lookup-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .comp-chip {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .comp-chip:hover { border-color: var(--primary); }
+    .comp-chip.active {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 3px 9px rgba(30, 58, 138, 0.28);
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .profile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .profile-name { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+
+    .empty-msg {
+      text-align: center;
+      padding: 34px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* PDF Loading Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.2rem; }
+      .btn { font-size: 0.76rem; padding: 7px 9px; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <span class="hero-badge">Phytochemistry II — كلية الصيدلة</span>
+          <h1>دليل الاستثناءات الشامل — <span class="en">Alkaloids</span></h1>
+          <p>كل القواعد الثابتة واستثناءاتها في المنهج كامل (<span class="en">Alkaloids.pdf + Lecture 2</span> + علامة ⭐ لمركبات الـ <span class="en">Revision</span>)</p>
+        </div>
+      </div>
+      <div class="stats-strip">
+        <span class="stat-pill">📌 عدد القواعد: <strong id="stRules">0</strong> قاعدة</span>
+        <span class="stat-pill">🧪 المركبات في الكشّاف: <strong id="stComps">37</strong> مركب</span>
+        <span class="stat-pill">⭐ استثناءات Revision: <strong id="stRev">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Control Bar -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="controls-row">
+        <input type="text" id="globalSearch" class="search-input" placeholder="🔍 ابحث عن مركب أو قاعدة أو كلمة إنجليزية (مثلاً: Ephedrine, Mayer, Phosgene, Lactone)..." oninput="renderActiveTab()" />
+
+        <button type="button" class="btn btn-rev" id="revFilterBtn" onclick="toggleRevOnly()">
+          <span>⭐</span><span>مركبات الـ Revision فقط</span>
+        </button>
+
+        <button type="button" class="btn btn-quiz" id="quizBtn" onclick="toggleQuiz()">
+          <span>🧠</span><span id="quizLbl">وضع الاختبار الذاتي</span>
+        </button>
+
+        <button type="button" class="btn btn-pdf-cur" onclick="exportToPDF('current')">
+          <span>📄</span><span>حفظ القسم الحالي كـ PDF</span>
+        </button>
+
+        <button type="button" class="btn btn-pdf-all" onclick="exportToPDF('all')">
+          <span>📚</span><span>حفظ المنصة كاملة كـ PDF</span>
+        </button>
+
+        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span><span id="themeLbl">الوضع الليلي</span>
+        </button>
+      </div>
+
+      <nav class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1')">🧪 الحالة واللون والأكسجين</button>
+        <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2')">💧 الذوبانية (القواعد والأملاح)</button>
+        <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3')">🔄 النشاط الضوئي والتواجد</button>
+        <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4')">⚗️ القاعدية والنيتروجين والتصنيف</button>
+        <button type="button" class="tab-btn" data-tab="tab-5" onclick="switchTab('tab-5')">🔥 الحرارة والاستخلاص والأحماض</button>
+        <button type="button" class="tab-btn" data-tab="tab-6" onclick="switchTab('tab-6')">🎨 الكواشف والاختبارات</button>
+        <button type="button" class="tab-btn" data-tab="tab-7" onclick="switchTab('tab-7')">💊 الفارماكولوجي والتأثير الدوائي</button>
+        <button type="button" class="tab-btn tab-rev-lookup" data-tab="tab-8" onclick="switchTab('tab-8')">🔎 كشّاف المركّب العكسي</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Self-Test Banner -->
+    <div class="quiz-banner">
+      <span>🧠 وضع الاختبار الذاتي مُفعّل: اضغط على أي استثناء مخفي لإظهاره ومراجعة حفظك!</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn" onclick="setAllRevealed(true)">إظهار الكل</button>
+        <button type="button" class="btn" onclick="setAllRevealed(false)">إخفاء الكل</button>
+      </div>
+    </div>
+
+    <!-- Panels 1..7 -->
+    <section class="tab-panel active" id="tab-1"></section>
+    <section class="tab-panel" id="tab-2"></section>
+    <section class="tab-panel" id="tab-3"></section>
+    <section class="tab-panel" id="tab-4"></section>
+    <section class="tab-panel" id="tab-5"></section>
+    <section class="tab-panel" id="tab-6"></section>
+    <section class="tab-panel" id="tab-7"></section>
+
+    <!-- Panel 8: Reverse Compound Lookup -->
+    <section class="tab-panel" id="tab-8">
+      <div class="rev-lookup-bar">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--primary); font-size:1rem;">🔎 كشّاف المركّب العكسي (37 مركباً): اختر أي مركب لجمع كل استثناءاته من كل الأبواب</strong>
+          <input type="text" id="chipSearch" class="search-input" style="max-width:260px;" placeholder="فلتر اسم المركب..." oninput="renderChips()" />
+        </div>
+        <div class="chips-grid" id="chipsGrid"></div>
+      </div>
+      <div id="reverseResult"></div>
+    </section>
+  </main>
+
+  <!-- PDF Loading Overlay -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom:6px; color:var(--primary);">جاري تجهيز ملف الـ PDF...</h3>
+      <p id="pdfStatus" style="font-size:0.9rem; color:var(--text-muted);">جاري تجهيز صفحة 1...</p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== COMPLETE SCIENTIFICALLY ACCURATE DATA (7 TABS) ====================
+    const TABS_META = [
+      { id: "tab-1", name: "1. الحالة واللون والأكسجين (Physical State, Color, Oxygen & Phosphorus)" },
+      { id: "tab-2", name: "2. الذوبانية — القواعد والأملاح (Solubility: Bases & Salts)" },
+      { id: "tab-3", name: "3. النشاط الضوئي والتواجد الطبيعي (Optical Activity & Natural Occurrence)" },
+      { id: "tab-4", name: "4. القاعدية والنيتروجين والتصنيف (Basicity, Nitrogen & Classification)" },
+      { id: "tab-5", name: "5. الحرارة والاستخلاص والأحماض (Heat, Stability, Extraction & Plant Forms)" },
+      { id: "tab-6", name: "6. الكواشف والاختبارات (Reagents & Chemical Tests Exceptions)" },
+      { id: "tab-7", name: "7. الفارماكولوجي والتأثير الدوائي (Pharmacological & Clinical Exceptions)" }
+    ];
+
+    const RULES = [
+      // ==================== TAB 1 ====================
+      {
+        tab: "tab-1",
+        title: "1. الحالة الفيزيائية — سوائل متطايرة (Volatile Liquid Alkaloids)",
+        rule: "القاعدة العامة: معظم الـ Alkaloids مواد صلبة متبلورة (Crystalline solids).",
+        items: [
+          { ans: "Nicotine, Nor-nicotine, Anabasine", desc: "ألكالويدات التبغ (Tobacco alkaloids) — سوائل متطايرة (Volatile liquids).", rev: true, tags: ["Nicotine"] },
+          { ans: "Coniine & γ-Coniceine", desc: "ألكالويدات الـ Conium — سوائل متطايرة (Volatile liquids).", rev: false, tags: ["Coniine"] },
+          { ans: "Ephedrine (Free base)", desc: "ملاحظة هامة: قاعدة حرة صلبة لكنها متطايرة مع بخار الماء (Volatile with steam) فتُفصل بالـ Steam distillation.", rev: true, tags: ["Ephedrine"] }
+        ]
+      },
+      {
+        tab: "tab-1",
+        title: "2. الحالة الفيزيائية — سوائل غير متطايرة (Non-Volatile Liquid Alkaloids)",
+        rule: "القاعدة العامة: معظم الـ Alkaloids صلبة، والسوائل منها غالباً متطايرة.",
+        items: [
+          { ans: "Pilocarpine", desc: "سائل زيتي غير متطاير (Oily non-volatile liquid).", rev: true, tags: ["Pilocarpine"] },
+          { ans: "Hyoscine (Scopolamine)", desc: "سائل لزج غير متطاير (Syrupy non-volatile liquid).", rev: true, tags: ["Hyoscine"] },
+          { ans: "Nicoteine", desc: "سائل غير متطاير في التبغ (بينما Nicotelline صلب غير متطاير).", rev: true, tags: ["Nicotine"] },
+          { ans: "Pelletierine, Isopelletierine, N-methylpelletierine", desc: "سوائل في الرمان (Pomegranate) — بينما Pseudopelletierine صلب.", rev: false, tags: [] },
+          { ans: "Hygrine & Cuscohygrine", desc: "سوائل زيتية غير إسترية في أوراق الكوكا (Coca).", rev: true, tags: ["Cuscohygrine"] }
+        ]
+      },
+      {
+        tab: "tab-1",
+        title: "3. اللون (Colored Alkaloids)",
+        rule: "القاعدة العامة: الغالبية العظمى من الـ Alkaloids عديمة اللون أو بيضاء (Colorless).",
+        items: [
+          { ans: "Colchicine", desc: "لونه أصفر (Yellow needles).", rev: true, tags: ["Colchicine"] },
+          { ans: "Berberine", desc: "لونه أصفر (Yellow).", rev: false, tags: [] },
+          { ans: "Nicotine & Eserine (تحوّل اللون)", desc: "Nicotine عديم اللون/أصفر باهت ويتحول لبني بالهواء والضوء؛ و Eserine يتحول بالأكسدة (مع أثر قلوي أو معادن) إلى Rubreserine الأحمر.", rev: true, tags: ["Nicotine", "Eserine"] }
+        ]
+      },
+      {
+        tab: "tab-1",
+        title: "4. محتوى الأكسجين (Oxygen-Free Alkaloids)",
+        rule: "القاعدة العامة: بجانب الكربون والهيدروجين والنيتروجين، تحتوي معظم الـ Alkaloids على أكسجين (O).",
+        items: [
+          { ans: "Nicotine (و Nor-nicotine & Anabasine)", desc: "ألكالويدات خالية من الأكسجين (Oxygen-free).", rev: true, tags: ["Nicotine"] },
+          { ans: "Coniine & γ-Coniceine", desc: "ألكالويدات خالية من الأكسجين وسائلة متطايرة (Non-oxygenated, volatile liquids).", rev: false, tags: ["Coniine"] }
+        ]
+      },
+      {
+        tab: "tab-1",
+        title: "5. وجود مجموعة الفوسفات (Phosphate-Containing Indole Alkaloid)",
+        rule: "القاعدة العامة: الـ Indole alkaloids الطبيعية لا تحتوي على فوسفور/فوسفات.",
+        items: [
+          { ans: "Psilocybin", desc: "هو الـ Natural indole alkaloid الوحيد الذي يحتوي على Phosphate radical (-OPO3H2).", rev: true, tags: ["Psilocybin"] }
+        ]
+      },
+
+      // ==================== TAB 2 ====================
+      {
+        tab: "tab-2",
+        title: "1. قواعد حرة تذوب في الماء (Bases Soluble in Water)",
+        rule: "القاعدة العامة: القواعد الحرة (Alkaloidal bases) تذوب في المذيبات العضوية ولا تذوب في الماء (Insoluble in water).",
+        items: [
+          { ans: "Caffeine", desc: "قاعدة حرة تذوب في الماء والماء المغلي (Soluble in H2O & boiling H2O).", rev: true, tags: ["Caffeine"] },
+          { ans: "Ephedrine", desc: "قاعدة قوية تذوب في الماء — وأكثر ذوباناً في الماء من Pseudoephedrine.", rev: true, tags: ["Ephedrine"] },
+          { ans: "Codeine", desc: "يذوب في الماء (عكس Morphine و Thebaine غير الذائبين في الماء).", rev: true, tags: ["Codeine"] },
+          { ans: "Colchicine", desc: "قاعدة حرة تذوب في الماء.", rev: true, tags: ["Colchicine"] },
+          { ans: "Pilocarpine", desc: "قاعدة حرة تذوب في الماء.", rev: true, tags: ["Pilocarpine"] },
+          { ans: "Quaternary ammonium bases مثل D-Tubocurarine", desc: "يذوب بحرية في الماء (Freely soluble in H2O) — عكس Curine الثلاثي غير الذائب.", rev: true, tags: ["Tubocurarine"] },
+          { ans: "Trigonelline", desc: "يذوب في الماء (Soluble in water).", rev: true, tags: ["Trigonelline"] },
+          { ans: "Cuscohygrine", desc: "يمتزج بالماء (Miscible with water).", rev: true, tags: ["Cuscohygrine"] },
+          { ans: "Psilocybin", desc: "يذوب في الماء (عكس Psilocin غير الذائب في الماء).", rev: true, tags: ["Psilocybin"] },
+          { ans: "Ergometrine", desc: "يذوب في الماء مع وميض أزرق (Blue fluorescence) — عكس Ergotamine غير الذائب في الماء.", rev: false, tags: ["Ergometrine"] },
+          { ans: "Theophylline, Theobromine & Narceine", desc: "Theophylline يذوب في الماء؛ Theobromine شحيح بالبارد ويذوب بالماء المغلي؛ Narceine يذوب قليلاً في الماء (Slightly soluble).", rev: true, tags: ["Theophylline", "Theobromine", "Narceine"] }
+        ]
+      },
+      {
+        tab: "tab-2",
+        title: "2. قواعد حرة لا تذوب في مذيبات عضوية معينة (Bases Insoluble in Organic Solvents)",
+        rule: "القاعدة العامة: القواعد الحرة تذوب بسهولة في المذيبات العضوية (Ether, CHCl3, Benzene, Acetone).",
+        items: [
+          { ans: "Morphine", desc: "غير ذائب في Ether و Benzene و CHCl3 والماء والأمونيا.", rev: true, tags: ["Morphine"] },
+          { ans: "Psychotrine", desc: "غير ذائب في Ether (يُستخلص بـ CHCl3 في فصل Ipecacuanha).", rev: true, tags: ["Psychotrine"] },
+          { ans: "Theobromine & Theophylline", desc: "غير ذائبين في Benzene (و Theobromine غير ذائب في Ether و CHCl3 أيضاً).", rev: true, tags: ["Theobromine", "Theophylline"] },
+          { ans: "Cinchonine", desc: "يكاد يكون غير ذائب في Ether (Almost insoluble in ether).", rev: true, tags: ["Cinchonine"] },
+          { ans: "Strychnine", desc: "غير ذائب في Acetone و 25% Ethanol (بينما Brucine يذوب فيهما — أساس فصلهما!).", rev: true, tags: ["Strychnine", "Brucine"] },
+          { ans: "Narceine", desc: "غير ذائب في CHCl3 و Ether.", rev: true, tags: ["Narceine"] },
+          { ans: "Psilocybin", desc: "غير ذائب في CHCl3 و Benzene.", rev: true, tags: ["Psilocybin"] },
+          { ans: "Ergometrine", desc: "غير ذائب في CHCl3 (عكس Ergotamine الذائب بحرية في CHCl3).", rev: false, tags: ["Ergometrine", "Ergotamine"] },
+          { ans: "D-Tubocurarine", desc: "لا يُستخلص بالمذيبات العضوية غير الممتزجة بالماء لأنه Quaternary.", rev: true, tags: ["Tubocurarine"] }
+        ]
+      },
+      {
+        tab: "tab-2",
+        title: "3. أملاح لا تذوب (أو شحيحة الذوبان) في الماء (Salts Insoluble in Water)",
+        rule: "القاعدة العامة: أملاح الـ Alkaloids تذوب في الماء (Soluble in water) ولا تذوب في المذيبات العضوية.",
+        items: [
+          { ans: "Quinine monosulphate", desc: "شحيح/غير ذائب في الماء (بينما Quinine bisulfate و tetrasulfate يذوبان في الماء).", rev: true, tags: ["Quinine"] },
+          { ans: "Quinine & Cinchonidine tartrates (L-isomers)", desc: "غير ذائبة في الماء (عكس D-isomers: Quinidine & Cinchonine tartrates الذائبة في الماء).", rev: true, tags: ["Quinine", "Cinchonidine", "Quinidine", "Cinchonine"] },
+          { ans: "Papaverine & Narcotine acetates", desc: "غير ذائبة في الماء (عكس Thebaine acetate الذائب).", rev: true, tags: ["Papaverine", "Narcotine", "Thebaine"] },
+          { ans: "Papaverine oxalate", desc: "غير ذائب في الماء (عكس Narcotine oxalate الذائب).", rev: true, tags: ["Papaverine", "Narcotine"] },
+          { ans: "Thebaine salicylate", desc: "غير ذائب في الماء (عكس Morphine & Codeine salicylates الذائبة في الماء).", rev: true, tags: ["Thebaine", "Morphine", "Codeine"] },
+          { ans: "Atropine oxalate", desc: "غير ذائب في Acetone:Ether (1:1) — عكس Hyoscyamine oxalate الذائب فيه (أساس الفصل!).", rev: true, tags: ["Atropine"] },
+          { ans: "Ephedrine oxalate", desc: "أقل ذوباناً في الماء من Pseudoephedrine oxalate.", rev: true, tags: ["Ephedrine"] }
+        ]
+      },
+      {
+        tab: "tab-2",
+        title: "4. أملاح تذوب في مذيبات عضوية (Salts Soluble in Organic Solvents)",
+        rule: "القاعدة العامة: أملاح الـ Alkaloids لا تذوب في المذيبات العضوية مثل الكلوروفورم.",
+        items: [
+          { ans: "Lobeline hydrochloride (Lobeline HCl)", desc: "يذوب في الكلوروفورم (Soluble in CHCl3).", rev: true, tags: ["Lobeline"] },
+          { ans: "Pseudoephedrine HCl", desc: "أكثر ذوباناً في CHCl3 والكحول من Ephedrine HCl.", rev: false, tags: ["Ephedrine"] },
+          { ans: "تذكير المذيب الجامع (Alcohol)", desc: "الكحول (Ethanol/Methanol) يذيب كل القواعد الحرة والأملاح معاً.", rev: false, tags: [] }
+        ]
+      },
+
+      // ==================== TAB 3 ====================
+      {
+        tab: "tab-3",
+        title: "1. النشاط الضوئي — استثناءات تفوّق الأيزومر اليساري l(-)",
+        rule: "القاعدة العامة: عادةً الأيزومر اليساري l(-) أكثر نشاطاً فسيولوجياً من اليميني d(+) (مثل l-ephedrine أقوى 3.5 مرة، و l-ergotamine أقوى 3–4 مرات).",
+        items: [
+          { ans: "d-Tubocurarine", desc: "الأيزومر اليميني d(+) أكثر نشاطاً من اليساري l(-).", rev: true, tags: ["Tubocurarine"] },
+          { ans: "Quinine l(-) & Quinidine d(+)", desc: "كلاهما نشط فسيولوجياً (Quinine مضاد للملاريا، و Quinidine مضاد لعدم انتظام ضربات القلب).", rev: true, tags: ["Quinine", "Quinidine"] },
+          { ans: "dl-Atropine", desc: "راسيمي غير نشط ضوئياً (Optically inactive) لكنه نشط فسيولوجياً.", rev: true, tags: ["Atropine"] }
+        ]
+      },
+      {
+        tab: "tab-3",
+        title: "2. مركبات غير نشطة ضوئياً رغم وجود كربونات أو تشابه مع نظائر نشطة",
+        rule: "القاعدة العامة: معظم الألكالويدات نشطة ضوئياً لوجود ذرة كربون غير متماثلة (Asymmetric C).",
+        items: [
+          { ans: "Tropane nucleus", desc: "فيه ذرتا كربون غير متماثلتين (C-1 و C-5) لكنه غير نشط ضوئياً بسبب التعويض الداخلي (racemic modification).", rev: false, tags: ["Atropine"] },
+          { ans: "Atropine (dl-Hyoscyamine)", desc: "غير نشط ضوئياً (خليط راسيمي — يُستغل في التقدير الكمي للـ Solanaceous mixture).", rev: true, tags: ["Atropine"] },
+          { ans: "Papaverine", desc: "غير نشط ضوئياً (عكس Narcotine النشط ضوئياً).", rev: true, tags: ["Papaverine", "Narcotine"] },
+          { ans: "Narceine", desc: "غير نشط ضوئياً (Optically inactive).", rev: true, tags: ["Narceine"] }
+        ]
+      },
+      {
+        tab: "tab-3",
+        title: "3. ألكالويد لا يوجد طبيعياً في النبات (Does NOT Occur Naturally)",
+        rule: "القاعدة العامة: الـ Alkaloids تُستخلص كما هي موجودة طبيعياً في النبات.",
+        items: [
+          { ans: "Atropine", desc: "لا يوجد طبيعياً في النبات، بل ينتج من تحوّل (Racemization) للـ l-Hyoscyamine الطبيعي أثناء الاستخلاص (أو بحفظ محلوله الكحولي مع حمض أو قلوي مخفف).", rev: true, tags: ["Atropine"] }
+        ]
+      },
+
+      // ==================== TAB 4 ====================
+      {
+        tab: "tab-4",
+        title: "1. النيتروجين خارج الحلقة — Non-Heterocyclic / Protoalkaloids",
+        rule: "القاعدة العامة: ذرة النيتروجين في الـ Alkaloids تكون داخل حلقة غير متجانسة (Heterocyclic ring).",
+        items: [
+          { ans: "Ephedrine, Pseudoephedrine, Norephedrine", desc: "النيتروجين خارج الحلقة (Exocyclic N).", rev: true, tags: ["Ephedrine"] },
+          { ans: "Cathine, Cathinone & Mescaline", desc: "أمينات أولية خارج الحلقة (Exocyclic N).", rev: false, tags: ["Mescaline"] },
+          { ans: "Capsaicin, Colchicine, Taxol & Narceine", desc: "النيتروجين خارج الحلقة (في Amide لـ Capsaicin & Colchicine، و Phenylethylamine لـ Narceine).", rev: true, tags: ["Capsaicin", "Colchicine", "Narceine"] }
+        ]
+      },
+      {
+        tab: "tab-4",
+        title: "2. ألكالويدات ليست مشتقة من أحماض أمينية — Pseudo-alkaloids (Hegnauer)",
+        rule: "القاعدة العامة: الـ True alkaloids والـ Protoalkaloids تُشتق حيوياً من أحماض أمينية.",
+        items: [
+          { ans: "Purine alkaloids (Caffeine, Theophylline, Theobromine)", desc: "Pseudo-alkaloids: نيتروجين حلقي لكن من أصل غير أميني.", rev: true, tags: ["Caffeine", "Theophylline", "Theobromine"] },
+          { ans: "Steroidal alkaloids (Solanine, Solasonine, Tomatine)", desc: "Pseudo-alkaloids: مشتقة من الكوليسترول (Non-amino acid).", rev: false, tags: ["Solanine"] }
+        ]
+      },
+      {
+        tab: "tab-4",
+        title: "3. ألكالويدات عديمة القاعدية أو حمضية (Non-Basic / Acidic Alkaloids)",
+        rule: "القاعدة العامة: الـ Alkaloids قواعد نيتروجينية تتفاعل مع الأحماض لتكوين أملاح.",
+        items: [
+          { ans: "Ricinine", desc: "له صفة حمضية/متعادلة (بسبب مجموعة Carbonyl الساحبة للإلكترونات المجاورة للنيتروجين) فلا يكوّن أملاحاً مع الأحماض.", rev: false, tags: ["Ricinine"] },
+          { ans: "Capsaicin", desc: "لا يملك أي صفة قاعدية (النيتروجين ضمن مجموعة Amide) — ولذلك يُستخلص بالـ Ether من الوسط الحمضي!", rev: true, tags: ["Capsaicin"] }
+        ]
+      },
+      {
+        tab: "tab-4",
+        title: "4. قواعد ضعيفة جداً لا تكوّن أملاحاً مستقرة (Very Weak Bases / Unstable Salts)",
+        rule: "القاعدة العامة: القواعد القوية تكوّن أملاحاً مستقرة حتى مع الأحماض الضعيفة.",
+        items: [
+          { ans: "Piperine, Papaverine, Narcotine, Caffeine, Colchicine", desc: "تحتاج أحماض قوية وتكوّن أملاحاً غير مستقرة أو لا تكوّن أملاحاً محددة؛ و Papaverine/Narcotine متعادلان لعباد الشمس ويُستخلصان بـ CHCl3 من الوسط الحمضي.", rev: true, tags: ["Papaverine", "Narcotine", "Caffeine", "Colchicine"] }
+        ]
+      },
+      {
+        tab: "tab-4",
+        title: "5. ألكالويدات مترددة تتفاعل مع الأحماض والقلويات (Amphoteric Alkaloids)",
+        rule: "القاعدة العامة: الألكالويدات قواعد تتفاعل مع الأحماض فقط.",
+        items: [
+          { ans: "Morphine, Psychotrine, Cephaeline", desc: "تحتوي مجموعة Phenolic OH — تتفاعل مع الأحماض والقلويات.", rev: true, tags: ["Morphine", "Psychotrine", "Cephaeline"] },
+          { ans: "Narceine", desc: "يحتوي مجموعة Carboxylic (-COOH) + نيتروجين قاعدي.", rev: true, tags: ["Narceine"] },
+          { ans: "Theophylline & Theobromine", desc: "تكوّن أملاحاً مع الأحماض والقواعد، و Theophylline أكثر حمضية.", rev: true, tags: ["Theophylline", "Theobromine"] }
+        ]
+      },
+      {
+        tab: "tab-4",
+        title: "6. ثنائي النيتروجين لكنه أحادي القاعدية (Mono-acidic despite 2 N atoms)",
+        rule: "القاعدة العامة: الألكالويد الذي يحتوي ذرتي نيتروجين يكون ثنائي القاعدية (Di-acidic base مثل Nicotine و Cinchona).",
+        items: [
+          { ans: "Strychnine & Brucine", desc: "بهما ذرتا نيتروجين لكنهما Mono-acidic bases فقط! لأن N القريبة من البنزين ضمن Amide (متعادلة)، والأبعد في حلقة Quinoline هي القاعدية الوحيدة.", rev: true, tags: ["Strychnine", "Brucine"] }
+        ]
+      },
+
+      // ==================== TAB 5 ====================
+      {
+        tab: "tab-5",
+        title: "1. التسامي بالحرارة بدلاً من التحلل (Sublimation vs Decomposition)",
+        rule: "القاعدة العامة: معظم الـ Alkaloids تتحلل وتتكسر بالحرارة (Decompose on heating).",
+        items: [
+          { ans: "Caffeine", desc: "يتسامى بالتسخين (Sublimes) ويمكن فصله بالـ Sublimation.", rev: true, tags: ["Caffeine"] }
+        ]
+      },
+      {
+        tab: "tab-5",
+        title: "2. منع الكلوروفورم في الاستخلاص (CHCl3 Contraindicated)",
+        rule: "القاعدة العامة: الكلوروفورم (CHCl3) هو المذيب القياسي لاستخلاص قواعد الألكالويدات.",
+        items: [
+          { ans: "Ephedrine", desc: "ممنوع استخدام CHCl3 لأن الكلوروفورم القديم (Aged CHCl3) يحوله إلى Ephedrine HCl ويطلق غاز Phosgene السام؛ يُستخلص بالـ Benzene أو Steam distillation.", rev: true, tags: ["Ephedrine"] }
+        ]
+      },
+      {
+        tab: "tab-5",
+        title: "3. منع القلويات القوية (Strong Alkali Contraindicated — Use NH4OH / Na2CO3 / NaHCO3)",
+        rule: "القاعدة العامة: تُستخدم القلويات لتحرير القواعد الحرة من أملاحها.",
+        items: [
+          { ans: "Ester alkaloids (Atropine, Hyoscyamine, Hyoscine, Cocaine, Eserine)", desc: "القلوي القوي (NaOH/KOH) يكسر رابطة الإستر (Hydrolysis).", rev: true, tags: ["Atropine", "Hyoscine", "Eserine"] },
+          { ans: "Lactone alkaloids (Pilocarpine, Narcotine)", desc: "القلوي الكاوي يفتح حلقة اللاكتون ويُفقد Pilocarpine نشاطه (بينما NH3 لا تؤثر عليه).", rev: true, tags: ["Pilocarpine", "Narcotine"] },
+          { ans: "Amide alkaloids (Colchicine)", desc: "القلوي المركز يحلل الأميد.", rev: true, tags: ["Colchicine"] },
+          { ans: "Amphoteric (Morphine, Cephaeline, Psychotrine, Narceine)", desc: "تذوب في NaOH كأملاح صوديوم (فنستغلها عمداً للفصل في Opium و Ipecacuanha!).", rev: true, tags: ["Morphine", "Cephaeline", "Psychotrine", "Narceine"] },
+          { ans: "Eserine (تخزين العبوات الزجاجية)", desc: "يتأثر حتى بقلوية العبوات الزجاجية (Alkalinity of glass containers) أثناء التخزين ويتحول لـ Rubreserine الأحمر.", rev: true, tags: ["Eserine"] }
+        ]
+      },
+      {
+        tab: "tab-5",
+        title: "4. استثناءات مذيبات الاستخلاص (Extraction Solvents)",
+        rule: "القاعدة العامة: المذيبات العضوية غير الممتزجة بالماء تستخلص القواعد بعد التحرير بقلوي.",
+        items: [
+          { ans: "Quaternary ammonium bases (D-Tubocurarine)", desc: "لا تُستخلص بـ Water-immiscible solvents (CHCl3, Ether, CH2Cl2, Toluene) وتبقى في الطبقة المائية القاعدية.", rev: true, tags: ["Tubocurarine"] },
+          { ans: "Water-miscible solvents (Ethanol / Methanol)", desc: "لا تحتاج معالجة مسبقة بقلوي (No pre-treatment with alkali) لأنها تذيب الأملاح والقواعد الحرة معاً.", rev: false, tags: [] }
+        ]
+      },
+      {
+        tab: "tab-5",
+        title: "5. أشكال خاصة في النبات (Special Plant Forms & Acids)",
+        rule: "القاعدة العامة: توجد الألكالويدات كقواعد حرة أو أملاح مع أحماض عضوية/معدنية شائعة.",
+        items: [
+          { ans: "Meconic acid (Opium) & Quinic acid (Cinchona)", desc: "Meconic acid موجود في الأفيون فقط (يعطي لون أحمر أرجواني غامق مع FeCl3)؛ و Quinic acid في Cinchona.", rev: true, tags: ["Morphine", "Quinine"] },
+          { ans: "Glycosidal Form (Solanine, Solasonine, Tomatine)", desc: "توجد مرتبطة بسكريات: Galactose + Rhamnose + Glucose.", rev: false, tags: ["Solanine"] }
+        ]
+      },
+
+      // ==================== TAB 6 ====================
+      {
+        tab: "tab-6",
+        title: "1. كاشف ماير (Mayer's Reagent — Negative Exceptions)",
+        rule: "القاعدة العامة: يعطي راسباً أبيض كريمي (Creamy white ppt) مع معظم الألكالويدات.",
+        items: [
+          { ans: "Purine alkaloids (Caffeine, Theophylline, Theobromine)", desc: "لا تعطي راسباً مع Mayer's (Negative).", rev: true, tags: ["Caffeine", "Theophylline", "Theobromine"] },
+          { ans: "Dilute ephedrine", desc: "يعطي نتيجة سلبية مع Mayer's.", rev: true, tags: ["Ephedrine"] },
+          { ans: "Ricinine", desc: "سلبي مع Mayer's، لكنه يعطي راسباً موجباً مع Wagner's!", rev: false, tags: ["Ricinine"] }
+        ]
+      },
+      {
+        tab: "tab-6",
+        title: "2. اختبار ثاليوكوين (Thalleioquin Test — Cinchona Exception)",
+        rule: "القاعدة العامة: الاختبار النوعي المميز لألكالويدات الكينا (Cinchona — لون Emerald green).",
+        items: [
+          { ans: "Quinine & Quinidine فقط (سلبي مع Cinchonine & Cinchonidine)", desc: "موجب فقط مع Quinine و Quinidine (R=OCH3)، وسلبي مع Cinchonine و Cinchonidine (R=H).", rev: true, tags: ["Quinine", "Quinidine", "Cinchonine", "Cinchonidine"] }
+        ]
+      },
+      {
+        tab: "tab-6",
+        title: "3. استثناءات اختبارات الـ Purines (Murexide vs Tannic acid vs FeSO4)",
+        rule: "القاعدة العامة: اختبار Murexide موجب مع البيورينات الثلاثة (Caffeine, Theophylline, Theobromine).",
+        items: [
+          { ans: "Tannic acid test (Caffeine & Theophylline فقط)", desc: "يستثني Theobromine (راسب أبيض يذوب في الزيادة).", rev: true, tags: ["Caffeine", "Theophylline", "Theobromine"] },
+          { ans: "FeSO4 test (Theobromine فقط)", desc: "خاص بـ Theobromine فقط (لون أزرق).", rev: true, tags: ["Theobromine"] }
+        ]
+      },
+      {
+        tab: "tab-6",
+        title: "4. اختبار Conc. H2SO4 بين Narcotine و Morphine",
+        rule: "القاعدة العامة: الأحماض المركزة تعطي ألواناً مميزة مع ألكالويدات الأفيون.",
+        items: [
+          { ans: "Narcotine (Violet) vs Morphine (Negative)", desc: "يعطي لون Violet مع Narcotine، بينما يكون سلبياً (-ve) مع Morphine.", rev: true, tags: ["Narcotine", "Morphine"] }
+        ]
+      },
+      {
+        tab: "tab-6",
+        title: "5. استقرار Strychnine مقابل Brucine مع Conc. H2SO4 + HNO3",
+        rule: "القاعدة العامة: الأحماض المركزة المؤكسدة تكسر الألكالويدات الحساسة.",
+        items: [
+          { ans: "Strychnine (ثابت جداً) vs Brucine (يتدمر)", desc: "Brucine يتدمر بالكامل، بينما Strychnine مستقر جداً (طريقة تنقية Strychnine من Brucine).", rev: true, tags: ["Strychnine", "Brucine"] }
+        ]
+      },
+      {
+        tab: "tab-6",
+        title: "6. تأثير NH4OH على Codeine مقارنةً بـ Morphine و Thebaine",
+        rule: "القاعدة العامة: القواعد الحرة الفينانثرينية لا تذوب في محلول الأمونيا.",
+        items: [
+          { ans: "Codeine (يذوب في NH4OH)", desc: "يذوب لتكوين معقد Codeine-NH4OH complex، بينما Morphine و Thebaine لا يذوبان في NH4OH!", rev: true, tags: ["Codeine", "Morphine", "Thebaine"] }
+        ]
+      },
+
+      // ==================== TAB 7 ====================
+      {
+        tab: "tab-7",
+        title: "1. ألكالويدات الأفيون غير المخدرة / غير المسكنة (Non-Narcotic Opium Alkaloids)",
+        rule: "القاعدة العامة: الأفيون مشهور بتأثيره المسكن والمخدر (Analgesic / Narcotic) مثل Morphine.",
+        items: [
+          { ans: "Papaverine", desc: "لا تأثير مخدر أو مسكن يُذكر — هو Spasmolytic & Vasodilator (وعلاج Male impotence بالحقن).", rev: true, tags: ["Papaverine"] },
+          { ans: "Narcotine (Noscapine)", desc: "مضاد للكحة (Antitussive) لكن لا تأثير مسكن ولا مخدر (لذلك غُير اسمه إلى Noscapine!).", rev: true, tags: ["Narcotine"] },
+          { ans: "Thebaine", desc: "يكاد يخلو من أي تأثير مسكن؛ يُستخدم فقط كمادة خام للـ Semi-synthesis.", rev: true, tags: ["Thebaine"] },
+          { ans: "Narceine", desc: "لا يُستخدم طبياً (Not used medicinally).", rev: true, tags: ["Narceine"] },
+          { ans: "Codeine", desc: "مسكن متوسط غير مسبب للإدمان نسبياً ويُؤخذ دائماً فموياً (عمله يعتمد على Demethylation جزئي في الكبد إلى Morphine).", rev: true, tags: ["Codeine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "2. Hyoscine (Scopolamine) مقابل Atropine على الـ CNS",
+        rule: "القاعدة العامة: Atropine و Hyoscyamine منشطان للجهاز العصبي المركزي (CNS stimulants).",
+        items: [
+          { ans: "Hyoscine (Scopolamine)", desc: "لا يسبب CNS stimulation؛ بل يعمل كـ Sedative & CNS depressant.", rev: true, tags: ["Hyoscine", "Atropine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "3. Mescaline — مهلوس غير مخدر ولا يسبب إدماناً",
+        rule: "القاعدة العامة: المهلوسات والمواد المؤثرة على الـ CNS قد تسبب إدماناً وتُصنّف كمخدرات.",
+        items: [
+          { ans: "Mescaline", desc: "لا يسبب تعوداً أو إدماناً (No habituation or addiction)، ولذلك لا يُعتبر Narcotic drug.", rev: false, tags: ["Mescaline"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "4. Colchicine في النقرس (Gout Mechanism)",
+        rule: "القاعدة العامة: يُتوقع أن دواء النقرس يقلل تصنيع أو يزود إخراج حمض اليوريك.",
+        items: [
+          { ans: "Colchicine", desc: "يعمل بشكل أساسي كـ Anti-inflammatory agent ولا يؤثر بنفسه على أيض حمض اليوريك (Does NOT affect uric acid metabolism).", rev: true, tags: ["Colchicine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "5. Ephedrine — الامتصاص الفموي وإنقاص الوزن",
+        rule: "القاعدة العامة: يشبه الأدرينالين في التركيب والتأثير الفارماكولوجي.",
+        items: [
+          { ans: "Ephedrine (Orally active & Weight loss)", desc: "يُمتص عن طريق الفم عكس الأدرينالين؛ ويساعد في إنقاص الوزن لكنه لا يسد الشهية (Does NOT suppress appetite)، بل يرفع معدل حرق الأنسجة الدهنية.", rev: true, tags: ["Ephedrine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "6. الاعتماد على الجرعة (Dose-Dependent Opposite Effects)",
+        rule: "القاعدة العامة: زيادة الجرعة تزيد شدة نفس التأثير الدوائي.",
+        items: [
+          { ans: "Nicotine", desc: "الجرعات الصغيرة تحفز التنفس، والكبيرة تثبط جميع العقد العصبية وتقتل بشلل التنفس.", rev: true, tags: ["Nicotine"] },
+          { ans: "Harmine & Harmaline", desc: "الجرعة الصغيرة مهدئ (Tranquilizer)، والكبيرة منبه ومهلوس (CNS stimulant & Hallucinogenic).", rev: false, tags: ["Harmine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "7. موانع الحمل والفرق بين ألكالويدات الإرجوت (Quinine & Ergot)",
+        rule: "القاعدة العامة: ألكالويدات المجموعة الواحدة غالباً لها استخدامات متقاربة.",
+        items: [
+          { ans: "Quinine (Contraindicated in pregnancy)", desc: "مضاد للملاريا لكنه ممنوع في الحمل لأنه يسبب الإجهاض (Abortion).", rev: true, tags: ["Quinine"] },
+          { ans: "Ergometrine vs Ergotamine", desc: "Ergometrine للرحم والمخاض (Oxytocic/Ecbolic)، بينما Ergotamine للصداع النصفي الحاد (Acute migraine).", rev: true, tags: ["Ergometrine", "Ergotamine"] }
+        ]
+      },
+      {
+        tab: "tab-7",
+        title: "8. Khat — الأوراق الطازجة فقط لأقصى مفعول",
+        rule: "القاعدة العامة: تجفيف النبات يحافظ عادةً على المادة الفعالة الرئيسية.",
+        items: [
+          { ans: "Fresh young Khat leaves (-)-Cathinone", desc: "الأوراق الطازجة تحتوي (-)-Cathinone (الأقوى، شبيه بالـ Amphetamine)، بينما الأوراق الجافة تحتوي Cathine (أضعف).", rev: false, tags: [] }
+        ]
+      }
+    ];
+
+    const LOOKUP_COMPOUNDS = [
+      "Ephedrine", "Colchicine", "Capsaicin", "Nicotine", "Coniine", "Pilocarpine", "Hyoscine",
+      "Atropine", "Morphine", "Codeine", "Thebaine", "Papaverine", "Narcotine", "Narceine",
+      "Caffeine", "Theophylline", "Theobromine", "Quinine", "Quinidine", "Cinchonine", "Cinchonidine",
+      "Tubocurarine", "Strychnine", "Brucine", "Ricinine", "Lobeline", "Psychotrine", "Cephaeline",
+      "Psilocybin", "Eserine", "Ergometrine", "Ergotamine", "Mescaline", "Trigonelline", "Cuscohygrine",
+      "Solanine", "Harmine"
+    ];
+
+    // ==================== STATE & INIT ====================
+    let activeTab = "tab-1";
+    let revOnly = false;
+    let selectedComp = "all";
+
+    function init() {
+      try {
+        if (localStorage.getItem("alk_ex_v3_theme") === "dark") {
+          document.body.classList.add("dark");
+          updateThemeUI();
+        }
+      } catch (e) {}
+
+      // Compute stats
+      document.getElementById("stRules").textContent = RULES.length;
+      document.getElementById("stComps").textContent = LOOKUP_COMPOUNDS.length;
+      const revCount = RULES.reduce((acc, r) => acc + r.items.filter(i => i.rev).length, 0);
+      document.getElementById("stRev").textContent = revCount;
+
+      renderAllExceptionTabs();
+      renderChips();
+      renderReverseLookup();
+
+      document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("quiz-mode")) {
+          const el = e.target.closest(".ans");
+          if (el) el.classList.toggle("revealed");
+        }
+      });
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleRevOnly() {
+      revOnly = !revOnly;
+      document.getElementById("revFilterBtn").classList.toggle("active", revOnly);
+      renderActiveTab();
+    }
+
+    function toggleQuiz() {
+      const on = document.body.classList.toggle("quiz-mode");
+      document.getElementById("quizBtn").classList.toggle("active", on);
+      document.getElementById("quizLbl").textContent = on ? "إيقاف الاختبار" : "وضع الاختبار الذاتي";
+      if (!on) setAllRevealed(false);
+    }
+
+    function setAllRevealed(show) {
+      document.querySelectorAll(".ans").forEach(el => el.classList.toggle("revealed", show));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      try { localStorage.setItem("alk_ex_v3_theme", document.body.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const d = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = d ? "☀️" : "🌙";
+      document.getElementById("themeLbl").textContent = d ? "الوضع النهاري" : "الوضع الليلي";
+    }
+
+    function renderActiveTab() {
+      if (activeTab === "tab-8") {
+        renderReverseLookup();
+      } else {
+        renderTab(activeTab);
+      }
+    }
+
+    function renderAllExceptionTabs() {
+      TABS_META.forEach(t => renderTab(t.id));
+    }
+
+    function renderTab(tabId) {
+      const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+      const panel = document.getElementById(tabId);
+      const tabRules = RULES.filter(r => r.tab === tabId);
+
+      const filteredCards = [];
+      tabRules.forEach(r => {
+        const items = r.items.filter(it => {
+          if (revOnly && !it.rev) return false;
+          if (!q) return true;
+          return `${r.title} ${r.rule} ${it.ans} ${it.desc}`.toLowerCase().includes(q);
+        });
+        if (items.length) filteredCards.push({ ...r, items });
+      });
+
+      if (!filteredCards.length) {
+        panel.innerHTML = '<div class="empty-msg">لا توجد استثناءات مطابقة للبحث أو فلتر الـ Revision في هذا القسم.</div>';
+        return;
+      }
+
+      panel.innerHTML = filteredCards.map(c => {
+        const hasRev = c.items.some(i => i.rev);
+        return `
+          <article class="card ${hasRev ? "has-rev" : ""}">
+            <div class="card-head">
+              <h2 class="card-title">${c.title}</h2>
+              ${hasRev ? '<span class="badge badge-rev">⭐ يشمل Revision</span>' : ''}
+            </div>
+            <div class="rule-box">${c.rule}</div>
+            <ul class="ex-list">
+              ${c.items.map(it => `
+                <li class="ex-item">
+                  <div class="ex-item-text">
+                    <span class="ans en">${it.ans}</span>: ${it.desc}
+                  </div>
+                  ${it.rev ? '<span class="badge badge-rev" style="flex-shrink:0;">⭐ Revision</span>' : ''}
+                </li>
+              `).join("")}
+            </ul>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== TAB 8: REVERSE COMPOUND LOOKUP ====================
+    function renderChips() {
+      const q = (document.getElementById("chipSearch").value || "").trim().toLowerCase();
+      const filtered = LOOKUP_COMPOUNDS.filter(c => !q || c.toLowerCase().includes(q));
+      const grid = document.getElementById("chipsGrid");
+      grid.innerHTML = `<button type="button" class="comp-chip ${selectedComp === "all" ? "active" : ""}" onclick="selectComp('all')">الكل (${LOOKUP_COMPOUNDS.length})</button>` +
+        filtered.map(c => `<button type="button" class="comp-chip ${selectedComp === c ? "active" : ""}" onclick="selectComp('${c}')">${c}</button>`).join("");
+    }
+
+    function selectComp(name) {
+      selectedComp = name;
+      renderChips();
+      renderReverseLookup();
+    }
+
+    function getCompoundExceptions(compName) {
+      const matches = [];
+      const key = compName.toLowerCase();
+      RULES.forEach(r => {
+        const tabName = (TABS_META.find(t => t.id === r.tab) || {}).name || "";
+        r.items.forEach(it => {
+          const hit = (it.tags && it.tags.includes(compName)) ||
+            it.ans.toLowerCase().includes(key) ||
+            it.desc.toLowerCase().includes(key);
+          if (hit) {
+            if (revOnly && !it.rev) return;
+            matches.push({ tabName: tabName.split("(")[0].trim(), ruleTitle: r.title, ans: it.ans, desc: it.desc, rev: it.rev });
+          }
+        });
+      });
+      return matches;
+    }
+
+    function renderReverseLookup() {
+      const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+      const wrap = document.getElementById("reverseResult");
+      const targets = selectedComp === "all"
+        ? LOOKUP_COMPOUNDS.filter(c => !q || c.toLowerCase().includes(q))
+        : [selectedComp];
+
+      const htmlParts = [];
+      targets.forEach(comp => {
+        const exList = getCompoundExceptions(comp);
+        if (!exList.length) return;
+        const isRev = exList.some(x => x.rev);
+        htmlParts.push(`
+          <article class="profile-card">
+            <div class="profile-head">
+              <div class="profile-name en">${comp}</div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge badge-cat">${exList.length} استثناءات</span>
+                ${isRev ? '<span class="badge badge-rev">⭐ Revision</span>' : ''}
+              </div>
+            </div>
+            <ul class="ex-list">
+              ${exList.map(x => `
+                <li class="ex-item">
+                  <div class="ex-item-text">
+                    <span class="badge badge-cat" style="margin-left:6px;">${x.tabName}</span>
+                    <span class="ans en">${x.ans}</span>: ${x.desc}
+                  </div>
+                  ${x.rev ? '<span class="badge badge-rev" style="flex-shrink:0;">⭐</span>' : ''}
+                </li>
+              `).join("")}
+            </ul>
+          </article>
+        `);
+      });
+
+      wrap.innerHTML = htmlParts.length ? htmlParts.join("") : '<div class="empty-msg">لا توجد استثناءات مطابقة لهذا المركب مع الفلتر الحالي.</div>';
+    }
+
+    // ==================== PURE-JS A4 CANVAS-TO-PDF ENGINE (1240×1754) ====================
+    function wrapText(ctx, text, maxW) {
+      const words = String(text).split(" ");
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if (ctx.measureText(w).width > maxW) {
+          if (cur) { lines.push(cur); cur = ""; }
+          let part = "";
+          for (let k = 0; k < w.length; k++) {
+            const nxt = part + w[k];
+            if (ctx.measureText(nxt).width > maxW && part) {
+              lines.push(part);
+              part = w[k];
+            } else {
+              part = nxt;
+            }
+          }
+          cur = part;
+          continue;
+        }
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function buildPdfBlocks(scope) {
+      const blocks = [];
+      if (scope === "current" && activeTab === "tab-8") {
+        blocks.push({ type: "section", title: selectedComp === "all" ? "كشّاف المركّب العكسي — جميع المركبات (37)" : `كشّاف المركّب العكسي — ${selectedComp}` });
+        const targets = selectedComp === "all" ? LOOKUP_COMPOUNDS : [selectedComp];
+        targets.forEach(comp => {
+          const list = getCompoundExceptions(comp);
+          if (!list.length) return;
+          blocks.push({
+            type: "card",
+            accent: list.some(x => x.rev) ? "#d97706" : "#1e3a8a",
+            title: `${comp} (${list.length} استثناءات)`,
+            rule: "",
+            lines: list.map(x => `• [${x.tabName}] ${x.ans}: ${x.desc}${x.rev ? " ★" : ""}`)
+          });
+        });
+        return blocks;
+      }
+
+      const tabsToExport = scope === "all" ? TABS_META : TABS_META.filter(t => t.id === activeTab);
+      tabsToExport.forEach(t => {
+        blocks.push({ type: "section", title: t.name });
+        RULES.filter(r => r.tab === t.id).forEach(r => {
+          const items = revOnly ? r.items.filter(i => i.rev) : r.items;
+          if (!items.length) return;
+          blocks.push({
+            type: "card",
+            accent: items.some(i => i.rev) ? "#d97706" : "#0f766e",
+            title: r.title,
+            rule: r.rule,
+            lines: items.map(it => `• ${it.ans}: ${it.desc}${it.rev ? "  [★ Revision]" : ""}`)
+          });
+        });
+      });
+      return blocks;
+    }
+
+    function assemblePdfBinary(jpegBytesList) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushAscii(str) {
+        const u8 = enc.encode(str);
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+
+      const n = jpegBytesList.length;
+      pushAscii("%PDF-1.4\n");
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = byteLen;
+      pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      const kids = [];
+      for (let i = 0; i < n; i++) kids.push(`${5 + i * 3} 0 R`);
+      offsets[2] = byteLen;
+      pushAscii(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>\nendobj\n`);
+
+      for (let i = 0; i < n; i++) {
+        const imgObj = 3 + i * 3;
+        const contObj = 4 + i * 3;
+        const pageObj = 5 + i * 3;
+        const imgBytes = jpegBytesList[i];
+
+        offsets[imgObj] = byteLen;
+        pushAscii(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushAscii("\nendstream\nendobj\n");
+
+        const streamStr = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+        offsets[contObj] = byteLen;
+        pushAscii(`${contObj} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+
+        offsets[pageObj] = byteLen;
+        pushAscii(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+      }
+
+      const xrefStart = byteLen;
+      const totalObjs = 3 + n * 3;
+      pushAscii(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) {
+        pushAscii(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushAscii(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    async function exportToPDF(scope) {
+      const modal = document.getElementById("pdfModal");
+      const status = document.getElementById("pdfStatus");
+      modal.classList.add("open");
+      status.textContent = "جاري تجهيز صفحة 1...";
+      await new Promise(r => setTimeout(r, 15));
+
+      try {
+        const blocks = buildPdfBlocks(scope);
+        const PAGE_W = 1240, PAGE_H = 1754;
+        const MARGIN = 70;
+        const CONTENT_W = PAGE_W - MARGIN * 2; // 1100px
+        const LIMIT_Y = PAGE_H - 85;
+        const FONT = "'Segoe UI', Tahoma, Arial, sans-serif";
+
+        const pages = [];
+        let c, ctx, y;
+
+        async function startPage(isFirst) {
+          c = document.createElement("canvas");
+          c.width = PAGE_W;
+          c.height = PAGE_H;
+          ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+          pages.push(c);
+
+          status.textContent = `جاري تجهيز صفحة ${pages.length}...`;
+          await new Promise(r => setTimeout(r, 15));
+
+          if (isFirst) {
+            const grad = ctx.createLinearGradient(MARGIN, MARGIN, PAGE_W - MARGIN, MARGIN + 112);
+            grad.addColorStop(0, "#0f766e");
+            grad.addColorStop(1, "#1e3a8a");
+            ctx.fillStyle = grad;
+            ctx.fillRect(MARGIN, MARGIN, CONTENT_W, 112);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 32px ${FONT}`;
+            ctx.fillText("دليل الاستثناءات الشامل — منهج الـ Alkaloids", PAGE_W - MARGIN - 24, MARGIN + 18);
+            ctx.fillStyle = "#ccfbf1";
+            ctx.font = `18px ${FONT}`;
+            ctx.fillText("Alkaloids Exceptions Guide — Alkaloids.pdf + Lecture 2 + ★ Revision", PAGE_W - MARGIN - 24, MARGIN + 68);
+            y = MARGIN + 128;
+          } else {
+            ctx.fillStyle = "#0f766e";
+            ctx.font = `bold 15px ${FONT}`;
+            ctx.fillText("دليل الاستثناءات الشامل — Alkaloids Exceptions Guide", PAGE_W - MARGIN, 34);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(MARGIN, 58);
+            ctx.lineTo(PAGE_W - MARGIN, 58);
+            ctx.stroke();
+            y = MARGIN + 6;
+          }
+        }
+
+        async function ensureSpace(h) {
+          if (y + h > LIMIT_Y && y > MARGIN + 40) {
+            await startPage(false);
+          }
+        }
+
+        await startPage(true);
+
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+
+          if (b.type === "section") {
+            await ensureSpace(62);
+            ctx.fillStyle = "#0f766e";
+            ctx.fillRect(MARGIN, y, CONTENT_W, 48);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 22px ${FONT}`;
+            ctx.fillText(b.title, PAGE_W - MARGIN - 18, y + 11);
+            y += 60;
+          } else if (b.type === "card") {
+            ctx.font = `bold 19px ${FONT}`;
+            const tLines = wrapText(ctx, b.title, CONTENT_W - 36);
+            ctx.font = `16.5px ${FONT}`;
+            const rLines = b.rule ? wrapText(ctx, b.rule, CONTENT_W - 44) : [];
+            const bWrapped = b.lines.map(ln => wrapText(ctx, ln, CONTENT_W - 36));
+
+            const tH = tLines.length * 26;
+            const rH = rLines.length ? rLines.length * 23 + 14 : 0;
+            const bH = bWrapped.reduce((acc, arr) => acc + arr.length * 23 + 5, 0);
+            const cardH = 14 + tH + (rH ? 6 + rH : 0) + 8 + bH + 10;
+
+            if (cardH <= LIMIT_Y - (MARGIN + 20)) {
+              await ensureSpace(cardH + 10);
+              ctx.fillStyle = "#f8fafc";
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(MARGIN, y, CONTENT_W, cardH);
+              ctx.strokeRect(MARGIN, y, CONTENT_W, cardH);
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.fillRect(PAGE_W - MARGIN - 6, y, 6, cardH);
+
+              let ly = y + 12;
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.font = `bold 19px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PAGE_W - MARGIN - 18, ly); ly += 26; });
+
+              if (rLines.length) {
+                ly += 6;
+                ctx.fillStyle = "#d1fae5";
+                ctx.fillRect(MARGIN + 14, ly, CONTENT_W - 28, rLines.length * 23 + 10);
+                ctx.fillStyle = "#065f46";
+                ctx.font = `16.5px ${FONT}`;
+                ly += 5;
+                rLines.forEach(rl => { ctx.fillText(rl, PAGE_W - MARGIN - 22, ly); ly += 23; });
+                ly += 5;
+              }
+
+              ly += 8;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              bWrapped.forEach(arr => {
+                arr.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN - 18, ly); ly += 23; });
+                ly += 5;
+              });
+              y += cardH + 10;
+            } else {
+              // Card taller than a page: paginate cleanly item by item
+              await ensureSpace(tH + rH + 40);
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.font = `bold 19px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PAGE_W - MARGIN - 10, y); y += 26; });
+              if (rLines.length) {
+                y += 4;
+                ctx.fillStyle = "#065f46";
+                ctx.font = `16.5px ${FONT}`;
+                rLines.forEach(rl => { ctx.fillText(rl, PAGE_W - MARGIN - 14, y); y += 23; });
+              }
+              y += 8;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              for (let j = 0; j < bWrapped.length; j++) {
+                for (let k = 0; k < bWrapped[j].length; k++) {
+                  await ensureSpace(28);
+                  ctx.fillText(bWrapped[j][k], PAGE_W - MARGIN - 14, y);
+                  y += 23;
+                }
+                y += 5;
+              }
+              y += 10;
+            }
+          }
+        }
+
+        const total = pages.length;
+        status.textContent = `جاري تجميع ملف الـ PDF (${total} صفحات)...`;
+        await new Promise(r => setTimeout(r, 15));
+
+        const jpegBytesList = pages.map((pg, idx) => {
+          const pc = pg.getContext("2d");
+          pc.strokeStyle = "#e2e8f0";
+          pc.lineWidth = 1.5;
+          pc.beginPath();
+          pc.moveTo(MARGIN, PAGE_H - 60);
+          pc.lineTo(PAGE_W - MARGIN, PAGE_H - 60);
+          pc.stroke();
+          pc.fillStyle = "#64748b";
+          pc.font = `15px ${FONT}`;
+          pc.direction = "rtl";
+          pc.textAlign = "center";
+          pc.textBaseline = "top";
+          pc.fillText(`صفحة ${idx + 1} من ${total}  —  دليل الاستثناءات الشامل (Alkaloids)`, PAGE_W / 2, PAGE_H - 42);
+
+          const b64 = pg.toDataURL("image/jpeg", 0.92).split(",")[1];
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let m = 0; m < bin.length; m++) u8[m] = bin.charCodeAt(m);
+          return u8;
+        });
+
+        const blob = assemblePdfBinary(jpegBytesList);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = scope === "all" ? "Alkaloids_Exceptions_Complete.pdf" : `Alkaloids_Exceptions_${activeTab}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        modal.classList.remove("open");
+      } catch (err) {
+        status.textContent = "حدث خطأ أثناء إنشاء الـ PDF، حاول مرة أخرى.";
+        setTimeout(() => modal.classList.remove("open"), 2200);
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
