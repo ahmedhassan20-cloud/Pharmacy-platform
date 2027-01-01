@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.7",
-  "updatedAt": "2027-01-01T19:14:25.320Z",
+  "version": "v2.8",
+  "updatedAt": "2027-01-01T19:17:34.850Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -240,7 +240,7 @@
           "title": "جدول مهم",
           "description": "",
           "badge": "",
-          "url": "https://drive.google.com/file/d/1ESFhIXA3qBVjsa7Yc5YNKYe3PDUndf0O/view?usp=drivesdk",
+          "url": "https://drive.google.com/file/d/1lhg1f3fQk8UM8_nDug8jNhkN3Iwlm4tW/view?usp=drivesdk",
           "isExternal": true,
           "fileType": "pdf",
           "contributor": "د/حبيبة اسماعيل",
