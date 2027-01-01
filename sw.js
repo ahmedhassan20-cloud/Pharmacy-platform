@@ -1,7 +1,11 @@
-// Pharmacy Platform — Smart Hybrid Offline Service Worker (v2.0)
-// Caches ONLY local app assets & interactive HTML exams; skips external links (YouTube / Google Drive).
+// Pharmacy Platform — Smart Hybrid Offline Service Worker (v2.1 - Instant Updates)
+// - Network-first with `cache: 'no-cache'` for index.html, courses.js, and manifest.json
+//   so GitHub Pages updates appear immediately once deployed (bypassing 10-min HTTP cache).
+// - Single unified offline cache to prevent stale version collisions.
+// - Skips external links (YouTube / Google Drive / Google Forms) and admin.html.
 
 const CACHE_PREFIX = 'pharmacy-platform-';
+const CACHE_NAME = 'pharmacy-platform-offline-v2';
 
 function loadCatalogData() {
   try {
@@ -82,11 +86,8 @@ function collectLocalAssets(data) {
   return Array.from(set);
 }
 
-const INITIAL_DATA = loadCatalogData();
-const CURRENT_CACHE = CACHE_PREFIX + (INITIAL_DATA.version || 'v2.0');
-
-async function cacheUrlsSafely(cacheName, urls, onProgress) {
-  const cache = await caches.open(cacheName);
+async function cacheUrlsSafely(urls, onProgress) {
+  const cache = await caches.open(CACHE_NAME);
   const validUrls = Array.from(new Set(urls.filter(isLocalCacheableUrl).map(normalizeLocalUrl)));
   let done = 0;
   let failed = 0;
@@ -110,25 +111,27 @@ async function cacheUrlsSafely(cacheName, urls, onProgress) {
   return { done, total, failed };
 }
 
+async function cleanupOldCaches() {
+  const keys = await caches.keys();
+  await Promise.all(
+    keys
+      .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME)
+      .map((k) => caches.delete(k))
+  );
+}
+
 self.addEventListener('install', (event) => {
   const data = loadCatalogData();
-  const cacheName = CACHE_PREFIX + (data.version || 'v2.0');
   const assets = collectLocalAssets(data);
 
   event.waitUntil(
-    cacheUrlsSafely(cacheName, assets).then(() => self.skipWaiting())
+    cacheUrlsSafely(assets).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((k) => k.startsWith(CACHE_PREFIX) && k !== CURRENT_CACHE)
-          .map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+    cleanupOldCaches().then(() => self.clients.claim())
   );
 });
 
@@ -142,15 +145,14 @@ self.addEventListener('message', (event) => {
   }
 
   if (msg.type === 'CACHE_ALL') {
-    const targetVersion = msg.version || (INITIAL_DATA.version || 'v2.0');
-    const cacheName = CACHE_PREFIX + targetVersion;
+    const targetVersion = msg.version || 'v2';
     const urls = Array.isArray(msg.urls) && msg.urls.length
       ? msg.urls
-      : collectLocalAssets(INITIAL_DATA);
+      : collectLocalAssets(loadCatalogData());
 
     event.waitUntil(
       (async () => {
-        const result = await cacheUrlsSafely(cacheName, urls, (done, total, failed) => {
+        const result = await cacheUrlsSafely(urls, (done, total, failed) => {
           if (event.source) {
             event.source.postMessage({
               type: 'CACHE_PROGRESS',
@@ -161,13 +163,7 @@ self.addEventListener('message', (event) => {
           }
         });
 
-        // Clean up older caches after successful manual sync
-        const keys = await caches.keys();
-        await Promise.all(
-          keys
-            .filter((k) => k.startsWith(CACHE_PREFIX) && k !== cacheName)
-            .map((k) => caches.delete(k))
-        );
+        await cleanupOldCaches();
 
         const clients = await self.clients.matchAll({ includeUncontrolled: true });
         clients.forEach((client) => {
@@ -197,7 +193,10 @@ self.addEventListener('fetch', (event) => {
   const pathname = url.pathname;
   if (/\/admin\.html$/i.test(pathname) || /\/sw\.js$/i.test(pathname)) return;
 
-  // Network-first for courses.js, index.html, and root so updates appear immediately when online
+  const cleanUrl = url.origin + url.pathname;
+
+  // Network-first with `cache: 'no-cache'` for core app shell & catalog
+  // Ensures updates from GitHub Pages appear immediately once live (no 10-min HTTP cache wait)
   const isNetworkFirst =
     pathname.endsWith('/') ||
     /\/index\.html$/i.test(pathname) ||
@@ -206,21 +205,19 @@ self.addEventListener('fetch', (event) => {
 
   if (isNetworkFirst) {
     event.respondWith(
-      fetch(request)
+      fetch(cleanUrl, { cache: 'no-cache' })
         .then((networkRes) => {
           if (networkRes && networkRes.ok) {
             const copy = networkRes.clone();
-            caches.open(CURRENT_CACHE).then((cache) => {
-              // Store under clean URL without cache-busting query params
-              const cleanUrl = url.origin + url.pathname;
-              cache.put(cleanUrl, copy);
-            });
+            caches.open(CACHE_NAME).then((cache) => cache.put(cleanUrl, copy));
           }
           return networkRes;
         })
         .catch(() =>
-          caches.match(url.origin + url.pathname, { ignoreSearch: true })
-            .then((cached) => cached || caches.match('./index.html'))
+          caches.open(CACHE_NAME).then((cache) =>
+            cache.match(cleanUrl, { ignoreSearch: true })
+              .then((cached) => cached || cache.match('./index.html'))
+          )
         )
     );
     return;
@@ -228,18 +225,19 @@ self.addEventListener('fetch', (event) => {
 
   // Cache-first with background refresh (Stale-While-Revalidate) for exams, scripts, and media
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cachedRes) => {
-      const fetchPromise = fetch(request)
-        .then((networkRes) => {
-          if (networkRes && networkRes.ok) {
-            const copy = networkRes.clone();
-            caches.open(CURRENT_CACHE).then((cache) => cache.put(request, copy));
-          }
-          return networkRes;
-        })
-        .catch(() => cachedRes);
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(request, { ignoreSearch: true }).then((cachedRes) => {
+        const fetchPromise = fetch(request, { cache: 'no-cache' })
+          .then((networkRes) => {
+            if (networkRes && networkRes.ok) {
+              cache.put(cleanUrl, networkRes.clone());
+            }
+            return networkRes;
+          })
+          .catch(() => cachedRes);
 
-      return cachedRes || fetchPromise;
-    })
+        return cachedRes || fetchPromise;
+      })
+    )
   );
 });
