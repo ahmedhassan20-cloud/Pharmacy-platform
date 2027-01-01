@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك الـ Give Reason والتحويلات الكيميائية والـ Hydrolysis — Alkaloids</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --indigo: #312e81;
+      --indigo-mid: #4338ca;
+      --indigo-soft: #e0e7ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --rose-text: #9f1239;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --indigo: #818cf8;
+      --indigo-mid: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.18);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6ee7b7;
+      --rose: #fb7185;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --rose-text: #fda4af;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 64px;
+    }
+
+    .en {
+      font-family: 'Segoe UI', Arial, system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-bar {
+      background: linear-gradient(135deg, #312e81 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .hero-title p {
+      font-size: 0.84rem;
+      color: #ccfbf1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-pdf-cur { background: #d97706; border-color: #f59e0b; }
+    .btn-pdf-cur:hover { background: #b45309; }
+    .btn-pdf-all { background: #0284c7; border-color: #38bdf8; }
+    .btn-pdf-all:hover { background: #0369a1; }
+    .btn-quiz.active { background: #7c3aed; border-color: #c4b5fd; }
+
+    .btn-surface {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-surface:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
+
+    .sub-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.89rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); background: var(--surface); }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    .container { max-width: 1200px; margin: 18px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .quiz-banner {
+      display: none;
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo-mid);
+      color: var(--indigo);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.quiz-mode .quiz-banner { display: flex; }
+
+    .ans {
+      display: inline;
+      border-radius: 6px;
+      transition: filter 0.2s ease, background 0.2s ease;
+    }
+    body.quiz-mode .ans:not(.revealed) {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background: rgba(67, 56, 202, 0.16);
+      padding: 1px 6px;
+    }
+    body.quiz-mode .ans:not(.revealed):hover { filter: blur(4px); }
+    body.quiz-mode .ans.revealed {
+      filter: none;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      padding: 1px 6px;
+    }
+
+    /* Filter Pills */
+    .pills-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .pill.pill-rev.active { background: var(--amber); border-color: var(--amber); }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.rev-card { border-top: 4px solid var(--amber); }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .badge-cat { background: var(--primary-soft); color: var(--primary-dark); }
+    body.dark .badge-cat { color: #5eead4; }
+    .badge-rev { background: var(--amber-soft); color: var(--amber-text); border: 1px solid var(--amber); }
+
+    .q-en {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+    }
+    .q-ar {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .ans-box {
+      background: var(--surface-alt);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+    }
+
+    /* Equation & Conversion Visual Flow */
+    .eq-flow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      direction: ltr;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+    }
+    .eq-node {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .eq-reag {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+    .eq-arrow { font-weight: 900; color: var(--primary); font-size: 1.05rem; }
+    .eq-prod {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+    .note-strip {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-right: 4px;
+    }
+
+    /* Tables (Tab 4) */
+    .matrix-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .matrix-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+      padding: 9px 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .empty-msg {
+      text-align: center;
+      padding: 34px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    /* PDF Loading Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .hero-title h1 { font-size: 1.08rem; }
+      .btn { font-size: 0.76rem; padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="sticky-header">
+    <div class="hero-bar">
+      <div class="hero-inner">
+        <div class="hero-title">
+          <h1>🧪 بنك الـ <span class="en">Give Reason</span> والتحويلات الكيميائية والـ <span class="en">Hydrolysis</span></h1>
+          <p>Alkaloids (Phyto II) — 56 سؤال علّل • 14 تفاعل تحلل مائي • 20 تحويل كيميائي • 9 مقارنات حاسمة</p>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-pdf-cur" onclick="exportToPDF('current')">
+            <span>📑</span><span>حفظ القسم الحالي كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-pdf-all" onclick="exportToPDF('all')">
+            <span>📚</span><span>حفظ المنصة كاملة كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-quiz" id="quizBtn" onclick="toggleQuiz()">
+            <span>🧠</span><span id="quizLbl">وضع الاختبار الذاتي</span>
+          </button>
+          <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span><span id="themeLbl">ليلي</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-bar">
+      <div class="search-row">
+        <input type="text" id="globalSearch" class="search-input" placeholder="🔍 ابحث في القسم الحالي بالعربي أو الإنجليزي (مثلاً: Phosgene, Ricinine, Apomorphine, Lactone, Morphine)..." oninput="renderActive()" />
+      </div>
+
+      <nav class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1')">❓ 1. بنك الـ Give Reason (56)</button>
+        <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2')">💧 2. نواتج الـ Hydrolysis (14)</button>
+        <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3')">🔄 3. التحويلات الكيميائية (20)</button>
+        <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4')">⚖️ 4. المقارنات الحاسمة (9)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Self-Test Banner -->
+    <div class="quiz-banner">
+      <span>🧠 وضع الاختبار الذاتي مُفعّل: اضغط على أي إجابة أو ناتج مموّه لإظهاره والتأكد من حفظك!</span>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-surface" onclick="setAllRevealed(true)">كشف الكل</button>
+        <button type="button" class="btn btn-surface" onclick="setAllRevealed(false)">إخفاء الكل</button>
+      </div>
+    </div>
+
+    <!-- TAB 1 -->
+    <section class="tab-panel active" id="tab-1">
+      <div class="pills-row" id="grPills"></div>
+      <div id="tab1Root" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="tab-panel" id="tab-2">
+      <div id="tab2Root" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="tab-panel" id="tab-3">
+      <div id="tab3Root" class="grid-2"></div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="tab-panel" id="tab-4">
+      <div id="tab4Root"></div>
+    </section>
+  </main>
+
+  <!-- PDF Loading Modal -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom:6px; color:var(--primary);">جاري تجهيز ملف الـ PDF...</h3>
+      <p id="pdfStatus" style="font-size:0.9rem; color:var(--text-muted);">جاري تجهيز صفحة 1...</p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: TAB 1 (56 GIVE REASON QUESTIONS) ====================
+    const GR_CATS = [
+      { id: "all", label: "الكل (56)" },
+      { id: "gen", label: "القاعدية والاستخلاص" },
+      { id: "nonhet", label: "Non-Heterocyclic" },
+      { id: "pyr", label: "Pyridine & Piperidine" },
+      { id: "trop", label: "Tropane" },
+      { id: "quin", label: "Quinoline & Isoquinoline" },
+      { id: "ind", label: "Indole, Imidazole & Purine" },
+      { id: "rev", label: "⭐ Revision فقط" }
+    ];
+
+    const GIVE_REASONS = [
+      // General, Basicity, Stability & Extraction (1-12)
+      { n: 1, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why are alkaloids basic in nature?", qAr: "لماذا تمتلك الألكالويدات صفة قاعدية؟", a: "Due to the unshared electron pair (lone pair) on the nitrogen atom." },
+      { n: 2, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why are Pyridine alkaloids less basic than Piperidine alkaloids?", qAr: "لماذا ألكالويدات البيريدين أقل قاعدية من البيبريدين؟", a: "Basicity decreases with increasing unsaturation of the heterocyclic ring; pyridine is unsaturated whereas piperidine is saturated." },
+      { n: 3, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why do alkyl groups increase basicity while carbonyl groups decrease basicity?", qAr: "لماذا تزيد مجموعات الألكيل القاعدية بينما تقللها الكربونيل؟", a: "Alkyl groups are electron-donating (EDG) increasing electron availability on N; carbonyl groups are electron-withdrawing (EWG) decreasing electron availability on N (e.g., Ricinine becomes neutral/slightly acidic)." },
+      { n: 4, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why do weak basic alkaloids (Piperine, Papaverine, Narcotine, Caffeine) require strong acids and form unstable salts?", qAr: "لماذا تحتاج القواعد الضعيفة لأحماض قوية وتكوّن أملاحاً غير مستقرة؟", a: "Due to very low basicity; their free bases (like Papaverine & Narcotine) can even be extracted from acidic aqueous solutions with CHCl3." },
+      { n: 5, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why are Morphine, Psychotrine, Cephaeline, and Narceine called Amphoteric alkaloids?", qAr: "لماذا تُسمى هذه الألكالويدات بالألكالويدات المترددة (Amphoteric)؟", a: "They contain both a basic N atom and an acidic group: phenolic (-OH) in Morphine, Psychotrine & Cephaeline, or carboxylic (-COOH) in Narceine; hence they form salts with both acids and alkalies." },
+      { n: 6, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why does Ricinine NOT form salts with acids?", qAr: "لماذا لا يكوّن الريسينين أملاحاً مع الأحماض؟", a: "It possesses no basic character (shows acidic/neutral character) due to the adjacent electron-withdrawing carbonyl group next to N." },
+      { n: 7, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why is a mild volatile alkali (NH4OH or Na2CO3) used instead of strong alkali (NaOH/KOH) to liberate free alkaloidal bases?", qAr: "لماذا نستخدم قلوياً خفيفاً بدلاً من NaOH/KOH لتحرير القواعد الحرة؟", a: "Strong alkalies cause: (1) Hydrolysis of ester alkaloids (Atropine, Cocaine, Physostigmine) and amide alkaloids (Colchicine); (2) Opening of lactone rings (Pilocarpine, Narcotine -> loss of activity); (3) Dissolution of amphoteric alkaloids (Morphine, Cephaeline, Psychotrine, Narceine) as water-soluble salts." },
+      { n: 8, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why is NO pre-treatment with alkali required when extracting alkaloids with ethanol or methanol (water-miscible solvents)?", qAr: "لماذا لا نحتاج معالجة مسبقة بقلوي عند الاستخلاص بالكحول؟", a: "Because ethanol and methanol dissolve BOTH alkaloidal salts and free bases equally." },
+      { n: 9, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why cannot water-immiscible organic solvents (CHCl3, ether, CH2Cl2, toluene) extract quaternary ammonium alkaloids like d-Tubocurarine?", qAr: "لماذا لا تستخلص المذيبات العضوية غير الممتزجة بالماء القواعد الرباعية؟", a: "Because quaternary ammonium bases are freely soluble in water (more soluble in water than in organic solvents) and remain in the basic aqueous layer." },
+      { n: 10, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why are many alkaloids optically active, and how does isomerism affect activity?", qAr: "لماذا كثير من الألكالويدات نشطة ضوئياً وكيف تؤثر الأيزوميرية على النشاط؟", a: "Due to one or more asymmetric carbon atoms. Usually the l(-) isomer is more active (e.g., l-ephedrine is 3.5x > d-ephedrine; l-ergotamine is 3-4x > d-ergotamine). Exceptions: d-tubocurarine > l-form; both quinine (l) & quinidine (d) are active; racemic dl-atropine is active." },
+      { n: 11, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why do heavy-metal reagents (Mayer's, Dragendorff's, Marmé's) precipitate alkaloids from neutral or acidic solutions?", qAr: "لماذا ترسّب كواشف المعادن الثقيلة الألكالويدات؟", a: "Heavy metals (Hg, Pt, Bi, Au, Cd) react with alkaloids in neutral/acidic media to form insoluble double salts." },
+      { n: 12, cat: "gen", catLbl: "القاعدية والاستخلاص", rev: false, qEn: "Why can specific color reactions (Van-Urk, Vitali's, Thalleioquin, Murexide) be used for quantitative determination?", qAr: "لماذا يمكن استخدام اختبارات الألوان النوعية في التقدير الكمي؟", a: "They are sensitive to micro amounts, and under standardized conditions color intensity is in linear proportion to concentration (colorimetric assay)." },
+
+      // Non-Heterocyclic (13-22)
+      { n: 13, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why is Chloroform (CHCl3) NOT recommended for extraction of Ephedrine?", qAr: "لماذا لا يُنصح بالكلوروفورم لاستخلاص الإيفيدرين؟", a: "Ephedrine in aged CHCl3 converts to Ephedrine HCl with the release of toxic phosgene (benzene is used instead)." },
+      { n: 14, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why can Ephedrine be isolated/determined by steam distillation when mixed with non-volatile alkaloids?", qAr: "لماذا يمكن فصل وتقدير الإيفيدرين بالتقطير البخاري؟", a: "Because Ephedrine free base is volatile with steam." },
+      { n: 15, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: false, qEn: "Why does Ephedrine promote weight loss without suppressing appetite?", qAr: "كيف يساعد الإيفيدرين على إنقاص الوزن بدون سد الشهية؟", a: "It increases the metabolic rate of adipose tissue rather than suppressing appetite." },
+      { n: 16, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: false, qEn: "Why must Khat leaves (Catha edulis) be fresh for maximum stimulant effect?", qAr: "لماذا يجب أن تكون أوراق القات طازجة لأقصى تأثير منبّه؟", a: "Young fresh leaves contain (-)-Cathinone (principal CNS stimulant similar to (+)-amphetamine), whereas dried leaves contain Cathine ((+)-norpseudoephedrine), which is weaker." },
+      { n: 17, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: false, qEn: "Why is Mescaline NOT regarded as a narcotic drug?", qAr: "لماذا لا يُعد الميسكالين مادة مخدرة؟", a: "Repeated use does not cause habituation or addiction (it is a hallucinogen/psychomimetic)." },
+      { n: 18, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why does Capsaicin NOT possess basic characters and can be extracted with ether from acidic medium?", qAr: "لماذا لا يمتلك الكابسيسين صفة قاعدية ويُستخلص بالإيثر من الوسط الحمضي؟", a: "Because its nitrogen atom is present in an amide group (phenolic amide alkaloid)." },
+      { n: 19, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why does Capsaicin give a green color with FeCl3?", qAr: "لماذا يعطي الكابسيسين لوناً أخضر مع كلوريد الحديديك؟", a: "Due to its phenolic (-OH) character." },
+      { n: 20, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: false, qEn: "Why does Capsaicin aid hair growth?", qAr: "كيف يساعد الكابسيسين على نمو الشعر؟", a: "By increasing blood supply to hair follicles." },
+      { n: 21, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why is Colchicine a very weak base that does not form well-defined salts?", qAr: "لماذا الكولشيسين قاعدة ضعيفة جداً ولا يكوّن أملاحاً محددة؟", a: "Because it is an N-acetyl derivative (amide) with exocyclic nitrogen." },
+      { n: 22, cat: "nonhet", catLbl: "Non-Heterocyclic", rev: true, qEn: "Why is Colchicine used in gout even though it doesn't lower uric acid synthesis?", qAr: "لماذا يُستخدم الكولشيسين في النقرس رغم عدم تأثيره على أيض حمض اليوريك؟", a: "It acts primarily as an anti-inflammatory agent and does not itself affect uric acid metabolism." },
+
+      // Pyridine, Piperidine & Pyridone (23-26)
+      { n: 23, cat: "pyr", catLbl: "Pyridine & Piperidine", rev: false, qEn: "Why is Coniine used mostly in external preparations (ointments for hemorrhoids & anal fissures)?", qAr: "لماذا يُستخدم الكونيين غالباً في مستحضرات موضعية خارجية فقط؟", a: "Due to its high toxicity (lethal dose 120–300 mg; death within 1/2 hr to 3–12 hrs)." },
+      { n: 24, cat: "pyr", catLbl: "Pyridine & Piperidine", rev: true, qEn: "Why does Lobelanine form a dioxime, Lobeline a monooxime monoester, and Lobelanidine NO oxime?", qAr: "لماذا يختلف تكوين الأوكسيم بين ألكالويدات اللوبيليا الثلاثة؟", a: "Lobelanine is a diketonic compound (2 C=O); Lobeline is a keto-alcohol (1 C=O + 1 OH); Lobelanidine lacks any ketonic group (2 OH groups)." },
+      { n: 25, cat: "pyr", catLbl: "Pyridine & Piperidine", rev: false, qEn: "Why is Ca(OH)2 used in the initial maceration of Pomegranate bark (and Cinchona bark)?", qAr: "لماذا يُستخدم هيدروكسيد الكالسيوم في نقع قلف الرمان؟", a: "For liberation of free alkaloidal bases AND precipitation of tannins." },
+      { n: 26, cat: "pyr", catLbl: "Pyridine & Piperidine", rev: false, qEn: "Why is HCl + NaNO2 on cold used in Tobacco alkaloid separation after steam distillation?", qAr: "لماذا نستخدم HCl + NaNO2 على البارد في فصل ألكالويدات التبغ المتطايرة؟", a: "Secondary volatile amines (Anabasine & Nor-nicotine) form an oily layer of nitroso derivatives, while tertiary volatile amine (Nicotine) remains in the aqueous layer as Nicotine HCl." },
+
+      // Tropane (27-33)
+      { n: 27, cat: "trop", catLbl: "Tropane", rev: false, qEn: "Why is the Tropane nucleus optically INACTIVE despite having two asymmetric carbons (C-1 and C-5)?", qAr: "لماذا نواة التروبان غير نشطة ضوئياً رغم وجود ذرتي كربون غير متماثلتين؟", a: "Due to internal/intermolecular compensation (racemic modification)." },
+      { n: 28, cat: "trop", catLbl: "Tropane", rev: false, qEn: "Why are Tropane alkaloids unstable towards acids, alkalies, and heat (thermolabile)?", qAr: "لماذا ألكالويدات التروبان غير مستقرة أمام الأحماض والقلويات والحرارة؟", a: "Because they are ester alkaloids; acids and alkalies hydrolyze their ester linkage." },
+      { n: 29, cat: "trop", catLbl: "Tropane", rev: true, qEn: "Why does Atropine NOT occur naturally in the plant?", qAr: "لماذا لا يوجد الأتروبين طبيعياً في النبات؟", a: "It results from racemization of naturally occurring l-Hyoscyamine during extraction (or in alcoholic solution with dil. acid/alkali)." },
+      { n: 30, cat: "trop", catLbl: "Tropane", rev: false, qEn: "Why are NaOH or KOH NOT used in isolating Solanaceous alkaloids (Atropine, Hyoscyamine, Hyoscine)?", qAr: "لماذا يُمنع استخدام NaOH أو KOH في فصل ألكالويدات الباذنجانيات؟", a: "Because strong alkalies hydrolyze their ester linkages (NaHCO3 and NH3 are used instead)." },
+      { n: 31, cat: "trop", catLbl: "Tropane", rev: false, qEn: "What is the principle of separating Hyoscine, Atropine, and Hyoscyamine?", qAr: "ما هو المبدأ العلمي لفصل الهيوسين والأتروبين والهيوسيامين؟", a: "Hyoscine is a weaker base (liberated first by NaHCO3 and extracted with ether). Atropine and Hyoscyamine are separated by oxalate solubility in Acetone:Ether (1:1): Atropine oxalate is insoluble (crystallizes first) while Hyoscyamine oxalate is soluble." },
+      { n: 32, cat: "trop", catLbl: "Tropane", rev: false, qEn: "Why is optical rotation used to determine Atropine & Hyoscyamine in a mixture?", qAr: "لماذا نستخدم الدوران الضوئي لتقدير الأتروبين والهيوسيامين في خليط؟", a: "Because Atropine is optically inactive (± dl), so optical rotation measures % Hyoscyamine (C) directly, and % Atropine = A - (B + C)." },
+      { n: 33, cat: "trop", catLbl: "Tropane", rev: false, qEn: "Why is cold acidic KMnO4 used to detect Cinnamyl cocaine in the presence of Cocaine?", qAr: "لماذا يُستخدم KMnO4 الحمضي البارد للكشف عن سيناميل كوكايين بوجود الكوكايين؟", a: "Cinnamyl cocaine decolorizes KMnO4 on cold and yields a benzaldehyde odor (due to its cinnamoyl double bond), whereas Cocaine does not." },
+
+      // Quinoline & Isoquinoline (34-46)
+      { n: 34, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why are Cinchona alkaloids Di-acidic bases forming neutral and acidic salts?", qAr: "لماذا ألكالويدات الكينا قواعد ثنائية الحمضية؟", a: "Due to the presence of 2 basic nitrogen atoms (quinoline + quinuclidine rings); e.g., Quinine forms mono-, bi-, and tetrasulfates." },
+      { n: 35, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why is Quinine contraindicated in pregnancy?", qAr: "لماذا يُمنع استخدام الكينين أثناء الحمل؟", a: "Because it causes abortion." },
+      { n: 36, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: false, qEn: "Why is Rochelle's salt (25%) used to separate Cinchonidine from Quinidine?", qAr: "لماذا يُستخدم ملح روشيل (25%) لفصل السينكونيدين عن الكينيدين؟", a: "Because l-isomers (Quinine & Cinchonidine) form H2O-insoluble tartrates (precipitate), whereas d-isomers (Cinchonine & Quinidine) form H2O-soluble tartrates (filtrate)." },
+      { n: 37, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why is NaOH used to separate Emetine from Cephaeline & Psychotrine in Ipecacuanha isolation?", qAr: "لماذا يُستخدم NaOH لفصل الإيميتين عن السيفالين والسيكوترين؟", a: "Emetine is non-phenolic (insoluble in NaOH -> extracted by ether), whereas Cephaeline & Psychotrine are phenolic (dissolve in NaOH as phenates in the aqueous layer)." },
+      { n: 38, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why is d-Tubocurarine freely soluble in water while Curine is insoluble in water?", qAr: "لماذا يذوب د-تيوبوكورارين بحرية في الماء بينما الكورين لا يذوب؟", a: "d-Tubocurarine is a Quaternary ammonium alkaloid (freely H2O-soluble; precipitated as a double compound with alcoholic HgCl2), while Curine is a Tertiary alkaloid (insoluble in H2O; precipitates with NH4OH)." },
+      { n: 39, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why is CaCl2 added during Opium maceration?", qAr: "لماذا يُضاف كلوريد الكالسيوم أثناء نقع الأفيون؟", a: "To precipitate Calcium meconate, lactate, and resinate in the residue, leaving alkaloids in the filtrate as alkaloidal HCl." },
+      { n: 40, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why do Morphine, Codeine & Narceine stay in the filtrate with NaOH while Papaverine, Narcotine & Thebaine precipitate?", qAr: "لماذا يذوب المورفين والكودايين والنارسين في NaOH بينما يترسب الباقون؟", a: "Morphine (phenolic), Codeine (H2O-soluble), and Narceine (-COOH) dissolve in NaOH; Papaverine, Narcotine, and Thebaine are insoluble in NaOH." },
+      { n: 41, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why is ONLY Codeine extracted by CHCl3 from the NaOH filtrate of Opium?", qAr: "لماذا يُستخلص الكودايين فقط بالكلوروفورم من رشيح NaOH في الأفيون؟", a: "Because in NaOH, Morphine stays in the aqueous layer as phenate and Narceine as Na salt, leaving only non-phenolic Codeine extractable by CHCl3." },
+      { n: 42, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why does NH4OH precipitate Morphine while leaving Narceine in the filtrate?", qAr: "لماذا يرسب NH4OH المورفين ويترك النارسين ذائباً؟", a: "Narceine dissolves in NH4OH (due to its -COOH group), whereas Morphine is insoluble in NH4OH and precipitates." },
+      { n: 43, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why was Narcotine renamed Noscapine?", qAr: "لماذا تم تغيير اسم النركوتين إلى نوسكابين؟", a: "To reflect its lack of narcotic (and analgesic) action—it acts as a non-narcotic anti-tussive comparable to codeine." },
+      { n: 44, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why does Codeine produce morphine-like analgesic effects?", qAr: "لماذا يعطي الكودايين تأثيراً مسكناً شبيهاً بالمورفين؟", a: "Its action depends on partial O-demethylation in the liver to produce Morphine." },
+      { n: 45, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why does Codeine dissolve in NH4OH whereas Morphine & Thebaine do not?", qAr: "لماذا يذوب الكودايين في NH4OH بعكس المورفين والثيبين؟", a: "Due to the formation of a soluble Codeine–NH4OH complex." },
+      { n: 46, cat: "quin", catLbl: "Quinoline & Isoquinoline", rev: true, qEn: "Why does Morphine liberate iodine from iodic acid/KIO3 (giving violet color in CHCl3)?", qAr: "لماذا يحرر المورفين اليود من حمض الأيوديك؟", a: "Due to its reducing properties." },
+
+      // Indole, Imidazole & Purine (47-56)
+      { n: 47, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: false, qEn: "Why is measuring 5-OH indole acetic acid diagnostically useful?", qAr: "ما هي الأهمية التشخيصية لقياس 5-OH indole acetic acid؟", a: "It is a metabolite of Serotonin; high concentrations indicate certain types of intestinal tumors." },
+      { n: 48, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why can Eserine (Physostigmine) be affected by the alkalinity of glass containers during storage?", qAr: "لماذا يتأثر الإيسيرين بقلوية العبوات الزجاجية أثناء التخزين؟", a: "Because traces of alkali (or metals) cause hydrolysis and oxidation of Eserine -> Eseroline -> Rubreserine (a red compound)." },
+      { n: 49, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why are Strychnine and Brucine mono-acidic bases despite having 2 N atoms?", qAr: "لماذا الاستركنين والبروسين أحاديا القاعدية رغم احتوائهما على ذرتي نيتروجين؟", a: "One N atom is part of an amide moiety (neutral, non-basic), while only the N atom farthest from the benzene ring (quinoline part) forms salts." },
+      { n: 50, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why is Conc. H2SO4 + HNO3 used ONLY to purify Strychnine from Brucine?", qAr: "لماذا يُستخدم (Conc. H2SO4 + HNO3) لتنقية الاستركنين من البروسين فقط؟", a: "Strychnine is very stable in H2SO4 + HNO3, while Brucine is unstable and gets destroyed." },
+      { n: 51, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: false, qEn: "Why is Ergometrine used after childbirth/Caesarian operations to prevent postpartum hemorrhage?", qAr: "لماذا يُستخدم الإرجومترين بعد الولادة والعمليات القيصرية؟", a: "It is an oxytocic (ecbolic) causing vigorous uterine contraction plus vasoconstrictor action to reduce bleeding (and is orally active with faster uterine stimulation)." },
+      { n: 52, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why are caustic alkalies avoided in Pilocarpine isolation (using Na2CO3/NH3 instead)?", qAr: "لماذا نتجنب القلويات الكاوية في فصل البيلوكاربين؟", a: "Pilocarpine contains a lactone ring that is opened by caustic alkalies leading to loss of activity, while NH3 does not affect it." },
+      { n: 53, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why is Pilocarpine used in glaucoma and antagonistic to Atropine?", qAr: "لماذا يُستخدم البيلوكاربين في الجلوكوما ويُعد مضاداً للأتروبين؟", a: "It is a cholinergic (muscarinic agonist) that constricts the pupil (miotic) and enhances aqueous humour outflow, opposite to anticholinergic Atropine." },
+      { n: 54, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why are Lead acetate and then Sodium hydrogen phosphate added in Tea purine isolation?", qAr: "لماذا نضيف خلات الرصاص ثم فوسفات هيدروجين الصوديوم في فصل الشاي؟", a: "Lead acetate precipitates tannins; Sodium hydrogen phosphate removes excess lead." },
+      { n: 55, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why does NH3 separate Theophylline from Theobromine?", qAr: "لماذا تفصل الأمونيا الثيوفيلين عن الثيوبرومين؟", a: "Theophylline is more acidic and soluble in NH3, while Theobromine is insoluble in NH3." },
+      { n: 56, cat: "ind", catLbl: "Indole, Imidazole & Purine", rev: true, qEn: "Why do Purine alkaloids (Caffeine, Theobromine, Theophylline) form salts only with strong acids and give NO precipitate with Mayer's?", qAr: "لماذا تكوّن البيورينات أملاحاً مع الأحماض القوية فقط ولا تعطي راسباً مع ماير؟", a: "Because they are very weak bases (Caffeine forms unstable salts and decomposes with strong caustic alkalies)." }
+    ];
+
+    // ==================== DATA: TAB 2 (14 HYDROLYSIS REACTIONS) ====================
+    const HYDROLYSIS = [
+      { n: 1, rev: true, r: "Atropine", c: "dil. acid or alkali", p: "dl-tropic acid + Tropine base", note: "الأتروبين هو إستر راسيمي يعطي حمض التروبيك الراسيمي (dl) + قاعدة التروبين." },
+      { n: 2, rev: true, r: "(-)-Hyoscyamine", c: "dil. acid or alkali", p: "l-tropic acid + Tropine base", note: "نفس قاعدة الأتروبين (Tropine) لكن حمض التروبيك هنا نشط ضوئياً (l-form)." },
+      { n: 3, rev: true, r: "(-)-Hyoscine (Scopolamine)", c: "dil. acid or alkali", p: "l-tropic acid + Scopoline base", note: "انتبه: القاعدة الناتجة من التحلل هي Scopoline (بينما الأصل الإستري Scopine)." },
+      { n: 4, rev: false, r: "Piperine", c: "alcoholic KOH", p: "Piperidine + Piperic acid", note: "يتحلل بسهولة بـ KOH الكحولي ليعطي حلقة البيبريدين وحمض البيبيريك." },
+      { n: 5, rev: true, r: "Psilocybin", c: "Hydrolysis", p: "Psilocin + Phosphoric acid", note: "السيلوسيبين هو ألكالويد الإندول الطبيعي الوحيد الذي يحتوي على مجموعة فوسفات." },
+      { n: 6, rev: true, r: "Eserine (Physostigmine)", c: "Alkaline hydrolysis", p: "Eseroline + Methylamine + CO2", note: "تحلل رابطة الكاربامات إستر في الوسط القلوي، ثم تتأكسد Eseroline لـ Rubreserine الأحمر." },
+      { n: 7, rev: false, r: "Ergometrine", c: "Water hydrolysis", p: "Lysergic acid + 2-aminopropanol", note: "⚠️ تنبيه امتحان: مكتوبة في 3 سلايدات (2-aminopropanol) وفي سلايد واحدة خطأ مطبعي (2-aminophenol)." },
+      { n: 8, rev: true, r: "Ergotamine", c: "Water hydrolysis", p: "(+)-Lysergic acid + Pyruvic acid + β-Phenylalanine + D-Proline (+ NH3)", note: "ألكالويد ببتيدي ثلاثي (Tripeptide) — يعطي Pyruvic acid." },
+      { n: 9, rev: false, r: "Ergotoxine group", c: "Hydrolysis", p: "Yields Dimethyl pyruvic acid", note: "للمقارنة: Ergometrine يعطي 2-aminopropanol، و Ergotamine يعطي Pyruvic acid، و Ergotoxine يعطي Dimethyl pyruvic acid." },
+      { n: 10, rev: false, r: "Reserpine", c: "Hydrolysis", p: "Reserpic acid + 3,4,5-Trimethoxybenzoic acid + Methanol", note: "إستر مزدوج (حمض 3,4,5-تراي ميثوكسي بنزويك + ميثانول)." },
+      { n: 11, rev: false, r: "Deserpidine (Deserpine)", c: "Hydrolysis", p: "Deserpic acid + 3,4,5-Trimethoxybenzoic acid + Methanol", note: "مشتق منزوع الميثوكسي من الريزيربين (R = H)." },
+      { n: 12, rev: false, r: "Rescinnamine", c: "Hydrolysis", p: "Reserpic acid + 3,4,5-Trimethoxycinnamic acid + Methanol", note: "الفرق عن الريزيربين: يحتوي على 3,4,5-Trimethoxycinnamic acid بدل benzoic acid." },
+      { n: 13, rev: false, r: "Solanine", c: "Acid hydrolysis", p: "Solanidine (indolizidine side chain) + Galactose + Rhamnose + Glucose", note: "ألكالويد ستيرويدي جليكوسيدي (3 سكريات: Gal + Rha + Glc)." },
+      { n: 14, rev: false, r: "Solasonine", c: "Acid hydrolysis", p: "Solasodine (methylpiperidine side chain) + Galactose + Rhamnose + Glucose", note: "نفس السكريات الثلاثة، لكن الـ Aglycone هو Solasodine بسلسلة methylpiperidine." }
+    ];
+
+    // ==================== DATA: TAB 3 (20 CONVERSIONS) ====================
+    const CONVERSIONS = [
+      { n: 1, rev: true, s: "Morphine", r: "Methylation of C-3 phenolic OH", e: "Codeine (3-O-methyl ether of morphine)", note: "يقلل النشاط المسكن (Morphine SAR)." },
+      { n: 2, rev: true, s: "Morphine", r: "Acetylation of both OH groups (Ac2O / Pyridine)", e: "Diacetylmorphine (Heroin)", note: "يزيد النشاط المسكن — أقوى من المورفين." },
+      { n: 3, rev: true, s: "Morphine", r: "Dehydration: heating with conc. HCl in sealed tube", e: "Apomorphine", note: "نزع ماء (Apo-) — يقلل النشاط المسكن." },
+      { n: 4, rev: true, s: "Morphine", r: "N-Demethylation (N-CH3 → N-H)", e: "Nor-morphine", note: "نزع ميثيل (Nor-) — يقلل النشاط المسكن." },
+      { n: 5, rev: false, s: "Atropine", r: "Dehydration (conc. acid)", e: "Apoatropine", note: "فقد جزيء ماء بتأثير الأحماض المركزة (Lecture 2)." },
+      { n: 6, rev: true, s: "l-Hyoscyamine", r: "Racemization (alc. sol. + dil. acid or alkali)", e: "dl-Atropine", note: "الأتروبين لا يوجد طبيعياً بل ينتج من راسمة الهيوسيامين." },
+      { n: 7, rev: true, s: "Cephaeline (phenolic, R=OH)", r: "Methylation", e: "Emetine (non-phenolic, R=OCH3)", note: "تحويل فينولي إلى غير فينولي بالمثيلة." },
+      { n: 8, rev: true, s: "Psychotrine (phenolic)", r: "Reduction followed by Methylation", e: "Emetine", note: "اختزال الرابطة المزدوجة (C=N) أولاً ثم مثيلة الـ OH." },
+      { n: 9, rev: true, s: "Lobelanine (diketone)", r: "Partial reduction → Full reduction", e: "(-)-Lobeline (keto-alcohol) → Lobelanidine (diol)", note: "الاختزال الجزئي يدي لوبيـلين، والاختزال الكامل يدي لوبيلانيدين." },
+      { n: 10, rev: true, s: "Eserine", r: "Alkaline hydrolysis → Oxidation (trace alkali/metals)", e: "Eseroline → Rubreserine (red compound)", note: "سبب تأثر الإيسيرين بقلوية الزجاج." },
+      { n: 11, rev: true, s: "Nicotine", r: "Oxidation", e: "Nicotinic acid (Niacin / Vitamin B3)", note: "يُستخدم تجارياً لمنع مرض البلاجرا (Pellagra: 4 Ds)." },
+      { n: 12, rev: false, s: "Pyridine", r: "Hydrogenation / Nickel catalyst", e: "Piperidine", note: "هدرجة البيريدين بالنيكل تزيد القاعدية." },
+      { n: 13, rev: true, s: "(-)-Quinine (l-isomer)", r: "Warming with KOH in amyl alcohol", e: "(+)-Quinidine (d-isomer)", note: "تحول ضوئي بين أيزوميري الكينا." },
+      { n: 14, rev: true, s: "Ephedrine", r: "Aged CHCl3", e: "Ephedrine HCl + Phosgene (toxic)", note: "سبب منع الكلوروفورم في استخلاص الإيفيدرين." },
+      { n: 15, rev: false, s: "Quinine, Narcotine, Codeine, Papaverine", r: "Heating with mineral acids (N/O-demethylation)", e: "Nor-alkaloids", note: "قاعدة تأثير الأحماض المعدنية الساخنة (Lecture 2)." },
+      { n: 16, rev: false, s: "Lysergic acid + NH3 | Isolysergic acid + NH3", r: "Amidation", e: "Ergine | Isoergine", note: "الأميدات البسيطة لحمض الليسيرجيك وأيزوميره." },
+      { n: 17, rev: true, s: "Psilocin", r: "Phosphorylation", e: "Psilocybin", note: "آخر خطوة في تحضير السيلوسيبين." },
+      { n: 18, rev: false, s: "6-Methoxytryptamine + CH3CHO / Glyoxal", r: "Tetrahydroharmine → Pd Dehydrogenation | H3PO4", e: "Harmine (Pd) | Harmaline (H3PO4)", note: "التخليق الكيميائي لألكالويدات الحرمل." },
+      { n: 19, rev: true, s: "Thebaine", r: "Semi-synthesis", e: "Substrate for semi-synthesis of other drugs", note: "الثيبين شبه خالٍ من التأثير المسكن بنفسه." },
+      { n: 20, rev: false, s: "Solanidine / Solasodine (Steroidal aglycones)", r: "Chemical Synthesis", e: "Sexual hormones & Corticosteroids", note: "الأهمية الصناعية لألكالويدات الستيرويد." }
+    ];
+
+    // ==================== DATA: TAB 4 (9 COMPARISON MATRICES) ====================
+    const MATRICES = [
+      {
+        title: "1. تأثير الحرارة والأحماض والقلويات (Effect of Heat, Acids & Alkalies — Lecture 2)",
+        headers: ["العامل (Factor)", "الحالة / التركيز", "التأثير والأمثلة (Effect & Examples)"],
+        rows: [
+          ["Heat (الحرارة)", "General vs Exception", "Most decompose on heating; Exception: Caffeine sublimes."],
+          ["Acids (الأحماض)", "Dilute acids", "Form salts; hydrolyze ester alkaloids."],
+          ["Acids (الأحماض)", "Conc. / Hot dil. acids", "Dehydration (Morphine -> Apomorphine; Atropine -> Apoatropine) OR N/O-Demethylation -> Nor-alkaloids (Quinine, Narcotine, Codeine, Papaverine)."],
+          ["Alkalies (القلويات)", "Dilute alkalies (NH3)", "Liberate most alkaloids from their salts."],
+          ["Alkalies (القلويات)", "Conc. alkalies", "Hydrolysis of ester alkaloids (Atropine, Cocaine, Physostigmine) & amide alkaloids (Colchicine); open lactone rings (Pilocarpine)."]
+        ]
+      },
+      {
+        title: "2. مقارنة ألكالويدات السولانيسي (Atropine vs (-)-Hyoscyamine vs (-)-Hyoscine)",
+        headers: ["وجه المقارنة", "Atropine", "(-)-Hyoscyamine", "(-)-Hyoscine (Scopolamine)"],
+        rows: [
+          ["Optical activity", "(±) dl (Inactive)", "(-) l (Active)", "(-) l (Active)"],
+          ["Occurrence", "Not naturally occurring (racemization)", "Naturally occurring", "Naturally occurring"],
+          ["Condition", "Solid", "Solid", "Syrupy liquid"],
+          ["Hydrolysis", "dl-tropic acid + Tropine", "l-tropic acid + Tropine", "l-tropic acid + Scopoline"],
+          ["Oxalate in Acetone:Ether (1:1)", "Insoluble (crystallizes 1st)", "Soluble", "—"],
+          ["Basicity", "Strong base", "Strong base", "Weak base"]
+        ]
+      },
+      {
+        title: "3. مقارنة ألكالويدات الفينانثرين في الأفيون (Morphine vs Codeine vs Thebaine)",
+        headers: ["وجه المقارنة", "Morphine", "Codeine", "Thebaine"],
+        rows: [
+          ["Phenanthrene type", "Hexahydro-phenanthrene", "Hexahydro-phenanthrene", "Tetrahydro-phenanthrene (conjugated diene)"],
+          ["OH groups", "2 OH (C-3 phenolic + C-6 alcoholic)", "1 OH (C-6 alcoholic; C-3 is OCH3)", "No OH groups (2 OCH3)"],
+          ["Character", "Phenolic & Amphoteric", "Non-phenolic", "Non-phenolic"],
+          ["Solubility (H2O / Organic)", "Insoluble in H2O, ether, benzene, CHCl3", "Soluble in H2O, ether, benzene, ethanol, CHCl3", "Insoluble in H2O; soluble in benzene, CHCl3, ether"],
+          ["In NH4OH", "Insoluble (precipitates)", "Soluble (Codeine-NH4OH complex)", "Insoluble"],
+          ["Salicylate salt", "H2O soluble", "H2O soluble", "H2O insoluble"]
+        ]
+      },
+      {
+        title: "4. مقارنة ألكالويدات البنزيل أيزوكينولين (Papaverine vs Narcotine / Noscapine)",
+        headers: ["وجه المقارنة", "Papaverine", "Narcotine (Noscapine)"],
+        rows: [
+          ["Ring Type", "Fully aromatic benzylisoquinoline", "Tetrahydro benzylisoquinoline"],
+          ["Optical activity", "Optically inactive", "Optically active"],
+          ["Lactone ring", "No lactone ring", "Contains lactone ring (opened by alkali)"],
+          ["Solubility", "Soluble in alcohol, CHCl3; insoluble in H2O", "Soluble in hot alkali & CHCl3"],
+          ["Narcotic effect", "No narcotic/analgesic effect (spasmolytic)", "No narcotic/analgesic effect (anti-tussive)"]
+        ]
+      },
+      {
+        title: "5. مقارنة ألكالويدات الجوز المقيء (Strychnine vs Brucine)",
+        headers: ["وجه المقارنة", "Strychnine", "Brucine (Dimethoxy strychnine)"],
+        rows: [
+          ["R1, R2 groups", "R1 = R2 = H", "R1 = R2 = OCH3"],
+          ["Appearance", "Colorless rhombic crystals", "White crystalline powder"],
+          ["Acetone & 25% Ethanol", "Insoluble", "Soluble"],
+          ["Conc. H2SO4 + HNO3", "Very stable", "Unstable (destroyed)"],
+          ["K-ferrocyanide ppt", "Precipitates quickly", "Precipitates very slowly"],
+          ["Basicity & Toxicity", "Mono-acidic; highly toxic (rat poison)", "Mono-acidic; less toxic (CNS stimulant)"]
+        ]
+      },
+      {
+        title: "6. مقارنة ألكالويدات الإرجوت (Ergometrine vs Ergotamine)",
+        headers: ["وجه المقارنة", "Ergometrine (Ergonovine)", "Ergotamine"],
+        rows: [
+          ["Water solubility", "Soluble in H2O (blue fluorescence)", "Insoluble in H2O (hygroscopic)"],
+          ["CHCl3 solubility", "Insoluble in CHCl3", "Freely soluble in CHCl3"],
+          ["Water hydrolysis", "Lysergic acid + 2-aminopropanol", "Lysergic acid + Proline + β-Phenylalanine + Pyruvic acid"],
+          ["Medical uses", "Oxytocic / Ecbolic (postpartum hemorrhage; orally active)", "Acute migraine attacks (oral/aerosol ± caffeine)"]
+        ]
+      },
+      {
+        title: "7. مقارنة ألكالويدات البيورين (Caffeine vs Theophylline vs Theobromine)",
+        headers: ["وجه المقارنة", "Caffeine", "Theophylline", "Theobromine"],
+        rows: [
+          ["Methyl positions", "1,3,7-trimethylxanthine", "1,3-dimethylxanthine", "3,7-dimethylxanthine"],
+          ["H2O / Boiling H2O", "Sparingly soluble / Soluble", "Soluble / Soluble", "Insoluble / Partially soluble"],
+          ["Cold NH4OH", "Insoluble", "Soluble", "Insoluble"],
+          ["Cold NaOH", "Insoluble (decomposes w/ strong alkali)", "Soluble", "Soluble"],
+          ["CHCl3 / Benzene", "Soluble in CHCl3 & Benzene", "Insoluble in Benzene", "Insoluble in Ether & Benzene"],
+          ["Character", "Very weak base (no stable salts)", "More acidic; forms salts w/ acids & bases", "Weak base; forms salts w/ acids & bases"],
+          ["Main Uses", "CNS stimulant, headache analgesic, weak diuretic", "Bronchodilator (asthma), effective diuretic", "More diuretic than caffeine, little stimulant"]
+        ]
+      },
+      {
+        title: "8. مقارنة ألكالويدات الفينكا (Vincristine vs Vinblastine)",
+        headers: ["وجه المقارنة", "Vincristine", "Vinblastine"],
+        rows: [
+          ["R-group on dihydroindole N", "N-formyl group (R = -CHO)", "N-methyl group (R = -CH3)"],
+          ["Clinical Indication", "Leukemia in children", "Hodgkin's disease"]
+        ]
+      },
+      {
+        title: "9. مقارنة ألكالويدات جوز الأريكا (Areca Nut — Tetrahydropyridine)",
+        headers: ["الألكالويد", "R1 (on N)", "R2 (Ester)", "الاسم الكيميائي والملاحظة"],
+        rows: [
+          ["Arecoline", "CH3", "CH3", "Arecaidine methyl ester (Most physiologically active; veterinary anthelmintic)"],
+          ["Arecaidine", "CH3", "H", "N-methyl guvacine"],
+          ["Guvacine", "H", "H", "Tetrahydronicotinic acid"],
+          ["Guvacoline", "H", "CH3", "Guvacine methyl ester"]
+        ]
+      }
+    ];
+
+    // ==================== STATE & UI ====================
+    let activeTab = "tab-1";
+    let activeGrCat = "all";
+
+    function init() {
+      try {
+        if (localStorage.getItem("alk_gr_theme") === "dark") {
+          document.body.classList.add("dark");
+          updateThemeUI();
+        }
+      } catch (e) {}
+
+      buildGrPills();
+      renderTab1();
+      renderTab2();
+      renderTab3();
+      renderTab4();
+
+      document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("quiz-mode")) {
+          const el = e.target.closest(".ans");
+          if (el) el.classList.toggle("revealed");
+        }
+      });
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      renderActive();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderActive() {
+      if (activeTab === "tab-1") renderTab1();
+      else if (activeTab === "tab-2") renderTab2();
+      else if (activeTab === "tab-3") renderTab3();
+      else renderTab4();
+    }
+
+    function toggleQuiz() {
+      const on = document.body.classList.toggle("quiz-mode");
+      document.getElementById("quizBtn").classList.toggle("active", on);
+      document.getElementById("quizLbl").textContent = on ? "إيقاف الاختبار" : "وضع الاختبار الذاتي";
+      if (!on) setAllRevealed(false);
+    }
+
+    function setAllRevealed(show) {
+      document.querySelectorAll(".ans").forEach(el => el.classList.toggle("revealed", show));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      try { localStorage.setItem("alk_gr_theme", document.body.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const d = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = d ? "☀️" : "🌙";
+      document.getElementById("themeLbl").textContent = d ? "نهاري" : "ليلي";
+    }
+
+    function buildGrPills() {
+      document.getElementById("grPills").innerHTML = GR_CATS.map(c => `
+        <button type="button" class="pill ${c.id === "rev" ? "pill-rev" : ""} ${c.id === "all" ? "active" : ""}" data-cat="${c.id}" onclick="setGrCat('${c.id}')">${c.label}</button>
+      `).join("");
+    }
+
+    function setGrCat(cid) {
+      activeGrCat = cid;
+      document.querySelectorAll("#grPills .pill").forEach(p => p.classList.toggle("active", p.dataset.cat === cid));
+      renderTab1();
+    }
+
+    function getQ() {
+      return (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+    }
+
+    function renderTab1() {
+      const q = getQ();
+      const list = GIVE_REASONS.filter(item => {
+        if (activeGrCat === "rev" && !item.rev) return false;
+        if (activeGrCat !== "all" && activeGrCat !== "rev" && item.cat !== activeGrCat) return false;
+        if (!q) return true;
+        return `${item.n} ${item.qEn} ${item.qAr} ${item.a} ${item.catLbl}`.toLowerCase().includes(q);
+      });
+
+      const root = document.getElementById("tab1Root");
+      if (!list.length) {
+        root.innerHTML = '<div class="empty-msg">لا توجد أسئلة مطابقة لخيارات البحث الحالية.</div>';
+        return;
+      }
+
+      root.innerHTML = list.map(item => `
+        <article class="card ${item.rev ? "rev-card" : ""}">
+          <div class="card-head">
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <span class="q-num">Q${item.n}</span>
+              <span class="badge badge-cat">${item.catLbl}</span>
+            </div>
+            ${item.rev ? '<span class="badge badge-rev">⭐ Revision</span>' : ''}
+          </div>
+          <div class="q-en">${item.qEn}</div>
+          <div class="q-ar">${item.qAr}</div>
+          <div class="ans-box">
+            <strong>الإجابة العلمية:</strong>
+            <span class="ans en" style="font-weight:600; direction:ltr;">${item.a}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTab2() {
+      const q = getQ();
+      const list = HYDROLYSIS.filter(h => !q || `${h.r} ${h.c} ${h.p} ${h.note}`.toLowerCase().includes(q));
+      const root = document.getElementById("tab2Root");
+      if (!list.length) {
+        root.innerHTML = '<div class="empty-msg">لا توجد تفاعلات تحلل مطابقة للبحث.</div>';
+        return;
+      }
+
+      root.innerHTML = list.map(h => `
+        <article class="card ${h.rev ? "rev-card" : ""}">
+          <div class="card-head">
+            <span class="q-num">#${h.n}</span>
+            ${h.rev ? '<span class="badge badge-rev">⭐ Revision</span>' : '<span class="badge badge-cat">Hydrolysis</span>'}
+          </div>
+          <div class="eq-flow">
+            <span class="eq-node">${h.r}</span>
+            <span>+</span>
+            <span class="eq-reag">${h.c}</span>
+            <span class="eq-arrow">→</span>
+            <span class="eq-prod"><span class="ans">${h.p}</span></span>
+          </div>
+          <div class="note-strip">💡 ${h.note}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTab3() {
+      const q = getQ();
+      const list = CONVERSIONS.filter(c => !q || `${c.s} ${c.r} ${c.e} ${c.note}`.toLowerCase().includes(q));
+      const root = document.getElementById("tab3Root");
+      if (!list.length) {
+        root.innerHTML = '<div class="empty-msg">لا توجد تحويلات مطابقة للبحث.</div>';
+        return;
+      }
+
+      root.innerHTML = list.map(c => `
+        <article class="card ${c.rev ? "rev-card" : ""}">
+          <div class="card-head">
+            <span class="q-num">#${c.n}</span>
+            ${c.rev ? '<span class="badge badge-rev">⭐ Revision</span>' : '<span class="badge badge-cat">Conversion</span>'}
+          </div>
+          <div class="eq-flow">
+            <span class="eq-node">${c.s}</span>
+            <span class="eq-arrow">—[</span>
+            <span class="eq-reag"><span class="ans">${c.r}</span></span>
+            <span class="eq-arrow">]→</span>
+            <span class="eq-prod"><span class="ans">${c.e}</span></span>
+          </div>
+          <div class="note-strip">📌 ${c.note}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTab4() {
+      const q = getQ();
+      const list = MATRICES.filter(m => {
+        if (!q) return true;
+        return (m.title + " " + m.headers.join(" ") + " " + m.rows.map(r => r.join(" ")).join(" ")).toLowerCase().includes(q);
+      });
+      const root = document.getElementById("tab4Root");
+      if (!list.length) {
+        root.innerHTML = '<div class="empty-msg">لا توجد مقارنات مطابقة للبحث.</div>';
+        return;
+      }
+
+      root.innerHTML = list.map(m => `
+        <article class="matrix-card">
+          <h3 class="matrix-title">${m.title}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>${m.headers.map(h => `<th>${h}</th>`).join("")}</tr>
+              </thead>
+              <tbody>
+                ${m.rows.map(row => `
+                  <tr>
+                    ${row.map((cell, idx) => idx === 0
+                      ? `<td><strong>${cell}</strong></td>`
+                      : `<td><span class="ans">${cell}</span></td>`
+                    ).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== PURE-JS A4 CANVAS-TO-PDF ENGINE (1240×1754) ====================
+    function wrapText(ctx, text, maxW) {
+      const words = String(text).split(" ");
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if (ctx.measureText(w).width > maxW) {
+          if (cur) { lines.push(cur); cur = ""; }
+          let part = "";
+          for (let k = 0; k < w.length; k++) {
+            const nxt = part + w[k];
+            if (ctx.measureText(nxt).width > maxW && part) {
+              lines.push(part);
+              part = w[k];
+            } else {
+              part = nxt;
+            }
+          }
+          cur = part;
+          continue;
+        }
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function buildPdfBlocks(scope) {
+      const blocks = [];
+      const tabs = scope === "all" ? ["tab-1", "tab-2", "tab-3", "tab-4"] : [activeTab];
+
+      if (tabs.includes("tab-1")) {
+        blocks.push({ type: "section", title: "1. بنك أسئلة علّل (Give Reason Bank — 56 Questions)" });
+        GIVE_REASONS.forEach(g => {
+          blocks.push({
+            type: "card",
+            accent: g.rev ? "#d97706" : "#312e81",
+            title: `Q${g.n} [${g.catLbl}]${g.rev ? " ★ Revision" : ""}: ${g.qEn}`,
+            lines: [
+              `السؤال بالعربي: ${g.qAr}`,
+              `الإجابة: ${g.a}`
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-2")) {
+        blocks.push({ type: "section", title: "2. نواتج الـ Hydrolysis في المنهج (14 Reactions)" });
+        HYDROLYSIS.forEach(h => {
+          blocks.push({
+            type: "card",
+            accent: h.rev ? "#d97706" : "#0f766e",
+            title: `${h.n}) ${h.r}  +  ${h.c}${h.rev ? "  [Revision]" : ""}`,
+            lines: [
+              `النواتج: → ${h.p}`,
+              `ملاحظة: ${h.note}`
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-3")) {
+        blocks.push({ type: "section", title: "3. التحويلات الكيميائية بين المركبات (20 Conversions)" });
+        CONVERSIONS.forEach(c => {
+          blocks.push({
+            type: "card",
+            accent: c.rev ? "#d97706" : "#059669",
+            title: `${c.n}) ${c.s}  —[${c.r}]→  ${c.e}${c.rev ? "  [Revision]" : ""}`,
+            lines: [`ملاحظة: ${c.note}`]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-4")) {
+        blocks.push({ type: "section", title: "4. المقارنات الحاسمة (9 High-Yield Comparison Matrices)" });
+        MATRICES.forEach(m => {
+          blocks.push({
+            type: "card",
+            accent: "#312e81",
+            title: m.title,
+            lines: m.rows.map(r => `• ${r[0]}: ${r.slice(1).map((v, i) => `${m.headers[i + 1]} = ${v}`).join("  |  ")}`)
+          });
+        });
+      }
+
+      return blocks;
+    }
+
+    function assemblePdfBinary(jpegBytesList) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushAscii(str) {
+        const u8 = enc.encode(str);
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+
+      const n = jpegBytesList.length;
+      pushAscii("%PDF-1.4\n");
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = byteLen;
+      pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      const kids = [];
+      for (let i = 0; i < n; i++) kids.push(`${5 + i * 3} 0 R`);
+      offsets[2] = byteLen;
+      pushAscii(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>\nendobj\n`);
+
+      for (let i = 0; i < n; i++) {
+        const imgObj = 3 + i * 3;
+        const contObj = 4 + i * 3;
+        const pageObj = 5 + i * 3;
+        const imgBytes = jpegBytesList[i];
+
+        offsets[imgObj] = byteLen;
+        pushAscii(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushAscii("\nendstream\nendobj\n");
+
+        const streamStr = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+        offsets[contObj] = byteLen;
+        pushAscii(`${contObj} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+
+        offsets[pageObj] = byteLen;
+        pushAscii(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+      }
+
+      const xrefStart = byteLen;
+      const totalObjs = 3 + n * 3;
+      pushAscii(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) {
+        pushAscii(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushAscii(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    async function exportToPDF(scope) {
+      const modal = document.getElementById("pdfModal");
+      const status = document.getElementById("pdfStatus");
+      modal.classList.add("open");
+      status.textContent = "جاري تجهيز صفحة 1...";
+      await new Promise(r => setTimeout(r, 20));
+
+      try {
+        const blocks = buildPdfBlocks(scope);
+        const PW = 1240, PH = 1754;
+        const MX = 64, MT = 70, MB = 70;
+        const CW = PW - MX * 2; // 1112px
+        const LIMIT_Y = PH - MB - 22;
+        const FONT = "'Segoe UI', Tahoma, Arial, sans-serif";
+
+        const pages = [];
+        let c, ctx, y;
+
+        async function startPage(isFirst) {
+          c = document.createElement("canvas");
+          c.width = PW;
+          c.height = PH;
+          ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, PW, PH);
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+          pages.push(c);
+
+          status.textContent = `جاري تجهيز صفحة ${pages.length}...`;
+          await new Promise(r => setTimeout(r, 12));
+
+          if (isFirst) {
+            const grad = ctx.createLinearGradient(MX, MT, PW - MX, MT + 114);
+            grad.addColorStop(0, "#312e81");
+            grad.addColorStop(1, "#0f766e");
+            ctx.fillStyle = grad;
+            ctx.fillRect(MX, MT, CW, 114);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 30px ${FONT}`;
+            ctx.fillText("بنك الـ Give Reason والتحويلات الكيميائية والـ Hydrolysis", PW - MX - 22, MT + 18);
+            ctx.fillStyle = "#ccfbf1";
+            ctx.font = `18px ${FONT}`;
+            ctx.fillText("Alkaloids (Phyto II) — 56 Give Reason • 14 Hydrolysis • 20 Conversions • 9 Comparisons", PW - MX - 22, MT + 68);
+            y = MT + 132;
+          } else {
+            ctx.fillStyle = "#312e81";
+            ctx.font = `bold 15px ${FONT}`;
+            ctx.fillText("بنك الـ Give Reason والتحويلات الكيميائية والـ Hydrolysis — Alkaloids (Phyto II)", PW - MX, 34);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(MX, 60);
+            ctx.lineTo(PW - MX, 60);
+            ctx.stroke();
+            y = MT + 8;
+          }
+        }
+
+        async function ensureSpace(h) {
+          if (y + h > LIMIT_Y) {
+            await startPage(false);
+          }
+        }
+
+        await startPage(true);
+
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+
+          if (b.type === "section") {
+            await ensureSpace(62);
+            ctx.fillStyle = "#0f766e";
+            ctx.fillRect(MX, y, CW, 48);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 22px ${FONT}`;
+            ctx.fillText(b.title, PW - MX - 18, y + 11);
+            y += 60;
+          } else if (b.type === "card") {
+            ctx.font = `bold 18px ${FONT}`;
+            const tLines = wrapText(ctx, b.title, CW - 36);
+            ctx.font = `16.5px ${FONT}`;
+            const bWrapped = b.lines.map(ln => wrapText(ctx, ln, CW - 36));
+            const tH = tLines.length * 25;
+            const bH = bWrapped.reduce((acc, arr) => acc + arr.length * 23 + 4, 0);
+            const cardH = 12 + tH + 8 + bH + 10;
+
+            if (cardH <= LIMIT_Y - (MT + 20)) {
+              await ensureSpace(cardH + 10);
+              ctx.fillStyle = "#f8fafc";
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(MX, y, CW, cardH);
+              ctx.strokeRect(MX, y, CW, cardH);
+              ctx.fillStyle = b.accent || "#312e81";
+              ctx.fillRect(PW - MX - 6, y, 6, cardH);
+
+              let ly = y + 12;
+              ctx.fillStyle = b.accent || "#312e81";
+              ctx.font = `bold 18px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PW - MX - 18, ly); ly += 25; });
+              ly += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              bWrapped.forEach(arr => {
+                arr.forEach(ln => { ctx.fillText(ln, PW - MX - 18, ly); ly += 23; });
+                ly += 4;
+              });
+              y += cardH + 10;
+            } else {
+              await ensureSpace(tH + 30);
+              ctx.fillStyle = b.accent || "#312e81";
+              ctx.font = `bold 18px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PW - MX - 10, y); y += 25; });
+              y += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              for (let j = 0; j < bWrapped.length; j++) {
+                for (let k = 0; k < bWrapped[j].length; k++) {
+                  await ensureSpace(28);
+                  ctx.fillText(bWrapped[j][k], PW - MX - 14, y);
+                  y += 23;
+                }
+                y += 4;
+              }
+              y += 10;
+            }
+          }
+        }
+
+        const total = pages.length;
+        status.textContent = `جاري تجميع ملف الـ PDF (${total} صفحات)...`;
+        await new Promise(r => setTimeout(r, 15));
+
+        const jpegBytesList = pages.map((pg, idx) => {
+          const pc = pg.getContext("2d");
+          pc.strokeStyle = "#e2e8f0";
+          pc.lineWidth = 1.5;
+          pc.beginPath();
+          pc.moveTo(MX, PH - 56);
+          pc.lineTo(PW - MX, PH - 56);
+          pc.stroke();
+          pc.fillStyle = "#64748b";
+          pc.font = `15px ${FONT}`;
+          pc.direction = "rtl";
+          pc.textAlign = "center";
+          pc.textBaseline = "top";
+          pc.fillText(`صفحة ${idx + 1} من ${total}`, PW / 2, PH - 38);
+
+          const b64 = pg.toDataURL("image/jpeg", 0.92).split(",")[1];
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let m = 0; m < bin.length; m++) u8[m] = bin.charCodeAt(m);
+          return u8;
+        });
+
+        const blob = assemblePdfBinary(jpegBytesList);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = scope === "all" ? "Alkaloids_GiveReason_Reactions.pdf" : `Alkaloids_GiveReason_${activeTab}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        modal.classList.remove("open");
+      } catch (err) {
+        status.textContent = "حدث خطأ أثناء إنشاء الـ PDF، حاول مرة أخرى.";
+        setTimeout(() => modal.classList.remove("open"), 2200);
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
