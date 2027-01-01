@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة المقالي المضمون — Phyto Essay (Alkaloids)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #ccfbf1;
+      --slate-deep: #0f172a;
+      --indigo: #3730a3;
+      --indigo-soft: #e0e7ff;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --emerald-text: #065f46;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-text: #92400e;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --rose-text: #9f1239;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --teal: #14b8a6;
+      --teal-dark: #0d9488;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --slate-deep: #020617;
+      --indigo: #818cf8;
+      --indigo-soft: rgba(99, 102, 241, 0.18);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6ee7b7;
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
+      --rose: #fb7185;
+      --rose-soft: rgba(225, 29, 72, 0.16);
+      --rose-text: #fda4af;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Arabic UI Display", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 64px;
+    }
+
+    .en {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 20px 16px 18px;
+    }
+    .hero-inner { max-width: 1160px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      color: #99f6e4;
+      padding: 3px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.35; margin-bottom: 4px; }
+    .hero p { font-size: 0.92rem; color: #cbd5e1; }
+
+    /* Sticky Top Controls & Tabs */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      padding: 10px 14px;
+    }
+    .sticky-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--teal); background: var(--surface); }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-pdf {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-pdf:hover { background: var(--teal-dark); color: #ffffff; }
+    .btn-quiz.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    /* PDF Dropdown */
+    .pdf-wrap { position: relative; }
+    .pdf-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 225px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      padding: 6px;
+      display: none;
+      z-index: 200;
+    }
+    .pdf-menu.open { display: block; }
+    .pdf-menu-item {
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pdf-menu-item:hover { background: var(--surface-alt); color: var(--teal); }
+
+    /* Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--teal); }
+    .tab-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Main Container */
+    .container { max-width: 1160px; margin: 20px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Self-Test Mode Banner & Blur */
+    .quiz-banner {
+      display: none;
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo);
+      color: var(--indigo);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.quiz-mode .quiz-banner { display: flex; }
+
+    .reag {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 800;
+      transition: filter 0.2s ease, background 0.2s ease;
+    }
+    body.dark .reag { color: #5eead4; }
+    body.quiz-mode .reag {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background: rgba(55, 48, 163, 0.22);
+    }
+    body.quiz-mode .reag:hover { filter: blur(4px); }
+    body.quiz-mode .reag.revealed {
+      filter: none;
+      user-select: auto;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .card-title { font-size: 1.13rem; font-weight: 800; color: var(--teal); }
+    .plant-meta { font-size: 0.85rem; color: var(--text-muted); margin-top: 3px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .badge-amber { background: var(--amber-soft); color: var(--amber-text); border: 1px solid var(--amber); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid var(--indigo); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald-text); border: 1px solid var(--emerald); }
+
+    .principle-box {
+      background: var(--surface-alt);
+      border-right: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.91rem;
+    }
+
+    /* Compound Path Filter Buttons */
+    .path-filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 11px;
+      align-items: center;
+    }
+    .path-label { font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-left: 4px; }
+    .path-btn {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .path-btn:hover { border-color: var(--emerald); }
+    .path-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Flowchart Steps */
+    .steps-list { display: flex; flex-direction: column; gap: 10px; }
+    .step-item {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      transition: all 0.2s ease;
+    }
+    .step-item.highlight {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.14);
+    }
+    .step-item.dimmed {
+      opacity: 0.32;
+      filter: grayscale(0.5);
+    }
+    .step-top { display: flex; gap: 10px; align-items: flex-start; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-item.highlight .step-num { background: var(--emerald); }
+    .step-text { font-size: 0.93rem; flex: 1; }
+    .why-strip {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-right: 3px solid var(--amber);
+    }
+
+    .extra-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo);
+      font-size: 0.91rem;
+    }
+    .extra-box h4 { color: var(--indigo); font-size: 0.98rem; margin-bottom: 8px; }
+    .extra-box ol { padding-right: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .svg-wrap {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .svg-wrap svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--surface-alt); color: var(--text); font-weight: 800; text-align: right; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .sar-inc { border-top: 5px solid var(--emerald); }
+    .sar-dec { border-top: 5px solid var(--rose); }
+    .sar-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .sar-list li {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .trap-box {
+      background: var(--rose-soft);
+      border: 1.5px solid var(--rose);
+      color: var(--rose-text);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+    .trap-box h4 { margin-bottom: 8px; font-size: 1rem; }
+    .trap-box ul { padding-right: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Loading Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.22rem; }
+      .card { padding: 14px; }
+      .btn { font-size: 0.78rem; padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">Phytochemistry II — Phyto Essay</span>
+      <h1>منصة المقالي المضمون — <span class="en">Phyto Essay (Alkaloids)</span></h1>
+      <p>الـ <span class="en">Isolations</span> المضمونة (8 مخططات) • باقي الـ <span class="en">Isolations</span> للفهم (9) • الـ <span class="en">4 Important Syntheses</span> • <span class="en">Morphine SAR</span></p>
+    </div>
+  </header>
+
+  <!-- Sticky Toolbar & Tabs -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="controls-row">
+        <input type="text" id="globalSearch" class="search-input" placeholder="🔍 ابحث بأي مركب أو كاشف (مثلاً: Morphine, NaOH, Robinson, Pilocarpine, C-6)..." oninput="applySearch()" />
+
+        <button type="button" class="btn btn-quiz" id="quizBtn" onclick="toggleQuiz()">
+          <span>🧠</span><span id="quizLbl">وضع الاختبار الذاتي</span>
+        </button>
+
+        <div class="pdf-wrap">
+          <button type="button" class="btn btn-pdf" onclick="togglePdfMenu(event)">
+            <span>📄</span><span>حفظ الملف كـ PDF</span><span>▾</span>
+          </button>
+          <div class="pdf-menu" id="pdfMenu">
+            <button type="button" class="pdf-menu-item" onclick="exportToPDF('current')">📑 حفظ القسم الحالي PDF</button>
+            <button type="button" class="pdf-menu-item" onclick="exportToPDF('all')">📚 حفظ المنصة كاملة PDF</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="themeBtn" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span><span id="themeLbl">ليلي</span>
+        </button>
+      </div>
+
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1')">⭐ الـ Isolations المضمونة (8)</button>
+        <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2')">🧠 باقي الـ Isolations للفهم (9)</button>
+        <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3')">🧪 الـ 4 Important Syntheses</button>
+        <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4')">🧬 Morphine SAR</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Self-Test Banner -->
+    <div class="quiz-banner">
+      <span>🧠 وضع الاختبار الذاتي مُفعّل: اضغط على أي كاشف أو ناتج مموّه لإظهاره ومراجعة حفظك!</span>
+      <button type="button" class="btn" onclick="revealAll()">إظهار الكل مؤقتاً</button>
+    </div>
+
+    <!-- ==================== TAB 1: REVISION ISOLATIONS (8) ==================== -->
+    <section class="tab-panel active" id="tab-1">
+      <div id="tab1Root"></div>
+    </section>
+
+    <!-- ==================== TAB 2: NON-REVISION ISOLATIONS (9) ==================== -->
+    <section class="tab-panel" id="tab-2">
+      <div id="tab2Root" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 4 IMPORTANT SYNTHESES ==================== -->
+    <section class="tab-panel" id="tab-3">
+      <div id="tab3Root"></div>
+    </section>
+
+    <!-- ==================== TAB 4: MORPHINE SAR ==================== -->
+    <section class="tab-panel" id="tab-4">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Morphine SAR — علاقة التركيب بالنشاط المسكن (<span class="en">Structure Activity Relationship</span>)</h2>
+            <div class="plant-meta">مقارنة التعديلات التي تزيد الفاعلية المسكنة (5) مقابل التعديلات التي تقللها (6) + جدول مواضع الكربونات السريع</div>
+          </div>
+          <span class="badge badge-amber">⭐ سؤال مقالي مضمون</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card sar-inc" style="margin-bottom:0;">
+            <h3 style="color:var(--emerald); font-size:1.05rem;">✅ Analgesic Activity INCREASES by (5 تعديلات)</h3>
+            <ul class="sar-list">
+              <li><strong>1)</strong> <span class="reag en">Catalytic reduction, methylation, oxidation, or even elimination</span> of the <strong class="en">C-6-OH (alcoholic OH group)</strong>.</li>
+              <li><strong>2)</strong> Introduction of an <span class="reag en">OH group at C-14</span>.</li>
+              <li><strong>3)</strong> Introduction of a <span class="reag en">CH₃ group at C-5</span>.</li>
+              <li><strong>4)</strong> Replacement of <span class="en">N-CH₃</span> group by other groups e.g. <span class="reag en">phenylethyl (N-CH₂-CH₂-Ph)</span> group.</li>
+              <li><strong>5)</strong> <span class="reag en">Acetylation</span> → <span class="reag en">Diacetylmorphine (Heroin)</span>, which is more potent than morphine.</li>
+            </ul>
+          </div>
+
+          <div class="card sar-dec" style="margin-bottom:0;">
+            <h3 style="color:var(--rose); font-size:1.05rem;">❌ Analgesic Activity DECREASES by (6 تعديلات)</h3>
+            <ul class="sar-list">
+              <li><strong>1)</strong> <span class="reag en">Methylation of the phenolic OH group (C-3-OH)</span> e.g. <span class="reag en">Codeine</span>.</li>
+              <li><strong>2)</strong> <span class="reag en">Opening of the N-containing ring</span>.</li>
+              <li><strong>3)</strong> <span class="reag en">Opening of the 4,5-oxygen bridge</span>.</li>
+              <li><strong>4)</strong> <span class="reag en">Dehydration by heating with HCl</span> → <span class="reag en">Apomorphine</span>.</li>
+              <li><strong>5)</strong> <span class="reag en">Demethylation</span>, <span class="en">N-CH₃ → N-H</span> (<span class="reag en">Nor-morphine</span>).</li>
+              <li><strong>6)</strong> <span class="reag en">Quaternization of the tertiary nitrogen</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:20px 0 8px; color:var(--teal); font-size:1.05rem;">📌 جدول مواضع الكربونات السريع (<span class="en">Quick Carbon-Position Cheat Sheet</span>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الموضع (<span class="en">Position</span>)</th><th>التعديل الكيميائي (<span class="en">Modification</span>)</th><th>الأثر على النشاط المسكن</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong class="en">C-3 (Phenolic OH)</strong></td><td>Methylation (→ <span class="en">Codeine</span>)</td><td><span class="reag" style="color:var(--rose);">❌ يقلل النشاط (Decreases)</span></td></tr>
+              <tr><td><strong class="en">4,5-Oxygen Bridge</strong></td><td>Opening of the 4,5-oxygen bridge</td><td><span class="reag" style="color:var(--rose);">❌ يقلل النشاط (Decreases)</span></td></tr>
+              <tr><td><strong class="en">C-5</strong></td><td>Introduction of a <span class="en">CH₃</span> group</td><td><span class="reag" style="color:var(--emerald);">✅ يزيد النشاط (Increases)</span></td></tr>
+              <tr><td><strong class="en">C-6 (Alcoholic OH)</strong></td><td>Catalytic reduction, methylation, oxidation, or elimination</td><td><span class="reag" style="color:var(--emerald);">✅ يزيد النشاط (Increases)</span></td></tr>
+              <tr><td><strong class="en">C-3 &amp; C-6 (Both OH)</strong></td><td>Acetylation (→ <span class="en">Heroin</span>) | Dehydration w/ HCl (→ <span class="en">Apomorphine</span>)</td><td>Heroin: <span class="reag">✅ يزيد</span> | Apomorphine: <span class="reag">❌ يقلل</span></td></tr>
+              <tr><td><strong class="en">C-14</strong></td><td>Introduction of an <span class="en">OH</span> group</td><td><span class="reag" style="color:var(--emerald);">✅ يزيد النشاط (Increases)</span></td></tr>
+              <tr><td><strong class="en">N-CH₃ / Tertiary N / N-Ring</strong></td><td>Replace w/ <span class="en">Phenylethyl</span> | Demethyl (<span class="en">Nor-</span>), Quaternization, or Open N-ring</td><td>Phenylethyl: <span class="reag">✅ يزيد</span> | الباقي: <span class="reag">❌ يقلل</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PDF Loading Modal -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom:6px; color:var(--teal);">جاري تجهيز ملف الـ PDF...</h3>
+      <p id="pdfMsg" style="font-size:0.88rem; color:var(--text-muted);">يتم الآن تنسيق صفحات A4 بدقة 1:1 بدون أي قص</p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: TAB 1 (8 REVISION ISOLATIONS) ====================
+    const REV_ISOLATIONS = [
+      {
+        id: "iso-cocaine",
+        title: "1. Isolation of Cocaine (from Peruvian coca leaves)",
+        plant: "Erythroxylum truxillense (Peruvian coca) — Fam. Erythroxylaceae",
+        principle: "Cocaine is a diester alkaloid; mild alkali (lime or Na₂CO₃) liberates the free base without hydrolyzing its ester linkages.",
+        filters: null,
+        steps: [
+          { paths: ["all"], text: "Digest leaves with <span class='reag en'>lime or Na₂CO₃ solution</span>.", why: "قلوي ضعيف يحرر الـ Free base بدون تكسير روابط الـ Ester." },
+          { paths: ["all"], text: "Extract with <span class='reag en'>petroleum ether</span>.", why: "يذيب القاعدة الحرة المتحررة." },
+          { paths: ["all"], text: "Extract the alkaloid using <span class='reag en'>dil. HCl</span>.", why: "يحوّل القاعدة لملح Cocaine HCl ذائب في الماء ويترك الشوائب في الطبقة العضوية." },
+          { paths: ["all"], text: "Concentrate the acidic solution → <span class='reag en'>Crystals of Cocaine HCl</span> are obtained.", why: "" }
+        ]
+      },
+      {
+        id: "iso-ipecac",
+        title: "2. Isolation of Ipecacuanha Alkaloids (Emetine, Cephaeline & Psychotrine)",
+        plant: "Powdered root & rhizome of Cephaelis ipecacuanha / C. acuminata — Fam. Rubiaceae",
+        principle: "Emetine is non-phenolic (insoluble in NaOH, soluble in ether); Cephaeline & Psychotrine are phenolic (soluble in NaOH as phenates). Cephaeline dissolves in ether while Psychotrine is insoluble in ether (extracted by CHCl₃).",
+        filters: [
+          { key: "all", label: "الكل" },
+          { key: "emetine", label: "Emetine فقط" },
+          { key: "cephaeline", label: "Cephaeline فقط" },
+          { key: "psychotrine", label: "Psychotrine فقط" }
+        ],
+        steps: [
+          { paths: ["all", "emetine", "cephaeline", "psychotrine"], text: "<strong>Powdered root & rhizome</strong> → Extract with <span class='reag en'>alcohol</span>, concentrate, purify by <span class='reag en'>lead acetate method</span>, filter (Residue: coloring matter & non-alkaloidal substances; Filtrate: alkaloidal bases & salts).", why: "الكحول يستخلص الأملاح والقواعد معاً، وخلات الرصاص ترسب الشوائب غير الألكالويدية." },
+          { paths: ["all", "emetine", "cephaeline", "psychotrine"], text: "Evaporate filtrate to dryness → extract with <span class='reag en'>dil. HCl</span> → filter → Filtrate (<span class='en'>Alkaloidal hydrochlorides</span>).", why: "تحويل الألكالويدات لأملاح HCl نقية ذائبة في الماء." },
+          { paths: ["all", "emetine", "cephaeline", "psychotrine"], text: "<span class='reag en'>Alkalinization with NaOH</span> + <span class='reag en'>Extraction with ether</span> → splits into 2 layers:", why: "NaOH يحبس الفينولات (Cephaeline & Psychotrine) في الماء كـ Phenates ويترك Emetine غير الفينولي يطلع في الإيثر." },
+          { paths: ["all", "emetine"], text: "<strong>[Ether layer — Non-phenolic]</strong> → Evaporation → <span class='reag en'>Emetine</span>.", why: "Emetine غير فينولي ويدوب في الإيثر." },
+          { paths: ["all", "cephaeline", "psychotrine"], text: "<strong>[Aqueous alkaline layer — Phenolic as phenates]</strong> → Acidify with <span class='reag en'>HCl</span> → Alkalinize with <span class='reag en'>NH₄OH</span> → Extract with <span class='reag en'>ether</span>:", why: "NH₄OH قلوي ضعيف يحرر القواعد الفينولية بدون تحويلها لـ Phenates مرة أخرى." },
+          { paths: ["all", "cephaeline"], text: "<strong>[Ether layer]</strong> → Evaporation → <span class='reag en'>Cephaeline</span>.", why: "Cephaeline يذوب في الإيثر." },
+          { paths: ["all", "psychotrine"], text: "<strong>[Aqueous layer]</strong> → Extract with <span class='reag en'>CHCl₃</span> → Evaporation → <span class='reag en'>Psychotrine</span>.", why: "Psychotrine لا يذوب في الإيثر (استثناء ذوبانية) فيُستخلص بالكلوروفورم." }
+        ]
+      },
+      {
+        id: "iso-nux",
+        title: "3. Isolation & Separation of Strychnine and Brucine (Nux vomica)",
+        plant: "Powdered Nux-vomica seeds (Strychnos nux-vomica) — Fam. Loganiaceae",
+        principle: "Both are water-insoluble; Brucine dissolves in 25% ethanol (or acetone) while Strychnine precipitates.",
+        filters: [
+          { key: "all", label: "الكل" },
+          { key: "strychnine", label: "Strychnine فقط" },
+          { key: "brucine", label: "Brucine فقط" }
+        ],
+        steps: [
+          { paths: ["all", "strychnine", "brucine"], text: "<strong>Powdered Nux-vomica seeds</strong> → Mix with <span class='reag en'>Ca(OH)₂</span> + water to make paste, dry at <span class='reag en'>100°C</span> → Extract with <span class='reag en'>CHCl₃</span>.", why: "Ca(OH)₂ يحرر القواعد الحرة، و CHCl₃ يذيب Strychnine و Brucine." },
+          { paths: ["all", "strychnine", "brucine"], text: "Shake CHCl₃ extract with <span class='reag en'>dil. H₂SO₄</span> → Render acid extract alkaline with <span class='reag en'>NH₄OH</span> → Filter precipitated alkaloids → <strong>Residue</strong>.", why: "كلاهما غير ذائب في الماء فيترسبان عند القلوية بـ NH₄OH." },
+          { paths: ["all", "strychnine", "brucine"], text: "Extract Residue with <span class='reag en'>25% ethanol</span> → Filter:", why: "Brucine فقط يذوب في 25% إيثانول بينما Strychnine لا يذوب." },
+          { paths: ["all", "strychnine"], text: "<strong>[Precipitate]</strong> → <span class='reag en'>Strychnine</span>.", why: "" },
+          { paths: ["all", "brucine"], text: "<strong>[Filtrate]</strong> → <span class='reag en'>Brucine</span>.", why: "" }
+        ],
+        extraTitle: "⭐ طرق فصل خليط Strychnine & Brucine الأربعة (مقالي هام):",
+        extraList: [
+          "<strong>Shaking with acetone:</strong> يذوب <span class='reag en'>Brucine فقط</span>.",
+          "<strong>Shaking with 25% ethanol:</strong> يذوب <span class='reag en'>Brucine فقط</span>.",
+          "<strong>K-ferrocyanide:</strong> يترسب <span class='reag en'>Strychnine سريعاً (quickly)</span>، بينما يترسب <span class='reag en'>Brucine ببطء (slowly)</span>.",
+          "<strong>Conc. H₂SO₄ + HNO₃:</strong> يتدمر <span class='reag en'>Brucine فقط</span> (Strychnine أكثر ثباتاً — تُستخدم فقط لتنقية Strychnine من Brucine)."
+        ]
+      },
+      {
+        id: "iso-curare",
+        title: "4. Isolation of Curine and d-Tubocurarine (Curare)",
+        plant: "Aqueous extract from Curare (Chondrodendron tomentosum) — Fam. Menispermaceae",
+        principle: "Curine is a water-insoluble tertiary alkaloid; d-Tubocurarine is a water-soluble quaternary alkaloid precipitated as a double complex with HgCl₂.",
+        filters: [
+          { key: "all", label: "الكل" },
+          { key: "curine", label: "Curine فقط" },
+          { key: "tubo", label: "d-Tubocurarine فقط" }
+        ],
+        steps: [
+          { paths: ["all", "curine", "tubo"], text: "<strong>Aqueous extract from curare</strong> + <span class='reag en'>NH₄OH solution</span>, kept for some time → Filter:", why: "Curine الثلاثي غير ذائب في الماء فيترسب، بينما d-Tubocurarine الرباعي يبقى ذائباً في الرشيح." },
+          { paths: ["all", "curine"], text: "<strong>[Crystalline residue]</strong> → <span class='reag en'>Ether</span> → <span class='reag en'>Curine</span>.", why: "" },
+          { paths: ["all", "tubo"], text: "<strong>[Filtrate]</strong> + <span class='reag en'>Alcoholic solution of HgCl₂</span> → <strong>Precipitated complex</strong> (insoluble double compound).", why: "لأن d-Tubocurarine رباعي لا يُستخلص بالمذيبات العضوية، فنرسبه كمركب مزدوج مع HgCl₂." },
+          { paths: ["all", "tubo"], text: "Precipitated complex + <span class='reag en'>alc.</span> → decompose by <span class='reag en'>H₂S</span> → filter → Filtrate → <span class='reag en'>ether</span> → Precipitate: <span class='reag en'>d-Tubocurarine HCl</span>.", why: "H₂S يرسب الزئبق ويفكك المركب المزدوج." }
+        ]
+      },
+      {
+        id: "iso-opium",
+        title: "5. Isolation of Opium Alkaloids (6 Alkaloids)",
+        plant: "Opium (Papaver somniferum) — Fam. Papaveraceae",
+        principle: "Morphine (phenolic), Codeine (H₂O-soluble), Narceine (-COOH) dissolve in NaOH; only Codeine is extracted by CHCl₃ from NaOH; NH₄OH precipitates Morphine leaving Narceine. Papaverine, Narcotine & Thebaine precipitate in NaOH; Thebaine acetate is H₂O-soluble; Narcotine oxalate is H₂O-soluble while Papaverine oxalate precipitates.",
+        filters: [
+          { key: "all", label: "الكل" },
+          { key: "morphine", label: "Morphine فقط" },
+          { key: "codeine", label: "Codeine فقط" },
+          { key: "narceine", label: "Narceine فقط" },
+          { key: "thebaine", label: "Thebaine فقط" },
+          { key: "papaverine", label: "Papaverine فقط" },
+          { key: "narcotine", label: "Narcotine فقط" }
+        ],
+        steps: [
+          { paths: ["all", "morphine", "codeine", "narceine", "thebaine", "papaverine", "narcotine"], text: "<strong>Opium</strong> + <span class='reag en'>CaCl₂</span> + maceration with <span class='reag en'>H₂O for 24 hrs</span> → Filter (Residue: Ca meconate, lactate & resinate; Filtrate: <span class='en'>Alkaloidal HCl</span>).", why: "CaCl₂ يرسب الأحماض النباتية والراتنج كأملاح كالسيوم ويحول الألكالويدات لأملاح HCl ذائبة." },
+          { paths: ["all", "morphine", "codeine", "narceine", "thebaine", "papaverine", "narcotine"], text: "<span class='reag en'>Alkalinize Filtrate with NaOH</span> → Filter → <strong>Filtrate</strong> (Morphine, Codeine, Narceine) & <strong>Precipitate</strong> (Papaverine, Narcotine, Thebaine).", why: "الفصل الأساسي بين الثلاثي الذائب في NaOH والثلاثي المترسب." },
+          { paths: ["all", "morphine", "codeine", "narceine"], text: "<strong>[Filtrate: Morphine, Codeine, Narceine]</strong> → Extract with <span class='reag en'>CHCl₃</span>:", why: "في وجود NaOH، الكودايين فقط غير فينولي فيُستخلص بالكلوروفورم." },
+          { paths: ["all", "codeine"], text: "<strong>[CHCl₃ layer]</strong> → <span class='reag en'>Codeine</span>.", why: "" },
+          { paths: ["all", "morphine", "narceine"], text: "<strong>[Aqueous layer: Morphine as phenate & Narceine as Na salt]</strong> → Acidify → Alkalinize with <span class='reag en'>NH₄OH</span> → Filter:", why: "NH₄OH يرسب المورفين ويبقي Narceine (-COOH) ذائباً." },
+          { paths: ["all", "morphine"], text: "<strong>[Precipitate]</strong> → <span class='reag en'>Morphine</span>.", why: "" },
+          { paths: ["all", "narceine"], text: "<strong>[Filtrate]</strong> → <span class='reag en'>Narceine</span>.", why: "" },
+          { paths: ["all", "thebaine", "papaverine", "narcotine"], text: "<strong>[Precipitate: Papaverine, Narcotine, Thebaine]</strong> → Solubilize in <span class='reag en'>dil. alcohol</span> → Acidify with <span class='reag en'>acetic acid</span> → Add <span class='reag en'>boiling H₂O</span> → Filter:", why: "Thebaine acetate يذوب في الماء المغلي بينما Papaverine & Narcotine يترسبان." },
+          { paths: ["all", "thebaine"], text: "<strong>[Filtrate]</strong> → Concentrate → Alkalinize with <span class='reag en'>NH₄OH</span> → <span class='reag en'>Thebaine</span>.", why: "" },
+          { paths: ["all", "papaverine", "narcotine"], text: "<strong>[Precipitate: Papaverine & Narcotine]</strong> → Add <span class='reag en'>boiling H₂O + 0.3% oxalic acid</span> → Filter:", why: "Narcotine oxalate يذوب في الماء بينما Papaverine oxalate غير ذائب فيترسب." },
+          { paths: ["all", "papaverine"], text: "<strong>[Precipitate]</strong> → <span class='reag en'>Papaverine</span>.", why: "" },
+          { paths: ["all", "narcotine"], text: "<strong>[Filtrate]</strong> → <span class='reag en'>Narcotine</span>.", why: "" }
+        ]
+      },
+      {
+        id: "iso-eserine",
+        title: "6. Isolation of Eserine (Physostigmine)",
+        plant: "Powdered Calabar bean seeds (Physostigma venenosum) — Fam. Leguminosae",
+        principle: "Mild alkali (Na₂CO₃) prevents ester hydrolysis and oxidation to red Rubreserine.",
+        filters: null,
+        steps: [
+          { paths: ["all"], text: "<strong>Powdered seeds</strong> → Extract with <span class='reag en'>hot alcohol</span> → Evaporate → <strong>Residue</strong>.", why: "الكحول يستخلص الأملاح والقواعد معاً." },
+          { paths: ["all"], text: "Add <span class='reag en'>water</span> to remove fatty layer → <strong>Aqueous layer</strong>.", why: "إزالة الطبقة الدهنية." },
+          { paths: ["all"], text: "Render alkaline with <span class='reag en'>Na₂CO₃</span> + Extract with <span class='reag en'>ether</span> → Ether layer → <span class='reag en'>Eserine</span>.", why: "Na₂CO₃ قلوي خفيف يحمي رابطة الـ Ester ويمنع تكوين Rubreserine الأحمر." }
+        ]
+      },
+      {
+        id: "iso-tea",
+        title: "7. Isolation of Tea Purines (Caffeine, Theophylline & Theobromine)",
+        plant: "Powdered Tea leaves (Camellia sinensis) — Fam. Theaceae",
+        principle: "Purines dissolve in boiling H₂O; lead acetate precipitates tannins; Caffeine dissolves in CHCl₃; NH₃ dissolves Theophylline leaving Theobromine insoluble.",
+        filters: [
+          { key: "all", label: "الكل" },
+          { key: "caffeine", label: "Caffeine فقط" },
+          { key: "theophylline", label: "Theophylline فقط" },
+          { key: "theobromine", label: "Theobromine فقط" }
+        ],
+        steps: [
+          { paths: ["all", "caffeine", "theophylline", "theobromine"], text: "<strong>Powdered Tea</strong> → Boil with <span class='reag en'>H₂O</span>, filter → Add <span class='reag en'>Lead acetate</span>, filter.", why: "الماء المغلي يذيب البيورينات، وخلات الرصاص ترسب التانينات (Tannins)." },
+          { paths: ["all", "caffeine", "theophylline", "theobromine"], text: "Concentrate + Add <span class='reag en'>Sodium hydrogen phosphate</span>, filter → Filtrate.", why: "لإزالة الرصاص الزائد (to remove excess lead)." },
+          { paths: ["all", "caffeine", "theophylline", "theobromine"], text: "Shake filtrate with <span class='reag en'>CHCl₃</span>:", why: "الكافيين فقط يذوب في الكلوروفورم." },
+          { paths: ["all", "caffeine"], text: "<strong>[CHCl₃ layer]</strong> → <span class='reag en'>Caffeine</span>.", why: "" },
+          { paths: ["all", "theophylline", "theobromine"], text: "<strong>[Aqueous layer: Theophylline & Theobromine]</strong> → Add <span class='reag en'>NH₃</span>:", why: "Theophylline يذوب في NH₃ بينما Theobromine لا يذوب." },
+          { paths: ["all", "theophylline"], text: "<strong>[Soluble]</strong> → <span class='reag en'>Theophylline</span>.", why: "" },
+          { paths: ["all", "theobromine"], text: "<strong>[Insoluble]</strong> → <span class='reag en'>Theobromine</span>.", why: "" }
+        ]
+      },
+      {
+        id: "iso-pilocarpine",
+        title: "8. Isolation of Pilocarpine (Jaborandi leaves)",
+        plant: "Powdered Jaborandi leaves (Pilocarpus microphyllus / P. jaborandi) — Fam. Rutaceae",
+        principle: "Mild alkalis (Na₂CO₃ and NH₃) protect the lactone ring (opened by NaOH/KOH → loss of activity).",
+        filters: null,
+        steps: [
+          { paths: ["all"], text: "<strong>Powdered Jaborandi leaves</strong> → Treat with <span class='reag en'>Na₂CO₃ solution</span> → Extract with <span class='reag en'>benzene</span>.", why: "Na₂CO₃ قلوي ضعيف يحرر القاعدة بدون فتح حلقة اللاكتون." },
+          { paths: ["all"], text: "Acidify benzene layer with <span class='reag en'>dil. HCl</span> → <strong>Acidic aqueous layer</strong>.", why: "تنقية الألكالويد في صورة ملح ذائب في الماء." },
+          { paths: ["all"], text: "Alkalinize acidic aqueous layer with <span class='reag en'>NH₃</span> → Extract with <span class='reag en'>CHCl₃</span>.", why: "الأمونيا لا تفتح حلقة اللاكتون." },
+          { paths: ["all"], text: "Shake CHCl₃ layer with <span class='reag en'>HCl</span> & allow alkaloidal salt to crystallize → <span class='reag en'>Pilocarpine HCl</span>.", why: "" }
+        ]
+      }
+    ];
+
+    // ==================== DATA: TAB 2 (9 NON-REVISION ISOLATIONS) ====================
+    const NON_REV_ISOLATIONS = [
+      {
+        title: "1. General Basicity Fractionation (Lecture 2)",
+        principle: "فصل الألكالويدات حسب درجة القاعدية (Neutral/Weak vs Strong 1°/2°/3° vs Quaternary).",
+        reagents: "<span class='reag en'>Pet. ether</span> (defatting) → <span class='reag en'>70% alcohol</span> (extracts both salts & free bases) → <span class='reag en'>CHCl₃ + 5% H₂SO₄</span> → <span class='reag en'>NH₄OH/Na₂CO₃ + CHCl₃</span>.",
+        trap: "<strong>الفهم:</strong> القواعد الضعيفة/المتعادلة تبقى في CHCl₃ أمام الحمض المخفف؛ القواعد القوية (1°,2°,3°) تدخل CHCl₃ بعد NH₄OH؛ بينما <strong>Quaternary ammonium bases</strong> تبقى محبوسة في الطبقة المائية القاعدية!"
+      },
+      {
+        title: "2. Ephedrine (Prep & Separation from ψ-Ephedrine)",
+        principle: "القاعدة الحرة متطايرة بالبخار (Volatile with steam) وذائبة في الماء.",
+        reagents: "<span class='reag en'>Steam distillation</span> أو <span class='reag en'>Benzene</span> (ممنوع CHCl₃!).",
+        trap: "<strong>Give Reason:</strong> الكلوروفورم القديم يحوّل Ephedrine لـ <span class='en'>Ephedrine HCl + toxic phosgene</span>! | الفصل عن ψ-ephedrine: قاعدة Ephedrine أكثر ذوباناً في الماء، لكن oxalate أقل ذوباناً في الماء، و HCl أقل ذوباناً في CHCl₃/الكحول."
+      },
+      {
+        title: "3. Colchicine",
+        principle: "قاعدة أميدية ضعيفة جداً لا تكوّن أملاحاً محددة.",
+        reagents: "Defatted seeds + <span class='reag en'>CHCl₃</span> → concentrate + <span class='reag en'>alcohol</span> (whitish ppt) → cool, crystallize, recrystallize from <span class='reag en'>ethyl acetate</span>.",
+        trap: "<strong>Give Reason:</strong> لا تُستخدم خطوة حمض/قلوي لأنه <span class='en'>Amide</span> ضعيف جداً."
+      },
+      {
+        title: "4. Tobacco Alkaloids (5 Alkaloids)",
+        principle: "الفصل بالتطاير بالبخار ثم التفريق بين 3° amine و 2° amines بحمض النيتروز البارد.",
+        reagents: "<span class='reag en'>NaOH + Steam distillation</span> (Volatile: Nicotine, Nor-nicotine, Anabasine | Non-volatile: Nicoteine liq., Nicotelline solid) → <span class='reag en'>cold HCl + NaNO₂</span>.",
+        trap: "<strong>MCQ:</strong> مع HCl + NaNO₂ البارد: <span class='en'>Anabasine & Nor-nicotine (2°)</span> يكوّنان <span class='reag en'>oily nitroso derivatives</span>، بينما <span class='en'>Nicotine (3°)</span> يبقى في الماء كـ <span class='reag en'>Nicotine HCl</span>."
+      },
+      {
+        title: "5. Pomegranate Alkaloids (4 Alkaloids)",
+        principle: "الفصل حسب قوة القاعدية بقلوي ضعيف ثم قلوي قوي.",
+        reagents: "<span class='reag en'>Ca(OH)₂</span> (يحرر القواعد ويرسب التانينات) → <span class='reag en'>Na₂CO₃</span> (يحرر الضعيفة: Methylpelletierine & Pseudopelletierine) → <span class='reag en'>NaOH</span> (يحرر القوية: Pelletierine & Isopelletierine).",
+        trap: "<strong>MCQ:</strong> بعد H₂SO₄: <span class='reag en'>Pelletierine sulfate (crystalline)</span> vs <span class='reag en'>Isopelletierine sulfate (oily)</span>."
+      },
+      {
+        title: "6. Solanaceous / Belladonna (Atropine, Hyoscyamine, Hyoscine)",
+        principle: "Hyoscine أضعف قاعدية؛ و Atropine و Hyoscyamine يُفصلان بذوبانية الأوكسالات.",
+        reagents: "<span class='reag en'>NaHCO₃ + ether</span> (Hyoscine) → <span class='reag en'>NH₃ + CHCl₃</span> (Atropine & Hyoscyamine) → oxalates in <span class='reag en'>acetone:ether (1:1)</span>.",
+        trap: "<strong>Give Reason:</strong> ممنوع NaOH/KOH لأنها تكسر روابط الـ Ester! | <span class='reag en'>Atropine oxalate</span> غير ذائب في acetone:ether فيتبلور أولاً."
+      },
+      {
+        title: "7. Cinchona Alkaloids (4 Alkaloids)",
+        principle: "اختلاف ذوبانية السلفات والإيثر وطرطرات الأيزومرات (L vs d).",
+        reagents: "<span class='reag en'>CaO + NaOH + hot benzene</span> → <span class='reag en'>pH 6.5 (Na₂CO₃)</span> (يرسب Quinine monosulfate) → <span class='reag en'>ether</span> (Cinchonine غير ذائب) → <span class='reag en'>25% Rochelle's salt</span>.",
+        trap: "<strong>MCQ:</strong> طرطرات L-isomer (<span class='reag en'>Cinchonidine tartrate</span>) تترسب، بينما d-isomer (<span class='reag en'>Quinidine tartrate</span>) تذوب في الماء."
+      },
+      {
+        title: "8. Ergot Alkaloids (Ergometrine vs Ergotamine)",
+        principle: "Ergometrine ذائب في الماء؛ Ergotamine غير ذائب في الماء.",
+        reagents: "<strong>Ergometrine:</strong> dil. H₂SO₄ + <span class='reag en'>BaSO₄</span> (يرسب الشوائب) + <span class='reag en'>CO₂</span> (يزيل Ba الزائد).<br><strong>Ergotamine:</strong> <span class='reag en'>Aluminum sulfate</span> (double compound) + hot benzene (يزيل الشوائب) + <span class='reag en'>NH₃</span> + benzene.",
+        trap: "<strong>MCQ:</strong> Ergometrine يذوب في الماء (Blue fluorescence) ولا يذوب في CHCl₃؛ Ergotamine العكس!"
+      },
+      {
+        title: "9. Rauwolfia Alkaloids (Reserpine, Rescinnamine, Deserpidine)",
+        principle: "قواعد ضعيفة تُستخلص بـ CHCl₃ مباشرة من الحمض المخفف.",
+        reagents: "<span class='reag en'>10% NaHCO₃ or Na₂CO₃</span> + benzene → dil. acid → <span class='reag en'>CHCl₃</span> → crystallize from <span class='reag en'>MeOH</span>.",
+        trap: "<strong>MCQ:</strong> من MeOH يتبلور <span class='reag en'>Reserpine</span>، بينما <span class='reag en'>Rescinnamine & Deserpidine</span> في الـ mother liquor وتُفصل بـ <span class='en'>Column chromatography</span>."
+      }
+    ];
+
+    // ==================== DATA: TAB 3 (4 IMPORTANT SYNTHESES) ====================
+    const SYNTHESES = [
+      {
+        id: "syn-atropine",
+        title: "1. Synthesis of Atropine (Robinson's Condensation)",
+        badge: "Robinson's Condensation",
+        svg: `<svg viewBox="0 0 720 116" xmlns="http://www.w3.org/2000/svg">
+          <rect width="720" height="116" fill="#fff" rx="8"/>
+          <rect x="8" y="22" width="165" height="70" rx="8" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+          <text x="90" y="44" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#3730a3">Succinaldehyde</text>
+          <text x="90" y="61" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#3730a3">+ Methylamine</text>
+          <text x="90" y="78" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#3730a3">+ Acetone dicarboxylic acid</text>
+          <line x1="175" y1="57" x2="218" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="218,52 226,57 218,62" fill="#0f766e"/>
+          <text x="198" y="46" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#e11d48">-2 H2O</text>
+          <rect x="228" y="32" width="118" height="50" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="287" y="53" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#0f172a">Tropinone</text>
+          <text x="287" y="69" text-anchor="middle" font-family="Arial" font-size="10" fill="#475569">dicarboxylic acid</text>
+          <line x1="348" y1="57" x2="390" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="390,52 398,57 390,62" fill="#0f766e"/>
+          <text x="371" y="46" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#e11d48">-2 CO2</text>
+          <rect x="400" y="36" width="80" height="42" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="440" y="61" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#0f172a">Tropinone</text>
+          <line x1="482" y1="57" x2="526" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="526,52 534,57 526,62" fill="#0f766e"/>
+          <text x="506" y="45" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#0f766e">NaBH4</text>
+          <text x="506" y="73" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">Reduction</text>
+          <rect x="536" y="36" width="66" height="42" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="569" y="61" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#0f766e">Tropine</text>
+          <line x1="604" y1="57" x2="642" y2="57" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="642,52 650,57 642,62" fill="#059669"/>
+          <text x="625" y="42" text-anchor="middle" font-family="Arial" font-size="9" font-weight="bold" fill="#059669">+ dl-tropic</text>
+          <text x="625" y="73" text-anchor="middle" font-family="Arial" font-size="9" fill="#475569">Esterif.</text>
+          <rect x="652" y="34" width="62" height="46" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="683" y="61" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="bold" fill="#065f46">Atropine</text>
+        </svg>`,
+        steps: [
+          "<strong>Condensation:</strong> <span class='reag en'>Succinaldehyde + Methylamine + Acetone dicarboxylic acid</span> → (-2 H₂O) → <span class='reag en'>Tropinone dicarboxylic acid</span>.",
+          "<strong>Decarboxylation:</strong> <span class='reag en'>-2 CO₂</span> → <span class='reag en'>Tropinone</span>.",
+          "<strong>Reduction:</strong> <span class='reag en'>NaBH₄</span> → <span class='reag en'>Tropine</span>.",
+          "<strong>Esterification:</strong> + <span class='reag en'>dl-tropic acid</span> → <span class='reag en'>Atropine</span>."
+        ]
+      },
+      {
+        id: "syn-cocaine",
+        title: "2. Synthesis of Cocaine (Robinson's Condensation)",
+        badge: "Robinson's Condensation",
+        svg: `<svg viewBox="0 0 720 116" xmlns="http://www.w3.org/2000/svg">
+          <rect width="720" height="116" fill="#fff" rx="8"/>
+          <rect x="6" y="18" width="175" height="78" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="93" y="40" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#92400e">Succinaldehyde</text>
+          <text x="93" y="56" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#92400e">+ Methylamine</text>
+          <text x="93" y="72" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#92400e">+ Acetone dicarboxylic acid</text>
+          <text x="93" y="87" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#e11d48">mono methylester</text>
+          <line x1="183" y1="57" x2="220" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="220,52 228,57 220,62" fill="#0f766e"/>
+          <text x="203" y="46" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#e11d48">-2 H2O</text>
+          <rect x="230" y="30" width="112" height="54" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="286" y="50" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#0f172a">Intermediate</text>
+          <text x="286" y="66" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">(mono methylester)</text>
+          <line x1="344" y1="57" x2="384" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="384,52 392,57 384,62" fill="#0f766e"/>
+          <text x="366" y="46" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#e11d48">-CO2 (1)</text>
+          <rect x="394" y="32" width="90" height="50" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="439" y="53" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0f172a">Tropinone-2-carb.</text>
+          <text x="439" y="68" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">methyl ester</text>
+          <line x1="486" y1="57" x2="524" y2="57" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="524,52 532,57 524,62" fill="#0f766e"/>
+          <text x="506" y="46" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#0f766e">NaBH4</text>
+          <rect x="534" y="32" width="76" height="50" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="572" y="53" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0f766e">Ecgonine</text>
+          <text x="572" y="68" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#0f766e">methyl ester</text>
+          <line x1="612" y1="57" x2="644" y2="57" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="644,52 652,57 644,62" fill="#059669"/>
+          <text x="628" y="42" text-anchor="middle" font-family="Arial" font-size="8.5" font-weight="bold" fill="#059669">+ Benzoic</text>
+          <text x="628" y="73" text-anchor="middle" font-family="Arial" font-size="8.5" fill="#475569">anhydride</text>
+          <rect x="654" y="34" width="60" height="46" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="684" y="61" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="bold" fill="#065f46">Cocaine</text>
+        </svg>`,
+        steps: [
+          "<strong>Condensation:</strong> <span class='reag en'>Succinaldehyde + Methylamine + Acetone dicarboxylic acid mono methylester</span> → (-2 H₂O) → <span class='reag en'>Intermediate</span>.",
+          "<strong>Decarboxylation:</strong> <span class='reag en'>-CO₂ (واحد فقط)</span> → <span class='reag en'>Tropinone-2-carboxylic acid methyl ester</span>.",
+          "<strong>Reduction:</strong> <span class='reag en'>NaBH₄</span> → <span class='reag en'>Ecgonine methyl ester</span>.",
+          "<strong>Esterification:</strong> + <span class='reag en'>Benzoic anhydride</span> → <span class='reag en'>Cocaine</span>."
+        ],
+        comparison: true
+      },
+      {
+        id: "syn-ephedrine",
+        title: "3. Chemical Synthesis of Ephedrine",
+        badge: "3 Steps",
+        svg: `<svg viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="100" fill="#fff" rx="8"/>
+          <rect x="10" y="23" width="150" height="54" rx="8" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+          <text x="85" y="46" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#3730a3">Benzaldehyde (Ph-CHO)</text>
+          <text x="85" y="64" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#3730a3">+ Nitroethane (CH3CH2NO2)</text>
+          <line x1="162" y1="50" x2="210" y2="50" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="210,45 218,50 210,55" fill="#0f766e"/>
+          <text x="188" y="40" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#0f766e">K2CO3</text>
+          <rect x="220" y="26" width="142" height="48" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="291" y="54" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#0f172a">Ph-CH(OH)-CH(CH3)-NO2</text>
+          <line x1="364" y1="50" x2="412" y2="50" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="412,45 420,50 412,55" fill="#0f766e"/>
+          <text x="390" y="40" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#0f766e">Reduction</text>
+          <rect x="422" y="24" width="118" height="52" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="481" y="46" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#0f766e">Norephedrine</text>
+          <text x="481" y="63" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">(-NH2)</text>
+          <line x1="542" y1="50" x2="590" y2="50" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="590,45 598,50 590,55" fill="#059669"/>
+          <text x="568" y="40" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#059669">Methylation</text>
+          <rect x="600" y="24" width="90" height="52" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="645" y="46" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="bold" fill="#065f46">Ephedrine</text>
+          <text x="645" y="63" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#065f46">(-NHCH3)</text>
+        </svg>`,
+        steps: [
+          "<strong>Condensation:</strong> <span class='reag en'>Benzaldehyde (Ph-CHO) + Nitroethane (CH₃CH₂NO₂)</span> —(<span class='reag en'>K₂CO₃</span>)→ <span class='reag en'>Ph-CH(OH)-CH(CH₃)-NO₂</span>.",
+          "<strong>Reduction:</strong> <span class='en'>(-NO₂ → -NH₂)</span> → <span class='reag en'>Norephedrine (Ph-CH(OH)-CH(CH₃)-NH₂)</span>.",
+          "<strong>Methylation:</strong> <span class='en'>(-NH₂ → -NHCH₃)</span> → <span class='reag en'>Ephedrine (Ph-CH(OH)-CH(CH₃)-NHCH₃)</span>."
+        ]
+      },
+      {
+        id: "syn-psilocin",
+        title: "4. Synthesis of Psilocin & Psilocybin",
+        badge: "Indole Synthesis",
+        svg: `<svg viewBox="0 0 720 112" xmlns="http://www.w3.org/2000/svg">
+          <rect width="720" height="112" fill="#fff" rx="8"/>
+          <rect x="8" y="23" width="142" height="60" rx="8" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.5"/>
+          <text x="79" y="47" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#3730a3">4-Benzyloxyindole</text>
+          <text x="79" y="66" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#3730a3">+ Oxalyl chloride</text>
+          <line x1="152" y1="53" x2="196" y2="53" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="196,48 204,53 196,58" fill="#0f766e"/>
+          <text x="176" y="42" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#0f766e">NH(Me)2</text>
+          <rect x="206" y="26" width="126" height="54" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="269" y="48" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0f172a">4-Benzyloxy-3-indolyl</text>
+          <text x="269" y="64" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">glyoxyldimethylamide</text>
+          <line x1="334" y1="53" x2="374" y2="53" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="374,48 382,53 374,58" fill="#0f766e"/>
+          <text x="356" y="42" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#0f766e">LiAlH4</text>
+          <rect x="384" y="26" width="122" height="54" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+          <text x="445" y="48" text-anchor="middle" font-family="Arial" font-size="9.5" font-weight="bold" fill="#0f172a">4-Benzyloxy-N-</text>
+          <text x="445" y="64" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#475569">dimethyltryptamine</text>
+          <line x1="508" y1="53" x2="548" y2="53" stroke="#0f766e" stroke-width="2.2"/>
+          <polygon points="548,48 556,53 548,58" fill="#0f766e"/>
+          <text x="530" y="42" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#e11d48">Pd / H2</text>
+          <text x="530" y="70" text-anchor="middle" font-family="Arial" font-size="8.5" fill="#475569">Ether cleav.</text>
+          <rect x="558" y="32" width="60" height="42" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+          <text x="588" y="57" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#0f766e">Psilocin</text>
+          <line x1="620" y1="53" x2="646" y2="53" stroke="#059669" stroke-width="2.2"/>
+          <polygon points="646,48 654,53 646,58" fill="#059669"/>
+          <text x="633" y="41" text-anchor="middle" font-family="Arial" font-size="8" font-weight="bold" fill="#059669">Phosph.</text>
+          <rect x="656" y="32" width="58" height="42" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="685" y="57" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#065f46">Psilocybin</text>
+        </svg>`,
+        steps: [
+          "<strong>Acylation + Amidation:</strong> <span class='reag en'>4-Benzyloxyindole + Oxalyl chloride</span> —(<span class='reag en'>NH(Me)₂</span>)→ <span class='reag en'>4-benzyloxy-3-indolyl-glyoxyldimethylamide</span>.",
+          "<strong>Reduction:</strong> <span class='reag en'>LiAlH₄</span> → <span class='reag en'>4-benzyloxy-N-dimethyltryptamine</span>.",
+          "<strong>Cleavage of phenolic ether:</strong> <span class='reag en'>Pd / H₂</span> → <span class='reag en'>Psilocin</span>.",
+          "<strong>Phosphorylation:</strong> → <span class='reag en'>Psilocybin</span>."
+        ]
+      }
+    ];
+
+    // ==================== STATE & UI ====================
+    let activeTab = "tab-1";
+
+    function init() {
+      try {
+        if (localStorage.getItem("alk_essay_theme") === "dark") {
+          document.body.classList.add("dark");
+          updateThemeUI();
+        }
+      } catch (e) {}
+
+      renderTab1();
+      renderTab2();
+      renderTab3();
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".pdf-wrap")) {
+          document.getElementById("pdfMenu").classList.remove("open");
+        }
+        if (document.body.classList.contains("quiz-mode")) {
+          const el = e.target.closest(".reag");
+          if (el) el.classList.toggle("revealed");
+        }
+      });
+    }
+
+    function switchTab(id) {
+      activeTab = id;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      applySearch();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function togglePdfMenu(e) {
+      e.stopPropagation();
+      document.getElementById("pdfMenu").classList.toggle("open");
+    }
+
+    function toggleQuiz() {
+      const on = document.body.classList.toggle("quiz-mode");
+      document.getElementById("quizBtn").classList.toggle("active", on);
+      document.getElementById("quizLbl").textContent = on ? "إيقاف الاختبار الذاتي" : "وضع الاختبار الذاتي";
+      if (!on) document.querySelectorAll(".reag.revealed").forEach(el => el.classList.remove("revealed"));
+    }
+
+    function revealAll() {
+      document.querySelectorAll(".reag").forEach(el => el.classList.add("revealed"));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      try { localStorage.setItem("alk_essay_theme", document.body.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const d = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = d ? "☀️" : "🌙";
+      document.getElementById("themeLbl").textContent = d ? "نهاري" : "ليلي";
+    }
+
+    function setSchemePath(schemeId, pathKey) {
+      const card = document.getElementById(schemeId);
+      if (!card) return;
+      card.querySelectorAll(".path-btn").forEach(b => b.classList.toggle("active", b.dataset.path === pathKey));
+      card.querySelectorAll(".step-item").forEach(step => {
+        const list = (step.dataset.paths || "").split(",");
+        if (pathKey === "all") {
+          step.classList.remove("highlight", "dimmed");
+        } else if (list.includes(pathKey)) {
+          step.classList.add("highlight");
+          step.classList.remove("dimmed");
+        } else {
+          step.classList.add("dimmed");
+          step.classList.remove("highlight");
+        }
+      });
+    }
+
+    function renderTab1() {
+      document.getElementById("tab1Root").innerHTML = REV_ISOLATIONS.map(s => `
+        <article class="card searchable" id="${s.id}">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title en">${s.title}</h2>
+              <div class="plant-meta">🌿 <span class="en" style="font-weight:500;">${s.plant}</span></div>
+            </div>
+            <span class="badge badge-amber">⭐ مقالي Revision</span>
+          </div>
+          <div class="principle-box"><strong>المبدأ العلمي (<span class="en">Principle</span>):</strong> <span class="en" style="font-weight:500;">${s.principle}</span></div>
+          ${s.filters ? `
+            <div class="path-filters">
+              <span class="path-label">🎯 مسار مركب واحد:</span>
+              ${s.filters.map((f, i) => `<button type="button" class="path-btn ${i === 0 ? "active" : ""}" data-path="${f.key}" onclick="setSchemePath('${s.id}','${f.key}')">${f.label}</button>`).join("")}
+            </div>
+          ` : ""}
+          <div class="steps-list">
+            ${s.steps.map((st, idx) => `
+              <div class="step-item" data-paths="${st.paths.join(",")}">
+                <div class="step-top">
+                  <span class="step-num">${idx + 1}</span>
+                  <div class="step-text">${st.text}</div>
+                </div>
+                ${st.why ? `<div class="why-strip">💡 <strong>لماذا؟ (Give Reason):</strong> ${st.why}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          ${s.extraList ? `
+            <div class="extra-box">
+              <h4>${s.extraTitle}</h4>
+              <ol>${s.extraList.map(it => `<li>${it}</li>`).join("")}</ol>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    function renderTab2() {
+      document.getElementById("tab2Root").innerHTML = NON_REV_ISOLATIONS.map(s => `
+        <article class="card searchable" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2 class="card-title en">${s.title}</h2>
+            <span class="badge badge-indigo">فهم • MCQ</span>
+          </div>
+          <div class="principle-box" style="margin-bottom:10px;"><strong>المبدأ:</strong> ${s.principle}</div>
+          <div style="font-size:0.9rem; margin-bottom:10px;"><strong>أهم الخطوات والمواد:</strong> ${s.reagents}</div>
+          <div class="why-strip">🎯 ${s.trap}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderTab3() {
+      document.getElementById("tab3Root").innerHTML = SYNTHESES.map(s => `
+        <article class="card searchable" id="${s.id}">
+          <div class="card-header">
+            <h2 class="card-title en">${s.title}</h2>
+            <span class="badge badge-emerald">⭐ رسم مقالي • ${s.badge}</span>
+          </div>
+          <div class="svg-wrap">${s.svg}</div>
+          <div class="steps-list">
+            ${s.steps.map((st, i) => `
+              <div class="step-item">
+                <div class="step-top">
+                  <span class="step-num">${i + 1}</span>
+                  <div class="step-text">${st}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          ${s.comparison ? `
+            <div class="extra-box" style="margin-top:16px;">
+              <h4>⚖️ مقارنة سريعة بين تحضير Atropine و Cocaine (Robinson's Condensation):</h4>
+              <div class="table-wrap" style="margin-top:8px;">
+                <table>
+                  <thead><tr><th>وجه المقارنة</th><th>Atropine</th><th>Cocaine</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>المتفاعل الثالث</strong></td><td><span class="reag en">Acetone dicarboxylic acid</span></td><td><span class="reag en">Acetone dicarboxylic acid mono methylester</span></td></tr>
+                    <tr><td><strong>Decarboxylation</strong></td><td><span class="reag en">-2 CO₂</span></td><td><span class="reag en">-CO₂ (واحد فقط)</span></td></tr>
+                    <tr><td><strong>الكحول بعد NaBH₄</strong></td><td><span class="reag en">Tropine</span></td><td><span class="reag en">Ecgonine methyl ester</span></td></tr>
+                    <tr><td><strong>مادة الأسترة النهائية</strong></td><td><span class="reag en">dl-tropic acid</span></td><td><span class="reag en">Benzoic anhydride</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    function applySearch() {
+      const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
+      const panel = document.getElementById(activeTab);
+      if (!panel) return;
+      panel.querySelectorAll(".searchable").forEach(card => {
+        const match = !q || card.innerText.toLowerCase().includes(q);
+        card.style.display = match ? "" : "none";
+      });
+    }
+
+    // ==================== BULLETPROOF PURE-JS A4 CANVAS-TO-PDF ENGINE ====================
+    function stripHtml(html) {
+      const d = document.createElement("div");
+      d.innerHTML = html;
+      return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function wrapLines(ctx, text, maxW) {
+      const words = String(text).split(" ");
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const test = cur ? cur + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = words[i];
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function buildPdfBlocks(scope) {
+      const blocks = [];
+      const tabs = scope === "all" ? ["tab-1", "tab-2", "tab-3", "tab-4"] : [activeTab];
+
+      if (tabs.includes("tab-1")) {
+        blocks.push({ type: "section", title: "1. الـ Isolations المضمونة للمقالي (ملف Revision — 8 مخططات)" });
+        REV_ISOLATIONS.forEach(s => {
+          blocks.push({
+            type: "scheme",
+            title: s.title,
+            meta: s.plant,
+            principle: s.principle,
+            steps: s.steps.map((st, i) => ({
+              text: `${i + 1}) ${stripHtml(st.text)}`,
+              why: st.why ? `لماذا؟ ${st.why}` : ""
+            })),
+            extra: s.extraList ? { title: s.extraTitle, items: s.extraList.map((x, i) => `${i + 1}) ${stripHtml(x)}`) } : null
+          });
+        });
+      }
+
+      if (tabs.includes("tab-2")) {
+        blocks.push({ type: "section", title: "2. باقي الـ Isolations في المنهج (للفهم والـ MCQ و Give Reason)" });
+        NON_REV_ISOLATIONS.forEach(s => {
+          blocks.push({
+            type: "simple",
+            title: s.title,
+            lines: [
+              `المبدأ: ${stripHtml(s.principle)}`,
+              `أهم الخطوات والمواد: ${stripHtml(s.reagents)}`,
+              `تكة الامتحان: ${stripHtml(s.trap)}`
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-3")) {
+        blocks.push({ type: "section", title: "3. الـ 4 Important Syntheses (للحفظ والرسم في المقالي)" });
+        SYNTHESES.forEach(s => {
+          blocks.push({
+            type: "simple",
+            title: s.title,
+            lines: s.steps.map((st, i) => `${i + 1}) ${stripHtml(st)}`)
+          });
+        });
+        blocks.push({
+          type: "simple",
+          title: "مقارنة سريعة: Atropine vs Cocaine (Robinson's Condensation)",
+          lines: [
+            "• المتفاعل الثالث: Acetone dicarboxylic acid (Atropine) مقابل mono methylester (Cocaine).",
+            "• Decarboxylation: فقد -2 CO₂ (Atropine) مقابل -CO₂ واحد فقط (Cocaine).",
+            "• الكحول بعد NaBH₄: Tropine (Atropine) مقابل Ecgonine methyl ester (Cocaine).",
+            "• مادة الأسترة النهائية: dl-tropic acid (Atropine) مقابل Benzoic anhydride (Cocaine)."
+          ]
+        });
+      }
+
+      if (tabs.includes("tab-4")) {
+        blocks.push({ type: "section", title: "4. Morphine SAR (علاقة التركيب بالنشاط المسكن)" });
+        blocks.push({
+          type: "simple",
+          title: "Analgesic Activity INCREASES by (5 تعديلات تزيد الفاعلية):",
+          lines: [
+            "1) Catalytic reduction, methylation, oxidation, or elimination of C-6-OH (alcoholic OH).",
+            "2) Introduction of an OH group at C-14.",
+            "3) Introduction of a CH₃ group at C-5.",
+            "4) Replacement of N-CH₃ by phenylethyl (N-CH₂-CH₂-Ph).",
+            "5) Acetylation → Diacetylmorphine (Heroin), more potent than morphine."
+          ]
+        });
+        blocks.push({
+          type: "simple",
+          title: "Analgesic Activity DECREASES by (6 تعديلات تقلل الفاعلية):",
+          lines: [
+            "1) Methylation of phenolic OH (C-3-OH) e.g. Codeine.",
+            "2) Opening of the N-containing ring.",
+            "3) Opening of the 4,5-oxygen bridge.",
+            "4) Dehydration by heating with HCl → Apomorphine.",
+            "5) Demethylation (N-CH₃ → N-H) → Nor-morphine.",
+            "6) Quaternization of the tertiary nitrogen."
+          ]
+        });
+      }
+      return blocks;
+    }
+
+    function assemblePdfBinary(jpegBytesList) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushText(str) {
+        const u8 = enc.encode(str);
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+
+      const numPages = jpegBytesList.length;
+      pushText("%PDF-1.4\n");
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = byteLen;
+      pushText("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      const kids = [];
+      for (let i = 0; i < numPages; i++) kids.push(`${5 + i * 3} 0 R`);
+      offsets[2] = byteLen;
+      pushText(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${numPages} >>\nendobj\n`);
+
+      for (let i = 0; i < numPages; i++) {
+        const imgObj = 3 + i * 3;
+        const contObj = 4 + i * 3;
+        const pageObj = 5 + i * 3;
+        const imgBytes = jpegBytesList[i];
+
+        offsets[imgObj] = byteLen;
+        pushText(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushText("\nendstream\nendobj\n");
+
+        const streamStr = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+        offsets[contObj] = byteLen;
+        pushText(`${contObj} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+
+        offsets[pageObj] = byteLen;
+        pushText(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+      }
+
+      const xrefStart = byteLen;
+      const totalObjs = 3 + numPages * 3;
+      pushText(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) {
+        pushText(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushText(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    function exportToPDF(scope) {
+      document.getElementById("pdfMenu").classList.remove("open");
+      const modal = document.getElementById("pdfModal");
+      const msg = document.getElementById("pdfMsg");
+      modal.classList.add("open");
+      msg.textContent = "يتم الآن تنسيق صفحات A4 بدقة 1:1 بدون أي قص...";
+
+      setTimeout(() => {
+        try {
+          const blocks = buildPdfBlocks(scope);
+          const PAGE_W = 1240, PAGE_H = 1754;
+          const MARGIN_X = 70, MARGIN_TOP = 70, MARGIN_BOTTOM = 90;
+          const USABLE_W = PAGE_W - MARGIN_X * 2; // 1100px
+          const LIMIT_Y = PAGE_H - MARGIN_BOTTOM; // 1664px
+          const FONT_STACK = "Tahoma, 'Segoe UI', Arial, sans-serif";
+
+          const pages = [];
+          let canvas, ctx, cursorY;
+
+          function newPage(isFirst) {
+            canvas = document.createElement("canvas");
+            canvas.width = PAGE_W;
+            canvas.height = PAGE_H;
+            ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+            ctx.textBaseline = "top";
+            ctx.direction = "rtl";
+            ctx.textAlign = "right";
+            pages.push(canvas);
+
+            if (isFirst) {
+              const grad = ctx.createLinearGradient(MARGIN_X, MARGIN_TOP, PAGE_W - MARGIN_X, MARGIN_TOP + 106);
+              grad.addColorStop(0, "#0f766e");
+              grad.addColorStop(1, "#0f172a");
+              ctx.fillStyle = grad;
+              ctx.fillRect(MARGIN_X, MARGIN_TOP, USABLE_W, 106);
+              ctx.fillStyle = "#ffffff";
+              ctx.font = `bold 34px ${FONT_STACK}`;
+              ctx.fillText("منصة المقالي المضمون — Phyto Essay (Alkaloids)", PAGE_W - MARGIN_X - 24, MARGIN_TOP + 16);
+              ctx.fillStyle = "#ccfbf1";
+              ctx.font = `18px ${FONT_STACK}`;
+              ctx.fillText("Isolations • 4 Important Syntheses • Morphine SAR (Phytochemistry II)", PAGE_W - MARGIN_X - 24, MARGIN_TOP + 66);
+              cursorY = MARGIN_TOP + 126;
+            } else {
+              // Subtle running header on Page 2+
+              ctx.fillStyle = "#64748b";
+              ctx.font = `15px ${FONT_STACK}`;
+              ctx.fillText("منصة المقالي المضمون — Phyto Essay (Alkaloids)", PAGE_W - MARGIN_X, 34);
+              ctx.strokeStyle = "#e2e8f0";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(MARGIN_X, 58);
+              ctx.lineTo(PAGE_W - MARGIN_X, 58);
+              ctx.stroke();
+              cursorY = MARGIN_TOP;
+            }
+          }
+
+          function ensureSpace(h) {
+            if (cursorY + h > LIMIT_Y && cursorY > MARGIN_TOP + 50) {
+              newPage(false);
+            }
+          }
+
+          newPage(true);
+
+          blocks.forEach(b => {
+            ctx.direction = "rtl";
+            ctx.textAlign = "right";
+
+            if (b.type === "section") {
+              ensureSpace(64);
+              ctx.fillStyle = "#0f766e";
+              ctx.fillRect(MARGIN_X, cursorY, USABLE_W, 48);
+              ctx.fillStyle = "#ffffff";
+              ctx.font = `bold 24px ${FONT_STACK}`;
+              ctx.fillText(b.title, PAGE_W - MARGIN_X - 18, cursorY + 11);
+              cursorY += 62;
+            } else if (b.type === "scheme") {
+              ctx.font = `18px ${FONT_STACK}`;
+              const prinLines = wrapLines(ctx, "Principle: " + b.principle, USABLE_W - 36);
+              const headH = 74 + prinLines.length * 27 + 14;
+              ensureSpace(headH);
+
+              ctx.fillStyle = "#f1f5f9";
+              ctx.fillRect(MARGIN_X, cursorY, USABLE_W, headH);
+              ctx.fillStyle = "#3730a3";
+              ctx.fillRect(PAGE_W - MARGIN_X - 6, cursorY, 6, headH);
+
+              ctx.fillStyle = "#0f766e";
+              ctx.font = `bold 21px ${FONT_STACK}`;
+              ctx.fillText(b.title, PAGE_W - MARGIN_X - 20, cursorY + 12);
+
+              ctx.fillStyle = "#475569";
+              ctx.font = `15px ${FONT_STACK}`;
+              ctx.fillText(b.meta, PAGE_W - MARGIN_X - 20, cursorY + 44);
+
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `18px ${FONT_STACK}`;
+              let py = cursorY + 70;
+              prinLines.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN_X - 20, py); py += 27; });
+              cursorY += headH + 10;
+
+              b.steps.forEach(st => {
+                ctx.font = `18px ${FONT_STACK}`;
+                const tLines = wrapLines(ctx, st.text, USABLE_W - 36);
+                ctx.font = `15px ${FONT_STACK}`;
+                const wLines = st.why ? wrapLines(ctx, st.why, USABLE_W - 44) : [];
+                const boxH = 14 + tLines.length * 27 + (wLines.length ? 8 + wLines.length * 23 + 8 : 0) + 10;
+                ensureSpace(boxH + 8);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.lineWidth = 1.5;
+                ctx.fillRect(MARGIN_X, cursorY, USABLE_W, boxH);
+                ctx.strokeRect(MARGIN_X, cursorY, USABLE_W, boxH);
+
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `18px ${FONT_STACK}`;
+                let sy = cursorY + 12;
+                tLines.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN_X - 18, sy); sy += 27; });
+
+                if (wLines.length) {
+                  ctx.fillStyle = "#fef3c7";
+                  ctx.fillRect(MARGIN_X + 12, sy + 2, USABLE_W - 24, wLines.length * 23 + 8);
+                  ctx.fillStyle = "#92400e";
+                  ctx.font = `15px ${FONT_STACK}`;
+                  sy += 6;
+                  wLines.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN_X - 22, sy); sy += 23; });
+                }
+                cursorY += boxH + 8;
+              });
+
+              if (b.extra) {
+                ctx.font = `18px ${FONT_STACK}`;
+                const eWrapped = b.extra.items.map(it => wrapLines(ctx, it, USABLE_W - 36));
+                const eH = 44 + eWrapped.reduce((acc, arr) => acc + arr.length * 27 + 4, 0) + 12;
+                ensureSpace(eH + 12);
+
+                ctx.fillStyle = "#e0e7ff";
+                ctx.fillRect(MARGIN_X, cursorY, USABLE_W, eH);
+                ctx.fillStyle = "#3730a3";
+                ctx.font = `bold 21px ${FONT_STACK}`;
+                ctx.fillText(b.extra.title, PAGE_W - MARGIN_X - 18, cursorY + 12);
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `18px ${FONT_STACK}`;
+                let ey = cursorY + 46;
+                eWrapped.forEach(arr => {
+                  arr.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN_X - 18, ey); ey += 27; });
+                  ey += 4;
+                });
+                cursorY += eH + 14;
+              } else {
+                cursorY += 10;
+              }
+            } else if (b.type === "simple") {
+              ctx.font = `18px ${FONT_STACK}`;
+              const wrapped = b.lines.map(ln => wrapLines(ctx, ln, USABLE_W - 36));
+              const boxH = 48 + wrapped.reduce((acc, arr) => acc + arr.length * 27 + 6, 0) + 12;
+              ensureSpace(boxH + 12);
+
+              ctx.fillStyle = "#f8fafc";
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(MARGIN_X, cursorY, USABLE_W, boxH);
+              ctx.strokeRect(MARGIN_X, cursorY, USABLE_W, boxH);
+
+              ctx.fillStyle = "#0f766e";
+              ctx.font = `bold 21px ${FONT_STACK}`;
+              ctx.fillText(b.title, PAGE_W - MARGIN_X - 18, cursorY + 12);
+
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `18px ${FONT_STACK}`;
+              let ly = cursorY + 48;
+              wrapped.forEach(arr => {
+                arr.forEach(ln => { ctx.fillText(ln, PAGE_W - MARGIN_X - 18, ly); ly += 27; });
+                ly += 6;
+              });
+              cursorY += boxH + 14;
+            }
+          });
+
+          const total = pages.length;
+          const jpegBytesList = pages.map((pg, idx) => {
+            const c = pg.getContext("2d");
+            c.strokeStyle = "#e2e8f0";
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(MARGIN_X, 1700);
+            c.lineTo(PAGE_W - MARGIN_X, 1700);
+            c.stroke();
+            c.fillStyle = "#64748b";
+            c.font = `15px ${FONT_STACK}`;
+            c.textAlign = "center";
+            c.direction = "ltr";
+            c.fillText(`Page ${idx + 1} / ${total}`, PAGE_W / 2, 1715);
+
+            const b64 = pg.toDataURL("image/jpeg", 0.90).split(",")[1];
+            const bin = atob(b64);
+            const u8 = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+            return u8;
+          });
+
+          const blob = assemblePdfBinary(jpegBytesList);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "Phyto_Essay_Alkaloids.pdf";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          modal.classList.remove("open");
+        } catch (err) {
+          msg.textContent = "حدث خطأ أثناء إنشاء الـ PDF، حاول مرة أخرى.";
+          setTimeout(() => modal.classList.remove("open"), 2200);
+        }
+      }, 60);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
