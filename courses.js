@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.2",
-  "updatedAt": "2027-01-01T19:00:06.804Z",
+  "version": "v2.3",
+  "updatedAt": "2027-01-01T19:05:03.955Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -234,7 +234,7 @@
           "id": "item-1798830006798-mydcxwcu",
           "category": "file",
           "period": "exams",
-          "title": "أدوية المحاضرة التاسعة",
+          "title": "أدوية المحاضرة الثامنة",
           "description": "",
           "badge": "",
           "url": "https://drive.google.com/file/d/1Y-ECEkfYcUnm1UNGSjhLdOa4nYrWnYLy/view?usp=drivesdk",
