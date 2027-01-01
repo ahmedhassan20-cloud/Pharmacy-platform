@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.19",
-  "updatedAt": "2027-01-01T20:16:02.101Z",
+  "version": "v2.20",
+  "updatedAt": "2027-01-01T20:23:04.426Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798834562100",
+    "id": "gupd-1798834984424",
     "text": "تم تحديث قسم Phytochemistry 2 (كيمياء العقاقير 2) بإضافة محتوى جديد.",
     "courseId": "phytochemistry2",
     "courseName": "Phytochemistry 2",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T20:16:02.100Z"
+    "timestamp": "2027-01-01T20:23:04.424Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -403,8 +403,14 @@
       "hidden": false,
       "order": 3,
       "updates": {
-        "id": "cupd-1798834562100",
+        "id": "cupd-1798834984424",
         "entries": [
+          {
+            "type": "html",
+            "title": "(Midterm part)Phyto",
+            "period": "exams",
+            "timestamp": "2027-01-01T20:23:04.424Z"
+          },
           {
             "type": "html",
             "title": "Phyto give reason",
@@ -434,12 +440,6 @@
             "title": "Phyto essay",
             "period": "exams",
             "timestamp": "2027-01-01T20:11:40.056Z"
-          },
-          {
-            "type": "html",
-            "title": "Phyto structures",
-            "period": "exams",
-            "timestamp": "2027-01-01T20:10:50.459Z"
           }
         ]
       },
@@ -533,6 +533,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": "cupd-1798834562100"
+        },
+        {
+          "id": "midterm-part-phyto-mydfwl47",
+          "category": "html",
+          "period": "exams",
+          "title": "(Midterm part)Phyto",
+          "description": "",
+          "badge": "",
+          "url": "Alkaloids_Exam_Platform_Pro_75_Questions.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798834984424"
         }
       ]
     }
