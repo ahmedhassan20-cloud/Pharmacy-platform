@@ -1,106 +1,307 @@
-/* ============================================================================
-   ملف قائمة المواد والمنصات — Pharmacy Platform (الإصدار v1.4)
-   ============================================================================
-   • يجمع كل منصات Microbiology (شاملة كويزات الدكتور) + كل منصات Pharmacology 2.
-   • الإصدار مرفوع إلى v1.4 لتحديث الكاش الأوفلاين تلقائياً فوق v1.3.
-   ============================================================================ */
-
+// Pharmacy Platform - Courses & Content Catalog
+// Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
-  global.PHARMACY_APP_VERSION = "v1.4";
-
-  global.PHARMACY_COURSES = [
+  global.PLATFORM_DATA = /*DATA_START*/{
+  "version": "v2.0",
+  "updatedAt": "2027-01-01T20:15:00Z",
+  "siteName": "Pharmacy Platform",
+  "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
+  "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
+  "defaultPeriod": "exams",
+  "coreAssets": [
+    "./",
+    "./index.html",
+    "./courses.js",
+    "./manifest.json",
+    "./banner.jpg",
+    "./icon-192.png",
+    "./icon-512.png",
+    "./pharma_p1.js",
+    "./pharma_p2.js"
+  ],
+  "globalUpdate": {
+    "id": "upd-v2-launch",
+    "text": "تم تحديث المنصة إلى الإصدار الجديد v2.0 بتقسيمة المستويات والترمات وفترة الدراسة والامتحانات، مع دعم الوضع الليلي والبحث الشامل.",
+    "courseId": "",
+    "courseName": "",
+    "levelId": 3,
+    "semesterId": 5,
+    "timestamp": "2027-01-01T20:15:00Z"
+  },
+  "manualAnnouncement": {
+    "id": "",
+    "enabled": false,
+    "text": ""
+  },
+  "levels": [
     {
-      id: "microbiology",
-      title: "Pharmaceutical Microbiology",
-      arabicTitle: "الميكروبيولوجيا الصيدلانية",
-      code: "PM502",
-      accent: "#059669",
-      icon: "🦠",
-      items: [
+      "id": 1,
+      "nameEn": "Level 1",
+      "nameAr": "الفرقة الأولى",
+      "icon": "1️⃣",
+      "semesters": [
         {
-          name: "كويزات الدكتور الرسمية (Doctor's Quizzes — 24 سؤال)",
-          desc: "كويز الأونلاين (14 MCQ + 3 مقالي) + سؤال المقارنة (Dry vs. Moist Heat) + كويزات المحاضرات الرسمية (نموذج A و B) بإجاباتها النموذجية + PDF",
-          file: "micro-doctors-quiz.html",
-          badge: "كويزات الدكتور ⭐",
-          storageKey: "pm502_doctors_quiz_v1",
-          storageType: "docquiz"
+          "id": 1,
+          "nameEn": "Semester 1",
+          "nameAr": "الترم الأول"
         },
         {
-          name: "الامتحانات الشاملة (3 امتحانات × 50 درجة)",
-          desc: "امتحان المحاضرات 1–5، امتحان 6–11، والامتحان الشامل النهائي — بنظام التدريب الفوري والبابل شيت + تصدير PDF",
-          file: "micro-final.html",
-          badge: "3 امتحانات شاملة",
-          storageKey: "pm502_micro_platform_ultimate_v1",
-          storageType: "exams3"
-        },
-        {
-          name: "امتحانات المحاضرات (11 امتحان — 404 سؤال)",
-          desc: "امتحان مستقل لكل محاضرة من الـ 11 محاضرة مع بنك الأخطاء والأسئلة المميزة والجدول المرجعي الشامل + PDF",
-          file: "micro-11.html",
-          badge: "11 محاضرة",
-          storageKey: "pm502_11_exams_ultimate_v1",
-          storageType: "exams11"
-        },
-        {
-          name: "المعمل والمراجعة التفاعلية (High-Yield Hub)",
-          desc: "14 حالة تعقيم، 21 كارت أرقام، 11 مؤشر بصري، خريطة الخلية التفاعلية، رادار Sporicidal، و17 مطب امتحان",
-          file: "pm502-revision-hub.html",
-          badge: "مراجعة تفاعلية",
-          storageKey: "pm502_revision_hub_v2",
-          storageType: "hub"
+          "id": 2,
+          "nameEn": "Semester 2",
+          "nameAr": "الترم الثاني"
         }
       ]
     },
     {
-      id: "pharmacology",
-      title: "Pharmacology 2",
-      arabicTitle: "علم الأدوية 2",
-      code: "PHARMA 2",
-      accent: "#0284c7",
-      icon: "💊",
-      items: [
+      "id": 2,
+      "nameEn": "Level 2",
+      "nameAr": "الفرقة الثانية",
+      "icon": "2️⃣",
+      "semesters": [
         {
-          name: "امتحانات المحاضرات (9 محاضرات — Pharmacology 2)",
-          desc: "امتحان مستقل لكل محاضرة من الـ 9 محاضرات بأسئلة عمق وحالات إكلينيكية + بنك الأخطاء والأسئلة المميزة والجدول المرجعي + PDF",
-          file: "pharmacology2.html",
-          badge: "9 محاضرات",
-          storageKey: "pharma_platform_v2_pharmacology2_full",
-          storageType: "pharma9"
+          "id": 3,
+          "nameEn": "Semester 3",
+          "nameAr": "الترم الثالث"
         },
         {
-          name: "الامتحانات الشاملة (3 امتحانات × 50 درجة)",
-          desc: "امتحانات شاملة على أجزاء المنهج والامتحان النهائي بنظام التدريب الفوري والبابل شيت + تصدير PDF",
-          file: "pharma-final.html",
-          badge: "3 امتحانات شاملة",
-          storageKey: "pharma_final_v1",
-          storageType: "exams3"
-        },
-        {
-          name: "منصة الزتونة والاستثناءات (High-Yield Hub)",
-          desc: "تجميعات التداخلات الدوائية، السمّية، موانع الاستخدام، المقارنات الذهبية، وأهم الاستثناءات ومطبّات الامتحان",
-          file: "pharma_highyield.html",
-          badge: "High-Yield ⭐",
-          storageKey: "pharma2_highyield_v1",
-          storageType: "pharma_hy"
-        },
-        {
-          name: "محاكي الحالات الإكلينيكية والفلاش كاردز",
-          desc: "حالات إكلينيكية تفاعلية + بنك فلاش كاردز للميكانيزمات والآثار الجانبية وموانع الاستخدام مع تتبع الأخطاء",
-          file: "pharma_clinical_cards.html",
-          badge: "حالات + كروت",
-          storageKey: "pharma2_clinical_cards_v1",
-          storageType: "pharma_cards"
+          "id": 4,
+          "nameEn": "Semester 4",
+          "nameAr": "الترم الرابع"
         }
       ]
     },
     {
-      id: "phytochemistry",
-      title: "Phytochemistry 2",
-      arabicTitle: "كيمياء العقاقير 2",
-      code: "PHYTO 2",
-      accent: "#0f766e",
-      icon: "🌿",
-      items: []
+      "id": 3,
+      "nameEn": "Level 3",
+      "nameAr": "الفرقة الثالثة",
+      "icon": "3️⃣",
+      "semesters": [
+        {
+          "id": 5,
+          "nameEn": "Semester 5",
+          "nameAr": "الترم الخامس"
+        },
+        {
+          "id": 6,
+          "nameEn": "Semester 6",
+          "nameAr": "الترم السادس"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nameEn": "Level 4",
+      "nameAr": "الفرقة الرابعة",
+      "icon": "4️⃣",
+      "semesters": [
+        {
+          "id": 7,
+          "nameEn": "Semester 7",
+          "nameAr": "الترم السابع"
+        },
+        {
+          "id": 8,
+          "nameEn": "Semester 8",
+          "nameAr": "الترم الثامن"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nameEn": "Level 5",
+      "nameAr": "الفرقة الخامسة",
+      "icon": "5️⃣",
+      "semesters": [
+        {
+          "id": 9,
+          "nameEn": "Semester 9",
+          "nameAr": "الترم التاسع"
+        },
+        {
+          "id": 10,
+          "nameEn": "Semester 10",
+          "nameAr": "الترم العاشر"
+        }
+      ]
     }
-  ];
-})(typeof self !== "undefined" ? self : window);
+  ],
+  "courses": [
+    {
+      "id": "microbiology",
+      "levelId": 3,
+      "semesterId": 5,
+      "code": "PM502",
+      "nameEn": "Pharmaceutical Microbiology",
+      "nameAr": "الميكروبيولوجيا الصيدلانية",
+      "icon": "🦠",
+      "color": "#0d9488",
+      "hidden": false,
+      "order": 1,
+      "updates": {
+        "id": "",
+        "entries": []
+      },
+      "items": [
+        {
+          "id": "micro-11",
+          "category": "html",
+          "period": "study",
+          "title": "امتحانات المحاضرات (11 امتحان – 404 سؤال)",
+          "description": "امتحان مستقل لكل محاضرة من الـ 11 محاضرة مع بنك الأخطاء والأسئلة المميزة والجدول المرجعي الشامل + PDF",
+          "badge": "11 محاضرة",
+          "url": "micro-11.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "micro-doctors-quiz",
+          "category": "html",
+          "period": "exams",
+          "title": "كويزات الدكتور الرسمية (Doctor's Quizzes – 24 سؤال)",
+          "description": "كويز الأونلاين (14 MCQ + 3 مقالي) + سؤال المقارنة Dry vs. Moist Heat + كويزات المحاضرات الرسمية (نموذج A و B) بإجاباتها النموذجية + PDF",
+          "badge": "كويزات الدكتور ⭐",
+          "url": "micro-doctors-quiz.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "micro-final",
+          "category": "html",
+          "period": "exams",
+          "title": "الامتحانات الشاملة (3 امتحانات × 50 درجة)",
+          "description": "امتحان المحاضرات 1–5، امتحان 6–11، والامتحان الشامل النهائي — بنظام التدريب الفوري والبابل شيت + تصدير PDF",
+          "badge": "3 امتحانات شاملة",
+          "url": "micro-final.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "pm502-revision-hub",
+          "category": "html",
+          "period": "exams",
+          "title": "المعمل والمراجعة التفاعلية (High-Yield Hub)",
+          "description": "14 حالة تعقيم، 21 كارت أرقام، 11 مؤشر بصري، خريطة الخلية التفاعلية، رادار Sporicidal، و17 مطب امتحان",
+          "badge": "مراجعة تفاعلية",
+          "url": "pm502-revision-hub.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        }
+      ]
+    },
+    {
+      "id": "pharmacology2",
+      "levelId": 3,
+      "semesterId": 5,
+      "code": "PHARMA 2",
+      "nameEn": "Pharmacology 2",
+      "nameAr": "علم الأدوية 2",
+      "icon": "💊",
+      "color": "#dc2626",
+      "hidden": false,
+      "order": 2,
+      "updates": {
+        "id": "",
+        "entries": []
+      },
+      "items": [
+        {
+          "id": "pharmacology2-lectures",
+          "category": "html",
+          "period": "study",
+          "title": "امتحانات المحاضرات (9 محاضرات – Pharmacology 2)",
+          "description": "امتحان مستقل لكل محاضرة من الـ 9 محاضرات بأسئلة عمق وحالات إكلينيكية + بنك الأخطاء والأسئلة المميزة والجدول المرجعي + PDF",
+          "badge": "9 محاضرات",
+          "url": "pharmacology2.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [
+            "pharma_p1.js",
+            "pharma_p2.js"
+          ],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "pharma-final",
+          "category": "html",
+          "period": "exams",
+          "title": "الامتحانات الشاملة (3 امتحانات × 50 درجة)",
+          "description": "امتحانات شاملة على أجزاء المنهج والامتحان النهائي بنظام التدريب الفوري والبابل شيت + تصدير PDF",
+          "badge": "3 امتحانات شاملة",
+          "url": "pharma-final.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "pharma-highyield",
+          "category": "html",
+          "period": "exams",
+          "title": "منصة الزتونة والاستثناءات (High-Yield Hub)",
+          "description": "تجميعات التداخلات الدوائية، السمية، موانع الاستخدام، المقارنات الذهبية، وأهم الاستثناءات ومطبات الامتحان",
+          "badge": "High-Yield",
+          "url": "pharma_highyield.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        },
+        {
+          "id": "pharma-clinical-cards",
+          "category": "html",
+          "period": "exams",
+          "title": "محاكي الحالات الإكلينيكية والفلاش كاردز",
+          "description": "حالات إكلينيكية تفاعلية + بنك فلاش كاردز للميكانيزمات والآثار الجانبية وموانع الاستخدام مع تتبع الأخطاء",
+          "badge": "حالات + كروت",
+          "url": "pharma_clinical_cards.html",
+          "isExternal": false,
+          "fileType": "html",
+          "contributor": "",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": ""
+        }
+      ]
+    },
+    {
+      "id": "phytochemistry2",
+      "levelId": 3,
+      "semesterId": 5,
+      "code": "PHYTO 2",
+      "nameEn": "Phytochemistry 2",
+      "nameAr": "كيمياء العقاقير 2",
+      "icon": "🌿",
+      "color": "#16a34a",
+      "hidden": false,
+      "order": 3,
+      "updates": {
+        "id": "",
+        "entries": []
+      },
+      "items": []
+    }
+  ]
+}/*DATA_END*/;
+})(typeof window !== 'undefined' ? window : self);
