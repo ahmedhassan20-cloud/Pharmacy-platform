@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alkaloids Exam Platform (75 Questions)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== HEADER ==================== */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #1e1b4b 100%);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.22);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 15.5px; font-weight: 800; line-height: 1.3; }
+    .brand p { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px; padding: 3px; gap: 3px;
+    }
+    .mode-btn {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #cbd5e1;
+      transition: all 0.15s;
+    }
+    .mode-btn.active-practice { background: #10b981; color: #022c22; }
+    .mode-btn.active-exam { background: #6366f1; color: #ffffff; }
+
+    .hdr-btn {
+      padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .hdr-btn:active { transform: scale(0.97); }
+    .btn-family { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .btn-family:hover { background: rgba(16, 185, 129, 0.32); }
+    .btn-pdf { background: #e11d48; color: #ffffff; }
+    .btn-pdf:hover { background: #be123c; }
+    .btn-analytics { background: #f59e0b; color: #0f172a; }
+    .btn-analytics:hover { background: #fbbf24; }
+
+    /* ==================== MAIN ==================== */
+    .main {
+      max-width: 1280px; width: 100%; margin: 0 auto;
+      padding: 18px 16px 40px; flex: 1;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ==================== FILTERS ==================== */
+    .filter-card { padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .filter-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-left: 4px; }
+    .chip {
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: #f1f5f9; color: #334155; border: 1px solid transparent; transition: all 0.15s;
+    }
+    .chip:hover { background: #e2e8f0; }
+    .chip.active-sec { background: var(--emerald-dark); color: #ffffff; }
+    .chip.active-diff { background: var(--navy); color: #ffffff; }
+    .chip.active-reas { background: var(--indigo); color: #ffffff; }
+    .filter-divider {
+      border-top: 1px solid var(--border); padding-top: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--indigo)); border-radius: 999px; transition: width 0.25s ease; }
+
+    /* ==================== WORKSPACE GRID ==================== */
+    .workspace { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 1024px) { .workspace { grid-template-columns: minmax(0, 1fr) 330px; } }
+    .q-col { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ==================== QUESTION CARD ==================== */
+    .q-card { padding: 18px; scroll-margin-top: 84px; }
+    .q-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge { padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .b-num { background: var(--navy); color: #fff; }
+    .b-sec { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #a7f3d0; }
+    .b-easy { background: var(--emerald-soft); color: #047857; border: 1px solid #a7f3d0; }
+    .b-med { background: var(--amber-soft); color: #b45309; border: 1px solid #fde68a; }
+    .b-hard { background: var(--rose-soft); color: #be123c; border: 1px solid #fecdd3; }
+    .b-reas { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe; }
+
+    .q-prompt { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.6; margin-bottom: 14px; }
+
+    /* MCQ & T/F Options */
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn {
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; color: var(--text); font-size: 13.5px; font-weight: 600; line-height: 1.5;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--emerald); background: var(--emerald-soft); }
+    .opt-btn.selected { border-color: var(--indigo); background: var(--indigo-soft); color: #1e1b4b; }
+    .opt-btn.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #064e3b; }
+    .opt-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: #881337; }
+    .opt-btn.dimmed { opacity: 0.6; }
+
+    .bubble-dot {
+      width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-strong);
+      background: var(--surface-alt); color: #475569;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 12px; flex-shrink: 0;
+    }
+    .opt-btn.selected .bubble-dot { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .opt-btn.correct .bubble-dot { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .opt-btn.wrong .bubble-dot { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    /* Written Inputs (Complete, Isolation Essay, Structure ID) */
+    .written-area { display: flex; flex-direction: column; gap: 10px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label { font-size: 12px; font-weight: 800; color: var(--emerald-dark); }
+    .text-input, .essay-textarea {
+      width: 100%; padding: 10px 13px; border-radius: 11px;
+      border: 2px solid var(--border-strong); background: #fff; color: var(--text);
+      font-size: 13.5px; font-weight: 600; transition: border-color 0.15s;
+    }
+    .text-input:focus, .essay-textarea:focus { outline: none; border-color: var(--indigo); background: #fafbff; }
+    .essay-textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+
+    .struct-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .struct-grid { grid-template-columns: 1fr 1fr; } }
+
+    .canvas-wrap {
+      background-color: #ffffff;
+      background-image: linear-gradient(to right, #f1f5f9 1px, transparent 1px),
+                        linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .chem-canvas { width: 100%; max-width: 460px; height: auto; display: block; border-radius: 8px; }
+    .canvas-cap { font-size: 11px; color: #64748b; font-weight: 700; margin-top: 6px; }
+
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+    .btn-reveal {
+      padding: 9px 15px; border-radius: 10px; background: var(--indigo); color: #fff;
+      font-size: 12.5px; font-weight: 800;
+    }
+    .btn-reveal:hover { background: #3730a3; }
+
+    .self-grade-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong);
+    }
+    .sg-btn {
+      padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 800;
+      border: 2px solid var(--border); background: #fff; color: var(--text);
+      transition: all 0.15s;
+    }
+    .sg-btn.active-pass { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .sg-btn.active-partial { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .sg-btn.active-fail { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    .model-box {
+      margin-top: 12px; padding: 14px; border-radius: 12px;
+      border: 1px solid #a7f3d0; background: var(--emerald-soft);
+      font-size: 13px; line-height: 1.65;
+    }
+    .model-box.is-wrong { border-color: #fecdd3; background: var(--rose-soft); }
+    .model-title { font-weight: 800; color: var(--emerald-dark); margin-bottom: 5px; }
+    .model-box.is-wrong .model-title { color: var(--rose); }
+
+    .scheme-box {
+      margin-top: 8px; padding: 12px; border-radius: 10px;
+      background: #0f172a; color: #f1f5f9; font-size: 12.5px; line-height: 1.65;
+    }
+    .scheme-step { border-left: 3px solid #10b981; padding-left: 10px; margin-bottom: 6px; }
+    .scheme-step:last-child { margin-bottom: 0; }
+
+    /* ==================== SIDEBAR BUBBLE SHEET ==================== */
+    .sidebar { padding: 16px; position: sticky; top: 82px; }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .sidebar-head h2 { font-size: 14px; font-weight: 800; }
+    .bubble-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+      max-height: 48vh; overflow-y: auto; padding: 4px 2px; margin: 10px 0;
+    }
+    .nav-bubble {
+      height: 34px; border-radius: 50%; border: 2px solid var(--border-strong);
+      background: var(--surface-alt); color: #475569; font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.12s;
+    }
+    .nav-bubble:hover { border-color: var(--emerald); transform: scale(1.06); }
+    .nav-bubble.answered { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .nav-bubble.right { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .nav-bubble.partial { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .nav-bubble.wrong { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 9px; font-size: 11px; font-weight: 700; color: var(--muted);
+      padding-top: 10px; border-top: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .btn-primary {
+      width: 100%; padding: 10px 14px; border-radius: 11px;
+      background: var(--emerald-dark); color: #fff; font-size: 13px; font-weight: 800;
+      text-align: center; display: inline-block; text-decoration: none;
+    }
+    .btn-primary:hover { background: #065f46; }
+    .btn-secondary {
+      width: 100%; padding: 9px 14px; border-radius: 11px;
+      background: #f1f5f9; color: #334155; font-size: 12.5px; font-weight: 700;
+      text-align: center; display: inline-block; text-decoration: none;
+    }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    /* ==================== ANALYTICS ==================== */
+    .dash-hero {
+      padding: 22px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 18px; margin-bottom: 18px;
+    }
+    .score-ring {
+      width: 116px; height: 116px; border-radius: 50%; border: 9px solid var(--emerald);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .score-pct { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .score-frac { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .dash-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .dash-grid { grid-template-columns: 1fr 1fr; } }
+    .dash-box { padding: 18px; }
+    .dash-box h3 { font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+    .bar-row { margin-bottom: 11px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s; }
+    .sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .sec-stat { padding: 12px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .diag-box {
+      padding: 16px 18px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #eef2ff 0%, #ecfdf5 100%);
+      border: 1px solid #c7d2fe; font-size: 13.5px; margin-bottom: 18px;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-panel {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 960px; max-height: 90vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .modal-panel.narrow { max-width: 590px; }
+    .modal-header {
+      background: #0f172a; color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-header h3 { font-size: 15px; font-weight: 800; }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 800; font-size: 15px;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+
+    .amber-notice {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 12px;
+      background: var(--amber-soft); border: 1px solid #fcd34d; color: #92400e;
+      font-size: 12.5px; font-weight: 800;
+    }
+    .search-input {
+      width: 100%; padding: 10px 14px; border-radius: 11px;
+      border: 1.5px solid var(--border-strong); font-size: 13.5px; margin-bottom: 12px;
+    }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ref-table th, .ref-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .ref-table th { background: #f1f5f9; font-weight: 800; color: #0f172a; }
+    .ref-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .pdf-card {
+      border: 2px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      margin-bottom: 12px; background: var(--surface-alt);
+    }
+    .pdf-card h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .pdf-card p { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+
+    .pdf-ready {
+      margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+      background: var(--emerald-soft); border: 2px solid #34d399;
+    }
+    .pdf-ready-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    /* ==================== PRINT OVERLAY (PRO A4 STYLE) ==================== */
+    #printOverlay {
+      position: fixed; inset: 0; z-index: 80; background: #cbd5e1;
+      overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .print-topbar {
+      position: sticky; top: 0; z-index: 85; background: #0f172a; color: #fff;
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .print-sheet {
+      background: #fff; color: #0f172a; width: 100%; max-width: 820px;
+      margin: 20px auto 40px; padding: 28px 32px; border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    }
+    .p-navy-banner {
+      background: #0f172a; color: #ffffff; padding: 16px 20px; border-radius: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .p-sec { background: #e5f4f1; border-left: 5px solid #0f766e; color: #0f4c45; padding: 8px 14px; font-size: 14px; font-weight: 800; margin: 18px 0 10px; page-break-after: avoid; }
+    .p-q { border-bottom: 1px solid #e2e8f0; padding: 10px 4px 12px; margin-bottom: 8px; page-break-inside: avoid; }
+    .p-ans { margin-top: 8px; padding: 9px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 12px; line-height: 1.55; }
+    .p-img { display: block; margin: 8px auto; max-width: 340px; width: 100%; height: auto; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .p-opt { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; margin: 4px 0; }
+    .p-bubble { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #64748b; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px; color: #334155; }
+    .p-bubble.is-correct { background: #15803d; border-color: #15803d; color: #ffffff; }
+    .p-rule { border-bottom: 1px solid #cbd5e1; height: 22px; width: 100%; }
+
+    #toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 95; background: #0f172a; color: #fff; padding: 10px 18px;
+      border-radius: 12px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @media print {
+      body > *:not(#printOverlay) { display: none !important; }
+      #printOverlay { position: static !important; background: #fff !important; overflow: visible !important; display: block !important; }
+      .print-topbar { display: none !important; }
+      .print-sheet { max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚗️</div>
+        <div>
+          <h1>Alkaloids Exam Platform — <span class="ltr" style="color:#6ee7b7;">75 Questions</span></h1>
+          <p class="ltr">Pharmacognosy • General Intro + Lec 2 (Basicity/Tests/Isolation) + Protoalkaloids + Pyridine → Ricinine</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-switch">
+          <button type="button" id="btnPracticeMode" class="mode-btn active-practice">وضع التدريب الفوري</button>
+          <button type="button" id="btnExamMode" class="mode-btn">وضع الامتحان (بابل شيت)</button>
+        </div>
+        <button type="button" id="btnFamilyModal" class="hdr-btn btn-family">🌿 جدول الـ Genus & Family</button>
+        <button type="button" id="btnPdfModal" class="hdr-btn btn-pdf">📄 حفظ الامتحان PDF</button>
+        <button type="button" id="btnAnalytics" class="hdr-btn btn-analytics">📊 <span id="topAnalyticsTxt">تحليل الأداء</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="main">
+    <div id="quizView">
+      <!-- Filters -->
+      <section class="card filter-card">
+        <div class="filter-row">
+          <span class="filter-label">القسم:</span>
+          <div id="secChips" class="filter-row"></div>
+        </div>
+        <div class="filter-divider">
+          <div class="filter-row">
+            <span class="filter-label">الصعوبة:</span>
+            <div id="diffChips" class="filter-row"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">التفكير:</span>
+            <div id="reasChips" class="filter-row"></div>
+          </div>
+        </div>
+        <div>
+          <div class="progress-meta">
+            <span id="filterSummary">عرض 75 سؤالًا</span>
+            <span id="progressSummary">0 / 75 مُجاب (0%)</span>
+          </div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <!-- Subset Banner -->
+      <div id="subsetBanner" class="hidden card" style="padding:12px 16px; margin-bottom:16px; background:#fff1f2; border-color:#fecdd3; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <span id="subsetBannerTxt" style="font-size:13px; font-weight:800; color:#9f1239;"></span>
+        <button type="button" id="btnClearSubset" class="chip" style="background:#fff; border-color:#fda4af; color:#9f1239;">العودة لكل الـ 75 سؤالًا</button>
+      </div>
+
+      <div class="workspace">
+        <!-- Questions -->
+        <div class="q-col">
+          <div id="questionsContainer" class="q-col"></div>
+
+          <div id="examSubmitFooter" class="hidden card" style="padding:18px; background:#0f172a; color:#fff; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-weight:800; font-size:15px; color:#6ee7b7;">انتهيت من حل الامتحان؟</div>
+              <div style="font-size:12px; color:#cbd5e1;">اضغط لتسليم الامتحان وفتح لوحة تحليل الأداء والنماذج الإرشادية للأسئلة المقالية.</div>
+            </div>
+            <button type="button" id="btnSubmitExam" class="hdr-btn btn-analytics" style="padding:10px 18px;">تسليم الامتحان وعرض التحليل</button>
+          </div>
+        </div>
+
+        <!-- Bubble Sheet Navigator -->
+        <aside class="card sidebar">
+          <div class="sidebar-head">
+            <h2>لوحة البابل شيت (1–75)</h2>
+            <span id="sidebarBadge" class="badge b-sec">0 / 75</span>
+          </div>
+          <p style="font-size:11.5px; color:#64748b;">اضغط على أي رقم للانتقال المباشر للسؤال.</p>
+          <div id="bubbleGrid" class="bubble-grid"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot" style="background:#f8fafc; border:1.5px solid #94a3b8;"></span> غير مُجاب</span>
+            <span class="legend-item"><span class="dot" style="background:#4338ca;"></span> مُجاب</span>
+            <span class="legend-item"><span class="dot" style="background:#059669;"></span> صحيح</span>
+            <span class="legend-item"><span class="dot" style="background:#d97706;"></span> جزئي</span>
+            <span class="legend-item"><span class="dot" style="background:#e11d48;"></span> خطأ</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button type="button" id="btnSidebarAnalytics" class="btn-primary">عرض تحليل الأداء</button>
+            <button type="button" id="btnResetAll" class="btn-secondary">إعادة الاختبار بالكامل</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ANALYTICS DASHBOARD -->
+    <section id="analyticsView" class="hidden">
+      <div class="card dash-hero">
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+          <div id="dashRing" class="score-ring">
+            <span id="dashPct" class="score-pct">0%</span>
+            <span id="dashFrac" class="score-frac">0 / 75</span>
+          </div>
+          <div>
+            <span class="badge b-sec" style="margin-bottom:6px; display:inline-block;">تقرير الأداء الشامل</span>
+            <h2 id="dashTitle" style="font-size:20px; font-weight:800;"></h2>
+            <p id="dashSub" style="font-size:13px; color:#475569; margin-top:4px; max-width:520px;"></p>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnShowMissed" class="hdr-btn" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3;">مراجعة الأخطاء</button>
+          <button type="button" id="btnRetryWrong" class="hdr-btn" style="background:#e11d48; color:#fff;">إعادة حل الأخطاء فقط</button>
+          <button type="button" id="btnBackQuiz" class="hdr-btn" style="background:#047857; color:#fff;">العودة للأسئلة</button>
+        </div>
+      </div>
+
+      <div id="diagBox" class="diag-box"></div>
+
+      <div class="dash-grid">
+        <div class="card dash-box">
+          <h3>التحليل حسب مستوى الصعوبة (Difficulty)</h3>
+          <div id="diffBars"></div>
+        </div>
+        <div class="card dash-box">
+          <h3>التحليل حسب نوع التفكير (Reasoning Type)</h3>
+          <div id="reasBars"></div>
+        </div>
+      </div>
+
+      <div class="card dash-box" style="margin-bottom:18px;">
+        <h3>التحليل حسب أقسام الامتحان (Sections)</h3>
+        <div id="secBars" class="sec-grid"></div>
+      </div>
+
+      <div id="missedBox" class="hidden card dash-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0; color:#be123c;">مراجعة الأخطاء والتفسير العلمي</h3>
+          <button type="button" id="btnCloseMissed" class="chip">إغلاق ✖</button>
+        </div>
+        <div id="missedList" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: GENUS, SPECIES & FAMILY (ALWAYS OPENS) ==================== -->
+  <div id="familyModal" class="hidden modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>🌿 جدول المراجعة السريعة — <span class="ltr" style="color:#6ee7b7;">Genus, Species &amp; Family (13 Plants)</span></h3>
+        <button type="button" id="btnCloseFamily" class="modal-close">✖</button>
+      </div>
+      <div class="modal-body">
+        <div id="familyExamNotice" class="hidden amber-notice">
+          ⚠️ تنبيه: أنت في وضع الامتحان، هذا الجدول للمراجعة فقط
+        </div>
+        <input type="text" id="familySearch" class="search-input" placeholder="ابحث باسم النبات، الـ Genus، الـ Family، أو القلويد..." />
+        <div style="overflow-x:auto;">
+          <table class="ref-table ltr">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Plant / Drug</th>
+                <th>Genus &amp; Species</th>
+                <th>Family</th>
+                <th>Part Used</th>
+                <th>Main Alkaloid(s)</th>
+              </tr>
+            </thead>
+            <tbody id="familyTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PRO A4 CANVAS PDF GENERATOR (WITH EMBEDDED STRUCTURE IMAGES) ==================== -->
+  <div id="pdfModal" class="hidden modal-backdrop">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3>📄 حفظ الامتحان كـ ملف PDF احترافي A4 (شامل رسومات التركيبات)</h3>
+        <button type="button" id="btnClosePdf" class="modal-close">✖</button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-card">
+          <h4>1. نسخة الأسئلة فقط للحل (PDF — Pro A4)</h4>
+          <p>ملف PDF عالي الدقة A4 بهوامش متساوية، ودوائر بابل شيت (A/B/C/D و T/F)، وسطور كتابة منظمة للـ Complete والمقالي، وجميع رسومات التركيبات الكيميائية الـ 8 مدمجة بدقتها الأصلية.</p>
+          <button type="button" id="btnGenPdfQ" class="btn-primary">⬇️ إنشاء وتحميل PDF — الأسئلة فقط</button>
+        </div>
+
+        <div class="pdf-card" style="background:#ecfdf5; border-color:#86efac;">
+          <h4>2. نسخة الإجابات والشرح (PDF — Pro A4)</h4>
+          <p>نفس تصميم الـ A4 الاحترافي مع تظليل الدائرة والاختيار الصحيح بالأخضر، وصناديق التفسير الزرقاء المنظمة، ومخططات الـ Isolation الكاملة، وجميع رسومات التركيبات الـ 8.</p>
+          <button type="button" id="btnGenPdfA" class="btn-primary" style="background:#059669;">⬇️ إنشاء وتحميل PDF — بالإجابات والشرح</button>
+        </div>
+
+        <div id="pdfReadyPanel" class="hidden pdf-ready">
+          <div id="pdfReadyMsg" style="font-size:13.5px; font-weight:800; color:#065f46;"></div>
+          <p style="font-size:12px; color:#047857; margin-top:4px;">
+            إذا لم يبدأ التحميل تلقائيًا، استخدم الأزرار المباشرة بالأسفل (أو اختر معاينة وطباعة A4):
+          </p>
+          <div class="pdf-ready-actions">
+            <a id="pdfDlLink" href="#" download="Alkaloids_Exam_Questions.pdf" class="btn-primary" style="width:auto; flex:1; background:#0f172a;">⬇️ تحميل ملف PDF</a>
+            <a id="pdfNewTabLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:auto; flex:1; background:#047857;">🔗 فتح الـ PDF في نافذة جديدة</a>
+            <button type="button" id="btnOpenPrintSheet" class="btn-primary" style="width:100%; background:#4338ca;">🖨️ معاينة وطباعة A4 (بديل شامل بالرسومات)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL-SCREEN A4 PRINT OVERLAY ==================== -->
+  <div id="printOverlay" class="hidden">
+    <div class="print-topbar">
+      <div style="font-weight:800; font-size:14px;">معاينة وطباعة A4 — شاملة جميع رسومات التركيبات الكيميائية</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnInvokePrint" class="hdr-btn" style="background:#10b981; color:#022c22;">🖨️ طباعة / Save as PDF</button>
+        <button type="button" id="btnClosePrint" class="hdr-btn" style="background:#e11d48; color:#fff;">✖ إغلاق</button>
+      </div>
+    </div>
+    <div id="printSheet" class="print-sheet ltr"></div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================================
+    // 1. 13 PLANTS REFERENCE DATA (100% VERBATIM)
+    // =========================================================================
+    const PLANTS = [
+      { n: 1, drug: "Ephedra (Ma Huang)", latin: "Ephedra sinica", family: "Ephedraceae", part: "Aerial parts", alkaloids: "Ephedrine, Pseudoephedrine, Norephedrine" },
+      { n: 2, drug: "Khat (Abyssinian tea)", latin: "Catha edulis", family: "Celastraceae", part: "Fresh leaves", alkaloids: "(-)-Cathinone (young fresh), (+)-Norpseudoephedrine / Cathine (dried up to 1%)" },
+      { n: 3, drug: "Peyote (Cactus)", latin: "Lophophora (Cactus lophophora)", family: "Cactaceae", part: "Dried tops", alkaloids: "Mescaline" },
+      { n: 4, drug: "Chilli peppers", latin: "Capsicum annuum", family: "Solanaceae", part: "Fruits", alkaloids: "Capsaicin" },
+      { n: 5, drug: "Colchicum", latin: "Colchicum autumnale", family: "Liliaceae", part: "Seeds", alkaloids: "Colchicine" },
+      { n: 6, drug: "Foenugreek", latin: "Trigonella foenum-graecum", family: "Leguminosae", part: "Seeds", alkaloids: "Trigonelline" },
+      { n: 7, drug: "Tobacco", latin: "Nicotiana tabacum", family: "Solanaceae", part: "Cured & dried leaves", alkaloids: "Nicotine, Nor-nicotine, Anabasine, Nicoteine, Nicotelline" },
+      { n: 8, drug: "Areca / Betel nut", latin: "Areca catechu", family: "Palmae (Arecaceae)", part: "Seeds", alkaloids: "Arecoline, Arecaidine, Guvacine, Guvacoline" },
+      { n: 9, drug: "Black pepper", latin: "Piper nigrum", family: "Piperaceae", part: "Fruits", alkaloids: "Piperine" },
+      { n: 10, drug: "Hemlock", latin: "Conium maculatum", family: "Umbelliferae", part: "Fruits", alkaloids: "(+)-Coniine, γ-Coniceine" },
+      { n: 11, drug: "Lobelia", latin: "Lobelia inflata", family: "Campanulaceae", part: "Dried aerial parts", alkaloids: "(-)-Lobeline, Lobelanine, Lobelanidine" },
+      { n: 12, drug: "Pomegranate", latin: "Punica granatum", family: "Punicaceae", part: "Fruit rind, root & stem barks", alkaloids: "Pelletierine, Isopelletierine, N-methylpelletierine, Pseudopelletierine" },
+      { n: 13, drug: "Castor", latin: "Ricinus communis L.", family: "Euphorbiaceae", part: "Seeds", alkaloids: "Ricinine" }
+    ];
+
+    // =========================================================================
+    // 2. PURE-JS HTML5 CANVAS 2D CHEMICAL STRUCTURE RENDERER (100% VERBATIM)
+    // =========================================================================
+    function drawChemStructure(canvas, id) {
+      const W = 560, H = 280;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const NAVY = '#1e3a8a';
+      const RED = '#dc2626';
+      const TEAL = '#0f766e';
+      const INDIGO = '#3730a3';
+
+      function line(x1, y1, x2, y2, color = NAVY, width = 3) {
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      function dblLine(x1, y1, x2, y2, offset = 4, color = NAVY, width = 2.6) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        const nx = (-dy / len) * offset, ny = (dx / len) * offset;
+        line(x1 + nx, y1 + ny, x2 + nx, y2 + ny, color, width);
+        line(x1 - nx, y1 - ny, x2 - nx, y2 - ny, color, width);
+      }
+      function wedge(x1, y1, x2, y2, halfW = 7, color = NAVY) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        const nx = (-dy / len) * halfW, ny = (dx / len) * halfW;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1); ctx.lineTo(x2 + nx, y2 + ny); ctx.lineTo(x2 - nx, y2 - ny);
+        ctx.closePath(); ctx.fill();
+      }
+      function dashBond(x1, y1, x2, y2, steps = 6, color = NAVY) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          const cx = x1 + dx * t, cy = y1 + dy * t;
+          const hw = 1.5 + t * 5.5;
+          ctx.beginPath(); ctx.moveTo(cx - nx * hw, cy - ny * hw); ctx.lineTo(cx + nx * hw, cy + ny * hw); ctx.stroke();
+        }
+      }
+      function atom(text, x, y, color = RED, size = 22, align = 'center') {
+        ctx.font = `bold ${size}px Arial, Helvetica, sans-serif`;
+        ctx.textAlign = align;
+        ctx.textBaseline = 'middle';
+        // Draw small white halo behind atom text for clean bond junctions
+        const m = ctx.measureText(text);
+        const pad = 4;
+        let rx = x - m.width / 2 - pad;
+        if (align === 'left') rx = x - pad;
+        if (align === 'right') rx = x - m.width - pad;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(rx, y - size * 0.52, m.width + pad * 2, size * 1.04);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
+      }
+      function atomSub(parts, x, y, color = RED, size = 21, align = 'left') {
+        // parts: array of {t, sub, sup}
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        let totalW = 0;
+        const widths = parts.map(p => {
+          ctx.font = `bold ${p.sub || p.sup ? Math.round(size * 0.72) : size}px Arial, Helvetica, sans-serif`;
+          const w = ctx.measureText(p.t).width;
+          totalW += w; return w;
+        });
+        let sx = x;
+        if (align === 'center') sx = x - totalW / 2;
+        if (align === 'right') sx = x - totalW;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(sx - 3, y - size * 0.55, totalW + 6, size * 1.15);
+        ctx.fillStyle = color;
+        let cx = sx;
+        parts.forEach((p, idx) => {
+          const s = p.sub || p.sup ? Math.round(size * 0.72) : size;
+          ctx.font = `bold ${s}px Arial, Helvetica, sans-serif`;
+          const dy = p.sub ? size * 0.28 : (p.sup ? -size * 0.28 : 0);
+          ctx.fillText(p.t, cx, y + dy);
+          cx += widths[idx];
+        });
+      }
+      function hexPts(cx, cy, r, rotDeg = -90) {
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const a = (rotDeg + i * 60) * Math.PI / 180;
+          pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+        }
+        return pts;
+      }
+      function drawPoly(pts, color = NAVY, width = 3) {
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.beginPath();
+        pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+        ctx.closePath(); ctx.stroke();
+      }
+      function innerDouble(p1, p2, cx, cy, inset = 0.18, color = NAVY, width = 2.6) {
+        const ax = p1[0] + (cx - p1[0]) * inset, ay = p1[1] + (cy - p1[1]) * inset;
+        const bx = p2[0] + (cx - p2[0]) * inset, by = p2[1] + (cy - p2[1]) * inset;
+        line(ax, ay, bx, by, color, width);
+      }
+
+      if (id === 'ephedrine') {
+        const pts = hexPts(130, 155, 52);
+        drawPoly(pts);
+        innerDouble(pts[0], pts[1], 130, 155);
+        innerDouble(pts[2], pts[3], 130, 155);
+        innerDouble(pts[4], pts[5], 130, 155);
+        const c1 = pts[1]; // top-right
+        const ca = [c1[0] + 72, c1[1] - 32];
+        const cb = [ca[0] + 74, ca[1] + 42];
+        const cMe = [cb[0] + 68, cb[1] - 36];
+        line(c1[0], c1[1], ca[0], ca[1]);
+        line(ca[0], ca[1], cb[0], cb[1]);
+        line(cb[0], cb[1], cMe[0], cMe[1]);
+        wedge(ca[0], ca[1], ca[0], ca[1] - 48);
+        atom('OH', ca[0], ca[1] - 62, TEAL, 23);
+        atom('α', ca[0] - 24, ca[1] - 8, RED, 18);
+        atom('β', cb[0] - 22, cb[1] + 18, RED, 18);
+        atomSub([{t:'CH'},{t:'3',sub:true}], cMe[0] + 8, cMe[1] - 4, TEAL, 22, 'left');
+        dashBond(cb[0], cb[1], cb[0], cb[1] + 54);
+        atomSub([{t:'NH—CH'},{t:'3',sub:true}], cb[0] - 12, cb[1] + 72, TEAL, 22, 'left');
+      }
+      else if (id === 'cathinone') {
+        const pts = hexPts(130, 160, 52);
+        drawPoly(pts);
+        innerDouble(pts[0], pts[1], 130, 160);
+        innerDouble(pts[2], pts[3], 130, 160);
+        innerDouble(pts[4], pts[5], 130, 160);
+        const c1 = pts[1];
+        const ca = [c1[0] + 72, c1[1] - 32];
+        const cb = [ca[0] + 74, ca[1] + 42];
+        const cMe = [cb[0] + 68, cb[1] - 36];
+        line(c1[0], c1[1], ca[0], ca[1]);
+        line(ca[0], ca[1], cb[0], cb[1]);
+        line(cb[0], cb[1], cMe[0], cMe[1]);
+        dblLine(ca[0], ca[1], ca[0], ca[1] - 48, 4, NAVY, 2.8);
+        atom('O', ca[0], ca[1] - 62, RED, 24);
+        atomSub([{t:'CH'},{t:'3',sub:true}], cMe[0] + 8, cMe[1] - 4, TEAL, 22, 'left');
+        dashBond(cb[0], cb[1], cb[0], cb[1] + 54);
+        atomSub([{t:'NH'},{t:'2',sub:true}], cb[0], cb[1] + 72, TEAL, 22, 'center');
+      }
+      else if (id === 'mescaline') {
+        const cx = 225, cy = 128, r = 54;
+        const pts = hexPts(cx, cy, r);
+        drawPoly(pts);
+        innerDouble(pts[0], pts[1], cx, cy);
+        innerDouble(pts[2], pts[3], cx, cy);
+        innerDouble(pts[4], pts[5], cx, cy);
+        // C-3 (pts[5] top-left), C-4 (pts[4] bottom-left), C-5 (pts[3] bottom)
+        line(pts[5][0], pts[5][1], pts[5][0] - 44, pts[5][1] - 24);
+        atom('MeO', pts[5][0] - 50, pts[5][1] - 28, RED, 22, 'right');
+        line(pts[4][0], pts[4][1], pts[4][0] - 44, pts[4][1] + 24);
+        atom('MeO', pts[4][0] - 50, pts[4][1] + 28, RED, 22, 'right');
+        line(pts[3][0], pts[3][1], pts[3][0], pts[3][1] + 44);
+        atom('OMe', pts[3][0], pts[3][1] + 62, RED, 22, 'center');
+        // Ethylamine at C-1 (pts[1])
+        const e1 = [pts[1][0] + 56, pts[1][1] - 32];
+        const e2 = [e1[0] + 56, e1[1] + 32];
+        const e3 = [e2[0] + 50, e2[1] - 26];
+        line(pts[1][0], pts[1][1], e1[0], e1[1]);
+        line(e1[0], e1[1], e2[0], e2[1]);
+        line(e2[0], e2[1], e3[0], e3[1]);
+        atomSub([{t:'NH'},{t:'2',sub:true}], e3[0] + 6, e3[1] - 2, RED, 22, 'left');
+      }
+      else if (id === 'capsaicin') {
+        const cx = 118, cy = 152, r = 42;
+        const pts = hexPts(cx, cy, r);
+        drawPoly(pts);
+        innerDouble(pts[0], pts[1], cx, cy);
+        innerDouble(pts[2], pts[3], cx, cy);
+        innerDouble(pts[4], pts[5], cx, cy);
+        line(pts[5][0], pts[5][1], pts[5][0] - 30, pts[5][1] - 18);
+        atomSub([{t:'H'},{t:'3',sub:true},{t:'CO'}], pts[5][0] - 34, pts[5][1] - 20, RED, 18, 'right');
+        line(pts[4][0], pts[4][1], pts[4][0] - 30, pts[4][1] + 18);
+        atom('HO', pts[4][0] - 34, pts[4][1] + 22, RED, 19, 'right');
+        // -CH2-NH-C(=O)-(CH2)4-CH=CH-CH(CH3)2
+        const chain = [
+          pts[1],
+          [190, 112], // CH2
+          [224, 134], // NH
+          [258, 112], // C=O
+          [292, 134], // C2
+          [326, 112], // C3
+          [360, 134], // C4
+          [394, 112], // C5
+          [428, 134], // C6=
+          [462, 112], // =C7
+          [496, 134]  // C8(CH3)2
+        ];
+        for (let i = 0; i < chain.length - 1; i++) {
+          line(chain[i][0], chain[i][1], chain[i + 1][0], chain[i + 1][1]);
+        }
+        // Double bond C6=C7
+        line(chain[8][0] + 2, chain[8][1] - 9, chain[9][0] - 2, chain[9][1] - 9, NAVY, 2.5);
+        // C=O
+        dblLine(chain[3][0], chain[3][1], chain[3][0], chain[3][1] - 42, 3.5, NAVY, 2.5);
+        atom('O', chain[3][0], chain[3][1] - 54, RED, 20);
+        atom('NH', chain[2][0], chain[2][1] + 10, RED, 19);
+        // Isopropyl
+        line(chain[10][0], chain[10][1], chain[10][0] + 28, chain[10][1] - 24);
+        line(chain[10][0], chain[10][1], chain[10][0], chain[10][1] + 40);
+        atomSub([{t:'CH'},{t:'3',sub:true}], chain[10][0] + 26, chain[10][1] - 34, RED, 17, 'left');
+        atomSub([{t:'CH'},{t:'3',sub:true}], chain[10][0], chain[10][1] + 54, RED, 17, 'center');
+      }
+      else if (id === 'colchicine') {
+        // Ring A (benzene with 3 OCH3)
+        const cx = 165, cy = 105, r = 44;
+        const A = hexPts(cx, cy, r);
+        drawPoly(A);
+        innerDouble(A[0], A[1], cx, cy);
+        innerDouble(A[2], A[3], cx, cy);
+        innerDouble(A[4], A[5], cx, cy);
+        line(A[5][0], A[5][1], A[5][0] - 36, A[5][1] - 18);
+        atomSub([{t:'H'},{t:'3',sub:true},{t:'CO'}], A[5][0] - 42, A[5][1] - 20, RED, 18, 'right');
+        line(A[4][0], A[4][1], A[4][0] - 36, A[4][1] + 18);
+        atomSub([{t:'H'},{t:'3',sub:true},{t:'CO'}], A[4][0] - 42, A[4][1] + 22, RED, 18, 'right');
+        line(A[3][0], A[3][1], A[3][0], A[3][1] + 34);
+        atomSub([{t:'OCH'},{t:'3',sub:true}], A[3][0], A[3][1] + 50, RED, 18, 'center');
+        // Ring B (7-membered) attached to A[1] and A[2]
+        const B = [A[1], [244, 52], [294, 62], [318, 102], [292, 144], [246, 152], A[2]];
+        drawPoly(B);
+        // Exocyclic NH-CO-CH3 on B[3]
+        dashBond(B[3][0], B[3][1], B[3][0] + 36, B[3][1] - 22, 5);
+        atomSub([{t:'NH—CO—CH'},{t:'3',sub:true}], B[3][0] + 42, B[3][1] - 26, RED, 19, 'left');
+        wedge(B[3][0], B[3][1], B[3][0] + 32, B[3][1] + 20, 5);
+        atom('H', B[3][0] + 42, B[3][1] + 26, RED, 18);
+        // Ring C (7-membered Tropolone) attached to B[5] and B[4]
+        const C = [B[5], [228, 198], [254, 238], [306, 240], [340, 206], [334, 160], B[4]];
+        drawPoly(C, '#b91c1c', 3);
+        line(238, 196, 260, 230, '#b91c1c', 2.4);
+        line(326, 166, 294, 152, '#b91c1c', 2.4);
+        line(252, 160, 238, 192, '#b91c1c', 2.4);
+        // =O and OCH3 on Ring C
+        dblLine(C[4][0], C[4][1], C[4][0] + 40, C[4][1] + 18, 3.5, NAVY, 2.6);
+        atom('O', C[4][0] + 52, C[4][1] + 24, RED, 20);
+        line(C[3][0], C[3][1], C[3][0] + 12, C[3][1] + 26);
+        atomSub([{t:'OCH'},{t:'3',sub:true}], C[3][0] + 18, C[3][1] + 32, RED, 18, 'left');
+      }
+      else if (id === 'trigonelline') {
+        const cx = 250, cy = 122, r = 58;
+        const pts = hexPts(cx, cy, r);
+        drawPoly(pts);
+        innerDouble(pts[0], pts[1], cx, cy);
+        innerDouble(pts[2], pts[3], cx, cy);
+        innerDouble(pts[4], pts[5], cx, cy);
+        // N+ at bottom (pts[3]) + CH3
+        line(pts[3][0], pts[3][1] + 10, pts[3][0], pts[3][1] + 52);
+        atomSub([{t:'N'},{t:'+',sup:true}], pts[3][0], pts[3][1] + 2, RED, 24, 'center');
+        atomSub([{t:'CH'},{t:'3',sub:true}], pts[3][0], pts[3][1] + 68, RED, 22, 'center');
+        // COO- at C-3 (pts[1])
+        line(pts[1][0], pts[1][1], pts[1][0] + 52, pts[1][1] - 28);
+        atomSub([{t:'COO'},{t:'-',sup:true}], pts[1][0] + 58, pts[1][1] - 32, RED, 23, 'left');
+      }
+      else if (id === 'nicotine') {
+        const cx = 190, cy = 158, r = 52;
+        const P = hexPts(cx, cy, r);
+        drawPoly(P);
+        innerDouble(P[0], P[1], cx, cy);
+        innerDouble(P[2], P[3], cx, cy);
+        innerDouble(P[4], P[5], cx, cy);
+        atom('N', P[3][0], P[3][1], RED, 23);
+        // Link from C-3 (P[1]) to Pyrrolidine C-2'
+        const c2 = [P[1][0] + 68, P[1][1] - 30];
+        line(P[1][0], P[1][1], c2[0], c2[1]);
+        const pyr = [c2, [c2[0] + 24, c2[1] - 54], [c2[0] + 84, c2[1] - 54], [c2[0] + 104, c2[1] + 4], [c2[0] + 54, c2[1] + 40]];
+        drawPoly(pyr);
+        // Wedged H at c2
+        wedge(c2[0], c2[1], c2[0], c2[1] + 46, 6);
+        atom('H', c2[0], c2[1] + 62, RED, 21);
+        // N-CH3 at pyr[4]
+        line(pyr[4][0], pyr[4][1], pyr[4][0] + 28, pyr[4][1] + 44);
+        atom('N', pyr[4][0], pyr[4][1], RED, 23);
+        atomSub([{t:'CH'},{t:'3',sub:true}], pyr[4][0] + 34, pyr[4][1] + 56, RED, 22, 'left');
+      }
+      else if (id === 'ricinine') {
+        const cx = 250, cy = 142, r = 56;
+        const pts = hexPts(cx, cy, r);
+        drawPoly(pts);
+        // 2-pyridone conjugated double bonds: pts[4]-pts[5] and pts[0]-pts[1]
+        innerDouble(pts[4], pts[5], cx, cy);
+        innerDouble(pts[0], pts[1], cx, cy);
+        // N-1 at bottom (pts[3]) + CH3
+        line(pts[3][0], pts[3][1] + 10, pts[3][0], pts[3][1] + 48);
+        atom('N', pts[3][0], pts[3][1] + 2, RED, 23);
+        atomSub([{t:'CH'},{t:'3',sub:true}], pts[3][0], pts[3][1] + 64, RED, 21, 'center');
+        // C-4 top (pts[0]) -> OCH3
+        line(pts[0][0], pts[0][1], pts[0][0], pts[0][1] - 40);
+        atomSub([{t:'OCH'},{t:'3',sub:true}], pts[0][0], pts[0][1] - 56, TEAL, 21, 'center');
+        // C-3 top-right (pts[1]) -> CN
+        line(pts[1][0], pts[1][1], pts[1][0] + 48, pts[1][1] - 26);
+        atom('CN', pts[1][0] + 56, pts[1][1] - 30, INDIGO, 22, 'left');
+        // C-2 bottom-right (pts[2]) -> =O
+        dblLine(pts[2][0], pts[2][1], pts[2][0] + 46, pts[2][1] + 26, 4, NAVY, 2.7);
+        atom('O', pts[2][0] + 58, pts[2][1] + 32, RED, 23);
+      }
+    }
+
+    // =========================================================================
+    // 3. COMPLETE 75-QUESTION BANK (100% VERBATIM)
+    // =========================================================================
+    const QUESTIONS = [
+      // -------------------- SECTION 1: MCQ (35 QUESTIONS: 1–35) --------------------
+      { id: 1, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "According to Hegnauer's classification, which category includes alkaloids derived from amino acids whose nitrogen atom is NOT part of a heterocyclic ring?",
+        options: ["True alkaloids", "Protoalkaloids", "Pseudoalkaloids", "Glycoalkaloids"], answer: 1,
+        explanation: "Protoalkaloids (e.g., Ephedrine, Mescaline) are derived from amino acids and possess an exocyclic (non-heterocyclic) nitrogen atom." },
+      { id: 2, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Which alkaloid is named after its discoverer?",
+        options: ["Atropine", "Cocaine", "Emetine", "Pelletierine"], answer: 3,
+        explanation: "Pelletierine is named after Pelletier. Atropine is from Genus (Atropa), Cocaine from Species (Coca), Ergotamine from Common name (Ergot), and Emetine from physiological activity (emetic)." },
+      { id: 3, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "In alkaloid nomenclature, what do the prefix 'Apo-' and the suffix '-dine' (e.g., quinidine) designate respectively?",
+        options: ["N-demethylation and Hydration", "Dehydration and Optical isomerism", "Oxidation and Esterification", "Reduction and Salt formation"], answer: 1,
+        explanation: "'Apo-' designates dehydration (Morphine -> Apomorphine), 'Nor-' designates N-demethylation, and '-dine' designates isomerism in Cinchona alkaloids." },
+      { id: 4, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Which amino acid serves as the biosynthetic precursor for piperidine, quinolizidine, and indolizidine alkaloids?",
+        options: ["Ornithine", "Lysine", "Tryptophan", "Histidine"], answer: 1,
+        explanation: "L-Lysine is the precursor of piperidine, quinolizidine, and indolizidine alkaloids; Ornithine gives pyrrolidine and tropane alkaloids." },
+      { id: 5, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Which of the following correctly lists a quaternary ammonium alkaloid, a 2-nitrogen alkaloid, and a 5-nitrogen alkaloid?",
+        options: ["Tubocurarine, Nicotine, Ergotamine", "Ephedrine, Atropine, Coniine", "Atropine, Nicotine, Caffeine", "Norpseudoephedrine, Coniine, Ricinine"], answer: 0,
+        explanation: "Tubocurarine is a quaternary ammonium ion, Nicotine contains 2 N atoms, and Ergotamine contains 5 N atoms." },
+      { id: 6, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Which pair represents non-volatile liquid alkaloids, and which pair represents yellow-colored solid alkaloids respectively?",
+        options: ["Nicotine & Coniine — Morphine & Codeine", "Pilocarpine & Hyoscine — Colchicine & Berberine", "Ephedrine & Caffeine — Nicotine & Coniine", "Atropine & Cocaine — Quinine & Quinidine"], answer: 1,
+        explanation: "Pilocarpine and Hyoscine are non-volatile liquids (Nicotine & Coniine are volatile liquids), while Colchicine and Berberine are yellow alkaloids." },
+      { id: 7, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "Although alkaloidal free bases are generally insoluble in water, which list contains ONLY water-soluble alkaloidal bases?",
+        options: ["Caffeine, Ephedrine, Codeine, Colchicine, Pilocarpine", "Morphine, Psychotrine, Theobromine, Theophylline", "Coniine, Piperine, Ricinine, Nicotelline", "Atropine, Papaverine, Narcotine, Lobeline"], answer: 0,
+        explanation: "Water-soluble free base exceptions are Caffeine, Ephedrine, Codeine, Colchicine, Pilocarpine, and quaternary ammonium bases." },
+      { id: 8, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Which pair accurately states the two classic salt solubility exceptions mentioned in the lecture?",
+        options: ["Ephedrine HCl is insoluble in water; Quinine bisulfate is soluble in CHCl3", "Quinine monosulphate is insoluble in water; Lobeline HCl is soluble in CHCl3", "Nicotine HCl is insoluble in water; Atropine sulfate is soluble in ether", "Pelletierine sulfate is insoluble in water; Coniine HCl is soluble in benzene"], answer: 1,
+        explanation: "Alkaloidal salts are generally water-soluble and insoluble in organic solvents, EXCEPT Quinine monosulphate (water-insoluble) and Lobeline HCl (CHCl3-soluble)." },
+      { id: 9, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "All of the following are EXCEPTIONS to the optical activity rule that the l(-)-isomer is more active than the d(+)-isomer, EXCEPT:",
+        options: ["d-Tubocurarine is more active than the l-form", "Both quinine (l-form) and quinidine (d-form) are active", "Racemic dl-atropine is physiologically active", "l-Ephedrine is 3.5 times more active than d-ephedrine"], answer: 3,
+        explanation: "l-Ephedrine (3.5x more active than d-ephedrine) follows the general rule; options A, B, and C are the exceptions." },
+      { id: 10, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Why are Pyridine alkaloids less basic than Piperidine alkaloids?",
+        options: ["Pyridine contains an electron-donating alkyl group on nitrogen", "Unsaturation of the heterocyclic ring decreases basicity", "Piperidine contains an adjacent carbonyl group", "Pyridine is a quaternary ammonium compound"], answer: 1,
+        explanation: "Unsaturation decreases basicity; thus unsaturated Pyridine alkaloids are less basic than saturated Piperidine alkaloids." },
+      { id: 11, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Why does Ricinine (from castor seeds) exhibit neutral or slightly acidic character and fail to form salts with acids?",
+        options: ["It has an electron-donating alkyl group on a primary amine", "It lacks nitrogen in its molecule", "An electron-withdrawing carbonyl group adjacent to nitrogen decreases electron availability on nitrogen", "It is bound permanently to meconic acid"], answer: 2,
+        explanation: "An electron-withdrawing carbonyl group adjacent to nitrogen reduces electron availability on nitrogen, making Ricinine neutral or slightly acidic." },
+      { id: 12, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "Which group consists of amphoteric alkaloids that form salts with both acids and alkalies?",
+        options: ["Piperine, Papaverine, Narcotine, Caffeine", "Morphine, Psychotrine, Cephaeline (phenolic), and Narceine (-COOH)", "Nicotine, Coniine, Ephedrine, Lobeline", "Ricinine, Colchicine, Capsaicin, Trigonelline"], answer: 1,
+        explanation: "Amphoteric alkaloids contain a phenolic group (Morphine, Psychotrine, Cephaeline) or carboxylic group (Narceine) and react with both acids and alkalies." },
+      { id: 13, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "Heating Quinine, Narcotine, Codeine, or Papaverine with mineral acids causes:",
+        options: ["Dehydration to form Apo-alkaloids", "N- or O-demethylation to form Nor-alkaloids", "Sublimation without chemical change", "Glycosidic cleavage"], answer: 1,
+        explanation: "Heating with mineral acids causes N- or O-demethylation to Nor-alkaloids (whereas dehydration forms Apomorphine and Apoatropine)." },
+      { id: 14, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "Why must concentrated alkalies be avoided with Atropine, Cocaine, Physostigmine, and Colchicine?",
+        options: ["They cause sublimation", "They hydrolyze ester alkaloids (Atropine, Cocaine, Physostigmine) and amide alkaloids (Colchicine)", "They precipitate quaternary double salts", "They oxidize them to benzaldehyde"], answer: 1,
+        explanation: "Concentrated alkalies hydrolyze ester alkaloids (atropine, cocaine, physostigmine) and amide alkaloids (colchicine); mild volatile NH4OH is preferred." },
+      { id: 15, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Which special acids occur naturally combined with Opium alkaloids and Cinchona alkaloids respectively?",
+        options: ["Quinic acid and Meconic acid", "Meconic acid and Quinic acid", "Oxalic acid and Acetic acid", "Tropic acid and Nicotinic acid"], answer: 1,
+        explanation: "Opium alkaloids occur with Meconic acid, Cinchona alkaloids with Quinic acid, and Solanine occurs in a glycosidal form." },
+      { id: 16, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Which color reagent consists of Selenious acid / conc. H2SO4, and which specific color test is characteristic for Ergot alkaloids?",
+        options: ["Meck's reagent — Van-Urk reagent (acidified PDAB)", "Froehd's reagent — Vitali's test", "Marquis' reagent — Thalleioquin test", "Mandalin's reagent — Murexide test"], answer: 0,
+        explanation: "Meck's reagent is selenious acid in conc. H2SO4, and Van-Urk reagent (acidified PDAB) gives a blue/grey-green color with Ergot alkaloids." },
+      { id: 17, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Water-immiscible organic solvents (CHCl3, ether, CH2Cl2, toluene) can extract all alkaloids EXCEPT:",
+        options: ["Tertiary amine bases like Nicotine", "Secondary amine bases like Ephedrine", "Quaternary ammonium bases like Tubocurarine", "Weak amide bases like Colchicine"], answer: 2,
+        explanation: "Quaternary ammonium bases (e.g., tubocurarine) are more soluble in water than in organic solvents and remain in the aqueous layer." },
+      { id: 18, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "What is the botanical origin (Genus, Species, Family, and Part Used) of Ephedrine?",
+        options: ["Fresh leaves of Catha edulis (Fam. Celastraceae)", "Aerial parts of Ephedra sinica (Fam. Ephedraceae)", "Seeds of Colchicum autumnale (Fam. Liliaceae)", "Dried leaves of Nicotiana tabacum (Fam. Solanaceae)"], answer: 1,
+        explanation: "Ephedrine is the main alkaloid in the aerial parts of Ephedra sinica (Family Ephedraceae)." },
+      { id: 19, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Why is Benzene recommended instead of Chloroform (CHCl3) for extracting Ephedrine?",
+        options: ["Ephedrine is insoluble in chloroform", "Ephedrine in aged CHCl3 converts to ephedrine HCl with release of toxic phosgene", "Chloroform converts (-)-ephedrine into (+)-pseudoephedrine", "Benzene precipitates ephedrine oxalate directly"], answer: 1,
+        explanation: "Aged CHCl3 converts ephedrine into ephedrine HCl with release of toxic phosgene; therefore, benzene is used instead." },
+      { id: 20, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "In the chemical synthesis of Ephedrine (Benzaldehyde + Nitroethane in presence of K2CO3 -> Reduction -> Methylation), which intermediate is formed directly after Reduction?",
+        options: ["(+)-Pseudoephedrine", "Norephedrine", "(-)-Cathinone", "Phenylethylamine"], answer: 1,
+        explanation: "Reduction of the nitro-alcohol intermediate converts -NO2 to -NH2 forming Norephedrine; subsequent N-methylation gives Ephedrine (-NHCH3)." },
+      { id: 21, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Which pharmacological comparison between Ephedrine, Epinephrine (Adrenaline), and Amphetamine is CORRECT?",
+        options: ["Ephedrine is more active than epinephrine and cannot be absorbed orally", "Ephedrine is less active than epinephrine, absorbed orally, has longer duration, and is less potent on CNS than amphetamine", "Ephedrine lowers blood pressure and heart rate", "Ephedrine suppresses appetite directly to promote weight loss"], answer: 1,
+        explanation: "Ephedrine is less active than epinephrine, orally active, longer-acting with CNS effects less potent than amphetamine, and promotes weight loss by increasing adipose tissue metabolic rate." },
+      { id: 22, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Khat ('Abyssinian tea') consists of the fresh leaves of which plant and family?",
+        options: ["Catha edulis (Fam. Celastraceae)", "Lophophora (Fam. Cactaceae)", "Capsicum annuum (Fam. Solanaceae)", "Areca catechu (Fam. Arecaceae)"], answer: 0,
+        explanation: "Khat ('Abyssinian tea') consists of the fresh leaves of Catha edulis (Family Celastraceae)." },
+      { id: 23, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Why must Khat leaves be young and fresh to achieve maximum CNS stimulant effect?",
+        options: ["Fresh leaves contain volatile (+)-amphetamine", "Young fresh leaves contain (-)-cathinone as the principal CNS stimulant, whereas dried leaves contain up to 1% of the weaker cathine ((+)-norpseudoephedrine)", "Drying converts primary amines into quaternary bases", "Fresh leaves contain ephedrine"], answer: 1,
+        explanation: "Young fresh leaves contain (-)-cathinone (acts like (+)-amphetamine by releasing catecholamines), whereas dried leaves contain up to 1% cathine." },
+      { id: 24, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "What is the botanical origin (Genus, Species, Family) and chemical identity of Mescaline?",
+        options: ["Dried tops of Cactus lophophora (Fam. Cactaceae) — 3,4,5-trimethoxy-phenylethylamine", "Fruits of Capsicum annuum (Fam. Solanaceae) — vanillyl amide of isodecenoic acid", "Seeds of Colchicum autumnale (Fam. Liliaceae) — tropolone amide", "Aerial parts of Lobelia inflata (Fam. Campanulaceae) — keto-alcohol"], answer: 0,
+        explanation: "Mescaline is 3,4,5-trimethoxy-phenylethylamine from the dried tops of Cactus lophophora (Peyote, Fam. Cactaceae)." },
+      { id: 25, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "In the biosynthesis of Capsaicin (from Capsicum annuum, Fam. Solanaceae), the aromatic vanillylamine part and the branched fatty acyl-CoA part are derived respectively from:",
+        options: ["L-Tyrosine and L-Ornithine", "L-Phenylalanine (via ferulic acid & vanillin) and L-Valine (via isobutyryl-CoA + malonyl-CoA)", "L-Tryptophan and L-Lysine", "Nicotinic acid and L-Proline"], answer: 1,
+        explanation: "Vanillylamine derives from L-Phenylalanine (via ferulic acid, vanillin, transamination), while the polyketide acid chain extends from valine-derived isobutyryl-CoA." },
+      { id: 26, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Colchicine (Tropolone skeleton) is obtained from Colchicum autumnale (Fam. Liliaceae). What is its potential anticancer mechanism?",
+        options: ["Inhibits uric acid synthesis directly", "Binds to tubulin in the mitotic spindle, preventing polymerization and assembly into microtubules (like vincristine)", "Blocks nicotinic receptors", "Destroys cell walls by oxidation"], answer: 1,
+        explanation: "Colchicine acts as an anti-inflammatory in gout and binds tubulin in the mitotic spindle to prevent microtubule assembly (like vincristine)." },
+      { id: 27, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Trigonelline (Pyridine nucleus only) is found in Foenugreek (Fam. Leguminosae). What are its main medicinal uses?",
+        options: ["Natural insecticide and respiratory stimulant", "Hypoglycemic in diabetics, lactagogue, and laxative", "Condiment, carminative, and rubefacient", "Veterinary anthelmintic"], answer: 1,
+        explanation: "Trigonelline is water-soluble, derived from nicotinic acid (from L-tryptophan), and used as hypoglycemic, lactagogue, and laxative." },
+      { id: 28, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Tobacco consists of the cured and dried leaves of Nicotiana tabacum (Fam. Solanaceae). Which of its alkaloids is a non-volatile SOLID?",
+        options: ["Nicotine", "Nor-nicotine", "Nicoteine", "Nicotelline"], answer: 3,
+        explanation: "Volatile liquids: Nicotine, Nor-nicotine, Anabasine. Non-volatile liquid: Nicoteine. Non-volatile solid: Nicotelline." },
+      { id: 29, section: 'mcq', type: 'mcq', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "Commercial oxidation of Nicotine produces which vitamin used to prevent Pellagra (disease of the 4 Ds: Dermatitis, Diarrhea, Dementia, Death)?",
+        options: ["Vitamin B1 (Thiamine)", "Vitamin B2 (Riboflavin)", "Vitamin B3 (Nicotinic acid / Niacin)", "Vitamin B6 (Pyridoxine)"], answer: 2,
+        explanation: "Oxidation of nicotine yields Nicotinic acid (Niacin / Vitamin B3) used to prevent Pellagra." },
+      { id: 30, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Areca nut (Betel nut) is the seed of Areca catechu (Fam. Palmae / Arecaceae). Which alkaloid is the most physiologically active, and what is its main use?",
+        options: ["Arecoline — Anthelmintic in veterinary medicine", "Guvacine — Anti-asthmatic in humans", "Arecaidine — Topical analgesic", "Guvacoline — Hypoglycemic"], answer: 0,
+        explanation: "Arecoline (R1=CH3, R2=CH3; arecaidine methyl ester) is the most physiologically active Areca alkaloid and is used as a veterinary anthelmintic." },
+      { id: 31, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Piperine is isolated from the fruits of Piper nigrum (Fam. Piperaceae). Decomposition with alcoholic KOH yields:",
+        options: ["Pyridine and nicotinic acid", "Piperidine and piperic acid", "Coniine and cinnamic acid", "Vanillylamine and isodecenoic acid"], answer: 1,
+        explanation: "Piperine is a weak base that does not form stable salts and decomposes easily with alcoholic KOH into piperidine and piperic acid." },
+      { id: 32, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Coniine (mice-like odor, lethal dose 120–300 mg) is obtained from the hemlock fruits of Conium maculatum (Fam. Umbelliferae). What is its external medicinal use?",
+        options: ["Ointment as a local analgesic for hemorrhoids and anal fissures", "Eye drops for glaucoma", "Oral nasal decongestant", "Smoking deterrent lozenges"], answer: 0,
+        explanation: "Because of its high toxicity, Coniine is used only externally as a local analgesic ointment for hemorrhoids and anal fissures." },
+      { id: 33, section: 'mcq', type: 'mcq', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "In Lobelia inflata (Fam. Campanulaceae), which statement accurately compares oxime formation among Lobelanine, (-)-Lobeline, and Lobelanidine?",
+        options: ["Lobelanine (diketone) forms a dioxime; Lobeline (keto-alcohol) forms a monooxime; Lobelanidine (no ketone) forms NO oxime", "Lobeline forms a dioxime; Lobelanine forms a monooxime", "All three form dioximes", "Only Lobelanidine forms an oxime"], answer: 0,
+        explanation: "Lobelanine (diketone -> dioxime) undergoes partial reduction to (-)-Lobeline (keto-alcohol -> monooxime monoester) and full reduction to Lobelanidine (no ketone -> no oxime)." },
+      { id: 34, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Pomegranate alkaloids (used as anthelmintic/taenifuge against pork tapeworms and Ascaris) are obtained from the fruit rind, root, and stem barks of:",
+        options: ["Punica granatum (Fam. Punicaceae)", "Piper nigrum (Fam. Piperaceae)", "Ricinus communis (Fam. Euphorbiaceae)", "Conium maculatum (Fam. Umbelliferae)"], answer: 0,
+        explanation: "Punica granatum (Fam. Punicaceae) contains Pelletierine, Isopelletierine, N-methylpelletierine (liquids), and Pseudopelletierine (solid)." },
+      { id: 35, section: 'mcq', type: 'mcq', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "What is the botanical origin (Genus, Species, Family) and chemical subclass of the toxic alkaloid Ricinine?",
+        options: ["Seeds of Ricinus communis L. (Fam. Euphorbiaceae) — Pyridone alkaloid", "Seeds of Colchicum autumnale (Fam. Liliaceae) — Tropolone alkaloid", "Fruits of Conium maculatum (Fam. Umbelliferae) — Piperidine alkaloid", "Seeds of Areca catechu (Fam. Palmae) — Tetrahydropyridine alkaloid"], answer: 0,
+        explanation: "Ricinine is a non-basic Pyridone alkaloid found in castor seeds (Ricinus communis L., Fam. Euphorbiaceae)." },
+
+      // -------------------- SECTION 2: TRUE / FALSE (15 QUESTIONS: 36–50) --------------------
+      { id: 36, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Ephedrine free base is a strong base that is soluble in water and volatile with steam.",
+        options: ["True", "False"], answer: 0,
+        explanation: "True. Ephedrine free base is a key exception: it is a strong base, water-soluble, and volatile with steam." },
+      { id: 37, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Pyridine alkaloids are MORE basic than Piperidine alkaloids due to the aromatic unsaturation of the pyridine ring.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Unsaturation decreases basicity, so Pyridine alkaloids are LESS basic than Piperidine alkaloids." },
+      { id: 38, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Mayer's reagent gives a positive creamy white precipitate with Caffeine and dilute Ephedrine.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Caffeine, dilute ephedrine, and ricinine are classic exceptions that give NO precipitate with Mayer's reagent." },
+      { id: 39, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Capsaicin possesses strong basic characters because its nitrogen is in an amide group.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Capsaicin does NOT possess basic characters due to its amide nitrogen, and can therefore be extracted with ether from an acid medium." },
+      { id: 40, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Colchicine treats gout primarily by lowering uric acid synthesis and metabolism.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Colchicine acts primarily as an anti-inflammatory agent and does NOT itself affect uric acid metabolism." },
+      { id: 41, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Mescaline is regarded as an addictive narcotic drug upon repeated use.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Habituation and addiction do NOT result from repeated use of mescaline, so it is not regarded as a narcotic drug." },
+      { id: 42, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Ephedrine promotes weight loss primarily by suppressing appetite.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Ephedra does NOT suppress appetite; it promotes weight loss by increasing the metabolic rate of adipose tissue." },
+      { id: 43, section: 'tf', type: 'tf', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "True or False: Young fresh leaves of Khat (Catha edulis) contain (-)-cathinone as the principal CNS stimulant.",
+        options: ["True", "False"], answer: 0,
+        explanation: "True. Young fresh leaves contain (-)-cathinone (principal CNS stimulant), whereas dried leaves contain up to 1% cathine." },
+      { id: 44, section: 'tf', type: 'tf', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "True or False: Nicotine is an oxygen-free liquid alkaloid containing two basic tertiary nitrogen atoms.",
+        options: ["True", "False"], answer: 0,
+        explanation: "True. Nicotine is an oxygen-free volatile liquid tertiary amine alkaloid with two basic nitrogen atoms." },
+      { id: 45, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Deduction & Inference',
+        prompt: "True or False: Ricinine readily forms stable crystalline salts with strong mineral acids.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Ricinine shows neutral/slightly acidic character (due to the adjacent carbonyl group) and does NOT form salts with acids." },
+      { id: 46, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "True or False: Lobeline hydrochloride salt is an exception because it is soluble in chloroform (CHCl3).",
+        options: ["True", "False"], answer: 0,
+        explanation: "True. Most alkaloidal salts are insoluble in organic solvents, except Lobeline HCl which is soluble in CHCl3." },
+      { id: 47, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "True or False: Quinine monosulphate is freely soluble in water like most alkaloidal salts.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Quinine monosulphate is a classic exception because it is insoluble in water." },
+      { id: 48, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "True or False: Concentrated alkalies cause hydrolysis of ester alkaloids (Atropine, Cocaine, Physostigmine) and amide alkaloids (Colchicine).",
+        options: ["True", "False"], answer: 0,
+        explanation: "True. Therefore, mild volatile alkali (NH4OH) is used to liberate free bases without hydrolysis." },
+      { id: 49, section: 'tf', type: 'tf', difficulty: 'Hard', reasoning: 'Direct Recall',
+        prompt: "True or False: Arecoline is chemically N-methyl guvacine.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. N-methyl guvacine is Arecaidine (R1=CH3, R2=H), whereas Arecoline is arecaidine methyl ester (R1=CH3, R2=CH3)." },
+      { id: 50, section: 'tf', type: 'tf', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "True or False: Pseudopelletierine is a liquid pomegranate alkaloid.",
+        options: ["True", "False"], answer: 1,
+        explanation: "False. Pseudopelletierine is a SOLID weak tertiary base alkaloid; Pelletierine, Isopelletierine, and N-methylpelletierine are liquids." },
+
+      // -------------------- SECTION 3: COMPLETE & CHEMICAL TESTS (12 WRITTEN FILL-IN-THE-BLANK: 51–62) --------------------
+      { id: 51, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "Chen's Test for Ephedrine: Dissolving ephedrine in water + dil. HCl + 5% CuSO4 + 20% NaOH gives a ________ color; after adding ether and shaking, the Ether layer becomes ________ and the Aqueous layer becomes ________.",
+        keywords: ["violet", "purple", "blue"],
+        modelAnswer: "Violet -> Ether layer: Purple | Aqueous layer: Blue",
+        explanation: "In Chen's test, an initial violet color forms; upon shaking with ether, the Ether layer turns Purple and the Aqueous layer turns Blue." },
+      { id: 52, section: 'complete', type: 'complete', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Ephedrine Special Tests: Heating ephedrine with a crystal of potassium ferricyanide + water on a water bath gives a characteristic ________ odor, while Dragendorff's reagent gives ________ crystals.",
+        keywords: ["benzaldehyde", "plates"],
+        modelAnswer: "Benzaldehyde odor | Long plates-shaped crystals",
+        explanation: "Potassium ferricyanide oxidation produces a benzaldehyde odor, and Dragendorff's reagent yields long plates-shaped crystals." },
+      { id: 53, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Mescaline Identification Tests: Mescaline gives an ________ color with Marquis' reagent, ________ needles with gold chloride, and ________ needles with platinum chloride.",
+        keywords: ["orange", "yellow"],
+        modelAnswer: "Orange color (Marquis') | Orange needles (gold chloride) | Yellow needles (platinum chloride)",
+        explanation: "Mescaline gives orange with Marquis', green turning blue with ammonium molybdate, orange needles with gold chloride, and yellow needles with platinum chloride." },
+      { id: 54, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Capsaicin Tests: Capsaicin in alcohol + FeCl3 gives a ________ color (due to phenolic character), while Capsaicin in conc. H2SO4 + Sucrose gives a ________ color.",
+        keywords: ["green", "violet"],
+        modelAnswer: "Green color (FeCl3) | Violet color (conc. H2SO4 + Sucrose)",
+        explanation: "Capsaicin gives a green color with alcoholic FeCl3 (phenolic OH) and a violet color with conc. H2SO4 + Sucrose." },
+      { id: 55, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Colchicine Tests: Colchicine + mineral acids (HCl or H2SO4) gives a ________ color, whereas Colchicine + conc. HNO3 gives a ________ color turning ________.",
+        keywords: ["yellow", "dirty green", "brown"],
+        modelAnswer: "Yellow color | Dirty green turning brown-yellow",
+        explanation: "Colchicine gives a yellow color with mineral acids and a dirty green color turning brown-yellow with conc. HNO3." },
+      { id: 56, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Nicotine Color Tests: Aqueous Nicotine + p-DAB gives ________ turning ________ color, while Aqueous Nicotine + Vanillin/HCl gives a ________ color.",
+        keywords: ["rose", "violet", "red"],
+        modelAnswer: "Rose red -> Violet (p-DAB) | Red color (Vanillin/HCl)",
+        explanation: "Aqueous Nicotine + p-DAB gives rose red turning violet; Nicotine + Vanillin/HCl gives a red color." },
+      { id: 57, section: 'complete', type: 'complete', difficulty: 'Hard', reasoning: 'Deduction & Inference',
+        prompt: "Arecoline Tests: Arecoline + potassium ferricyanide gives a ________ color, whereas Arecoline + potassium ferrocyanide gives a ________ color.",
+        keywords: ["blue", "green"],
+        modelAnswer: "Blue color (K-ferricyanide) | Green color (K-ferrocyanide)",
+        explanation: "High-yield distinction: Arecoline + K-ferricyanide -> Blue; Arecoline + K-ferrocyanide -> Green." },
+      { id: 58, section: 'complete', type: 'complete', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Piperine Test: Treating Piperine with H2SO4 produces a ________ color, and Piperine is obtained from the fruits of ________ (Family ________).",
+        keywords: ["red", "piper nigrum", "piperaceae"],
+        modelAnswer: "Red color | Piper nigrum (Family Piperaceae)",
+        explanation: "Piperine + H2SO4 gives a red color; it is obtained from the fruits of Piper nigrum (Fam. Piperaceae)." },
+      { id: 59, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Coniine Color Test: Coniine + sodium nitroprusside solution gives a ________ color, which turns ________ upon adding acetaldehyde.",
+        keywords: ["red", "violet"],
+        modelAnswer: "Red color -> Violet or blue color",
+        explanation: "Coniine + sodium nitroprusside gives a Red color that changes to Violet or blue color with acetaldehyde." },
+      { id: 60, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Lobeline Tests: Lobeline gives a ________ color with Marquis' reagent, and forms characteristic ________ crystals with KCN or Na2CO3 solution.",
+        keywords: ["red", "rosette"],
+        modelAnswer: "Red-violet color (Marquis') | Rosette crystals (KCN or Na2CO3)",
+        explanation: "Lobeline gives red-violet with Marquis', faint green with Erdmann's, rose red -> blue with Froehd's, and Rosette crystals with KCN or Na2CO3." },
+      { id: 61, section: 'complete', type: 'complete', difficulty: 'Medium', reasoning: 'Direct Recall',
+        prompt: "Ricinine Tests: Ricinine decolorizes a solution of ________, and evaporating Ricinine + conc. HNO3 on a water bath gives a ________ residue that turns ________ with NH4OH.",
+        keywords: ["kmno4", "yellow", "red"],
+        modelAnswer: "KMnO4 | Yellow residue -> Red with NH4OH",
+        explanation: "Ricinine decolorizes KMnO4, gives a yellow residue with conc. HNO3 turning red with NH4OH, and gives Wagner (+) / Mayer (-)." },
+      { id: 62, section: 'complete', type: 'complete', difficulty: 'Easy', reasoning: 'Direct Recall',
+        prompt: "Biosynthetic Precursors: Nicotine is biosynthesized from nicotinic acid and ________ (derived from ________), while Piperidine alkaloids are biosynthesized from ________.",
+        keywords: ["proline", "ornithine", "lysine"],
+        modelAnswer: "Proline (derived from L-ornithine) | L-Lysine",
+        explanation: "Nicotine is biosynthesized from nicotinic acid and proline (from L-ornithine); Piperidine alkaloids are biosynthesized from L-Lysine." },
+
+      // -------------------- SECTION 4: ISOLATION & SEPARATION (5 ESSAY QUESTIONS: 63–67) --------------------
+      { id: 63, section: 'isolation', type: 'essay', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "Essay 1 — General Extraction & Separation of Alkaloids of Different Basicity (Lecture 2): Write the complete step-by-step scheme to separate neutral/weakly basic alkaloids, strongly basic alkaloids, and quaternary ammonium bases from powdered plant material. Explain the role of each solvent/reagent and why mild volatile NH4OH is preferred over strong alkalis.",
+        scheme: [
+          "1. Defatting: Extract powdered plant material with Petroleum ether -> removes Fats (Extract), leaving Defatted powder (Total alkaloids: salts + free bases & non-alkaloidal impurities).",
+          "2. Extraction: Extract defatted powder with 70% Alcohol (water-miscible solvent dissolves both salts and free bases without prior alkali treatment) -> Concentrate by evaporation.",
+          "3. Partitioning (CHCl3 + 5% H2SO4 dilute acid):",
+          "   • Organic layer (CHCl3): Contains Neutral & weakly basic alkaloids + Non-alkaloidal impurities (weak bases do not form stable salts in dilute acid).",
+          "   • Acidic aqueous layer: Contains Salts of strongly basic alkaloids.",
+          "4. Alkalinization & Final Partition (NH4OH or Na2CO3 + CHCl3):",
+          "   • Organic layer (CHCl3): Strongly basic alkaloids (free 1°, 2°, 3° bases).",
+          "   • Basic aqueous layer: Quaternary ammonium bases (e.g., tubocurarine; more soluble in water than organic solvents).",
+          "5. Why NH4OH? Mild volatile alkali liberates free bases safely; strong alkalis (NaOH/KOH) must be avoided if the alkaloid has an ester, lactone, or amphoteric group."
+        ],
+        explanation: "Partitioning relies on basicity and solubility: free bases dissolve in organic solvents, whereas protonated salts and quaternary bases remain in aqueous layers." },
+      { id: 64, section: 'isolation', type: 'essay', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "Essay 2 — Preparation of Ephedrine & Separation from Pseudo-ephedrine (Ephedra sinica): Describe the 3 methods for preparing Ephedrine (explaining why Benzene is used instead of Chloroform), and write the 3 solubility differences used to separate Ephedrine from the less active ψ-ephedrine.",
+        scheme: [
+          "1. Preparation of Ephedrine (3 Methods):",
+          "   • (a) Steam distillation: Possible because Ephedrine free base is volatile with steam (separates it from non-volatile alkaloids).",
+          "   • (b) Extraction with Benzene instead of Chloroform (CHCl3): Aged CHCl3 converts ephedrine into ephedrine hydrochloride with release of toxic phosgene.",
+          "   • (c) Shaking with dilute HCl: Extracts both ephedrine and pseudo-ephedrine into the aqueous layer as their hydrochloride salts, followed by separation.",
+          "2. Separation of Ephedrine from less active ψ-ephedrine (3 Solubility Differences):",
+          "   • Free base in water: Ephedrine is MORE soluble in water than ψ-ephedrine.",
+          "   • Oxalate salt in water: Ephedrine oxalate is LESS soluble in water than ψ-ephedrine oxalate (crystallizes/separates first).",
+          "   • HCl salt in CHCl3 & alcohol: Ephedrine HCl is LESS soluble in CHCl3 and alcohol than ψ-ephedrine HCl."
+        ],
+        explanation: "Ephedrine free base is an exception (strong base, water-soluble, steam-volatile), while its oxalate and HCl salts are less soluble than those of ψ-ephedrine." },
+      { id: 65, section: 'isolation', type: 'essay', difficulty: 'Medium', reasoning: 'Application / Analysis',
+        prompt: "Essay 3 — Isolation of Colchicine from Colchicum autumnale Seeds: Write the complete isolation and recrystallization procedure for Colchicine, and explain why standard acid-salt extraction is not applicable.",
+        scheme: [
+          "1. Chemical Rationale: Colchicine is an N-acetyl derivative (amide), so it is a very weak base and does NOT form well-defined salts with acids.",
+          "2. Isolation Steps:",
+          "   • Step 1: Extract defatted Colchicum autumnale seeds with CHCl3.",
+          "   • Step 2: Concentrate the CHCl3 extract.",
+          "   • Step 3: Add alcohol until a whitish precipitate is formed.",
+          "   • Step 4: Cool, crystallize colchicine, and recrystallize from ethyl acetate (occurs as yellow needles)."
+        ],
+        explanation: "Because of its exocyclic amide nitrogen, Colchicine is isolated directly via organic solvent extraction and recrystallization rather than acid-base salt cycling." },
+      { id: 66, section: 'isolation', type: 'essay', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "Essay 4 — Extraction & Separation of Tobacco Alkaloids (Nicotine, Nor-nicotine, Anabasine, Nicoteine, Nicotelline): Write the complete flowchart starting from powdered Nicotiana tabacum leaves, highlighting how volatile vs. non-volatile fractions are separated and how Nicotine (3° amine) is separated from Anabasine & Nor-nicotine (2° amines).",
+        scheme: [
+          "1. Initial Extraction: Powdered Tobacco leaves -> Acidification with H2O/HCl -> Concentration -> Extract.",
+          "2. Alkalinization with NaOH + Steam Distillation splits into 2 fractions:",
+          "   [A] Undistilled Fraction (Non-volatile: Nicoteine & Nicotelline):",
+          "       • Extract with benzene -> Evaporation -> Residue -> Solubilize with ether & Concentrate:",
+          "       • Crystals: Nicotelline (Solid) | Mother liquor: Nicoteine (Liquid).",
+          "   [B] Distilled Fraction (Volatile liquids: Nicotine, Nor-nicotine & Anabasine):",
+          "       • Extract with ether -> Evaporate ether -> Treat with HCl & NaNO2 on cold:",
+          "       • Oily layer: Nitroso derivatives of 2° amines (Anabasine & Nor-nicotine) -> Heat with HCl -> Alkalinize with NaOH -> Extract with ether -> Evaporate -> Fractional distillation under reduced pressure -> pure Anabasine & Nor-nicotine.",
+          "       • Aqueous layer: Nicotine HCl (3° amine does not form nitroso derivative) -> Alkalinize with NaOH -> Extract with ether -> Evaporate -> pure Nicotine (liquid 3° amine)."
+        ],
+        explanation: "Cold nitrous acid (HCl + NaNO2) selectively converts secondary amines (Anabasine & Nor-nicotine) into oily nitroso derivatives while tertiary Nicotine stays in the aqueous layer as Nicotine HCl." },
+      { id: 67, section: 'isolation', type: 'essay', difficulty: 'Hard', reasoning: 'Application / Analysis',
+        prompt: "Essay 5 — Extraction & Separation of Pomegranate Alkaloids (Punica granatum): Write the complete scheme to separate Pelletierine, Isopelletierine, N-methylpelletierine, and Pseudopelletierine, explaining the role of Ca(OH)2, Na2CO3, NaOH, and dil. H2SO4.",
+        scheme: [
+          "1. Maceration: Powdered bark + Ca(OH)2 (liberates alkaloidal bases & precipitates tannins) -> Extract with CHCl3 -> Shake CHCl3 extract with HCl -> Acidic aqueous layer (Alkaloidal HCl).",
+          "2. Selective Alkalinization with Weak Base (Na2CO3) + CHCl3 Extraction:",
+          "   • CHCl3 layer (Weak bases: N-methylpelletierine & Pseudopelletierine) -> Evaporate -> Extract with ether & Concentrate -> Crystals: Pseudopelletierine (solid) | Mother liquor -> Evaporate -> N-methylpelletierine (oily liquid).",
+          "   • Alkaline aqueous layer: Retains HCl salts of Strong bases (Pelletierine HCl & Isopelletierine HCl).",
+          "3. Strong Alkalinization (NaOH) + CHCl3 Extraction:",
+          "   • Liberates strong bases (Pelletierine & Isopelletierine) into CHCl3 extract.",
+          "4. Final Separation as Sulfates:",
+          "   • Acidify CHCl3 extract with dil. H2SO4 -> Concentrate & dry in a desiccator -> Crystals: Pelletierine sulfate | Oily: Isopelletierine sulfate."
+        ],
+        explanation: "Stepwise alkalinization exploits basicity: weak alkali Na2CO3 liberates only weak bases, while strong alkali NaOH is required to liberate the strong secondary bases." },
+
+      // -------------------- SECTION 5: STRUCTURE IDENTIFICATION (8 WRITTEN QUESTIONS: 68–75) --------------------
+      { id: 68, section: 'structure', type: 'structure', difficulty: 'Medium', reasoning: 'Application / Analysis', svgKey: 'ephedrine',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "(-)-Ephedrine",
+          group: "Protoalkaloid / Non-Heterocyclic (Phenylalkylamine, 2° amine)",
+          source: "Aerial parts of Ephedra sinica (Fam. Ephedraceae)",
+          uses: "Indirect sympathomimetic; bronchodilator (asthma, hay fever), potent oral nasal decongestant, weight loss (increases adipose tissue metabolic rate)."
+        },
+        explanation: "Key recognition: Unsubstituted benzene ring (unlike adrenaline) + alpha-OH + beta-CH3 + secondary amine (-NH-CH3)." },
+      { id: 69, section: 'structure', type: 'structure', difficulty: 'Medium', reasoning: 'Application / Analysis', svgKey: 'cathinone',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "(-)-Cathinone",
+          group: "Protoalkaloid / Non-Heterocyclic (Phenylalkylamine, 1° amine)",
+          source: "Young fresh leaves of Catha edulis — Khat / Abyssinian tea (Fam. Celastraceae)",
+          uses: "Principal CNS stimulant in fresh Khat leaves; resembles (+)-amphetamine by inducing release of catecholamines."
+        },
+        explanation: "Key recognition: Benzylic ketone (=O) + beta-CH3 + primary amine (-NH2) (whereas Cathine has -OH and Amphetamine has no oxygen)." },
+      { id: 70, section: 'structure', type: 'structure', difficulty: 'Easy', reasoning: 'Application / Analysis', svgKey: 'mescaline',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Mescaline (3,4,5-trimethoxy-phenylethylamine)",
+          group: "Protoalkaloid / Non-Heterocyclic (Phenylalkylamine, 1° amine)",
+          source: "Dried tops of Cactus lophophora / Peyote (Fam. Cactaceae)",
+          uses: "Hallucinogen / psychomimetic (400–700 mg by injection); NOT narcotic (no habituation or addiction)."
+        },
+        explanation: "Key recognition: Phenylethylamine backbone with three methoxy (-OMe) groups at positions 3, 4, and 5." },
+      { id: 71, section: 'structure', type: 'structure', difficulty: 'Medium', reasoning: 'Application / Analysis', svgKey: 'capsaicin',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Capsaicin (Vanillyl amide of isodecenoic acid)",
+          group: "Protoalkaloid / Non-Heterocyclic (Phenolic amide alkaloid)",
+          source: "Chilli peppers of Capsicum annuum (Fam. Solanaceae)",
+          uses: "Counter-irritant in medicated plasters (rheumatism, lumbago), creams for herpes neuralgia, topical analgesic, aids hair growth."
+        },
+        explanation: "Key recognition: Vanillyl ring (3-OCH3, 4-OH) linked via an amide (-NH-CO-) to a long branched unsaturated fatty chain." },
+      { id: 72, section: 'structure', type: 'structure', difficulty: 'Hard', reasoning: 'Application / Analysis', svgKey: 'colchicine',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Colchicine",
+          group: "Protoalkaloid / Non-Heterocyclic (Tropolone skeleton, N-acetyl amide)",
+          source: "Seeds of Colchicum autumnale (Fam. Liliaceae)",
+          uses: "Treatment of gout (anti-inflammatory; does not affect uric acid metabolism) & potential anticancer agent (binds tubulin in mitotic spindle)."
+        },
+        explanation: "Key recognition: Tricyclic 6-7-7 tropolone skeleton (trimethoxy benzene + 7-ring with exocyclic -NH-CO-CH3 + 7-ring tropolone with =O & OCH3)." },
+      { id: 73, section: 'structure', type: 'structure', difficulty: 'Medium', reasoning: 'Application / Analysis', svgKey: 'trigonelline',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Trigonelline",
+          group: "Heterocyclic — Pyridine alkaloid (Pyridine nucleus only)",
+          source: "Foenugreek seeds, Trigonella foenum-graecum (Fam. Leguminosae)",
+          uses: "Hypoglycemic in diabetic patients, lactagogue, and laxative."
+        },
+        explanation: "Key recognition: Single pyridine ring with N+-CH3 and 3-COO- (zwitterion, water-soluble)." },
+      { id: 74, section: 'structure', type: 'structure', difficulty: 'Easy', reasoning: 'Application / Analysis', svgKey: 'nicotine',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Nicotine",
+          group: "Heterocyclic — Pyridine alkaloid with another nitrogenous ring (N-methylpyrrolidine, 3° amine)",
+          source: "Cured & dried leaves of Nicotiana tabacum (Fam. Solanaceae)",
+          uses: "Small doses stimulate respiration (large doses -> respiratory paralysis); natural insecticide (sulfate salt); commercial oxidation to Niacin (Vit B3)."
+        },
+        explanation: "Key recognition: 6-membered pyridine ring attached at C-3 to C-2 of a 5-membered N-methylpyrrolidine ring." },
+      { id: 75, section: 'structure', type: 'structure', difficulty: 'Hard', reasoning: 'Application / Analysis', svgKey: 'ricinine',
+        prompt: "Examine the chemical structure above and fill in the 4 required fields below:",
+        model: {
+          name: "Ricinine",
+          group: "Heterocyclic — Pyridone alkaloid (neutral / slightly acidic, non-basic)",
+          source: "Castor seeds, Ricinus communis L. (Fam. Euphorbiaceae)",
+          uses: "Toxic alkaloid (no medicinal use in lecture): causes vomiting, hemorrhagic gastroenteritis, hepatic/renal damage, convulsions, coma, hypotension, respiratory depression, and death."
+        },
+        explanation: "Key recognition: N-methyl-2-pyridone ring with 4-OCH3, 3-CN, and adjacent 2-carbonyl (=O) responsible for loss of basicity." }
+    ];
+
+    // =========================================================================
+    // 4. STATE & HELPERS
+    // =========================================================================
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    const SEC_TABS = [
+      { id: 'all', label: 'الكل (75)' },
+      { id: 'mcq', label: 'MCQ (35)' },
+      { id: 'tf', label: 'True/False (15)' },
+      { id: 'complete', label: 'Complete & Tests (12)' },
+      { id: 'isolation', label: 'Isolation Essay (5)' },
+      { id: 'structure', label: 'Structure ID (8)' }
+    ];
+    const DIFF_TABS = ['All', 'Easy', 'Medium', 'Hard'];
+    const REAS_TABS = ['All', 'Direct Recall', 'Deduction & Inference', 'Application / Analysis'];
+
+    let state = {
+      mode: 'practice',
+      examSubmitted: false,
+      filters: { section: 'all', difficulty: 'All', reasoning: 'All' },
+      subsetIds: null,
+      answers: {},       // mcq/tf: number; complete/essay: string; structure: {name,group,source,uses}
+      revealed: {},      // { qId: true } for written questions in practice mode
+      selfGrade: {},     // { qId: 'pass' | 'partial' | 'fail' } for written questions
+      lastPdfMode: 'questions',
+      lastPdfUrl: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function isAnswered(q) {
+      const a = state.answers[q.id];
+      if (q.type === 'mcq' || q.type === 'tf') return a !== undefined;
+      if (q.type === 'complete' || q.type === 'essay') return typeof a === 'string' && a.trim().length > 0;
+      if (q.type === 'structure') return a && Object.values(a).some(v => String(v || '').trim().length > 0);
+      return false;
+    }
+
+    function getStatus(q) {
+      if (q.type === 'mcq' || q.type === 'tf') {
+        if (state.answers[q.id] === undefined) return 'unanswered';
+        if (state.mode === 'exam' && !state.examSubmitted) return 'answered';
+        return state.answers[q.id] === q.answer ? 'pass' : 'fail';
+      }
+      if (state.selfGrade[q.id]) return state.selfGrade[q.id];
+      if (q.type === 'complete' && (state.revealed[q.id] || state.examSubmitted)) {
+        const txt = String(state.answers[q.id] || '').toLowerCase();
+        if (!txt.trim()) return 'fail';
+        const hits = q.keywords.filter(k => txt.includes(k.toLowerCase())).length;
+        if (hits === q.keywords.length) return 'pass';
+        if (hits > 0) return 'partial';
+        return 'fail';
+      }
+      return isAnswered(q) ? 'answered' : 'unanswered';
+    }
+
+    function getFiltered() {
+      return QUESTIONS.filter(q => {
+        if (state.subsetIds && !state.subsetIds.includes(q.id)) return false;
+        if (state.filters.section !== 'all' && q.section !== state.filters.section) return false;
+        if (state.filters.difficulty !== 'All' && q.difficulty !== state.filters.difficulty) return false;
+        if (state.filters.reasoning !== 'All' && q.reasoning !== state.filters.reasoning) return false;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING
+    // =========================================================================
+    function renderFilters() {
+      $('secChips').innerHTML = SEC_TABS.map(s =>
+        `<button type="button" data-sec="${s.id}" class="chip ${state.filters.section === s.id ? 'active-sec' : ''}">${s.label}</button>`
+      ).join('');
+      $('diffChips').innerHTML = DIFF_TABS.map(d =>
+        `<button type="button" data-diff="${d}" class="chip ${state.filters.difficulty === d ? 'active-diff' : ''}">${d}</button>`
+      ).join('');
+      $('reasChips').innerHTML = REAS_TABS.map(r =>
+        `<button type="button" data-reas="${r}" class="chip ${state.filters.reasoning === r ? 'active-reas' : ''}">${r}</button>`
+      ).join('');
+    }
+
+    function updateModeUI() {
+      const isExam = state.mode === 'exam';
+      $('btnPracticeMode').className = 'mode-btn ' + (!isExam ? 'active-practice' : '');
+      $('btnExamMode').className = 'mode-btn ' + (isExam ? 'active-exam' : '');
+      const locked = isExam && !state.examSubmitted;
+      $('topAnalyticsTxt').textContent = locked ? 'تسليم الامتحان' : 'تحليل الأداء';
+      $('btnSidebarAnalytics').textContent = locked ? 'تسليم الامتحان وعرض التحليل' : 'عرض تحليل الأداء';
+      $('examSubmitFooter').classList.toggle('hidden', !locked);
+    }
+
+    function renderWorkspace() {
+      const list = getFiltered();
+      if (state.subsetIds) {
+        $('subsetBanner').classList.remove('hidden');
+        $('subsetBannerTxt').textContent = `وضع إعادة حل الأخطاء فقط (${state.subsetIds.length} سؤال)`;
+      } else {
+        $('subsetBanner').classList.add('hidden');
+      }
+
+      if (!list.length) {
+        $('questionsContainer').innerHTML = `<div class="card" style="padding:36px; text-align:center;">
+          <p style="font-weight:800; margin-bottom:10px;">لا توجد أسئلة مطابقة لهذا الفلتر.</p>
+          <button type="button" id="btnResetEmpty" class="btn-primary" style="width:auto; padding:8px 18px;">إعادة ضبط الفلاتر</button>
+        </div>`;
+      } else {
+        $('questionsContainer').innerHTML = list.map(buildCard).join('');
+        list.forEach(q => {
+          if (q.svgKey) {
+            const c = $('chem-canvas-' + q.id);
+            if (c) drawChemStructure(c, q.svgKey);
+          }
+        });
+      }
+
+      renderBubbleGrid(list);
+      updateProgress(list);
+    }
+
+    function buildCard(q) {
+      const diffCls = q.difficulty === 'Easy' ? 'b-easy' : (q.difficulty === 'Medium' ? 'b-med' : 'b-hard');
+      const examLocked = state.mode === 'exam' && !state.examSubmitted;
+      const canShowModel = !examLocked && (q.type === 'mcq' || q.type === 'tf' ? state.answers[q.id] !== undefined : !!state.revealed[q.id]);
+      const forceShow = state.examSubmitted;
+      const showModel = canShowModel || forceShow;
+
+      let body = '';
+      if (q.type === 'mcq' || q.type === 'tf') {
+        const u = state.answers[q.id];
+        const locked = (state.mode === 'practice' && u !== undefined) || state.examSubmitted;
+        body = `<div class="options-list">` + q.options.map((o, i) => {
+          let cls = 'opt-btn ltr';
+          if (showModel) {
+            if (i === q.answer) cls += ' correct';
+            else if (u === i) cls += ' wrong';
+            else cls += ' dimmed';
+          } else if (u === i) cls += ' selected';
+          const lbl = q.type === 'tf' ? (i === 0 ? 'T' : 'F') : LETTERS[i];
+          return `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${i}" ${locked ? 'disabled' : ''}>
+            <span class="bubble-dot">${lbl}</span><span style="flex:1;">${esc(o)}</span>
+          </button>`;
+        }).join('') + `</div>`;
+
+        if (showModel) {
+          const ok = u === q.answer;
+          const cLbl = q.type === 'tf' ? (q.answer === 0 ? 'True' : 'False') : LETTERS[q.answer];
+          body += `<div class="model-box ltr ${ok ? '' : 'is-wrong'}">
+            <div class="model-title">${ok ? '✓ Correct Answer!' : `✗ Incorrect — Correct Answer: (${cLbl})`}</div>
+            <div>${esc(q.explanation)}</div>
+          </div>`;
+        }
+      }
+      else if (q.type === 'complete') {
+        const val = state.answers[q.id] || '';
+        body = `<div class="written-area">
+          <div class="field-group">
+            <label class="field-label ltr">Type your answer for the blank(s) (separate multiple blanks with commas):</label>
+            <input type="text" class="text-input ltr" data-complete="${q.id}" value="${esc(val)}" placeholder="e.g., Violet, Purple, Blue" ${state.examSubmitted ? 'disabled' : ''} />
+          </div>
+          ${!examLocked ? `<div class="action-row"><button type="button" class="btn-reveal" data-reveal="${q.id}">${showModel ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية'}</button></div>` : ''}
+        </div>`;
+
+        if (showModel) {
+          const st = getStatus(q);
+          const sg = state.selfGrade[q.id];
+          body += `<div class="model-box ltr">
+            <div class="model-title">✓ Model Answer: ${esc(q.modelAnswer)}</div>
+            <div>${esc(q.explanation)}</div>
+            <div class="self-grade-row" dir="rtl">
+              <span style="font-size:12px; font-weight:800;">تقييمك الذاتي:</span>
+              <button type="button" class="sg-btn ${sg === 'pass' || (!sg && st === 'pass') ? 'active-pass' : ''}" data-sg="${q.id}" data-val="pass">✅ إجابتي صحيحة</button>
+              <button type="button" class="sg-btn ${sg === 'fail' || (!sg && st === 'fail') ? 'active-fail' : ''}" data-sg="${q.id}" data-val="fail">❌ أحتاج مراجعة</button>
+            </div>
+          </div>`;
+        }
+      }
+      else if (q.type === 'essay') {
+        const val = state.answers[q.id] || '';
+        body = `<div class="written-area">
+          <div class="field-group">
+            <label class="field-label ltr">Write your complete Isolation &amp; Separation Scheme (reagents, layers, and rationale):</label>
+            <textarea class="essay-textarea ltr" data-essay="${q.id}" placeholder="Write step-by-step isolation scheme here..." ${state.examSubmitted ? 'disabled' : ''}>${esc(val)}</textarea>
+          </div>
+          ${!examLocked ? `<div class="action-row"><button type="button" class="btn-reveal" data-reveal="${q.id}">${showModel ? 'إخفاء نموذج الحل ومخطط العزل' : 'عرض نموذج الحل ومخطط العزل'}</button></div>` : ''}
+        </div>`;
+
+        if (showModel) {
+          const sg = state.selfGrade[q.id];
+          body += `<div class="model-box ltr">
+            <div class="model-title">📋 Complete Model Isolation Scheme</div>
+            <div class="scheme-box">${q.scheme.map(s => `<div class="scheme-step">${esc(s)}</div>`).join('')}</div>
+            <div style="margin-top:8px;"><strong>Key Principle:</strong> ${esc(q.explanation)}</div>
+            <div class="self-grade-row" dir="rtl">
+              <span style="font-size:12px; font-weight:800;">تقييمك الذاتي للسؤال المقالي:</span>
+              <button type="button" class="sg-btn ${sg === 'pass' ? 'active-pass' : ''}" data-sg="${q.id}" data-val="pass">✅ أتقنتها</button>
+              <button type="button" class="sg-btn ${sg === 'partial' ? 'active-partial' : ''}" data-sg="${q.id}" data-val="partial">⚠️ جزئي</button>
+              <button type="button" class="sg-btn ${sg === 'fail' ? 'active-fail' : ''}" data-sg="${q.id}" data-val="fail">❌ أحتاج مراجعة</button>
+            </div>
+          </div>`;
+        }
+      }
+      else if (q.type === 'structure') {
+        const a = state.answers[q.id] || { name: '', group: '', source: '', uses: '' };
+        body = `
+          <div class="canvas-wrap">
+            <canvas id="chem-canvas-${q.id}" class="chem-canvas" width="560" height="280"></canvas>
+            <div class="canvas-cap ltr">Identify the compound from the chemical structure above</div>
+          </div>
+          <div class="struct-grid">
+            <div class="field-group">
+              <label class="field-label ltr">1. Compound Name:</label>
+              <input type="text" class="text-input ltr" data-struct="${q.id}" data-field="name" value="${esc(a.name)}" placeholder="e.g., (-)-Ephedrine" ${state.examSubmitted ? 'disabled' : ''} />
+            </div>
+            <div class="field-group">
+              <label class="field-label ltr">2. Chemical Group / Classification:</label>
+              <input type="text" class="text-input ltr" data-struct="${q.id}" data-field="group" value="${esc(a.group)}" placeholder="e.g., Protoalkaloid / Pyridine / Pyridone" ${state.examSubmitted ? 'disabled' : ''} />
+            </div>
+            <div class="field-group">
+              <label class="field-label ltr">3. Botanical Source (Genus, Species &amp; Family):</label>
+              <input type="text" class="text-input ltr" data-struct="${q.id}" data-field="source" value="${esc(a.source)}" placeholder="e.g., Ephedra sinica (Fam. Ephedraceae)" ${state.examSubmitted ? 'disabled' : ''} />
+            </div>
+            <div class="field-group">
+              <label class="field-label ltr">4. Medicinal Uses / Key Pharmacological Action:</label>
+              <input type="text" class="text-input ltr" data-struct="${q.id}" data-field="uses" value="${esc(a.uses)}" placeholder="e.g., Bronchodilator, nasal decongestant..." ${state.examSubmitted ? 'disabled' : ''} />
+            </div>
+          </div>
+          ${!examLocked ? `<div class="action-row"><button type="button" class="btn-reveal" data-reveal="${q.id}">${showModel ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية'}</button></div>` : ''}
+        `;
+
+        if (showModel) {
+          const sg = state.selfGrade[q.id];
+          body += `<div class="model-box ltr">
+            <div class="model-title">✓ Model Answer — Structure Identification</div>
+            <div><strong>1. Compound Name:</strong> ${esc(q.model.name)}</div>
+            <div><strong>2. Chemical Group:</strong> ${esc(q.model.group)}</div>
+            <div><strong>3. Botanical Source &amp; Family:</strong> ${esc(q.model.source)}</div>
+            <div><strong>4. Uses / Action:</strong> ${esc(q.model.uses)}</div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #86efac;"><strong>Recognition Clue:</strong> ${esc(q.explanation)}</div>
+            <div class="self-grade-row" dir="rtl">
+              <span style="font-size:12px; font-weight:800;">تقييمك الذاتي:</span>
+              <button type="button" class="sg-btn ${sg === 'pass' ? 'active-pass' : ''}" data-sg="${q.id}" data-val="pass">✅ ممتاز</button>
+              <button type="button" class="sg-btn ${sg === 'partial' ? 'active-partial' : ''}" data-sg="${q.id}" data-val="partial">⚠️ ناقص جزء</button>
+              <button type="button" class="sg-btn ${sg === 'fail' ? 'active-fail' : ''}" data-sg="${q.id}" data-val="fail">❌ أحتاج مراجعة</button>
+            </div>
+          </div>`;
+        }
+      }
+
+      return `<article id="qcard-${q.id}" class="card q-card">
+        <div class="q-head">
+          <div class="badges">
+            <span class="badge b-num">Q${q.id}</span>
+            <span class="badge b-sec ltr">${q.section.toUpperCase()}</span>
+            <span class="badge ${diffCls} ltr">${q.difficulty}</span>
+            <span class="badge b-reas ltr">${q.reasoning}</span>
+          </div>
+        </div>
+        <div class="q-prompt ltr">${esc(q.prompt)}</div>
+        ${body}
+      </article>`;
+    }
+
+    function renderBubbleGrid(list) {
+      $('bubbleGrid').innerHTML = list.map(q => {
+        const st = getStatus(q);
+        let cls = 'nav-bubble';
+        if (st === 'pass') cls += ' right';
+        else if (st === 'partial') cls += ' partial';
+        else if (st === 'fail') cls += ' wrong';
+        else if (st === 'answered') cls += ' answered';
+        return `<button type="button" class="${cls}" data-jump="${q.id}">${q.id}</button>`;
+      }).join('');
+    }
+
+    function updateProgress(list) {
+      const total = list.length;
+      const ans = list.filter(isAnswered).length;
+      const pct = total ? Math.round((ans / total) * 100) : 0;
+      $('filterSummary').textContent = `عرض ${total} سؤالًا من أصل ${QUESTIONS.length}`;
+      $('progressSummary').textContent = `${ans} / ${total} مُجاب (${pct}%)`;
+      $('progressFill').style.width = `${pct}%`;
+      $('sidebarBadge').textContent = `${ans} / ${total}`;
+    }
+
+    // =========================================================================
+    // 6. GENUS & FAMILY MODAL (GUARANTEED TO OPEN IN BOTH MODES)
+    // =========================================================================
+    function openFamilyModal() {
+      const isExam = state.mode === 'exam' && !state.examSubmitted;
+      $('familyExamNotice').classList.toggle('hidden', !isExam);
+      $('familySearch').value = '';
+      renderFamilyRows('');
+      $('familyModal').classList.remove('hidden');
+    }
+
+    function renderFamilyRows(query) {
+      const q = (query || '').trim().toLowerCase();
+      const rows = PLANTS.filter(p =>
+        !q ||
+        p.drug.toLowerCase().includes(q) ||
+        p.latin.toLowerCase().includes(q) ||
+        p.family.toLowerCase().includes(q) ||
+        p.part.toLowerCase().includes(q) ||
+        p.alkaloids.toLowerCase().includes(q)
+      );
+      $('familyTbody').innerHTML = rows.map(p => `<tr>
+        <td><strong>${p.n}</strong></td>
+        <td><strong>${esc(p.drug)}</strong></td>
+        <td><em style="color:#047857; font-weight:700;">${esc(p.latin)}</em></td>
+        <td><strong style="color:#4338ca;">${esc(p.family)}</strong></td>
+        <td>${esc(p.part)}</td>
+        <td>${esc(p.alkaloids)}</td>
+      </tr>`).join('');
+    }
+
+    // =========================================================================
+    // 7. PRO A4 CANVAS-RENDERED PURE-JS PDF ENGINE (1240 x 1754 px, 150 DPI)
+    // =========================================================================
+    function asciiBytes(str) {
+      const arr = new Uint8Array(str.length);
+      for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xff;
+      return arr;
+    }
+
+    function concatChunks(chunks) {
+      let total = 0;
+      for (const c of chunks) total += c.length;
+      const out = new Uint8Array(total);
+      let pos = 0;
+      for (const c of chunks) { out.set(c, pos); pos += c.length; }
+      return out;
+    }
+
+    function renderStructureDataUrl(svgKey) {
+      const c = document.createElement('canvas');
+      drawChemStructure(c, svgKey);
+      return c.toDataURL('image/jpeg', 0.92);
+    }
+
+    function wrapCanvasLines(ctx, text, maxW) {
+      const paragraphs = String(text || '').split('\n');
+      const lines = [];
+      for (const para of paragraphs) {
+        const words = para.split(/\s+/);
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width <= maxW) {
+            cur = test;
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+      }
+      return lines.length ? lines : [''];
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function buildRealPdfBlob(includeAnswers) {
+      const PAGE_W = 1240;
+      const PAGE_H = 1754;
+      const MARGIN = 60;
+      const CONTENT_W = PAGE_W - MARGIN * 2; // 1120
+      const MAX_Y = 1670;
+      const FONT_SANS = 'system-ui, Arial, Helvetica, sans-serif';
+      const FONT_AR = 'system-ui, Tahoma, Arial, sans-serif';
+
+      // Offscreen measurement context
+      const mCanvas = document.createElement('canvas');
+      mCanvas.width = 10; mCanvas.height = 10;
+      const mCtx = mCanvas.getContext('2d');
+
+      // Pre-render all 8 chemical structures verbatim via drawChemStructure
+      const structCanvasMap = {};
+      ['ephedrine', 'cathinone', 'mescaline', 'capsaicin', 'colchicine', 'trigonelline', 'nicotine', 'ricinine'].forEach(k => {
+        const sc = document.createElement('canvas');
+        drawChemStructure(sc, k);
+        structCanvasMap[k] = sc;
+      });
+
+      const pages = [];
+      let canvas = null;
+      let ctx = null;
+      let y = 0;
+
+      function createNewPage() {
+        canvas = document.createElement('canvas');
+        canvas.width = PAGE_W;
+        canvas.height = PAGE_H;
+        ctx = canvas.getContext('2d');
+
+        // Crisp white background
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+
+        // Top Dark Navy Header Banner (x=0, y=0, w=1240, h=108)
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, PAGE_W, 108);
+
+        // Left: Title & Subtitle
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `bold 26px ${FONT_SANS}`;
+        ctx.fillText('Pharmacognosy — Alkaloids Exam (75 Questions)', MARGIN, 44);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = `14.5px ${FONT_SANS}`;
+        ctx.fillText('General Intro + Lec 2 (Basicity/Tests/Isolation) + Protoalkaloids + Pyridine → Ricinine', MARGIN, 76);
+
+        // Right: Arabic mode badge
+        ctx.textAlign = 'right';
+        ctx.fillStyle = includeAnswers ? '#6ee7b7' : '#e2e8f0';
+        ctx.font = `bold 20px ${FONT_AR}`;
+        ctx.fillText(includeAnswers ? 'نسخة الإجابات والشرح' : 'نسخة الأسئلة فقط للحل', PAGE_W - MARGIN, 58);
+
+        pages.push(canvas);
+        y = 136;
+      }
+
+      function getAnswerBoxLines(q) {
+        const boxW = CONTENT_W - 36;
+        const blocks = [];
+        if (q.type === 'mcq' || q.type === 'tf') {
+          const cLbl = q.type === 'tf' ? (q.answer === 0 ? 'T - True' : 'F - False') : `${LETTERS[q.answer]} - ${q.options[q.answer]}`;
+          mCtx.font = `bold 16px ${FONT_SANS}`;
+          blocks.push({ kind: 'green', lines: wrapCanvasLines(mCtx, `Correct Answer: ${cLbl}`, boxW), lh: 22 });
+          mCtx.font = `15.5px ${FONT_SANS}`;
+          blocks.push({ kind: 'exp', prefix: 'Explanation: ', lines: wrapCanvasLines(mCtx, `Explanation: ${q.explanation}`, boxW), lh: 21 });
+        } else if (q.type === 'complete') {
+          mCtx.font = `bold 16px ${FONT_SANS}`;
+          blocks.push({ kind: 'green', lines: wrapCanvasLines(mCtx, `Model Answer: ${q.modelAnswer}`, boxW), lh: 22 });
+          mCtx.font = `15.5px ${FONT_SANS}`;
+          blocks.push({ kind: 'exp', prefix: 'Explanation: ', lines: wrapCanvasLines(mCtx, `Explanation: ${q.explanation}`, boxW), lh: 21 });
+        } else if (q.type === 'essay') {
+          mCtx.font = `bold 16px ${FONT_SANS}`;
+          blocks.push({ kind: 'navy', lines: ['Model Isolation Scheme:'], lh: 22 });
+          mCtx.font = `15px ${FONT_SANS}`;
+          for (const step of q.scheme) {
+            blocks.push({ kind: 'body', lines: wrapCanvasLines(mCtx, step, boxW - 10), lh: 20 });
+          }
+          mCtx.font = `bold 15.5px ${FONT_SANS}`;
+          blocks.push({ kind: 'green', lines: wrapCanvasLines(mCtx, `Key Principle: ${q.explanation}`, boxW), lh: 21 });
+        } else if (q.type === 'structure') {
+          mCtx.font = `bold 16px ${FONT_SANS}`;
+          blocks.push({ kind: 'green', lines: wrapCanvasLines(mCtx, `1. Compound Name: ${q.model.name}`, boxW), lh: 22 });
+          mCtx.font = `15.5px ${FONT_SANS}`;
+          blocks.push({ kind: 'body', lines: wrapCanvasLines(mCtx, `2. Chemical Group: ${q.model.group}`, boxW), lh: 21 });
+          blocks.push({ kind: 'body', lines: wrapCanvasLines(mCtx, `3. Botanical Source & Family: ${q.model.source}`, boxW), lh: 21 });
+          blocks.push({ kind: 'body', lines: wrapCanvasLines(mCtx, `4. Medicinal Uses / Action: ${q.model.uses}`, boxW), lh: 21 });
+          blocks.push({ kind: 'exp', prefix: 'Recognition Clue: ', lines: wrapCanvasLines(mCtx, `Recognition Clue: ${q.explanation}`, boxW), lh: 21 });
+        }
+
+        let totalH = 22; // top + bottom padding
+        for (const b of blocks) totalH += b.lines.length * b.lh + 3;
+        return { blocks, boxH: totalH };
+      }
+
+      function measureQuestionHeight(q) {
+        let h = 24; // metadata tags
+        mCtx.font = `bold 18.5px ${FONT_SANS}`;
+        const stemLines = wrapCanvasLines(mCtx, `Q${q.id}. ${q.prompt}`, CONTENT_W);
+        h += stemLines.length * 26 + 10;
+
+        if (q.type === 'mcq' || q.type === 'tf') {
+          mCtx.font = `17px ${FONT_SANS}`;
+          for (const opt of q.options) {
+            const oLines = wrapCanvasLines(mCtx, opt, CONTENT_W - 42);
+            h += Math.max(30, oLines.length * 23 + 8);
+          }
+        } else if (q.type === 'complete' && !includeAnswers) {
+          h += 2 * 34 + 10;
+        } else if (q.type === 'essay' && !includeAnswers) {
+          h += 5 * 34 + 10;
+        } else if (q.type === 'structure') {
+          h += 240 + 18; // framed 480x240 chemical diagram
+          if (!includeAnswers) h += 5 * 34 + 10;
+        }
+
+        if (includeAnswers) {
+          const ab = getAnswerBoxLines(q);
+          h += ab.boxH + 14;
+        }
+
+        return h + 20; // separator & bottom spacing
+      }
+
+      // Start Page 1
+      createNewPage();
+
+      // Page 1 Student Info Row (Questions Only mode)
+      if (!includeAnswers) {
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.font = `bold 16px ${FONT_SANS}`;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillText('Student Name: ___________________________________   Date: ___/___/2026   Score: _____ / 75', MARGIN, y);
+        y += 32;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(MARGIN, y);
+        ctx.lineTo(PAGE_W - MARGIN, y);
+        ctx.stroke();
+        y += 18;
+      }
+
+      const sections = [
+        { key: 'mcq', title: 'Section 1: MCQ (35 Questions)' },
+        { key: 'tf', title: 'Section 2: True / False (15 Questions)' },
+        { key: 'complete', title: 'Section 3: Complete & Chemical Identification Tests (12 Questions)' },
+        { key: 'isolation', title: 'Section 4: Isolation & Separation Schemes (5 Essay Questions)' },
+        { key: 'structure', title: 'Section 5: Structure Identification (8 Chemical Structures)' }
+      ];
+
+      for (const sec of sections) {
+        const qs = QUESTIONS.filter(q => q.section === sec.key);
+        if (!qs.length) continue;
+
+        // Prevent orphan section banner: ensure banner + first question fit
+        const firstQH = measureQuestionHeight(qs[0]);
+        if (y + 62 + firstQH > MAX_Y && y > 160) {
+          createNewPage();
+        }
+
+        // Section Banner
+        ctx.fillStyle = '#e5f4f1';
+        ctx.fillRect(MARGIN, y, CONTENT_W, 46);
+        ctx.fillStyle = '#0f766e';
+        ctx.fillRect(MARGIN, y, 6, 46);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#0f4c45';
+        ctx.font = `bold 20px ${FONT_SANS}`;
+        ctx.fillText(sec.title, MARGIN + 20, y + 23);
+        y += 62;
+
+        for (const q of qs) {
+          const qH = measureQuestionHeight(q);
+          if (y + qH > MAX_Y && y > 160) {
+            createNewPage();
+          }
+
+          // Metadata Tags
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.font = `14.5px ${FONT_SANS}`;
+          ctx.fillStyle = '#64748b';
+          const typeTag = q.type === 'complete' ? ' [Complete]' : q.type === 'essay' ? ' [Isolation Essay]' : q.type === 'structure' ? ' [Structure ID]' : '';
+          ctx.fillText(`[${q.difficulty}] [${q.reasoning}]${typeTag}`, MARGIN, y);
+          y += 24;
+
+          // Question Stem
+          ctx.font = `bold 18.5px ${FONT_SANS}`;
+          ctx.fillStyle = '#0f172a';
+          const stemLines = wrapCanvasLines(ctx, `Q${q.id}. ${q.prompt}`, CONTENT_W);
+          for (const sl of stemLines) {
+            ctx.fillText(sl, MARGIN, y);
+            y += 26;
+          }
+          y += 10;
+
+          // MCQ / True-False Circular Bubbles (NO Parentheses)
+          if (q.type === 'mcq' || q.type === 'tf') {
+            for (let i = 0; i < q.options.length; i++) {
+              const lbl = q.type === 'tf' ? (i === 0 ? 'T' : 'F') : LETTERS[i];
+              const isC = includeAnswers && i === q.answer;
+              const cx = MARGIN + 18;
+              const cy = y + 12;
+
+              // Draw Circle
+              ctx.beginPath();
+              ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+              if (isC) {
+                ctx.fillStyle = '#15803d';
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+              } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+                ctx.fillStyle = '#334155';
+              }
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.font = `bold 13.5px ${FONT_SANS}`;
+              ctx.fillText(lbl, cx, cy + 0.5);
+
+              // Option Text
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'top';
+              ctx.font = isC ? `bold 17px ${FONT_SANS}` : `17px ${FONT_SANS}`;
+              ctx.fillStyle = isC ? '#15803d' : '#1e293b';
+              const oLines = wrapCanvasLines(ctx, q.options[i], CONTENT_W - 42);
+              for (let li = 0; li < oLines.length; li++) {
+                ctx.fillText(oLines[li], MARGIN + 42, y + li * 23);
+              }
+              y += Math.max(30, oLines.length * 23 + 8);
+            }
+          }
+          // Complete Writing Lines (Questions Only)
+          else if (q.type === 'complete' && !includeAnswers) {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5;
+            for (let ln = 0; ln < 2; ln++) {
+              y += 34;
+              ctx.beginPath();
+              ctx.moveTo(MARGIN, y);
+              ctx.lineTo(PAGE_W - MARGIN, y);
+              ctx.stroke();
+            }
+            y += 10;
+          }
+          // Isolation Essay Writing Lines (Questions Only)
+          else if (q.type === 'essay' && !includeAnswers) {
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.5;
+            for (let ln = 0; ln < 5; ln++) {
+              y += 34;
+              ctx.beginPath();
+              ctx.moveTo(MARGIN, y);
+              ctx.lineTo(PAGE_W - MARGIN, y);
+              ctx.stroke();
+            }
+            y += 10;
+          }
+          // Structure ID: Centered 480x240 Chemical Diagram + 4 Labeled Lines (Questions Only)
+          else if (q.type === 'structure') {
+            const imgW = 480, imgH = 240;
+            const imgX = Math.round((PAGE_W - imgW) / 2);
+            drawRoundRect(ctx, imgX - 4, y - 4, imgW + 8, imgH + 8, 8);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            if (structCanvasMap[q.svgKey]) {
+              ctx.drawImage(structCanvasMap[q.svgKey], imgX, y, imgW, imgH);
+            }
+            y += imgH + 18;
+
+            if (!includeAnswers) {
+              const sLabels = [
+                '1. Compound Name:',
+                '2. Chemical Group / Classification:',
+                '3. Botanical Source (Genus, Species & Family):',
+                '4. Medicinal Uses / Action:'
+              ];
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1.5;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'bottom';
+              ctx.font = `bold 15.5px ${FONT_SANS}`;
+              ctx.fillStyle = '#334155';
+              for (const sl of sLabels) {
+                y += 34;
+                ctx.fillText(sl, MARGIN, y - 4);
+                const lw = ctx.measureText(sl).width + 12;
+                ctx.beginPath();
+                ctx.moveTo(MARGIN + lw, y);
+                ctx.lineTo(PAGE_W - MARGIN, y);
+                ctx.stroke();
+              }
+              // 1 extra full-width line across [60, 1180]
+              y += 34;
+              ctx.beginPath();
+              ctx.moveTo(MARGIN, y);
+              ctx.lineTo(PAGE_W - MARGIN, y);
+              ctx.stroke();
+              y += 10;
+            }
+          }
+
+          // Tinted Answer & Explanation Box (With Answers Mode)
+          if (includeAnswers) {
+            const { blocks, boxH } = getAnswerBoxLines(q);
+            drawRoundRect(ctx, MARGIN, y, CONTENT_W, boxH, 8);
+            ctx.fillStyle = '#eff6ff';
+            ctx.fill();
+            ctx.strokeStyle = '#bfdbfe';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            // 5px #2563eb left accent stripe
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(MARGIN, y, 5, boxH);
+
+            let by = y + 12;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            for (const b of blocks) {
+              if (b.kind === 'green') {
+                ctx.font = `bold 16px ${FONT_SANS}`;
+                ctx.fillStyle = '#15803d';
+                for (const line of b.lines) { ctx.fillText(line, MARGIN + 18, by); by += b.lh; }
+              } else if (b.kind === 'navy') {
+                ctx.font = `bold 16px ${FONT_SANS}`;
+                ctx.fillStyle = '#1e3a8a';
+                for (const line of b.lines) { ctx.fillText(line, MARGIN + 18, by); by += b.lh; }
+              } else if (b.kind === 'exp') {
+                for (let li = 0; li < b.lines.length; li++) {
+                  const line = b.lines[li];
+                  if (li === 0 && b.prefix && line.startsWith(b.prefix)) {
+                    ctx.font = `bold 15.5px ${FONT_SANS}`;
+                    ctx.fillStyle = '#1e3a8a';
+                    ctx.fillText(b.prefix, MARGIN + 18, by);
+                    const pw = ctx.measureText(b.prefix).width;
+                    ctx.font = `15.5px ${FONT_SANS}`;
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillText(line.slice(b.prefix.length), MARGIN + 18 + pw, by);
+                  } else {
+                    ctx.font = `15.5px ${FONT_SANS}`;
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillText(line, MARGIN + 18, by);
+                  }
+                  by += b.lh;
+                }
+              } else {
+                ctx.font = `15px ${FONT_SANS}`;
+                ctx.fillStyle = '#1e293b';
+                for (const line of b.lines) { ctx.fillText(line, MARGIN + 22, by); by += b.lh; }
+              }
+              by += 3;
+            }
+            y += boxH + 14;
+          }
+
+          // Subtle Separator Line
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(MARGIN, y);
+          ctx.lineTo(PAGE_W - MARGIN, y);
+          ctx.stroke();
+          y += 16;
+        }
+      }
+
+      // Stamp Page X/Y Footers on every page canvas
+      const totalPages = pages.length;
+      for (let i = 0; i < totalPages; i++) {
+        const pCtx = pages[i].getContext('2d');
+        pCtx.textAlign = 'center';
+        pCtx.textBaseline = 'middle';
+        pCtx.font = `15px ${FONT_SANS}`;
+        pCtx.fillStyle = '#64748b';
+        pCtx.fillText(`Page ${i + 1}/${totalPages}`, PAGE_W / 2, 1716);
+      }
+
+      // Encode each A4 Canvas to JPEG Uint8Array & Assemble Binary PDF 1.4
+      const pdfPageW = 595.28;
+      const pdfPageH = 841.89;
+      const jpegPages = pages.map(pCanvas => {
+        const dataUrl = pCanvas.toDataURL('image/jpeg', 0.90);
+        const bin = atob(dataUrl.split(',')[1]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) & 0xff;
+        return bytes;
+      });
+
+      const kidsRefs = [];
+      for (let i = 0; i < totalPages; i++) kidsRefs.push(`${3 + i * 3} 0 R`);
+
+      const pdfChunks = [];
+      const offsets = [0];
+      let bytePos = 0;
+
+      function writeChunk(u8) { pdfChunks.push(u8); bytePos += u8.length; }
+      function writeStr(s) { writeChunk(asciiBytes(s)); }
+      function startObj(num) { offsets[num] = bytePos; writeStr(`${num} 0 obj\n`); }
+
+      writeStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+      startObj(1); writeStr(`<< /Type /Catalog /Pages 2 0 R >>\nendobj\n`);
+      startObj(2); writeStr(`<< /Type /Pages /Kids [ ${kidsRefs.join(' ')} ] /Count ${totalPages} >>\nendobj\n`);
+
+      for (let i = 0; i < totalPages; i++) {
+        const pObj = 3 + i * 3;
+        const imgObj = pObj + 1;
+        const cObj = pObj + 2;
+        const jb = jpegPages[i];
+        const streamStr = `q ${pdfPageW} 0 0 ${pdfPageH} 0 0 cm /Im${i + 1} Do Q`;
+
+        startObj(pObj);
+        writeStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pdfPageW} ${pdfPageH}] /Resources << /XObject << /Im${i + 1} ${imgObj} 0 R >> >> /Contents ${cObj} 0 R >>\nendobj\n`);
+
+        startObj(imgObj);
+        writeStr(`<< /Type /XObject /Subtype /Image /Width ${PAGE_W} /Height ${PAGE_H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n`);
+        writeChunk(jb);
+        writeStr(`\nendstream\nendobj\n`);
+
+        startObj(cObj);
+        writeStr(`<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+      }
+
+      const totalObjs = 2 + totalPages * 3;
+      const xrefPos = bytePos;
+      writeStr(`xref\n0 ${totalObjs + 1}\n0000000000 65535 f \n`);
+      for (let i = 1; i <= totalObjs; i++) {
+        writeStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      writeStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+      return new Blob([concatChunks(pdfChunks)], { type: 'application/pdf' });
+    }
+
+    function generatePdf(mode) {
+      const includeAnswers = mode === 'answers';
+      state.lastPdfMode = mode;
+      const fileName = includeAnswers ? 'Alkaloids_Exam_With_Answers.pdf' : 'Alkaloids_Exam_Questions.pdf';
+      const btn = includeAnswers ? $('btnGenPdfA') : $('btnGenPdfQ');
+      const origTxt = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري تجهيز صفحات الـ PDF...';
+      $('pdfReadyMsg').textContent = '⏳ جاري تجهيز صفحات الـ PDF عالية الدقة...';
+      $('pdfReadyPanel').classList.remove('hidden');
+
+      setTimeout(() => {
+        try {
+          const blob = buildRealPdfBlob(includeAnswers);
+          if (state.lastPdfUrl) { try { URL.revokeObjectURL(state.lastPdfUrl); } catch (e) {} }
+          const url = URL.createObjectURL(blob);
+          state.lastPdfUrl = url;
+
+          const dl = $('pdfDlLink');
+          dl.href = url; dl.download = fileName;
+          $('pdfNewTabLink').href = url;
+
+          const a = document.createElement('a');
+          a.href = url; a.download = fileName;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+
+          $('pdfReadyMsg').textContent = includeAnswers
+            ? '✓ تم إنشاء ملف PDF الاحترافي (الأسئلة + الإجابات + الـ 8 تركيبات كيميائية) بنجاح!'
+            : '✓ تم إنشاء ملف PDF الاحترافي (الأسئلة فقط + الـ 8 تركيبات كيميائية) بنجاح!';
+          showToast('تم إنشاء ملف الـ PDF بنجاح شامل جميع التركيبات الكيميائية!');
+        } catch (err) {
+          $('pdfReadyMsg').textContent = 'استخدم زر "معاينة وطباعة A4" بالأسفل لحفظ الـ PDF بالرسومات.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origTxt;
+        }
+      }, 50);
+    }
+
+    function openPrintSheet(mode) {
+      const includeAnswers = mode === 'answers';
+      const sections = [
+        { key: 'mcq', title: 'Section 1: MCQ (35 Questions)' },
+        { key: 'tf', title: 'Section 2: True / False (15 Questions)' },
+        { key: 'complete', title: 'Section 3: Complete & Chemical Identification Tests (12 Questions)' },
+        { key: 'isolation', title: 'Section 4: Isolation & Separation Schemes (5 Essay Questions)' },
+        { key: 'structure', title: 'Section 5: Structure Identification (8 Chemical Structures)' }
+      ];
+
+      let html = `
+        <div class="p-navy-banner">
+          <div>
+            <div style="font-size:17px; font-weight:800;">Pharmacognosy — Alkaloids Exam (75 Questions)</div>
+            <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">General Intro + Lec 2 (Basicity/Tests/Isolation) + Protoalkaloids + Pyridine → Ricinine</div>
+          </div>
+          <div dir="rtl" style="font-size:14px; font-weight:800; color:${includeAnswers ? '#6ee7b7' : '#e2e8f0'}; white-space:nowrap;">
+            ${includeAnswers ? 'نسخة الإجابات والشرح' : 'نسخة الأسئلة فقط للحل'}
+          </div>
+        </div>
+        ${!includeAnswers ? '<div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1.5px solid #cbd5e1; font-size:12px; font-weight:700;">Student Name: ____________________________________ &nbsp;&nbsp; Date: ___/___/2026 &nbsp;&nbsp; Score: ____ / 75</div>' : ''}
+      `;
+
+      for (const sec of sections) {
+        html += `<div class="p-sec">${sec.title}</div>`;
+        for (const q of QUESTIONS.filter(x => x.section === sec.key)) {
+          const typeTag = q.type === 'complete' ? ' [Complete]' : q.type === 'essay' ? ' [Isolation Essay]' : q.type === 'structure' ? ' [Structure ID]' : '';
+          let inner = '';
+          if (q.type === 'mcq' || q.type === 'tf') {
+            inner = q.options.map((o, i) => {
+              const lbl = q.type === 'tf' ? (i === 0 ? 'T' : 'F') : LETTERS[i];
+              const isC = includeAnswers && i === q.answer;
+              return `<div class="p-opt">
+                <span class="p-bubble ${isC ? 'is-correct' : ''}">${lbl}</span>
+                <span style="${isC ? 'font-weight:800; color:#15803d;' : 'color:#1e293b;'}">${esc(o)}</span>
+              </div>`;
+            }).join('');
+            if (includeAnswers) {
+              const cLbl = q.type === 'tf' ? (q.answer === 0 ? 'T - True' : 'F - False') : `${LETTERS[q.answer]} - ${q.options[q.answer]}`;
+              inner += `<div class="p-ans">
+                <div style="font-weight:800; color:#15803d;">Correct Answer: ${esc(cLbl)}</div>
+                <div><strong style="color:#1e3a8a;">Explanation:</strong> ${esc(q.explanation)}</div>
+              </div>`;
+            }
+          } else if (q.type === 'complete') {
+            inner = includeAnswers
+              ? `<div class="p-ans"><div style="font-weight:800; color:#15803d;">Model Answer: ${esc(q.modelAnswer)}</div><div><strong style="color:#1e3a8a;">Explanation:</strong> ${esc(q.explanation)}</div></div>`
+              : `<div class="p-rule"></div><div class="p-rule"></div>`;
+          } else if (q.type === 'essay') {
+            inner = includeAnswers
+              ? `<div class="p-ans"><div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;">Model Isolation Scheme:</div>${q.scheme.map(s => `<div>${esc(s)}</div>`).join('')}<div style="margin-top:5px; font-weight:800; color:#15803d;">Key Principle: ${esc(q.explanation)}</div></div>`
+              : `<div class="p-rule"></div><div class="p-rule"></div><div class="p-rule"></div><div class="p-rule"></div><div class="p-rule"></div>`;
+          } else if (q.type === 'structure') {
+            const imgData = renderStructureDataUrl(q.svgKey);
+            inner = `<img src="${imgData}" class="p-img" alt="Chemical Structure" />`;
+            if (includeAnswers) {
+              inner += `<div class="p-ans">
+                <div style="font-weight:800; color:#15803d;">1. Compound Name: ${esc(q.model.name)}</div>
+                <div><strong>2. Chemical Group:</strong> ${esc(q.model.group)}</div>
+                <div><strong>3. Botanical Source &amp; Family:</strong> ${esc(q.model.source)}</div>
+                <div><strong>4. Medicinal Uses / Action:</strong> ${esc(q.model.uses)}</div>
+                <div><strong style="color:#1e3a8a;">Recognition Clue:</strong> ${esc(q.explanation)}</div>
+              </div>`;
+            } else {
+              inner += `<div style="font-size:12px; line-height:2.1; color:#334155;">
+                <strong>1. Compound Name:</strong> ______________________________________________________<br/>
+                <strong>2. Chemical Group / Classification:</strong> ________________________________________<br/>
+                <strong>3. Botanical Source (Genus, Species &amp; Family):</strong> ______________________________<br/>
+                <strong>4. Medicinal Uses / Action:</strong> _________________________________________________<br/>
+                <div class="p-rule"></div>
+              </div>`;
+            }
+          }
+          html += `<div class="p-q">
+            <div style="font-size:11px; color:#64748b; margin-bottom:3px;">[${q.difficulty}] [${q.reasoning}]${typeTag}</div>
+            <div style="font-size:13.5px; font-weight:800; margin-bottom:6px; color:#0f172a;">Q${q.id}. ${esc(q.prompt)}</div>
+            ${inner}
+          </div>`;
+        }
+      }
+
+      $('printSheet').innerHTML = html;
+      $('pdfModal').classList.add('hidden');
+      $('printOverlay').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. ANALYTICS DASHBOARD
+    // =========================================================================
+    function openAnalytics() {
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        state.examSubmitted = true;
+        updateModeUI();
+      }
+      $('quizView').classList.add('hidden');
+      $('analyticsView').classList.remove('hidden');
+      $('missedBox').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const scope = state.subsetIds ? QUESTIONS.filter(q => state.subsetIds.includes(q.id)) : QUESTIONS;
+      const total = scope.length;
+      let score = 0;
+
+      const diffS = { Easy: { s: 0, t: 0 }, Medium: { s: 0, t: 0 }, Hard: { s: 0, t: 0 } };
+      const reasS = { 'Direct Recall': { s: 0, t: 0 }, 'Deduction & Inference': { s: 0, t: 0 }, 'Application / Analysis': { s: 0, t: 0 } };
+      const secS = { mcq: { s: 0, t: 0 }, tf: { s: 0, t: 0 }, complete: { s: 0, t: 0 }, isolation: { s: 0, t: 0 }, structure: { s: 0, t: 0 } };
+
+      for (const q of scope) {
+        const st = getStatus(q);
+        const pts = st === 'pass' ? 1 : (st === 'partial' ? 0.5 : 0);
+        score += pts;
+        diffS[q.difficulty].t++; diffS[q.difficulty].s += pts;
+        reasS[q.reasoning].t++; reasS[q.reasoning].s += pts;
+        secS[q.section].t++; secS[q.section].s += pts;
+      }
+
+      const pct = total ? Math.round((score / total) * 100) : 0;
+      $('dashPct').textContent = `${pct}%`;
+      $('dashFrac').textContent = `${score} / ${total}`;
+      $('dashRing').style.borderColor = pct >= 85 ? '#059669' : (pct >= 60 ? '#d97706' : '#e11d48');
+
+      if (pct >= 90) { $('dashTitle').textContent = 'ممتاز يا دكتور! مستوى امتياز 🏆'; $('dashSub').textContent = 'إتقان كامل للمنهج والتركيبات ومخططات العزل.'; }
+      else if (pct >= 75) { $('dashTitle').textContent = 'جيد جدًا — أداء قوي 👏'; $('dashSub').textContent = 'فهم ممتاز للمحاضرة؛ راجع النقاط الناقصة فقط.'; }
+      else if (pct >= 55) { $('dashTitle').textContent = 'جيد — تحتاج مراجعة مركّزة 📖'; $('dashSub').textContent = 'استفد من التشخيص بالأسفل وأعد حل الأخطاء فقط.'; }
+      else { $('dashTitle').textContent = 'فرصة ممتازة للمراجعة قبل الامتحان 💡'; $('dashSub').textContent = 'راجع الأخطاء والتفسيرات العلمية وجدول الـ Family ثم أعد الاختبار.'; }
+
+      const wrongIds = scope.filter(q => getStatus(q) !== 'pass').map(q => q.id);
+      $('btnShowMissed').classList.toggle('hidden', wrongIds.length === 0);
+      $('btnRetryWrong').classList.toggle('hidden', wrongIds.length === 0);
+      $('btnRetryWrong').textContent = `إعادة حل الأخطاء فقط (${wrongIds.length})`;
+
+      renderBars('diffBars', diffS, { Easy: '#059669', Medium: '#d97706', Hard: '#e11d48' });
+      renderBars('reasBars', reasS, { 'Direct Recall': '#0284c7', 'Deduction & Inference': '#7c3aed', 'Application / Analysis': '#4338ca' });
+
+      $('secBars').innerHTML = Object.entries(secS).map(([k, v]) => {
+        const p = v.t ? Math.round((v.s / v.t) * 100) : 0;
+        const col = p >= 80 ? '#059669' : (p >= 55 ? '#d97706' : '#e11d48');
+        return `<div class="sec-stat">
+          <div class="bar-meta"><span class="ltr">${k.toUpperCase()}</span><span>${v.s}/${v.t} (${p}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${col};"></div></div>
+        </div>`;
+      }).join('');
+
+      let weak = 'Direct Recall', minP = 101;
+      for (const [k, v] of Object.entries(reasS)) {
+        if (v.t > 0) { const p = Math.round((v.s / v.t) * 100); if (p < minP) { minP = p; weak = k; } }
+      }
+      $('diagBox').innerHTML = wrongIds.length === 0
+        ? '<strong>🎯 التشخيص الذكي:</strong> أداء مثالي 100% في كل مستويات الصعوبة وأنواع التفكير!'
+        : `<strong>🎯 التشخيص الذكي:</strong> أقل نسبة دقة لديك في مهارة <strong class="ltr">${weak} (${minP}%)</strong>. راجع الأسئلة غير المتقنة ثم استخدم زر <strong>إعادة حل الأخطاء فقط</strong>.`;
+    }
+
+    function renderBars(id, map, colors) {
+      $(id).innerHTML = Object.entries(map).map(([k, v]) => {
+        const p = v.t ? Math.round((v.s / v.t) * 100) : 0;
+        return `<div class="bar-row">
+          <div class="bar-meta"><span class="ltr">${k}</span><span>${v.s} / ${v.t} (${p}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${colors[k]};"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS (ALL ATTACHED CLEANLY ON DOMContentLoaded)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFilters();
+      updateModeUI();
+      renderWorkspace();
+
+      $('btnPracticeMode').addEventListener('click', () => {
+        state.mode = 'practice'; updateModeUI(); renderWorkspace();
+        showToast('تم تفعيل وضع التدريب الفوري.');
+      });
+      $('btnExamMode').addEventListener('click', () => {
+        state.mode = 'exam'; state.examSubmitted = false; updateModeUI(); renderWorkspace();
+        showToast('تم تفعيل وضع الامتحان (البابل شيت).');
+      });
+
+      // Family Modal
+      $('btnFamilyModal').addEventListener('click', openFamilyModal);
+      $('btnCloseFamily').addEventListener('click', () => $('familyModal').classList.add('hidden'));
+      $('familyModal').addEventListener('click', e => { if (e.target === $('familyModal')) $('familyModal').classList.add('hidden'); });
+      $('familySearch').addEventListener('input', e => renderFamilyRows(e.target.value));
+
+      // PDF Modal
+      $('btnPdfModal').addEventListener('click', () => $('pdfModal').classList.remove('hidden'));
+      $('btnClosePdf').addEventListener('click', () => $('pdfModal').classList.add('hidden'));
+      $('pdfModal').addEventListener('click', e => { if (e.target === $('pdfModal')) $('pdfModal').classList.add('hidden'); });
+      $('btnGenPdfQ').addEventListener('click', () => generatePdf('questions'));
+      $('btnGenPdfA').addEventListener('click', () => generatePdf('answers'));
+      $('btnOpenPrintSheet').addEventListener('click', () => openPrintSheet(state.lastPdfMode));
+      $('btnInvokePrint').addEventListener('click', () => { try { window.print(); } catch (e) { showToast('استخدم قائمة المتصفح للطباعة.'); } });
+      $('btnClosePrint').addEventListener('click', () => $('printOverlay').classList.add('hidden'));
+
+      // Analytics & Reset
+      $('btnAnalytics').addEventListener('click', openAnalytics);
+      $('btnSidebarAnalytics').addEventListener('click', openAnalytics);
+      $('btnSubmitExam').addEventListener('click', openAnalytics);
+      $('btnBackQuiz').addEventListener('click', () => {
+        $('analyticsView').classList.add('hidden');
+        $('quizView').classList.remove('hidden');
+        renderWorkspace();
+      });
+      $('btnResetAll').addEventListener('click', () => {
+        state.answers = {}; state.revealed = {}; state.selfGrade = {};
+        state.subsetIds = null; state.examSubmitted = false;
+        state.filters = { section: 'all', difficulty: 'All', reasoning: 'All' };
+        renderFilters(); updateModeUI(); renderWorkspace();
+        showToast('تم تصفير الامتحان والبدء من جديد.');
+      });
+      $('btnClearSubset').addEventListener('click', () => { state.subsetIds = null; renderWorkspace(); });
+
+      $('btnShowMissed').addEventListener('click', () => {
+        const scope = state.subsetIds ? QUESTIONS.filter(q => state.subsetIds.includes(q.id)) : QUESTIONS;
+        const missed = scope.filter(q => getStatus(q) !== 'pass');
+        $('missedList').innerHTML = missed.map(q => {
+          let ansText = q.explanation;
+          if (q.type === 'mcq' || q.type === 'tf') ansText = `${q.options[q.answer]} — ${q.explanation}`;
+          else if (q.type === 'complete') ansText = `${q.modelAnswer} — ${q.explanation}`;
+          else if (q.type === 'structure') ansText = `${q.model.name} | ${q.model.group} | ${q.model.source}`;
+          return `<div class="card ltr" style="padding:12px; border-color:#fecdd3; background:#fff1f2;">
+            <div style="font-weight:800; font-size:13px;">Q${q.id} [${q.section.toUpperCase()}]: ${esc(q.prompt)}</div>
+            <div style="font-size:12px; color:#047857; margin-top:4px;"><strong>Model:</strong> ${esc(ansText)}</div>
+          </div>`;
+        }).join('');
+        $('missedBox').classList.remove('hidden');
+        $('missedBox').scrollIntoView({ behavior: 'smooth' });
+      });
+      $('btnCloseMissed').addEventListener('click', () => $('missedBox').classList.add('hidden'));
+
+      $('btnRetryWrong').addEventListener('click', () => {
+        const scope = state.subsetIds ? QUESTIONS.filter(q => state.subsetIds.includes(q.id)) : QUESTIONS;
+        const wrongIds = scope.filter(q => getStatus(q) !== 'pass').map(q => q.id);
+        if (!wrongIds.length) return;
+        state.subsetIds = wrongIds;
+        wrongIds.forEach(id => { delete state.answers[id]; delete state.revealed[id]; delete state.selfGrade[id]; });
+        state.examSubmitted = false;
+        state.filters = { section: 'all', difficulty: 'All', reasoning: 'All' };
+        $('analyticsView').classList.add('hidden');
+        $('quizView').classList.remove('hidden');
+        renderFilters(); updateModeUI(); renderWorkspace();
+        showToast(`تم فتح إعادة حل الأخطاء (${wrongIds.length} سؤال).`);
+      });
+
+      // Filter chips
+      $('secChips').addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; state.filters.section = b.dataset.sec; renderFilters(); renderWorkspace(); });
+      $('diffChips').addEventListener('click', e => { const b = e.target.closest('[data-diff]'); if (!b) return; state.filters.difficulty = b.dataset.diff; renderFilters(); renderWorkspace(); });
+      $('reasChips').addEventListener('click', e => { const b = e.target.closest('[data-reas]'); if (!b) return; state.filters.reasoning = b.dataset.reas; renderFilters(); renderWorkspace(); });
+
+      // Questions interactions (clicks & typing)
+      $('questionsContainer').addEventListener('click', e => {
+        if (e.target && e.target.id === 'btnResetEmpty') {
+          state.filters = { section: 'all', difficulty: 'All', reasoning: 'All' };
+          renderFilters(); renderWorkspace(); return;
+        }
+        const opt = e.target.closest('[data-qid]');
+        if (opt && !opt.disabled) {
+          state.answers[Number(opt.dataset.qid)] = Number(opt.dataset.opt);
+          renderWorkspace(); return;
+        }
+        const rev = e.target.closest('[data-reveal]');
+        if (rev) {
+          const id = Number(rev.dataset.reveal);
+          state.revealed[id] = !state.revealed[id];
+          renderWorkspace(); return;
+        }
+        const sg = e.target.closest('[data-sg]');
+        if (sg) {
+          state.selfGrade[Number(sg.dataset.sg)] = sg.dataset.val;
+          renderWorkspace(); return;
+        }
+      });
+
+      $('questionsContainer').addEventListener('input', e => {
+        const comp = e.target.closest('[data-complete]');
+        if (comp) { state.answers[Number(comp.dataset.complete)] = comp.value; const l = getFiltered(); renderBubbleGrid(l); updateProgress(l); return; }
+        const ess = e.target.closest('[data-essay]');
+        if (ess) { state.answers[Number(ess.dataset.essay)] = ess.value; const l = getFiltered(); renderBubbleGrid(l); updateProgress(l); return; }
+        const st = e.target.closest('[data-struct]');
+        if (st) {
+          const id = Number(st.dataset.struct);
+          if (!state.answers[id]) state.answers[id] = { name: '', group: '', source: '', uses: '' };
+          state.answers[id][st.dataset.field] = st.value;
+          const l = getFiltered(); renderBubbleGrid(l); updateProgress(l);
+        }
+      });
+
+      $('bubbleGrid').addEventListener('click', e => {
+        const b = e.target.closest('[data-jump]');
+        if (!b) return;
+        const card = $('qcard-' + b.dataset.jump);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
