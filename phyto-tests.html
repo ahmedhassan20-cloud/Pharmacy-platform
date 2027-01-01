@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة التيستات الكيميائية الشاملة — Alkaloids Chemical Tests</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --gold-text: #92400e;
+      --rose-bg: #ffe4e6;
+      --rose-border: #e11d48;
+      --rose-text: #9f1239;
+      --emerald-bg: #d1fae5;
+      --emerald-border: #10b981;
+      --emerald-text: #065f46;
+      --purple-bg: #ede9fe;
+      --purple-border: #7c3aed;
+      --purple-text: #5b21b6;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --accent: #38bdf8;
+      --gold-bg: rgba(245, 158, 11, 0.15);
+      --gold-border: #f59e0b;
+      --gold-text: #fcd34d;
+      --rose-bg: rgba(225, 29, 72, 0.15);
+      --rose-border: #fb7185;
+      --rose-text: #fda4af;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-border: #34d399;
+      --emerald-text: #6ee7b7;
+      --purple-bg: rgba(124, 58, 237, 0.18);
+      --purple-border: #a78bfa;
+      --purple-text: #ddd6fe;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Arabic UI Display", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+      padding-bottom: 60px;
+    }
+
+    .en {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    /* Visual Color Swatch Dots */
+    .sw {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+      border: 1px solid rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+    .sw-violet { background: #7c3aed; }
+    .sw-purple { background: #9333ea; }
+    .sw-blue { background: #2563eb; }
+    .sw-prussian { background: #1e3a8a; }
+    .sw-emerald { background: #059669; }
+    .sw-green { background: #16a34a; }
+    .sw-dirtygreen { background: #4d7c0f; }
+    .sw-palegreen { background: #86efac; }
+    .sw-red { background: #dc2626; }
+    .sw-cherry { background: #9f1239; }
+    .sw-blood { background: #881337; }
+    .sw-rose { background: #e11d48; }
+    .sw-orange { background: #ea580c; }
+    .sw-yellow { background: #eab308; }
+    .sw-brown { background: #78350f; }
+    .sw-gray { background: #64748b; }
+    .sw-white { background: #f8fafc; border-color: #94a3b8; }
+    .sw-cyan { background: #06b6d4; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 22px 16px 20px;
+    }
+    .hero-inner { max-width: 1140px; margin: 0 auto; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      color: #99f6e4;
+      padding: 3px 11px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; line-height: 1.35; }
+    .hero p { font-size: 0.92rem; color: #cbd5e1; max-width: 820px; }
+
+    /* Sticky Top Toolbar & Tabs */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      padding: 10px 14px;
+    }
+    .sticky-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); color: #ffffff; }
+    .btn-pdf-cur { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    .btn-pdf-cur:hover { background: #115e59; color: #ffffff; }
+    .btn-pdf-all { background: #3730a3; border-color: #3730a3; color: #ffffff; }
+    .btn-pdf-all:hover { background: #312e81; color: #ffffff; }
+    .btn-quiz.active { background: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+    .btn-rev.active { background: #d97706; border-color: #d97706; color: #ffffff; }
+
+    /* PDF Loading Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 24px 28px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 6 Main Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Main Container */
+    .container { max-width: 1140px; margin: 20px auto 0; padding: 0 14px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Self-Test Banner */
+    .quiz-banner {
+      display: none;
+      background: var(--purple-bg);
+      border: 1.5px solid var(--purple-border);
+      color: var(--purple-text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.quiz-mode .quiz-banner { display: flex; }
+
+    /* Result Span & Blur in Self-Test Mode */
+    .res {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      transition: filter 0.2s ease, background 0.2s ease;
+    }
+    body.dark .res { color: #5eead4; }
+    body.quiz-mode .res {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      background: rgba(124, 58, 237, 0.22);
+    }
+    body.quiz-mode .res:hover { filter: blur(4px); }
+    body.quiz-mode .res.revealed {
+      filter: none;
+      user-select: auto;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+    }
+
+    /* Tab 1 Controls & Progress */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .search-input {
+      flex: 1 1 240px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); background: var(--surface); }
+
+    .progress-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .progress-track { flex: 1; min-width: 160px; height: 10px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: #10b981; border-radius: 99px; transition: width 0.3s ease; }
+    .progress-text { font-size: 0.85rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+    .pills-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    /* Group Headers & Cards */
+    .group-header {
+      margin: 22px 0 12px;
+      padding: 8px 14px;
+      background: var(--primary-soft);
+      border-right: 5px solid var(--primary);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    body.dark .group-header { color: #5eead4; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .card.saved { border-right: 5px solid #10b981; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title { font-size: 1.06rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .rev-badge {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .check-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-btn.done { background: #10b981; border-color: #10b981; color: #ffffff; }
+
+    .test-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .test-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.91rem;
+    }
+    .test-name { font-weight: 800; color: var(--accent); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 14px 0;
+      border-right: 4px solid;
+      font-size: 0.92rem;
+    }
+    .callout-gold { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-text); }
+    .callout-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .callout-emerald { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: var(--surface-alt); color: var(--text); font-weight: 800; text-align: right; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Shared Reagents Badges */
+    .same-box { background: var(--emerald-bg); border: 1px solid var(--emerald-border); border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.9rem; }
+    .diff-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; }
+    .box-label { font-weight: 800; display: block; margin-bottom: 4px; font-size: 0.85rem; }
+
+    /* Color Filter Chips (Tab 6) */
+    .color-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .color-chip {
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .color-chip:hover { border-color: var(--primary); }
+    .color-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .section-title { font-size: 1.2rem; font-weight: 800; color: var(--primary); margin: 18px 0 10px; border-bottom: 2px solid var(--border); padding-bottom: 6px; }
+    .empty-msg { text-align: center; padding: 32px 16px; color: var(--text-muted); background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.28rem; }
+      .btn { font-size: 0.78rem; padding: 7px 10px; }
+      .card { padding: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">Phytochemistry II — دليل التيستات الشامل</span>
+      <h1>منصة التيستات الكيميائية الشاملة — <span class="en">Alkaloids Chemical Tests</span></h1>
+      <p>كل تيستات منهج الـ <span class="en">Alkaloids</span> بالترتيب، مقارنة الكواشف المشتركة، الكواشف العامة واستثناءاتها، التيستات بأسماء مميزة، تيستات التفرقة والبلورات، وكشّاف اللون السريع.</p>
+    </div>
+  </header>
+
+  <!-- Sticky Toolbar & 6 Tabs -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="toolbar-row">
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-pdf-cur" onclick="exportToPDF('current')">
+            <span>📑</span><span>حفظ القسم الحالي كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-pdf-all" onclick="exportToPDF('all')">
+            <span>📚</span><span>حفظ المنصة كاملة كـ PDF</span>
+          </button>
+          <button type="button" class="btn btn-quiz" id="quizToggle" onclick="toggleQuizMode()">
+            <span>🧠</span><span id="quizLabel">وضع الاختبار الذاتي</span>
+          </button>
+          <button type="button" class="btn" id="themeToggle" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span><span id="themeLabel">ليلي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs-scroll" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tab-1" onclick="switchTab('tab-1')">1. تيستات المنهج بالترتيب</button>
+        <button type="button" class="tab-btn" data-tab="tab-2" onclick="switchTab('tab-2')">2. الكواشف المشتركة ومقارنة الألوان</button>
+        <button type="button" class="tab-btn" data-tab="tab-3" onclick="switchTab('tab-3')">3. الكواشف العامة واستثناءاتها</button>
+        <button type="button" class="tab-btn" data-tab="tab-4" onclick="switchTab('tab-4')">4. التيستات بأسماء مميزة</button>
+        <button type="button" class="tab-btn" data-tab="tab-5" onclick="switchTab('tab-5')">5. التفرقة والبلورات والروائح</button>
+        <button type="button" class="tab-btn" data-tab="tab-6" onclick="switchTab('tab-6')">6. كشّاف اللون السريع</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Self-Test Banner -->
+    <div class="quiz-banner">
+      <span>🧠 وضع الاختبار الذاتي مُفعّل: اضغط على أي نتيجة مموّهة (لون/راسب/بلورات/رائحة) لإظهارها!</span>
+      <button type="button" class="btn" onclick="revealAllResults()">إظهار الكل مؤقتاً</button>
+    </div>
+
+    <!-- ==================== TAB 1: ALL CURRICULUM TESTS ==================== -->
+    <section class="tab-panel active" id="tab-1">
+      <div class="filter-panel">
+        <div class="search-row">
+          <input type="text" id="t1Search" class="search-input" placeholder="🔍 ابحث باسم المركب، الكاشف، اسم التيست، أو اللون (مثلاً: Morphine, Marquis, Violet)..." oninput="renderTab1()" />
+          <button type="button" class="btn btn-rev" id="revFilterBtn" onclick="toggleRevFilter()">⭐ Revision فقط</button>
+        </div>
+        <div class="progress-wrap">
+          <span class="progress-text" id="progText">تم الحفظ: 0 / 27 (0%)</span>
+          <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+        </div>
+        <div class="pills-row" id="groupPills"></div>
+      </div>
+
+      <div id="tab1Content"></div>
+
+      <div class="callout callout-gold">
+        <strong>📌 مركبات بدون تيستات كيميائية مذكورة في المنهج:</strong>
+        <span class="en">Khat (Cathine / Cathinone)</span>، <span class="en">Trigonelline</span>، <span class="en">Pomegranate (Pelletierine)</span>، <span class="en">Vinca (Vincristine / Vinblastine)</span>، <span class="en">Steroidal (Solanine / Solasodine)</span>، <span class="en">Taxol</span>.
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SHARED REAGENTS ==================== -->
+    <section class="tab-panel" id="tab-2">
+      <div class="section-title">مقارنة الكواشف المشتركة في المنهج (المتشابه vs المختلف)</div>
+      <div id="tab2Content" class="grid-2"></div>
+    </section>
+
+    <!-- ==================== TAB 3: GENERAL TESTS & EXCEPTIONS ==================== -->
+    <section class="tab-panel" id="tab-3">
+      <div class="section-title">1) كواشف الترسيب العامة (<span class="en">General Precipitating Reagents</span> — Lecture 2)</div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">
+        <strong>المبدأ العلمي:</strong> تحتوي على معادن ثقيلة (<span class="en">Hg, Pt, Bi, Au</span>) فتكوّن أملاحاً مزدوجة راسبة (<span class="en">Double salts</span>) مع معظم الألكالويدات من محاليلها المتعادلة أو الحمضية.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>اسم الكاشف</th><th>التركيب الكيميائي (<span class="en">Composition</span>)</th><th>لون الراسب والملاحظات</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="en">1. Mayer's</span></td>
+              <td><span class="en">Potassium-mercuric iodide</span></td>
+              <td><span class="res"><span class="sw sw-white"></span>Creamy white ppt</span> (موجب مع الكل ما عدا الاستثناءات بالأسفل)</td>
+            </tr>
+            <tr>
+              <td><span class="en">2. Dragendorff's</span></td>
+              <td><span class="en">Potassium bismuth iodide</span></td>
+              <td><span class="res"><span class="sw sw-orange"></span>Orange-reddish brown ppt</span></td>
+            </tr>
+            <tr>
+              <td><span class="en">3. Marmé's</span></td>
+              <td><span class="en">Potassium cadmium iodide</span></td>
+              <td><span class="res"><span class="sw sw-yellow"></span>Yellow ppt</span></td>
+            </tr>
+            <tr>
+              <td><span class="en">4. Wagner's</span></td>
+              <td><span class="en">Iodine in potassium iodide (I₂ / KI)</span></td>
+              <td><span class="res"><span class="sw sw-brown"></span>Reddish brown ppt</span></td>
+            </tr>
+            <tr>
+              <td><span class="en">5. Hager's</span></td>
+              <td><span class="en">Saturated solution of picric acid</span></td>
+              <td><span class="res"><span class="sw sw-yellow"></span>Yellow ppt</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-rose">
+        <strong>⚠️ استثناءات وسلوكيات خاصة للكواشف العامة (مضمونة في الـ MCQ و T&amp;F):</strong>
+        <ul style="margin-top:8px; padding-right:20px; display:flex; flex-direction:column; gap:6px;">
+          <li><strong><span class="en">Mayer's</span> (ثابت <span class="en">Creamy white</span>):</strong> يعطي نتيجة <span class="res">سلبية (Negative / No ppt)</span> مع: <strong><span class="en">Purines (Caffeine, Theobromine, Theophylline)</span></strong>، و <strong><span class="en">Dilute Ephedrine</span></strong>، و <strong><span class="en">Ricinine</span></strong>.</li>
+          <li><strong><span class="en">Wagner's</span> (ثابت <span class="en">Reddish brown ppt</span>):</strong> يعطي نتيجة <span class="res">موجبة (Positive ppt)</span> مع <strong><span class="en">Ricinine</span></strong> (عكس Mayer's!)، ويعطي <span class="res">Needle crystals</span> مع <strong><span class="en">Narceine</span></strong>.</li>
+          <li><strong><span class="en">Dragendorff's</span> (ثابت <span class="en">Orange-reddish brown ppt</span>):</strong> يعطي <span class="res">Long plate-shaped crystals</span> مع <strong><span class="en">Ephedrine</span></strong>.</li>
+        </ul>
+      </div>
+
+      <div class="section-title">2) كواشف الألوان العامة (<span class="en">General Color Reagents</span> — Lecture 2)</div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">
+        <strong>الملاحظة:</strong> حساسة جداً للكميات الدقيقة (<span class="en">Micro amounts</span>) وتُستخدم في التقدير الكمي (<span class="en">Colorimetric assay</span>).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>اسم الكاشف</th><th>التركيب الكيميائي (<span class="en">Composition</span>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="en">1. Froehd's</span></td><td><span class="res en">Sodium or Ammonium molybdate / conc. H₂SO₄</span></td></tr>
+            <tr><td><span class="en">2. Mandalin's</span></td><td><span class="res en">Ammonium vanadate / conc. H₂SO₄</span></td></tr>
+            <tr><td><span class="en">3. Marquis'</span></td><td><span class="res en">Formaldehyde / conc. H₂SO₄</span></td></tr>
+            <tr><td><span class="en">4. Erdmann's</span></td><td><span class="res en">Conc. HNO₃ / conc. H₂SO₄</span></td></tr>
+            <tr><td><span class="en">5. Meck's</span></td><td><span class="res en">Selenious acid / conc. H₂SO₄</span></td></tr>
+            <tr><td><span class="en">6. Conc. HNO₃</span></td><td><span class="res en">Concentrated Nitric acid</span></td></tr>
+            <tr><td><span class="en">7. Conc. H₂SO₄</span></td><td><span class="res en">Concentrated Sulphuric acid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: NAMED & SPECIFIC TESTS ==================== -->
+    <section class="tab-panel" id="tab-4">
+      <div class="section-title">التيستات بأسماء مميزة في المنهج (15 اختباراً نوعياً)</div>
+      <div id="tab4Content" class="grid-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: DIFFERENTIATION, CRYSTALS & ODORS ==================== -->
+    <section class="tab-panel" id="tab-5">
+      <div class="section-title">أ) إزاي تفرّق بين المركبات المتشابهة؟ (10 مقارنات امتحانية)</div>
+      <div id="diffContent" class="grid-2"></div>
+
+      <div class="section-title">ب) جدول تيستات البلورات الكامل (<span class="en">Crystal Tests</span> — 7 مركبات)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>المركب</th><th>الكاشف (<span class="en">Reagent</span>)</th><th>شكل البلورات (<span class="en">Crystal Shape</span>)</th></tr>
+          </thead>
+          <tbody id="crystalTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">ج) الروائح المميزة والوميض (<span class="en">Odors &amp; Fluorescence</span>)</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-top"><div class="card-title">👃 رائحة اللوز المر (<span class="en">Benzaldehyde Odor</span>)</div></div>
+          <ul class="test-list">
+            <li class="test-item"><span class="en">Ephedrine</span> + <span class="en">K-ferricyanide</span> + ماء + تسخين ← <span class="res">Benzaldehyde odor</span></li>
+            <li class="test-item"><span class="en">Cinnamyl cocaine</span> + <span class="en">KMnO₄</span> (بارد، وسط حمضي) ← <span class="res">Decolorizes KMnO₄ + Benzaldehyde odor</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-top"><div class="card-title">✨ الوميض الأزرق (<span class="en">Blue Fluorescence</span>)</div></div>
+          <ul class="test-list">
+            <li class="test-item"><span class="en">Cinchona powder</span> (dry test tube fumes) في 50% كحول ← <span class="res"><span class="sw sw-blue"></span>Blue fluorescence</span></li>
+            <li class="test-item"><span class="en">Quinine &amp; Quinidine</span> + أحماض مخففة (مثل <span class="en">dil. H₂SO₄</span>) ← <span class="res"><span class="sw sw-blue"></span>Blue fluorescence</span></li>
+            <li class="test-item"><span class="en">Ergometrine</span> في الماء ← <span class="res"><span class="sw sw-blue"></span>Blue fluorescence</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: REVERSE COLOR LOOKUP ==================== -->
+    <section class="tab-panel" id="tab-6">
+      <div class="section-title">كشّاف اللون السريع (<span class="en">Reverse Color Lookup</span>)</div>
+      <div id="colorSearchWrap" style="margin-bottom:12px;">
+        <input type="text" id="colorSearch" class="search-input" style="width:100%;" placeholder="🔍 ابحث بأي درجة لون أو كلمة (مثلاً: Emerald, Cherry, Prussian, Violet, Needles)..." oninput="renderTab6()" />
+      </div>
+      <div class="color-chips" id="colorChips"></div>
+      <div id="tab6Content" class="grid-2"></div>
+    </section>
+  </main>
+
+  <!-- PDF Progress Modal -->
+  <div class="modal-backdrop" id="pdfModal">
+    <div class="modal-box">
+      <div class="spinner"></div>
+      <h3 style="margin-bottom:6px; color:var(--primary);">جاري تجهيز ملف الـ PDF...</h3>
+      <p id="pdfStatusText" style="font-size:0.9rem; color:var(--text-muted);">جاري تجهيز صفحة 1...</p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA: ALL 27 CURRICULUM COMPOUNDS (EXACT SLIDE ORDER) ====================
+    const GROUPS = [
+      { id: "g1", name: "1. Non-Heterocyclic Alkaloids (Protoalkaloids)" },
+      { id: "g2", name: "2. Pyridine, Tetrahydropyridine, Piperidine & Pyridone Alkaloids" },
+      { id: "g3", name: "3. Tropane Alkaloids (Solanaceous & Coca)" },
+      { id: "g4", name: "4. Quinoline Alkaloids (Cinchona)" },
+      { id: "g5", name: "5. Isoquinoline Alkaloids (Ipecacuanha, Curare & Opium)" },
+      { id: "g6", name: "6. Indole & β-Carboline Alkaloids" },
+      { id: "g7", name: "7. Imidazole & Purine Alkaloids" }
+    ];
+
+    const COMPOUNDS = [
+      // Group 1
+      {
+        id: "ephedrine", group: "g1", name: "Ephedrine", rev: true,
+        tests: [
+          { title: "Chen's test", steps: "Dissolve in water + dil. HCl + drops of 5% CuSO₄ + 20% NaOH → Add ether & shake", resultHtml: '<span class="sw sw-violet"></span>Violet color → <span class="sw sw-purple"></span>Ether layer: Purple | <span class="sw sw-blue"></span>Aqueous layer: Blue', colors: ["violet", "blue"] },
+          { title: "Potassium ferricyanide test", steps: "Ephedrine + crystal of K-ferricyanide + drops of water in porcelain dish, heat on water bath", resultHtml: '👃 Benzaldehyde odor', colors: ["special"] },
+          { title: "Dragendorff's reagent (Crystal)", steps: "Ephedrine + Dragendorff's reagent", resultHtml: '💎 Long plate-shaped crystals', colors: ["special"] },
+          { title: "Mayer's reagent (Note)", steps: "Dilute Ephedrine + Mayer's reagent", resultHtml: '❌ Negative (No ppt)', colors: ["special"] }
+        ]
+      },
+      {
+        id: "mescaline", group: "g1", name: "Mescaline", rev: false,
+        tests: [
+          { title: "Marquis' reagent", steps: "Mescaline + Marquis' reagent", resultHtml: '<span class="sw sw-orange"></span>Orange color', colors: ["orange"] },
+          { title: "Ammonium molybdate", steps: "Mescaline + Ammonium molybdate", resultHtml: '<span class="sw sw-green"></span>Green color → <span class="sw sw-blue"></span>Blue', colors: ["green", "blue"] },
+          { title: "Gold chloride (Crystal)", steps: "Mescaline + Gold chloride", resultHtml: '<span class="sw sw-orange"></span>💎 Orange needles', colors: ["orange", "special"] },
+          { title: "Platinum chloride (Crystal)", steps: "Mescaline + Platinum chloride", resultHtml: '<span class="sw sw-yellow"></span>💎 Yellow needles', colors: ["yellow", "special"] }
+        ]
+      },
+      {
+        id: "capsaicin", group: "g1", name: "Capsaicin", rev: true,
+        tests: [
+          { title: "FeCl₃ test", steps: "Capsaicin in alcohol + FeCl₃ (due to phenolic -OH)", resultHtml: '<span class="sw sw-green"></span>Green color', colors: ["green"] },
+          { title: "Conc. H₂SO₄ + Sucrose", steps: "Capsaicin solution in conc. H₂SO₄ + sucrose", resultHtml: '<span class="sw sw-violet"></span>Violet color', colors: ["violet"] },
+          { title: "KMnO₄ oxidation", steps: "Capsaicin + KMnO₄", resultHtml: '🔥 Pungent taste is destroyed by oxidation', colors: ["special"] }
+        ]
+      },
+      {
+        id: "colchicine", group: "g1", name: "Colchicine", rev: true,
+        tests: [
+          { title: "Mineral acids", steps: "Colchicine + HCl or H₂SO₄", resultHtml: '<span class="sw sw-yellow"></span>Yellow color', colors: ["yellow"] },
+          { title: "Conc. HNO₃", steps: "Colchicine + conc. HNO₃", resultHtml: '<span class="sw sw-dirtygreen"></span>Dirty green → <span class="sw sw-brown"></span>Brown-yellow', colors: ["green", "brown", "yellow"] }
+        ]
+      },
+      // Group 2
+      {
+        id: "nicotine", group: "g2", name: "Nicotine (Tobacco)", rev: true,
+        tests: [
+          { title: "p-DAB test", steps: "Aqueous sol. of Nicotine + p-dimethylaminobenzaldehyde", resultHtml: '<span class="sw sw-rose"></span>Rose red → <span class="sw sw-violet"></span>Violet color', colors: ["red", "violet"] },
+          { title: "Vanillin / HCl", steps: "Aqueous sol. of Nicotine + Vanillin / HCl", resultHtml: '<span class="sw sw-red"></span>Red color', colors: ["red"] }
+        ]
+      },
+      {
+        id: "arecoline", group: "g2", name: "Arecoline (Areca nut — Tetrahydropyridine)", rev: false,
+        tests: [
+          { title: "Potassium ferricyanide", steps: "Arecoline + K-ferricyanide", resultHtml: '<span class="sw sw-blue"></span>Blue color', colors: ["blue"] },
+          { title: "Potassium ferrocyanide", steps: "Arecoline + K-ferrocyanide", resultHtml: '<span class="sw sw-green"></span>Green color', colors: ["green"] }
+        ]
+      },
+      {
+        id: "piperine", group: "g2", name: "Piperine (Pepper — Piperidine)", rev: false,
+        tests: [
+          { title: "Conc. H₂SO₄", steps: "Piperine + conc. H₂SO₄", resultHtml: '<span class="sw sw-red"></span>Red color', colors: ["red"] }
+        ]
+      },
+      {
+        id: "coniine", group: "g2", name: "Coniine (Conium — Piperidine)", rev: false,
+        tests: [
+          { title: "Sodium nitroprusside", steps: "Coniine + Sodium nitroprusside solution", resultHtml: '<span class="sw sw-red"></span>Red color → <span class="sw sw-violet"></span>Violet or <span class="sw sw-blue"></span>Blue', colors: ["red", "violet", "blue"] }
+        ]
+      },
+      {
+        id: "lobeline", group: "g2", name: "Lobeline (Lobelia — Piperidine)", rev: true,
+        tests: [
+          { title: "Marquis' reagent", steps: "Lobeline + Marquis' reagent", resultHtml: '<span class="sw sw-violet"></span>Red-violet color', colors: ["red", "violet"] },
+          { title: "Erdmann's reagent", steps: "Lobeline + Erdmann's reagent", resultHtml: '<span class="sw sw-palegreen"></span>Faint green color', colors: ["green"] },
+          { title: "Froehd's reagent", steps: "Lobeline + Froehd's reagent", resultHtml: '<span class="sw sw-rose"></span>Rose red → <span class="sw sw-blue"></span>Blue', colors: ["red", "blue"] },
+          { title: "Crystal test", steps: "Lobeline + KCN or Na₂CO₃ solution", resultHtml: '💎 Rosette crystals', colors: ["special"] }
+        ]
+      },
+      {
+        id: "ricinine", group: "g2", name: "Ricinine (Castor — Pyridone)", rev: false,
+        tests: [
+          { title: "KMnO₄ solution", steps: "Ricinine + KMnO₄ solution", resultHtml: '💧 Decolorizes KMnO₄ solution', colors: ["special"] },
+          { title: "Conc. HNO₃ + NH₄OH", steps: "Ricinine + conc. HNO₃ on water bath → Yellow residue + NH₄OH", resultHtml: '<span class="sw sw-yellow"></span>Yellow residue → <span class="sw sw-red"></span>Red color', colors: ["yellow", "red"] },
+          { title: "Wagner's reagent", steps: "Ricinine + Wagner's reagent", resultHtml: '✅ Positive (Precipitate)', colors: ["special"] },
+          { title: "Mayer's reagent", steps: "Ricinine + Mayer's reagent", resultHtml: '❌ Negative (No precipitate)', colors: ["special"] }
+        ]
+      },
+      // Group 3
+      {
+        id: "solanaceous", group: "g3", name: "Solanaceous (Atropine, Hyoscyamine & Hyoscine)", rev: true,
+        tests: [
+          { title: "Vitali-Morin's test", steps: "1 mg alkaloid + fuming HNO₃ → evaporate on water bath (Yellow residue) → cool + 3% alc. KOH", resultHtml: '<span class="sw sw-purple"></span>Bright purple / Violet (Atropine: Bright purple; table lists Hyoscyamine & Hyoscine: Red)', colors: ["violet", "red"] },
+          { title: "Gerrard's test (Differentiation)", steps: "Alkaloid solution + HgCl₂", resultHtml: '<span class="sw sw-red"></span>Atropine: Red | <span class="sw sw-red"></span>Hyoscyamine: Red on heating | <span class="sw sw-white"></span>Hyoscine: White ppt', colors: ["red", "special"] },
+          { title: "Schder's test", steps: "30 vol. H₂O₂ + Conc. H₂SO₄", resultHtml: '<span class="sw sw-green"></span>Green color (all three)', colors: ["green"] },
+          { title: "PDMAB test", steps: "PDMAB + alkaloidal residue", resultHtml: '<span class="sw sw-red"></span>Red color (all three)', colors: ["red"] }
+        ]
+      },
+      {
+        id: "coca", group: "g3", name: "Cocaine, Cinnamyl Cocaine & Hygrine (Coca)", rev: true,
+        tests: [
+          { title: "Cocaine + p-DAB", steps: "Cocaine + p-dimethylaminobenzaldehyde at 100°C for 3 min", resultHtml: '<span class="sw sw-red"></span>Red color', colors: ["red"] },
+          { title: "Cinnamyl cocaine + KMnO₄", steps: "Cold acidic medium + KMnO₄ (detects Cinnamyl cocaine in presence of Cocaine)", resultHtml: '💧 Decolorizes KMnO₄ + 👃 Benzaldehyde odor', colors: ["special"] },
+          { title: "Hygrine (Crystal test)", steps: "Hygrine + Gold chloride or Platinic chloride", resultHtml: '💎 Characteristic crystals', colors: ["special"] }
+        ]
+      },
+      // Group 4
+      {
+        id: "cinchona", group: "g4", name: "Cinchona (Quinine, Quinidine, Cinchonine, Cinchonidine)", rev: true,
+        tests: [
+          { title: "Dry test tube test", steps: "Heat Cinchona powder in dry test tube → dissolve fumes in 50% alcohol", resultHtml: '<span class="sw sw-cherry"></span>Purplish red / Carmine red fumes → <span class="sw sw-blue"></span>Blue fluorescence in 50% alc.', colors: ["red", "violet", "blue", "special"] },
+          { title: "Fluorescence test", steps: "Quinine & Quinidine + dilute acids (e.g. dil. H₂SO₄)", resultHtml: '<span class="sw sw-blue"></span>✨ Blue fluorescence', colors: ["blue", "special"] },
+          { title: "Thalleioquin test", steps: "2–3 ml weakly acidic salt + drops Bromine water + 0.5–1 ml strong NH₃ (Quinine & Quinidine ONLY; -ve with Cinchonine/Cinchonidine)", resultHtml: '<span class="sw sw-emerald"></span>Emerald green color', colors: ["green"] }
+        ]
+      },
+      // Group 5
+      {
+        id: "ipecac", group: "g5", name: "Ipecacuanha (Emetine, Cephaeline, Psychotrine)", rev: true,
+        tests: [
+          { title: "Ca-hypochlorite test", steps: "Ipecacuanha alkaloids in HCl + Ca-hypochlorite", resultHtml: '<span class="sw sw-orange"></span>Orange color', colors: ["orange"] },
+          { title: "p-Nitrodiazobenzene test", steps: "Phenolic (Cephaeline & Psychotrine ONLY) + p-nitrodiazobenzene → dye soluble in NaOH", resultHtml: '<span class="sw sw-purple"></span>Purple color', colors: ["violet"] },
+          { title: "Froehd's reagent", steps: "Sulphomolybdic acid + alkaloid", resultHtml: '<span class="sw sw-dirtygreen"></span>Emetine & Cephaeline: Dirty green (Emetine fades w/ HCl) | <span class="sw sw-palegreen"></span>Psychotrine: Pale green', colors: ["green"] },
+          { title: "Psychotrine + H₂SO₄ + HNO₃", steps: "Psychotrine + Conc. H₂SO₄ + HNO₃", resultHtml: '<span class="sw sw-cherry"></span>Cherry red color', colors: ["red"] }
+        ]
+      },
+      {
+        id: "curare", group: "g5", name: "Curare (d-Tubocurarine, Curine)", rev: true,
+        tests: [
+          { title: "FeCl₃ test", steps: "Saturated aqueous solution + FeCl₃", resultHtml: '<span class="sw sw-green"></span>Green color', colors: ["green"] },
+          { title: "Na₂CO₃ test", steps: "Solution of alkaloidal HCl + Na₂CO₃", resultHtml: '<span class="sw sw-brown"></span>Yellow-brown color', colors: ["yellow", "brown"] }
+        ]
+      },
+      {
+        id: "meconic", group: "g5", name: "Meconic Acid (Opium Specific Marker)", rev: true,
+        tests: [
+          { title: "FeCl₃ test", steps: "Meconic acid (present ONLY in Opium) + FeCl₃", resultHtml: '<span class="sw sw-cherry"></span>Deep purplish red-colored complex', colors: ["red", "violet"] }
+        ]
+      },
+      {
+        id: "papaverine", group: "g5", name: "Papaverine (Opium)", rev: true,
+        tests: [
+          { title: "Warren's test", steps: "Papaverine + crystal of KMnO₄ + Marquis' reagent (HCHO/H₂SO₄) + heating", resultHtml: '<span class="sw sw-green"></span>Green → <span class="sw sw-blue"></span>Blue', colors: ["green", "blue"] },
+          { title: "Conc. H₂SO₄", steps: "Papaverine + conc. H₂SO₄ on heating", resultHtml: '<span class="sw sw-violet"></span>Violet color on heating', colors: ["violet"] }
+        ]
+      },
+      {
+        id: "narcotine", group: "g5", name: "Narcotine / Noscapine (Opium)", rev: true,
+        tests: [
+          { title: "Conc. H₂SO₄", steps: "Narcotine + conc. H₂SO₄ (Negative with Morphine!)", resultHtml: '<span class="sw sw-violet"></span>Violet color', colors: ["violet"] },
+          { title: "Sucrose + Conc. H₂SO₄", steps: "Narcotine + sucrose + conc. H₂SO₄", resultHtml: '<span class="sw sw-green"></span>Green-yellow → <span class="sw sw-violet"></span>Blue-violet', colors: ["green", "yellow", "blue", "violet"] }
+        ]
+      },
+      {
+        id: "narceine", group: "g5", name: "Narceine (Opium)", rev: true,
+        tests: [
+          { title: "dil. H₂SO₄", steps: "Narceine + dil. H₂SO₄ → long heating", resultHtml: '<span class="sw sw-violet"></span>Violet → <span class="sw sw-blue"></span>Blue-violet', colors: ["violet", "blue"] },
+          { title: "Iodine solution", steps: "Narceine + Iodine solution", resultHtml: '<span class="sw sw-blue"></span>Blue color', colors: ["blue"] },
+          { title: "Chlorine water + Ammonia", steps: "Narceine + Cl₂ water + NH₃", resultHtml: '<span class="sw sw-blood"></span>Blood red color', colors: ["red"] },
+          { title: "Lead iodide (Crystal)", steps: "Narceine + Lead iodide solution", resultHtml: '💎 Thread-like needle crystals', colors: ["special"] },
+          { title: "Wagner's solution (Crystal)", steps: "Narceine + Wagner's solution", resultHtml: '💎 Needle crystals', colors: ["special"] }
+        ]
+      },
+      {
+        id: "morphine", group: "g5", name: "Morphine (Opium)", rev: true,
+        tests: [
+          { title: "FeCl₃ test (Phenolic)", steps: "Morphine + FeCl₃", resultHtml: '<span class="sw sw-blue"></span>Blue color', colors: ["blue"] },
+          { title: "Nitrous acid test (Phenolic)", steps: "Morphine in HCl + NaNO₂ + NaOH", resultHtml: '<span class="sw sw-red"></span>Red color', colors: ["red"] },
+          { title: "Iodic acid test (Reducing)", steps: "Morphine in H₂SO₄ reduces HIO₃ / KIO₃ to I₂ → shake with CHCl₃", resultHtml: '<span class="sw sw-violet"></span>Violet color in CHCl₃ layer', colors: ["violet"] },
+          { title: "Sucrose + Conc. H₂SO₄ (Reducing)", steps: "Morphine + Sucrose + Conc. H₂SO₄", resultHtml: '<span class="sw sw-purple"></span>Purple-red color', colors: ["violet", "red"] }
+        ]
+      },
+      {
+        id: "codeine", group: "g5", name: "Codeine (Opium)", rev: true,
+        tests: [
+          { title: "Conc. H₂SO₄ + FeCl₃ → HNO₃", steps: "Codeine + Conc. H₂SO₄ + FeCl₃ on water bath → then add HNO₃", resultHtml: '<span class="sw sw-blue"></span>Blue color → <span class="sw sw-red"></span>Red color (with HNO₃)', colors: ["blue", "red"] }
+        ]
+      },
+      {
+        id: "thebaine", group: "g5", name: "Thebaine (Opium)", rev: true,
+        tests: [
+          { title: "Conc. H₂SO₄", steps: "Thebaine + Conc. H₂SO₄", resultHtml: '<span class="sw sw-blood"></span>Blood red → <span class="sw sw-orange"></span>Orange color', colors: ["red", "orange"] }
+        ]
+      },
+      // Group 6
+      {
+        id: "serotonin", group: "g6", name: "Serotonin", rev: false,
+        tests: [
+          { title: "Marquis' reagent", steps: "Serotonin + Marquis' reagent", resultHtml: '<span class="sw sw-brown"></span>Brown color', colors: ["brown"] },
+          { title: "Vitali's test", steps: "Serotonin + Vitali's test", resultHtml: '<span class="sw sw-gray"></span>Grayish green → <span class="sw sw-brown"></span>Brown', colors: ["gray", "green", "brown"] },
+          { title: "Ammonium molybdate", steps: "Serotonin + Ammonium molybdate solution", resultHtml: '<span class="sw sw-blue"></span>Blue → <span class="sw sw-brown"></span>Brown', colors: ["blue", "brown"] }
+        ]
+      },
+      {
+        id: "psilocin", group: "g6", name: "Psilocin & Psilocybin", rev: true,
+        tests: [
+          { title: "Marquis' reagent", steps: "Alkaloid + Marquis' reagent", resultHtml: '<span class="sw sw-brown"></span>Psilocin: Greenish brown | <span class="sw sw-orange"></span>Psilocybin: Orange', colors: ["brown", "green", "orange"] },
+          { title: "Ammonium molybdate", steps: "Alkaloid + Ammonium molybdate solution", resultHtml: '<span class="sw sw-cyan"></span>Psilocin: Greenish blue | <span class="sw sw-gray"></span>Psilocybin: Gray → <span class="sw sw-blue"></span>Blue → <span class="sw sw-green"></span>Green-yellow', colors: ["blue", "green", "gray", "yellow"] }
+        ]
+      },
+      {
+        id: "eserine", group: "g6", name: "Physostigmine / Eserine (Calabar bean)", rev: true,
+        tests: [
+          { title: "Eserine blue test", steps: "Eserine + strong NH₃ → evaporate → dissolve residue in alcohol", resultHtml: '<span class="sw sw-orange"></span>Yellowish red → <span class="sw sw-blue"></span>Bluish residue (Eserine blue)', colors: ["red", "yellow", "blue"] },
+          { title: "NaOH test", steps: "Eserine + NaOH", resultHtml: '<span class="sw sw-red"></span>Red color', colors: ["red"] },
+          { title: "K-ferricyanide + FeCl₃ (Reducing)", steps: "Eserine + K-ferricyanide + FeCl₃", resultHtml: '<span class="sw sw-prussian"></span>Prussian blue color', colors: ["blue"] }
+        ]
+      },
+      {
+        id: "strychnine", group: "g6", name: "Strychnine & Brucine (Nux vomica)", rev: true,
+        tests: [
+          { title: "Nitric acid test (Differentiation)", steps: "Alkaloid + Conc. HNO₃ (for Brucine: evaporate + SnCl₂)", resultHtml: '<span class="sw sw-yellow"></span>Strychnine: Yellow | <span class="sw sw-orange"></span>Brucine: Intense orange-red → <span class="sw sw-violet"></span>Violet (with SnCl₂)', colors: ["yellow", "orange", "red", "violet"] },
+          { title: "Conc. H₂SO₄ + K₂Cr₂O₇ (Strychnine)", steps: "Crystals of Strychnine + H₂SO₄ + K₂Cr₂O₇", resultHtml: '<span class="sw sw-violet"></span>Violet to purple color', colors: ["violet"] },
+          { title: "Mandalin's reagent (Strychnine)", steps: "Strychnine + Mandalin's (Sulphovanadic acid) → add H₂O", resultHtml: '<span class="sw sw-prussian"></span>Deep violet-blue → <span class="sw sw-cherry"></span>Cherry-red (with H₂O)', colors: ["violet", "blue", "red"] }
+        ]
+      },
+      {
+        id: "ergot", group: "g6", name: "Ergot Alkaloids (Ergotamine & Ergometrine)", rev: true,
+        tests: [
+          { title: "Van-Urk's test", steps: "p-DAB in 15% H₂SO₄ + traces of FeCl₃", resultHtml: '<span class="sw sw-prussian"></span>Deep blue color (or Blue / grey-green in Lec 2)', colors: ["blue", "green", "gray"] },
+          { title: "Fluorescence (Ergometrine)", steps: "Ergometrine in water", resultHtml: '<span class="sw sw-blue"></span>✨ Blue fluorescence', colors: ["blue", "special"] }
+        ]
+      },
+      {
+        id: "harmala", group: "g6", name: "Peganum harmala (Harmine & Harmaline — β-Carboline)", rev: false,
+        tests: [
+          { title: "Marquis' reagent", steps: "Alkaloid + Marquis' reagent", resultHtml: '<span class="sw sw-orange"></span>Harmine: Orange | <span class="sw sw-gray"></span>Harmaline: Yellow-brownish-gray', colors: ["orange", "yellow", "brown", "gray"] },
+          { title: "Mandalin's reagent", steps: "Alkaloid + Mandalin's reagent", resultHtml: '<span class="sw sw-blue"></span>Harmine: Blue → <span class="sw sw-green"></span>Green | <span class="sw sw-brown"></span>Harmaline: Greenish brown', colors: ["blue", "green", "brown"] },
+          { title: "Crystal tests", steps: "Harmine + Gold bromide | Harmaline + Platinic chloride", resultHtml: '💎 Harmine: Rod-shaped crystals | Harmaline: Small fern-like crystals', colors: ["special"] }
+        ]
+      },
+      {
+        id: "yohimbine", group: "g6", name: "Yohimbine (β-Carboline)", rev: false,
+        tests: [
+          { title: "Conc. H₂SO₄ + K₂Cr₂O₇", steps: "Yohimbine + conc. H₂SO₄ + crystals of K₂Cr₂O₇ (cf. Strychnine)", resultHtml: '<span class="sw sw-violet"></span>Violet streaks → <span class="sw sw-cyan"></span>Blue-green', colors: ["violet", "blue", "green"] }
+        ]
+      },
+      {
+        id: "reserpine", group: "g6", name: "Reserpine (Rauwolfia — β-Carboline)", rev: false,
+        tests: [
+          { title: "p-DAB reagent", steps: "Reserpine + p-DAB + glacial acetic acid + H₂SO₄", resultHtml: '<span class="sw sw-green"></span>Green color → turns <span class="sw sw-red"></span>Red in excess of acids', colors: ["green", "red"] }
+        ]
+      },
+      // Group 7
+      {
+        id: "pilocarpine", group: "g7", name: "Pilocarpine (Imidazole)", rev: true,
+        tests: [
+          { title: "Helch's test", steps: "Aq. Pilocarpine salt + drops of H₂O₂ + drops of K₂Cr₂O₇", resultHtml: '<span class="sw sw-violet"></span>Violet color', colors: ["violet"] },
+          { title: "Ekkert's test", steps: "Aq. Pilocarpine HCl + Na nitroprusside + dil. NaOH (few min) → acidify w/ HCl → add Na₂S₂O₃", resultHtml: '<span class="sw sw-cherry"></span>Wine-red → <span class="sw sw-green"></span>Green (with Na₂S₂O₃)', colors: ["red", "green"] },
+          { title: "KMnO₄ oxidation (Note)", steps: "Pilocarpine + KMnO₄", resultHtml: '🔥 Imidazole ring destroyed by oxidation', colors: ["special"] }
+        ]
+      },
+      {
+        id: "purines", group: "g7", name: "Purines (Caffeine, Theobromine, Theophylline)", rev: true,
+        tests: [
+          { title: "Murexide test (All 3)", steps: "Crystals + conc. HCl + KClO₃, evaporate on water bath → expose to NH₃ vapor", resultHtml: '<span class="sw sw-red"></span>Red color → <span class="sw sw-violet"></span>Violet (with NH₃ vapor)', colors: ["red", "violet"] },
+          { title: "Tannic acid test (Caffeine & Theophylline ONLY)", steps: "Alkaloid solution + tannic acid", resultHtml: '<span class="sw sw-white"></span>White ppt soluble in excess reagent', colors: ["special"] },
+          { title: "FeSO₄ test (Theobromine ONLY)", steps: "Alkaloid sol. + conc. HCl + Br₂ water + FeSO₄ + NH₃", resultHtml: '<span class="sw sw-blue"></span>Blue color', colors: ["blue"] },
+          { title: "Mayer's reagent", steps: "All Purines + Mayer's", resultHtml: '❌ Negative (No ppt)', colors: ["special"] }
+        ]
+      }
+    ];
+
+    // ==================== DATA: TAB 2 (11 SHARED REAGENTS) ====================
+    const SHARED_REAGENTS = [
+      {
+        name: "1. FeCl₃",
+        same: 'أخضر (<span class="sw sw-green"></span>Green): <span class="en">Capsaicin</span> (في كحول) + <span class="en">Curare</span> (محلول مائي مشبع)',
+        diff: [
+          '<span class="en">Morphine</span> ← <span class="res"><span class="sw sw-blue"></span>Blue</span>',
+          '<span class="en">Codeine</span> (+ conc. H₂SO₄ على حمام مائي) ← <span class="res"><span class="sw sw-blue"></span>Blue → <span class="sw sw-red"></span>Red (HNO₃)</span>',
+          '<span class="en">Meconic acid</span> (Opium) ← <span class="res"><span class="sw sw-cherry"></span>Deep purplish red complex</span>',
+          '<span class="en">Eserine</span> (+ K-ferricyanide) ← <span class="res"><span class="sw sw-prussian"></span>Prussian blue</span>'
+        ]
+      },
+      {
+        name: "2. Marquis' Reagent (HCHO / Conc. H₂SO₄)",
+        same: 'برتقالي (<span class="sw sw-orange"></span>Orange): التلاتة دول زي بعض! <span class="en">Mescaline</span> + <span class="en">Psilocybin</span> + <span class="en">Harmine</span>',
+        diff: [
+          '<span class="en">Lobeline</span> ← <span class="res"><span class="sw sw-violet"></span>Red-violet</span>',
+          '<span class="en">Serotonin</span> ← <span class="res"><span class="sw sw-brown"></span>Brown</span>',
+          '<span class="en">Psilocin</span> ← <span class="res"><span class="sw sw-brown"></span>Greenish brown</span>',
+          '<span class="en">Harmaline</span> ← <span class="res"><span class="sw sw-gray"></span>Yellow-brownish-gray</span>',
+          '<span class="en">Papaverine</span> (+ KMnO₄ = Warren\'s) ← <span class="res"><span class="sw sw-green"></span>Green → <span class="sw sw-blue"></span>Blue</span>'
+        ]
+      },
+      {
+        name: "3. p-DAB / PDMAB",
+        same: 'أحمر (<span class="sw sw-red"></span>Red): <span class="en">Solanaceous (Tropane)</span> + <span class="en">Cocaine</span> (100°C / 3 min)',
+        diff: [
+          '<span class="en">Nicotine</span> ← <span class="res"><span class="sw sw-rose"></span>Rose red → <span class="sw sw-violet"></span>Violet</span>',
+          '<span class="en">Ergot (Van-Urk\'s)</span> (+ 15% H₂SO₄ + FeCl₃) ← <span class="res"><span class="sw sw-prussian"></span>Deep blue / grey-green</span>',
+          '<span class="en">Reserpine</span> (+ glacial AcOH + H₂SO₄) ← <span class="res"><span class="sw sw-green"></span>Green → <span class="sw sw-red"></span>Red (excess acid)</span>'
+        ]
+      },
+      {
+        name: "4. Conc. H₂SO₄ + Sucrose",
+        same: 'كلهم بيدوا درجات البنفسجي/الأرجواني (<span class="sw sw-violet"></span>Violet / Purple)!',
+        diff: [
+          '<span class="en">Capsaicin</span> ← <span class="res"><span class="sw sw-violet"></span>Violet</span>',
+          '<span class="en">Narcotine</span> ← <span class="res"><span class="sw sw-green"></span>Green-yellow → <span class="sw sw-violet"></span>Blue-violet</span>',
+          '<span class="en">Morphine</span> ← <span class="res"><span class="sw sw-purple"></span>Purple-red</span>'
+        ]
+      },
+      {
+        name: "5. Conc. H₂SO₄ (لوحده & مع K₂Cr₂O₇)",
+        same: 'بنفسجي لوحده (<span class="sw sw-violet"></span>Violet): <span class="en">Papaverine</span> (بالتسخين) + <span class="en">Narcotine</span> (سلبي مع Morphine!)',
+        diff: [
+          '<span class="en">Piperine</span> ← <span class="res"><span class="sw sw-red"></span>Red</span> | <span class="en">Thebaine</span> ← <span class="res"><span class="sw sw-blood"></span>Blood red → <span class="sw sw-orange"></span>Orange</span>',
+          '<span class="en">Colchicine</span> (HCl/H₂SO₄) ← <span class="res"><span class="sw sw-yellow"></span>Yellow</span> | <span class="en">Narceine</span> (dil. H₂SO₄) ← <span class="res"><span class="sw sw-violet"></span>Violet → Blue-violet</span>',
+          '<strong>مع K₂Cr₂O₇:</strong> <span class="en">Strychnine</span> (<span class="res"><span class="sw sw-violet"></span>Violet to purple</span>) vs <span class="en">Yohimbine</span> (<span class="res"><span class="sw sw-violet"></span>Violet streaks → <span class="sw sw-cyan"></span>Blue-green</span>)'
+        ]
+      },
+      {
+        name: "6. Froehd's / Ammonium Molybdate",
+        same: 'درجات الأخضر (<span class="sw sw-green"></span>Green): <span class="en">Mescaline</span> (Green→Blue) + <span class="en">Ipecacuanha</span> (Emetine/Cephaeline Dirty green; Psychotrine Pale green) + <span class="en">Psilocin</span> (Greenish blue)',
+        diff: [
+          '<span class="en">Lobeline</span> ← <span class="res"><span class="sw sw-rose"></span>Rose red → <span class="sw sw-blue"></span>Blue</span>',
+          '<span class="en">Serotonin</span> ← <span class="res"><span class="sw sw-blue"></span>Blue → <span class="sw sw-brown"></span>Brown</span>',
+          '<span class="en">Psilocybin</span> ← <span class="res"><span class="sw sw-gray"></span>Gray → <span class="sw sw-blue"></span>Blue → <span class="sw sw-green"></span>Green-yellow</span>'
+        ]
+      },
+      {
+        name: "7. Mandalin's (Ammonium Vanadate / H₂SO₄)",
+        same: 'لا يوجد لون موحّد — كل مركب ليه تدرّج خاص:',
+        diff: [
+          '<span class="en">Strychnine</span> ← <span class="res"><span class="sw sw-prussian"></span>Deep violet-blue → <span class="sw sw-cherry"></span>Cherry-red (H₂O)</span>',
+          '<span class="en">Harmine</span> ← <span class="res"><span class="sw sw-blue"></span>Blue → <span class="sw sw-green"></span>Green</span>',
+          '<span class="en">Harmaline</span> ← <span class="res"><span class="sw sw-brown"></span>Greenish brown</span>'
+        ]
+      },
+      {
+        name: "8. KMnO₄",
+        same: 'إزالة لون (<span class="en">Decolorizes</span>): <span class="en">Ricinine</span> + <span class="en">Cinnamyl cocaine</span> (+ رائحة Benzaldehyde)',
+        diff: [
+          'تكسير/أكسدة: <span class="en">Capsaicin</span> (<span class="res">يزيل الطعم الحار</span>) + <span class="en">Pilocarpine</span> (<span class="res">يكسر حلقة Imidazole</span>)',
+          'اختبار لون: <span class="en">Papaverine</span> (Warren\'s مع Marquis) ← <span class="res"><span class="sw sw-green"></span>Green → <span class="sw sw-blue"></span>Blue</span>'
+        ]
+      },
+      {
+        name: "9. Conc. HNO₃",
+        same: 'أصفر (<span class="sw sw-yellow"></span>Yellow): <span class="en">Strychnine</span> (Yellow) + <span class="en">Ricinine</span> (Yellow residue → <span class="sw sw-red"></span>Red بـ NH₄OH)',
+        diff: [
+          '<span class="en">Colchicine</span> ← <span class="res"><span class="sw sw-dirtygreen"></span>Dirty green → <span class="sw sw-brown"></span>Brown-yellow</span>',
+          '<span class="en">Brucine</span> ← <span class="res"><span class="sw sw-orange"></span>Intense orange-red → <span class="sw sw-violet"></span>Violet (SnCl₂)</span>',
+          '<span class="en">Psychotrine</span> (+ H₂SO₄ + HNO₃) ← <span class="res"><span class="sw sw-cherry"></span>Cherry red</span>',
+          '<span class="en">Vitali-Morin</span> (fuming HNO₃ + alc. KOH): <span class="en">Tropane</span> (<span class="res"><span class="sw sw-purple"></span>Bright purple</span>) | <span class="en">Serotonin</span> (<span class="res"><span class="sw sw-gray"></span>Grayish green → Brown</span>)'
+        ]
+      },
+      {
+        name: "10. Sodium Nitroprusside",
+        same: 'يبدأ بالأحمر (<span class="sw sw-red"></span>Red / Wine-red) في الاتنين:',
+        diff: [
+          '<span class="en">Coniine</span> ← <span class="res"><span class="sw sw-red"></span>Red → <span class="sw sw-violet"></span>Violet or <span class="sw sw-blue"></span>Blue</span>',
+          '<span class="en">Pilocarpine (Ekkert\'s)</span> (+ dil. NaOH → HCl) ← <span class="res"><span class="sw sw-cherry"></span>Wine-red → <span class="sw sw-green"></span>Green (Na₂S₂O₃)</span>'
+        ]
+      },
+      {
+        name: "11. Potassium Ferricyanide & Ferrocyanide",
+        same: 'نتائج مختلفة تماماً حسب المركب:',
+        diff: [
+          '<span class="en">Ephedrine</span> + K-ferricyanide + حرارة ← <span class="res">👃 Benzaldehyde odor</span>',
+          '<span class="en">Arecoline</span> + K-ferricyanide ← <span class="res"><span class="sw sw-blue"></span>Blue</span> | + K-ferrocyanide ← <span class="res"><span class="sw sw-green"></span>Green</span>',
+          '<span class="en">Eserine</span> + K-ferricyanide + FeCl₃ ← <span class="res"><span class="sw sw-prussian"></span>Prussian blue</span>'
+        ]
+      }
+    ];
+
+    // ==================== DATA: TAB 4 (15 NAMED & SPECIFIC TESTS) ====================
+    const NAMED_TESTS = [
+      { name: "1. Chen's Test", target: "Ephedrine", steps: "Water + dil. HCl + 5% CuSO₄ + 20% NaOH + Ether", res: '<span class="sw sw-violet"></span>Violet → <span class="sw sw-purple"></span>Ether: Purple / <span class="sw sw-blue"></span>Aq: Blue' },
+      { name: "2. Vitali-Morin's Test", target: "Tropane / Solanaceous (+ Serotonin)", steps: "Fuming HNO₃ → evap. (Yellow) → 3% alc. KOH", res: '<span class="sw sw-purple"></span>Bright purple / Violet (Serotonin: Grayish green → Brown)' },
+      { name: "3. Gerrard's Test", target: "Solanaceous (Differentiation)", steps: "Alkaloid sol. + HgCl₂", res: '<span class="sw sw-red"></span>Atropine: Red | Hyoscyamine: Red on heating | <span class="sw sw-white"></span>Hyoscine: White ppt' },
+      { name: "4. Schder's Test", target: "Solanaceous (All 3)", steps: "30 vol. H₂O₂ + Conc. H₂SO₄", res: '<span class="sw sw-green"></span>Green color' },
+      { name: "5. Thalleioquin Test", target: "Quinine & Quinidine ONLY", steps: "Weakly acidic sol. + Bromine water + strong NH₃", res: '<span class="sw sw-emerald"></span>Emerald green (-ve w/ Cinchonine & Cinchonidine)' },
+      { name: "6. Warren's Test", target: "Papaverine", steps: "Crystal of KMnO₄ + Marquis' reagent + heating", res: '<span class="sw sw-green"></span>Green → <span class="sw sw-blue"></span>Blue' },
+      { name: "7. Nitrous Acid Test", target: "Morphine (Phenolic)", steps: "Morphine in HCl + NaNO₂ + NaOH", res: '<span class="sw sw-red"></span>Red color' },
+      { name: "8. Iodic Acid Test", target: "Morphine (Reducing)", steps: "Morphine in H₂SO₄ + HIO₃/KIO₃ → shake w/ CHCl₃", res: '<span class="sw sw-violet"></span>Violet color in CHCl₃ layer' },
+      { name: "9. Eserine Blue Test", target: "Physostigmine (Eserine)", steps: "Eserine + strong NH₃ → evaporate → alcohol", res: '<span class="sw sw-orange"></span>Yellowish red → <span class="sw sw-blue"></span>Bluish residue (Eserine blue)' },
+      { name: "10. Van-Urk's Test", target: "Ergot Alkaloids", steps: "p-DAB in 15% H₂SO₄ + traces of FeCl₃", res: '<span class="sw sw-prussian"></span>Deep blue (or Blue / grey-green)' },
+      { name: "11. Helch's Test", target: "Pilocarpine", steps: "Aq. salt + drops H₂O₂ + drops K₂Cr₂O₇", res: '<span class="sw sw-violet"></span>Violet color' },
+      { name: "12. Ekkert's Test", target: "Pilocarpine", steps: "HCl salt + Na nitroprusside + dil. NaOH → HCl → Na₂S₂O₃", res: '<span class="sw sw-cherry"></span>Wine-red → <span class="sw sw-green"></span>Green' },
+      { name: "13. Murexide Test", target: "Purines (All 3)", steps: "Conc. HCl + KClO₃, evaporate → NH₃ vapor", res: '<span class="sw sw-red"></span>Red → <span class="sw sw-violet"></span>Violet' },
+      { name: "14. Tannic Acid Test", target: "Caffeine & Theophylline ONLY", steps: "Alkaloid sol. + tannic acid", res: '<span class="sw sw-white"></span>White ppt soluble in excess' },
+      { name: "15. FeSO₄ Test", target: "Theobromine ONLY", steps: "Conc. HCl + Br₂ water + FeSO₄ + NH₃", res: '<span class="sw sw-blue"></span>Blue color' }
+    ];
+
+    // ==================== DATA: TAB 5 (10 DIFFERENTIATIONS + 7 CRYSTALS) ====================
+    const DIFFERENTIATIONS = [
+      { pair: "1. Atropine vs Hyoscyamine vs Hyoscine", test: "Gerrard's test (HgCl₂)", res: '<span class="sw sw-red"></span>Atropine: Red | <span class="sw sw-red"></span>Hyoscyamine: Red on heating | <span class="sw sw-white"></span>Hyoscine: White ppt' },
+      { pair: "2. Quinine & Quinidine vs Cinchonine & Cinchonidine", test: "Thalleioquin & dil. H₂SO₄ Fluorescence", res: '<span class="sw sw-emerald"></span>Quinine/Quinidine: Emerald green & Blue fluorescence | Cinchonine/Cinchonidine: Negative' },
+      { pair: "3. Cocaine vs Cinnamyl Cocaine", test: "Cold acidic KMnO₄", res: 'Cinnamyl cocaine: 💧 Decolorizes KMnO₄ + 👃 Benzaldehyde odor | Cocaine: Negative' },
+      { pair: "4. Strychnine vs Brucine", test: "Conc. HNO₃ (+ SnCl₂)", res: '<span class="sw sw-yellow"></span>Strychnine: Yellow | <span class="sw sw-orange"></span>Brucine: Intense orange-red → <span class="sw sw-violet"></span>Violet (SnCl₂)' },
+      { pair: "5. Strychnine vs Yohimbine", test: "Conc. H₂SO₄ + K₂Cr₂O₇", res: '<span class="sw sw-violet"></span>Strychnine: Violet to purple | <span class="sw sw-cyan"></span>Yohimbine: Violet streaks → Blue-green' },
+      { pair: "6. Narcotine vs Morphine", test: "Conc. H₂SO₄", res: '<span class="sw sw-violet"></span>Narcotine: Violet | Morphine: ❌ Negative' },
+      { pair: "7. Caffeine vs Theophylline vs Theobromine", test: "Murexide, Tannic acid & FeSO₄", res: 'All 3: +ve Murexide | Tannic acid: Caffeine & Theophylline only | <span class="sw sw-blue"></span>FeSO₄ (Blue): Theobromine only' },
+      { pair: "8. Emetine vs Cephaeline vs Psychotrine", test: "p-Nitrodiazobenzene, Froehd's & H₂SO₄/HNO₃", res: 'p-Nitrodiazobenzene (<span class="sw sw-purple"></span>Purple): Cephaeline & Psychotrine | Froehd\'s: Emetine (Dirty green fades HCl), Cephaeline (Dirty green), Psychotrine (Pale green) | Psychotrine + H₂SO₄/HNO₃ (<span class="sw sw-cherry"></span>Cherry red)' },
+      { pair: "9. Psilocin vs Psilocybin", test: "Marquis' & Ammonium molybdate", res: 'Marquis: <span class="sw sw-brown"></span>Greenish brown vs <span class="sw sw-orange"></span>Orange | Molybdate: <span class="sw sw-cyan"></span>Greenish blue vs Gray→Blue→Green-yellow' },
+      { pair: "10. Harmine vs Harmaline", test: "Marquis', Mandalin's & Crystals", res: 'Marquis: <span class="sw sw-orange"></span>Orange vs Yellow-brownish-gray | Mandalin: Blue→Green vs Greenish brown | Crystals: Gold Br rods vs Platinic Cl fern-like' }
+    ];
+
+    const CRYSTALS = [
+      { comp: "Ephedrine", reag: "Dragendorff's reagent", shape: "💎 Long plate-shaped crystals" },
+      { comp: "Mescaline", reag: "Gold chloride / Platinum chloride", shape: '<span class="sw sw-orange"></span>💎 Orange needles / <span class="sw sw-yellow"></span>💎 Yellow needles' },
+      { comp: "Lobeline", reag: "KCN or Na₂CO₃ solution", shape: "💎 Rosette crystals" },
+      { comp: "Hygrine", reag: "Gold chloride & Platinic chloride", shape: "💎 Characteristic crystals" },
+      { comp: "Narceine", reag: "Lead iodide / Wagner's solution", shape: "💎 Thread-like needle crystals / 💎 Needle crystals" },
+      { comp: "Harmine", reag: "Gold bromide", shape: "💎 Rod-shaped crystals" },
+      { comp: "Harmaline", reag: "Platinic chloride", shape: "💎 Small fern-like crystals" }
+    ];
+
+    const COLOR_CATEGORIES = [
+      { id: "all", label: "الكل", sw: "" },
+      { id: "violet", label: "بنفسجي / أرجواني", sw: "sw-violet" },
+      { id: "blue", label: "أزرق / وميض أزرق", sw: "sw-blue" },
+      { id: "green", label: "أخضر / زمردي", sw: "sw-emerald" },
+      { id: "red", label: "أحمر / كرزي / دموي", sw: "sw-red" },
+      { id: "orange", label: "برتقالي", sw: "sw-orange" },
+      { id: "yellow", label: "أصفر", sw: "sw-yellow" },
+      { id: "brown", label: "بني / رمادي", sw: "sw-brown" },
+      { id: "special", label: "بلورات / راسب أبيض / إزالة لون / رائحة", sw: "sw-white" }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const SAVE_KEY = "alk_tests_saved_v1";
+    const THEME_KEY = "alk_tests_theme_v1";
+    let savedSet = new Set();
+    let revOnly = false;
+    let activeTab = "tab-1";
+    let activeGroup = "all";
+    let activeColor = "all";
+
+    function initApp() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]");
+        if (Array.isArray(s)) savedSet = new Set(s);
+        if (localStorage.getItem(THEME_KEY) === "dark") {
+          document.body.classList.add("dark");
+          updateThemeUI();
+        }
+      } catch (e) {}
+
+      buildGroupPills();
+      renderTab1();
+      renderTab2();
+      renderTab4();
+      renderTab5();
+      buildColorChips();
+      renderTab6();
+
+      // Event delegation for Self-Test reveal clicks across all tabs
+      document.addEventListener("click", (e) => {
+        if (!document.body.classList.contains("quiz-mode")) return;
+        const el = e.target.closest(".res");
+        if (el) el.classList.toggle("revealed");
+      });
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuizMode() {
+      const on = document.body.classList.toggle("quiz-mode");
+      document.getElementById("quizToggle").classList.toggle("active", on);
+      document.getElementById("quizLabel").textContent = on ? "إيقاف الاختبار الذاتي" : "وضع الاختبار الذاتي";
+      if (!on) document.querySelectorAll(".res.revealed").forEach(el => el.classList.remove("revealed"));
+    }
+
+    function revealAllResults() {
+      document.querySelectorAll(".res").forEach(el => el.classList.add("revealed"));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      try { localStorage.setItem(THEME_KEY, document.body.classList.contains("dark") ? "dark" : "light"); } catch (e) {}
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const d = document.body.classList.contains("dark");
+      document.getElementById("themeIcon").textContent = d ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = d ? "نهاري" : "ليلي";
+    }
+
+    // ==================== TAB 1 RENDERING ====================
+    function buildGroupPills() {
+      const wrap = document.getElementById("groupPills");
+      let html = `<button type="button" class="pill active" data-g="all" onclick="setGroup('all')">كل المجموعات</button>`;
+      GROUPS.forEach(g => {
+        html += `<button type="button" class="pill" data-g="${g.id}" onclick="setGroup('${g.id}')">${g.name.split('(')[0].trim()}</button>`;
+      });
+      wrap.innerHTML = html;
+    }
+
+    function setGroup(gid) {
+      activeGroup = gid;
+      document.querySelectorAll("#groupPills .pill").forEach(p => p.classList.toggle("active", p.dataset.g === gid));
+      renderTab1();
+    }
+
+    function toggleRevFilter() {
+      revOnly = !revOnly;
+      document.getElementById("revFilterBtn").classList.toggle("active", revOnly);
+      renderTab1();
+    }
+
+    function toggleSaved(id) {
+      if (savedSet.has(id)) savedSet.delete(id); else savedSet.add(id);
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify([...savedSet])); } catch (e) {}
+      renderTab1();
+    }
+
+    function updateProgress() {
+      const total = COMPOUNDS.length;
+      const done = savedSet.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("progText").textContent = `تم الحفظ: ${done} / ${total} (${pct}%)`;
+      document.getElementById("progFill").style.width = `${pct}%`;
+    }
+
+    function renderTab1() {
+      updateProgress();
+      const q = (document.getElementById("t1Search").value || "").trim().toLowerCase();
+      const container = document.getElementById("tab1Content");
+      let html = "";
+      let totalShown = 0;
+
+      GROUPS.forEach(g => {
+        if (activeGroup !== "all" && activeGroup !== g.id) return;
+        const items = COMPOUNDS.filter(c => {
+          if (c.group !== g.id) return false;
+          if (revOnly && !c.rev) return false;
+          if (!q) return true;
+          const blob = (c.name + " " + c.tests.map(t => t.title + " " + t.steps + " " + t.resultHtml).join(" ")).toLowerCase();
+          return blob.includes(q);
+        });
+        if (items.length === 0) return;
+        totalShown += items.length;
+        html += `<div class="group-header">${g.name}</div>`;
+        items.forEach(c => {
+          const isSaved = savedSet.has(c.id);
+          html += `
+            <article class="card ${isSaved ? "saved" : ""}">
+              <div class="card-top">
+                <div class="card-title">
+                  <span class="en">${c.name}</span>
+                  ${c.rev ? '<span class="rev-badge">⭐ Revision</span>' : ''}
+                </div>
+                <button type="button" class="check-btn ${isSaved ? "done" : ""}" onclick="toggleSaved('${c.id}')">${isSaved ? "✓ تم الحفظ" : "تم الحفظ ✓"}</button>
+              </div>
+              <ul class="test-list">
+                ${c.tests.map((t, i) => `
+                  <li class="test-item">
+                    <span class="test-name">${i + 1}) ${t.title}:</span>
+                    <span class="en" style="font-weight:500;">${t.steps}</span>
+                    ← <span class="res">${t.resultHtml}</span>
+                  </li>
+                `).join("")}
+              </ul>
+            </article>
+          `;
+        });
+      });
+
+      container.innerHTML = totalShown ? html : '<div class="empty-msg">لا توجد نتائج مطابقة للبحث أو الفلتر الحالي.</div>';
+    }
+
+    // ==================== TAB 2 RENDERING ====================
+    function renderTab2() {
+      document.getElementById("tab2Content").innerHTML = SHARED_REAGENTS.map(r => `
+        <article class="card">
+          <div class="card-top"><div class="card-title en">${r.name}</div></div>
+          <div class="same-box">
+            <span class="box-label">✅ نفس اللون (متشابه):</span>
+            <div>${r.same}</div>
+          </div>
+          <div class="diff-box">
+            <span class="box-label">🎨 ألوان ونتائج مختلفة:</span>
+            <ul style="padding-right:18px; display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+              ${r.diff.map(d => `<li>${d}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== TAB 4 RENDERING ====================
+    function renderTab4() {
+      document.getElementById("tab4Content").innerHTML = NAMED_TESTS.map(t => `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title en">${t.name}</div>
+            <span class="rev-badge en">${t.target}</span>
+          </div>
+          <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;"><span class="en" style="font-weight:500;">${t.steps}</span></div>
+          <div>النتيجة: <span class="res">${t.res}</span></div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== TAB 5 RENDERING ====================
+    function renderTab5() {
+      document.getElementById("diffContent").innerHTML = DIFFERENTIATIONS.map(d => `
+        <article class="card">
+          <div class="card-top"><div class="card-title en">${d.pair}</div></div>
+          <div style="font-size:0.88rem; margin-bottom:6px;"><strong>الكاشف:</strong> <span class="en">${d.test}</span></div>
+          <div style="font-size:0.9rem;"><span class="res">${d.res}</span></div>
+        </article>
+      `).join("");
+
+      document.getElementById("crystalTbody").innerHTML = CRYSTALS.map(c => `
+        <tr>
+          <td><span class="en">${c.comp}</span></td>
+          <td><span class="en" style="font-weight:500;">${c.reag}</span></td>
+          <td><span class="res">${c.shape}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    // ==================== TAB 6 RENDERING ====================
+    function buildColorChips() {
+      document.getElementById("colorChips").innerHTML = COLOR_CATEGORIES.map(c => `
+        <button type="button" class="color-chip ${c.id === "all" ? "active" : ""}" data-c="${c.id}" onclick="setColor('${c.id}')">
+          ${c.sw ? `<span class="sw ${c.sw}"></span>` : ""}<span>${c.label}</span>
+        </button>
+      `).join("");
+    }
+
+    function setColor(cid) {
+      activeColor = cid;
+      document.querySelectorAll("#colorChips .color-chip").forEach(b => b.classList.toggle("active", b.dataset.c === cid));
+      renderTab6();
+    }
+
+    function renderTab6() {
+      const q = (document.getElementById("colorSearch").value || "").trim().toLowerCase();
+      const matches = [];
+      COMPOUNDS.forEach(c => {
+        c.tests.forEach(t => {
+          const colorMatch = activeColor === "all" || t.colors.includes(activeColor);
+          const textMatch = !q || (c.name + " " + t.title + " " + t.steps + " " + t.resultHtml).toLowerCase().includes(q);
+          if (colorMatch && textMatch) matches.push({ comp: c.name, rev: c.rev, test: t });
+        });
+      });
+
+      const wrap = document.getElementById("tab6Content");
+      if (!matches.length) {
+        wrap.innerHTML = '<div class="empty-msg" style="grid-column:1/-1;">لا توجد تيستات مطابقة لهذا اللون أو البحث.</div>';
+        return;
+      }
+
+      wrap.innerHTML = matches.map(m => `
+        <article class="card">
+          <div class="card-top">
+            <div class="card-title"><span class="en">${m.comp}</span> ${m.rev ? '<span class="rev-badge">⭐ Revision</span>' : ''}</div>
+          </div>
+          <div style="font-size:0.88rem; margin-bottom:6px;"><span class="test-name">${m.test.title}:</span> <span class="en" style="font-weight:500;">${m.test.steps}</span></div>
+          <div><span class="res">${m.test.resultHtml}</span></div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== PURE-JS A4 CANVAS-TO-PDF ENGINE ====================
+    function stripHtml(html) {
+      const d = document.createElement("div");
+      d.innerHTML = html;
+      return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function wrapText(ctx, text, maxW) {
+      const words = String(text).split(" ");
+      const lines = [];
+      let cur = "";
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if (ctx.measureText(w).width > maxW) {
+          if (cur) { lines.push(cur); cur = ""; }
+          let part = "";
+          for (let k = 0; k < w.length; k++) {
+            const nxt = part + w[k];
+            if (ctx.measureText(nxt).width > maxW && part) {
+              lines.push(part);
+              part = w[k];
+            } else {
+              part = nxt;
+            }
+          }
+          cur = part;
+          continue;
+        }
+        const test = cur ? cur + " " + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function buildPdfBlocks(scope) {
+      const blocks = [];
+      const tabs = scope === "all" ? ["tab-1", "tab-2", "tab-3", "tab-4", "tab-5", "tab-6"] : [activeTab];
+
+      if (tabs.includes("tab-1")) {
+        blocks.push({ type: "section", title: "1. تيستات المنهج بالترتيب (All Curriculum Tests)" });
+        GROUPS.forEach(g => {
+          const items = COMPOUNDS.filter(c => c.group === g.id);
+          if (!items.length) return;
+          blocks.push({ type: "sub", title: g.name });
+          items.forEach(c => {
+            blocks.push({
+              type: "card",
+              accent: c.rev ? "#d97706" : "#0f766e",
+              title: `${c.name}${c.rev ? "  [Revision]" : ""}`,
+              lines: c.tests.map((t, i) => `${i + 1}) ${t.title}: ${t.steps} ← ${stripHtml(t.resultHtml)}`)
+            });
+          });
+        });
+        blocks.push({
+          type: "card",
+          accent: "#64748b",
+          title: "مركبات بدون تيستات كيميائية مذكورة في المنهج",
+          lines: ["Khat (Cathine / Cathinone) • Trigonelline • Pomegranate (Pelletierine) • Vinca (Vincristine / Vinblastine) • Steroidal (Solanine / Solasodine) • Taxol"]
+        });
+      }
+
+      if (tabs.includes("tab-2")) {
+        blocks.push({ type: "section", title: "2. الكواشف المشتركة ومقارنة الألوان (Shared Reagents)" });
+        SHARED_REAGENTS.forEach(r => {
+          blocks.push({
+            type: "card",
+            accent: "#3730a3",
+            title: r.name,
+            lines: [
+              `نفس اللون (متشابه): ${stripHtml(r.same)}`,
+              ...r.diff.map(d => `• ${stripHtml(d)}`)
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-3")) {
+        blocks.push({ type: "section", title: "3. الكواشف العامة واستثناءاتها (General Reagents & Exceptions)" });
+        blocks.push({
+          type: "card",
+          accent: "#0f766e",
+          title: "كواشف الترسيب العامة (General Precipitating Reagents — Lecture 2)",
+          lines: [
+            "المبدأ: تحتوي على معادن ثقيلة (Hg, Pt, Bi, Au) فتكوّن أملاحاً مزدوجة راسبة في المحاليل المتعادلة أو الحمضية.",
+            "1) Mayer's (Potassium-mercuric iodide) ← Creamy white ppt.",
+            "2) Dragendorff's (Potassium bismuth iodide) ← Orange-reddish brown ppt.",
+            "3) Marmé's (Potassium cadmium iodide) ← Yellow ppt.",
+            "4) Wagner's (Iodine in potassium iodide I2/KI) ← Reddish brown ppt.",
+            "5) Hager's (Saturated solution of picric acid) ← Yellow ppt."
+          ]
+        });
+        blocks.push({
+          type: "card",
+          accent: "#e11d48",
+          title: "استثناءات وسلوكيات خاصة للكواشف العامة",
+          lines: [
+            "• Mayer's: سلبي (No ppt) مع Purines (Caffeine, Theobromine, Theophylline) و Dilute Ephedrine و Ricinine.",
+            "• Wagner's: موجب (ppt) مع Ricinine (عكس Mayer's)، ويعطي Needle crystals مع Narceine.",
+            "• Dragendorff's: يعطي Long plate-shaped crystals مع Ephedrine."
+          ]
+        });
+        blocks.push({
+          type: "card",
+          accent: "#3730a3",
+          title: "كواشف الألوان العامة (General Color Reagents — Colorimetric Assay)",
+          lines: [
+            "1) Froehd's: Na or NH4 molybdate / conc. H2SO4.",
+            "2) Mandalin's: NH4 vanadate / conc. H2SO4.",
+            "3) Marquis': Formaldehyde / conc. H2SO4.",
+            "4) Erdmann's: Conc. HNO3 / conc. H2SO4.",
+            "5) Meck's: Selenious acid / conc. H2SO4.",
+            "6 & 7) Conc. HNO3 | Conc. H2SO4."
+          ]
+        });
+      }
+
+      if (tabs.includes("tab-4")) {
+        blocks.push({ type: "section", title: "4. التيستات بأسماء مميزة (15 Named & Specific Tests)" });
+        NAMED_TESTS.forEach(t => {
+          blocks.push({
+            type: "card",
+            accent: "#d97706",
+            title: `${t.name}  —  (${t.target})`,
+            lines: [
+              `الخطوات: ${t.steps}`,
+              `النتيجة: ${stripHtml(t.res)}`
+            ]
+          });
+        });
+      }
+
+      if (tabs.includes("tab-5")) {
+        blocks.push({ type: "section", title: "5. التفرقة والبلورات والروائح (Differentiation, Crystals & Odors)" });
+        blocks.push({ type: "sub", title: "أ) 10 مقارنات للتفرقة بين المركبات المتشابهة" });
+        DIFFERENTIATIONS.forEach(d => {
+          blocks.push({
+            type: "card",
+            accent: "#0f766e",
+            title: d.pair,
+            lines: [
+              `الكاشف: ${d.test}`,
+              `النتيجة: ${stripHtml(d.res)}`
+            ]
+          });
+        });
+        blocks.push({
+          type: "card",
+          accent: "#3730a3",
+          title: "ب) تيستات البلورات الكاملة (7 Crystal Tests)",
+          lines: CRYSTALS.map((c, i) => `${i + 1}) ${c.comp} + ${c.reag} ← ${stripHtml(c.shape)}`)
+        });
+        blocks.push({
+          type: "card",
+          accent: "#0284c7",
+          title: "ج) الروائح المميزة والوميض الأزرق (Odors & Fluorescence)",
+          lines: [
+            "• رائحة اللوز المر (Benzaldehyde odor): Ephedrine (+ K-ferricyanide + heat) و Cinnamyl cocaine (+ cold acidic KMnO4).",
+            "• رائحة الفئران (Mice-like odor): Coniine.",
+            "• الوميض الأزرق (Blue fluorescence): Cinchona powder fumes in 50% alc. • Quinine & Quinidine in dil. H2SO4 • Ergometrine in water."
+          ]
+        });
+      }
+
+      if (tabs.includes("tab-6")) {
+        blocks.push({ type: "section", title: "6. كشّاف اللون السريع (Reverse Color Lookup)" });
+        const cats = (scope === "current" && activeColor !== "all")
+          ? COLOR_CATEGORIES.filter(c => c.id === activeColor)
+          : COLOR_CATEGORIES.filter(c => c.id !== "all");
+        cats.forEach(cat => {
+          const lines = [];
+          COMPOUNDS.forEach(c => {
+            c.tests.forEach(t => {
+              if (t.colors.includes(cat.id)) {
+                lines.push(`• ${c.name} — ${t.title}: ${stripHtml(t.resultHtml)}`);
+              }
+            });
+          });
+          if (lines.length) {
+            blocks.push({
+              type: "card",
+              accent: "#0f766e",
+              title: `فئة اللون: ${cat.label} (${lines.length})`,
+              lines
+            });
+          }
+        });
+      }
+
+      return blocks;
+    }
+
+    function assemblePdfBinary(jpegBytesList) {
+      const enc = new TextEncoder();
+      const chunks = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      function pushAscii(str) {
+        const u8 = enc.encode(str);
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+      function pushBytes(u8) {
+        chunks.push(u8);
+        byteLen += u8.length;
+      }
+
+      const n = jpegBytesList.length;
+      pushAscii("%PDF-1.4\n");
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      offsets[1] = byteLen;
+      pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+      const kids = [];
+      for (let i = 0; i < n; i++) kids.push(`${5 + i * 3} 0 R`);
+      offsets[2] = byteLen;
+      pushAscii(`2 0 obj\n<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${n} >>\nendobj\n`);
+
+      for (let i = 0; i < n; i++) {
+        const imgObj = 3 + i * 3;
+        const contObj = 4 + i * 3;
+        const pageObj = 5 + i * 3;
+        const imgBytes = jpegBytesList[i];
+
+        offsets[imgObj] = byteLen;
+        pushAscii(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        pushBytes(imgBytes);
+        pushAscii("\nendstream\nendobj\n");
+
+        const streamStr = "q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+        offsets[contObj] = byteLen;
+        pushAscii(`${contObj} 0 obj\n<< /Length ${streamStr.length} >>\nstream\n${streamStr}\nendstream\nendobj\n`);
+
+        offsets[pageObj] = byteLen;
+        pushAscii(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contObj} 0 R >>\nendobj\n`);
+      }
+
+      const xrefStart = byteLen;
+      const totalObjs = 3 + n * 3;
+      pushAscii(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let id = 1; id < totalObjs; id++) {
+        pushAscii(String(offsets[id]).padStart(10, "0") + " 00000 n \n");
+      }
+      pushAscii(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    async function exportToPDF(scope) {
+      const modal = document.getElementById("pdfModal");
+      const status = document.getElementById("pdfStatusText");
+      modal.classList.add("open");
+      status.textContent = "جاري تجهيز صفحة 1...";
+      await new Promise(r => setTimeout(r, 25));
+
+      try {
+        const blocks = buildPdfBlocks(scope);
+        const PW = 1240, PH = 1754, M = 68;
+        const CW = PW - M * 2;
+        const LIMIT_Y = PH - 90;
+        const FONT = "'Segoe UI', Tahoma, Arial, sans-serif";
+
+        const pages = [];
+        let c, ctx, y;
+
+        async function newPage(isFirst) {
+          c = document.createElement("canvas");
+          c.width = PW;
+          c.height = PH;
+          ctx = c.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, PW, PH);
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+          pages.push(c);
+
+          status.textContent = `جاري تجهيز صفحة ${pages.length}...`;
+          await new Promise(r => setTimeout(r, 15));
+
+          if (isFirst) {
+            const grad = ctx.createLinearGradient(M, M, PW - M, M + 108);
+            grad.addColorStop(0, "#0f766e");
+            grad.addColorStop(1, "#0f172a");
+            ctx.fillStyle = grad;
+            ctx.fillRect(M, M, CW, 108);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 32px ${FONT}`;
+            ctx.fillText("منصة التيستات الكيميائية الشاملة — Alkaloids", PW - M - 22, M + 18);
+            ctx.fillStyle = "#ccfbf1";
+            ctx.font = `18px ${FONT}`;
+            ctx.fillText("Phytochemistry II — Complete Chemical Tests, Shared Reagents & Exceptions", PW - M - 22, M + 66);
+            y = M + 126;
+          } else {
+            ctx.fillStyle = "#0f766e";
+            ctx.font = `bold 15px ${FONT}`;
+            ctx.fillText("منصة التيستات الكيميائية الشاملة — Alkaloids Chemical Tests", PW - M, 34);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(M, 60);
+            ctx.lineTo(PW - M, 60);
+            ctx.stroke();
+            y = M + 12;
+          }
+        }
+
+        async function ensureSpace(h) {
+          if (y + h > LIMIT_Y) {
+            await newPage(false);
+          }
+        }
+
+        await newPage(true);
+
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          ctx.direction = "rtl";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "top";
+
+          if (b.type === "section") {
+            await ensureSpace(62);
+            ctx.fillStyle = "#0f766e";
+            ctx.fillRect(M, y, CW, 48);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold 22px ${FONT}`;
+            ctx.fillText(b.title, PW - M - 18, y + 11);
+            y += 60;
+          } else if (b.type === "sub") {
+            await ensureSpace(44);
+            ctx.fillStyle = "#e0e7ff";
+            ctx.fillRect(M, y, CW, 36);
+            ctx.fillStyle = "#3730a3";
+            ctx.fillRect(PW - M - 6, y, 6, 36);
+            ctx.font = `bold 18px ${FONT}`;
+            ctx.fillText(b.title, PW - M - 16, y + 8);
+            y += 46;
+          } else if (b.type === "card") {
+            ctx.font = `bold 19px ${FONT}`;
+            const tLines = wrapText(ctx, b.title, CW - 36);
+            ctx.font = `16.5px ${FONT}`;
+            const bWrapped = b.lines.map(ln => wrapText(ctx, ln, CW - 36));
+            const tH = tLines.length * 26;
+            const bH = bWrapped.reduce((acc, arr) => acc + arr.length * 23 + 5, 0);
+            const cardH = 14 + tH + 8 + bH + 10;
+
+            if (cardH <= LIMIT_Y - (M + 20)) {
+              await ensureSpace(cardH + 10);
+              ctx.fillStyle = "#f8fafc";
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 1.5;
+              ctx.fillRect(M, y, CW, cardH);
+              ctx.strokeRect(M, y, CW, cardH);
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.fillRect(PW - M - 6, y, 6, cardH);
+
+              let ly = y + 12;
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.font = `bold 19px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PW - M - 18, ly); ly += 26; });
+              ly += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              bWrapped.forEach(arr => {
+                arr.forEach(ln => { ctx.fillText(ln, PW - M - 18, ly); ly += 23; });
+                ly += 5;
+              });
+              y += cardH + 10;
+            } else {
+              // Long card (e.g. Color group): split cleanly line by line
+              await ensureSpace(tH + 34);
+              ctx.fillStyle = b.accent || "#0f766e";
+              ctx.font = `bold 19px ${FONT}`;
+              tLines.forEach(tl => { ctx.fillText(tl, PW - M - 10, y); y += 26; });
+              y += 6;
+              ctx.fillStyle = "#0f172a";
+              ctx.font = `16.5px ${FONT}`;
+              for (let j = 0; j < bWrapped.length; j++) {
+                for (let k = 0; k < bWrapped[j].length; k++) {
+                  await ensureSpace(28);
+                  ctx.fillText(bWrapped[j][k], PW - M - 14, y);
+                  y += 23;
+                }
+                y += 5;
+              }
+              y += 10;
+            }
+          }
+        }
+
+        const total = pages.length;
+        status.textContent = `جاري تجميع ملف الـ PDF (${total} صفحات)...`;
+        await new Promise(r => setTimeout(r, 15));
+
+        const jpegBytesList = pages.map((pg, idx) => {
+          const pc = pg.getContext("2d");
+          pc.strokeStyle = "#e2e8f0";
+          pc.lineWidth = 1.5;
+          pc.beginPath();
+          pc.moveTo(M, PH - 56);
+          pc.lineTo(PW - M, PH - 56);
+          pc.stroke();
+          pc.fillStyle = "#64748b";
+          pc.font = `15px ${FONT}`;
+          pc.direction = "rtl";
+          pc.textAlign = "center";
+          pc.textBaseline = "top";
+          pc.fillText(`صفحة ${idx + 1} من ${total}`, PW / 2, PH - 38);
+
+          const b64 = pg.toDataURL("image/jpeg", 0.90).split(",")[1];
+          const bin = atob(b64);
+          const u8 = new Uint8Array(bin.length);
+          for (let m = 0; m < bin.length; m++) u8[m] = bin.charCodeAt(m);
+          return u8;
+        });
+
+        const blob = assemblePdfBinary(jpegBytesList);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = scope === "all" ? "Alkaloids_Tests_Complete.pdf" : "Alkaloids_Tests_CurrentTab.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        modal.classList.remove("open");
+      } catch (err) {
+        status.textContent = "حدث خطأ أثناء إنشاء الـ PDF، حاول مرة أخرى.";
+        setTimeout(() => modal.classList.remove("open"), 2200);
+      }
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
