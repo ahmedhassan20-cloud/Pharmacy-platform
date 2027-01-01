@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.3",
-  "updatedAt": "2027-01-01T19:05:03.955Z",
+  "version": "v2.4",
+  "updatedAt": "2027-01-01T19:06:20.987Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -20,13 +20,13 @@
     "./pharma_p2.js"
   ],
   "globalUpdate": {
-    "id": "gupd-1798830006798",
+    "id": "gupd-1798830380987",
     "text": "تم تحديث قسم Pharmaceutical Microbiology (الميكروبيولوجيا الصيدلانية) بإضافة محتوى جديد.",
     "courseId": "microbiology",
     "courseName": "Pharmaceutical Microbiology",
     "levelId": 3,
     "semesterId": 5,
-    "timestamp": "2027-01-01T19:00:06.798Z"
+    "timestamp": "2027-01-01T19:06:20.987Z"
   },
   "manualAnnouncement": {
     "id": "",
@@ -138,8 +138,14 @@
       "hidden": false,
       "order": 1,
       "updates": {
-        "id": "cupd-1798830006798",
+        "id": "cupd-1798830380987",
         "entries": [
+          {
+            "type": "pdf",
+            "title": "أدوية المحاضرة التاسعة",
+            "period": "exams",
+            "timestamp": "2027-01-01T19:06:20.987Z"
+          },
           {
             "type": "pdf",
             "title": "أدوية المحاضرة التاسعة",
@@ -244,6 +250,21 @@
           "extraFiles": [],
           "hidden": false,
           "addedUpdateId": "cupd-1798830006798"
+        },
+        {
+          "id": "item-1798830380986-mydd5x2y",
+          "category": "file",
+          "period": "exams",
+          "title": "أدوية المحاضرة التاسعة",
+          "description": "",
+          "badge": "",
+          "url": "https://drive.google.com/file/d/1ESFhIXA3qBVjsa7Yc5YNKYe3PDUndf0O/view?usp=drivesdk",
+          "isExternal": true,
+          "fileType": "pdf",
+          "contributor": "د/حبيبة اسماعيل",
+          "extraFiles": [],
+          "hidden": false,
+          "addedUpdateId": "cupd-1798830380987"
         }
       ]
     },
