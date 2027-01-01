@@ -2,8 +2,8 @@
 // Auto-managed by admin.html — Do not remove DATA_START/DATA_END markers
 (function (global) {
   global.PLATFORM_DATA = /*DATA_START*/{
-  "version": "v2.10",
-  "updatedAt": "2027-01-01T19:21:49.529Z",
+  "version": "v2.11",
+  "updatedAt": "2027-01-01T19:23:34.684Z",
   "siteName": "Pharmacy Platform",
   "subtitle": "كلية الصيدلة – جامعة الصالحية الجديدة (SGU)",
   "googleFormUrl": "https://forms.gle/SjypJJW8hJRLKJAM8",
@@ -300,9 +300,9 @@
           "title": "مقالي الميكرو",
           "description": "",
           "badge": "",
-          "url": "https://drive.google.com/file/d/1Lpc6RzUd_YqmyWB1x2rNvHncIHJoTdcd/view?usp=drivesdk",
+          "url": "https://drive.google.com/drive/folders/1pHa37arQ0hGhAMtHFmh5HZAxeCv_lwtg",
           "isExternal": true,
-          "fileType": "pdf",
+          "fileType": "image",
           "contributor": "د/حبيبة اسماعيل",
           "extraFiles": [],
           "hidden": false,
